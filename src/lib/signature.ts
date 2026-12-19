@@ -13,6 +13,7 @@ type SignatureArtwork = {
   strokes: {
     path: string;
     outline?: string;
+    formsTrack?: boolean;
     start: number;
     duration: number;
     easing?: string;

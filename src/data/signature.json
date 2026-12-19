@@ -37,6 +37,7 @@
       },
       {
         "start": 1510,
+      "formsTrack": true,
         "duration": 335,
         "easing": "cubic-bezier(.32,.04,.55,.98)",
         "path": "M 0 4 C 43 1 76 0 102 0 C 213 0 378 0 476 0 C 544 0 640 -3 692 2",

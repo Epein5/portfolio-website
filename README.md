@@ -7,7 +7,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the signature draw. It stays centered after the animation finishes and appears immediately on repeat visits in the same browser session or when reduced motion is enabled.
+Open [http://localhost:3000](http://localhost:3000) to see the signature draw and reshape into a light/dark switch as the ink moves toward the top-right corner. The switch appears immediately on repeat visits in the same browser session or when reduced motion is enabled.
 
 ## Avatar assets from the previous homepage
 
