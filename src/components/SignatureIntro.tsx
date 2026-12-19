@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import signature from "@/data/signature.json";
 import { getSignatureArtwork, type Signature } from "@/lib/signature";
 import { animateSignatureMorph } from "@/lib/signature-morph";
@@ -27,13 +25,17 @@ function rememberPlayback() {
   }
 }
 
-export default function SignatureIntro() {
+type Props = {
+  darkMode: boolean;
+  onToggle: (button: HTMLButtonElement) => void;
+};
+
+export default function SignatureIntro({ darkMode, onToggle }: Props) {
   const signatureRef = useRef<HTMLDivElement>(null);
   const switchRef = useRef<HTMLButtonElement>(null);
   const morphRef = useRef<SVGGElement>(null);
   const trackRef = useRef<SVGRectElement>(null);
   const thumbRef = useRef<SVGCircleElement>(null);
-  const [darkMode, setDarkMode] = useState(false);
   const id = useId();
 
   useEffect(() => {
@@ -43,6 +45,7 @@ export default function SignatureIntro() {
     const showSwitch = () => {
       signature.style.visibility = "hidden";
       themeSwitch.style.visibility = "visible";
+      themeSwitch.dataset.ready = "";
     };
 
     if (hasPlayed() || motion.matches) {
@@ -107,7 +110,7 @@ export default function SignatureIntro() {
 
   return (
     <>
-      <div ref={signatureRef} className="invisible relative w-4/5 max-w-[640px]">
+      <div ref={signatureRef} className="invisible relative z-10 w-4/5 max-w-[640px]">
         <svg
           className="block h-auto max-h-[80svh] w-full"
           viewBox={artwork.viewBox}
@@ -151,23 +154,23 @@ export default function SignatureIntro() {
         aria-label="Dark mode"
         aria-checked={darkMode}
         data-theme={darkMode ? "dark" : "light"}
-        title="Dark mode"
-        onClick={() => setDarkMode((enabled) => !enabled)}
+        onClick={(event) => onToggle(event.currentTarget)}
         style={{ top: CORNER_INSET, right: CORNER_INSET }}
-        className="invisible absolute grid h-11 w-16 cursor-pointer items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+        className="invisible absolute z-20 grid h-11 w-16 cursor-pointer items-center rounded-full transition-colors duration-300 data-[ready]:data-[theme=light]:text-[#777c80] data-[theme=dark]:text-[#bec8d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none"
       >
         <svg aria-hidden="true" className="pointer-events-none block overflow-visible" width="64" height="44" viewBox="0 0 64 44">
           <rect
             ref={trackRef}
             x=".5" y="6.5" width="63" height="31" rx="15.5"
-            fill={darkMode ? "#25364f" : "none"}
-            stroke="currentColor" strokeOpacity=".35"
+            fill={darkMode ? "#1a2435" : "#ece8df"}
+            stroke={darkMode ? "#f7f4ed" : "#252c39"} strokeOpacity=".23"
+            className="transition-[fill,stroke] motion-reduce:transition-none"
           />
           <circle
             ref={thumbRef}
             cx="16" cy="22" r="11"
             fill="currentColor"
-            className={`motion-safe:transition-transform ${darkMode ? "translate-x-8" : ""}`}
+            className={`transition-[translate,filter] duration-250 ease-out motion-reduce:transition-none ${darkMode ? "translate-x-8 drop-shadow-[0_0_5px_#dbe9fb42]" : ""}`}
           />
           <g ref={morphRef} visibility="hidden" />
         </svg>

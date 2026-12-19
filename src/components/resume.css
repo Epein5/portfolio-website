@@ -1,0 +1,162 @@
+.resume-section {
+  --ease: cubic-bezier(.22, .75, .22, 1);
+  --fold: 320ms cubic-bezier(.45, 0, .25, 1);
+}
+
+.resume-trigger {
+  color: #98a9c0;
+}
+
+.resume-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: #edf3fb;
+}
+
+.resume-trigger::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, #afc5e13b, #cadcf294);
+  transform-origin: right;
+  transform: scaleX(0);
+}
+
+.resume-icon {
+  display: grid;
+  position: relative;
+  place-items: center;
+}
+
+.resume-icon::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: #bddeff10;
+  box-shadow: inset 0 0 0 1px #bddeff20;
+  opacity: 0;
+  transform: scale(.65);
+}
+
+.resume-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) .resume-icon::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.resume-icon path:first-child {
+  transform-origin: center;
+}
+
+.resume-preview,
+.resume-panel {
+  display: grid;
+}
+
+.resume-preview {
+  color: #d4dce8;
+  grid-template-rows: 1fr;
+}
+
+.resume-panel {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+.resume-entries > * {
+  opacity: 0;
+  transform: translateY(-7px);
+}
+
+.resume-section[data-open="true"] {
+  --fold: 480ms cubic-bezier(.32, .16, .2, 1);
+
+  .resume-trigger::before { transform: scaleX(1); }
+  .resume-icon svg { transform: rotate(90deg); }
+  .resume-icon path:first-child { transform: scaleX(0); }
+  .resume-preview {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  .resume-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .resume-entries > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .resume-trigger { transition: color 180ms; }
+  .resume-trigger::before { transition: transform 460ms var(--ease); }
+  .resume-icon::before { transition: transform 240ms var(--ease), opacity 180ms; }
+  .resume-icon svg { transition: transform 390ms var(--ease); }
+  .resume-icon path:first-child { transition: transform 300ms var(--ease); }
+
+  /* The two rows share a curve so the mobile preview folds away without a jump. */
+  .resume-preview {
+    transition: grid-template-rows var(--fold), opacity 170ms 110ms, transform 290ms var(--ease);
+  }
+
+  /* Keep the contents painted until the last frame of the closing fold. */
+  .resume-panel {
+    transition: grid-template-rows var(--fold), visibility 0s 320ms;
+  }
+
+  .resume-entries > * {
+    transition: opacity 180ms 50ms, transform 260ms;
+  }
+
+  .resume-section[data-open="true"] {
+    .resume-preview { transition-delay: 0s; }
+    .resume-panel { transition-delay: 0s; }
+    .resume-entries > * {
+      transition: opacity 250ms, transform 390ms var(--ease);
+      transition-delay: 45ms;
+    }
+    .resume-entries > :nth-child(2) { transition-delay: 85ms; }
+    .resume-entries > :nth-child(3) { transition-delay: 125ms; }
+    .resume-entries > :nth-child(n+4) { transition-delay: 165ms; }
+  }
+}
+
+/* The current role starts the timeline with a filled dot. */
+.resume-position {
+  position: relative;
+}
+
+.resume-position::after,
+.resume-position:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: -1.125rem;
+  transform: translateX(-50%);
+}
+
+.resume-position:not(:last-child)::before {
+  top: .75rem;
+  height: calc(100% + 1.5rem);
+  width: 1px;
+  background: #354459;
+}
+
+.resume-position::after {
+  top: calc(.75rem - 3.5px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid #70839d;
+  background: #101725;
+}
+
+.resume-position:first-child::after {
+  background: #d3e3f5;
+  border-color: #d3e3f5;
+  box-shadow: 0 0 10px #b6d9ff80;
+}
+
+@media (width < 40rem) {
+  .resume-position { margin-left: 1.5rem; }
+}

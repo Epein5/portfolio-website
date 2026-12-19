@@ -18,7 +18,7 @@ body {
 }
 
 .grid-fade {
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   background-image:

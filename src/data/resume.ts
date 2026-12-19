@@ -1,0 +1,111 @@
+// Adapted from Epein5/Portfolio_Website, assets/js/data (b1177de).
+export const experience = [
+  {
+    company: "Oncefound",
+    role: "Full Stack Engineer",
+    dates: "Jun 2026 – Present",
+    description: "Full-time · On-site · Next.js and orchestration",
+  },
+  {
+    company: "Perceive Now",
+    role: "AI Engineer",
+    dates: "Started Oct 2025",
+    description:
+      "I built LangGraph agents for patent analysis and market research, APIs for LLM Garden, and Azure ML pipelines that draw from over 100 patent and market data sources.",
+  },
+  {
+    company: "Tecnvirons",
+    role: "AI Engineer",
+    dates: "Aug 2024 – Sep 2025",
+    description:
+      "I built a voice and WhatsApp agent for bookings and outbound calls. It improved first-call resolution by 40% and conversions by 35%. A FastAPI and Supabase backend cut manual processing by 30%.",
+  },
+  {
+    company: "Self-employed",
+    role: "Freelance AI Engineer",
+    dates: "Apr 2023 – Jul 2024",
+    description:
+      "I built document assistants with OCR and retrieval, trained a model to detect liver tumors in CT scans, and deployed Python APIs with Docker and Azure.",
+  },
+];
+
+export const projects = [
+  {
+    title: "Flash Notes",
+    description: "Ask questions, make quizzes, and summarize PDFs, slides, and text files with Qwen 2.5 and Tesseract OCR.",
+    stack: "Next.js, FastAPI, LangChain, ChromaDB",
+    repo: "Nawap1/FlashNotes",
+    video: "VfJepfmqqJw",
+  },
+  {
+    title: "FlightBuddy AgenticRAG",
+    description: "A flight search assistant that retrieves flight information in response to natural language questions.",
+    stack: "LLMs, RAG, agents, SQL",
+    repo: "Epein5/FlightBuddy_AgenticRAG",
+    video: "Ip6P90EysO8",
+  },
+  {
+    title: "Liver Tumor Segmentation",
+    description: "A convolutional neural network identifies liver tumors in CT scans. Grad-CAM highlights the regions that influenced each prediction.",
+    stack: "CNN, Grad-CAM, medical imaging",
+    repo: "Epein5/Liver-Tumor-Segmentation-with-LLM-Response",
+    video: "72UUyscodIo",
+  },
+  {
+    title: "MultiModal Fashion Search",
+    description: "Find clothing from a text description or a reference image using CLIP embeddings.",
+    stack: "CLIP, image search",
+    repo: "Epein5/MultiModal-Fashion-Search",
+    video: "cIMYi6iZdOE",
+  },
+  {
+    title: "Deep Research Agentic AI",
+    description: "One agent gathers material from the web with Tavily. A second agent drafts an answer from the findings.",
+    stack: "LangGraph, LangChain, RAG",
+    repo: "Epein5/Deep-Research-Agentic-AI",
+    video: "UuitURq9QmI",
+  },
+  {
+    title: "YouTube Summarizer",
+    description: "Transcribe a video with Whisper and turn the transcript into a short summary.",
+    stack: "Speech recognition, text summarization",
+    repo: "Nawap1/Video_Summarizer",
+    video: "v3O2iQWEB9w",
+  },
+];
+
+export const skills = [
+  ["Languages and frameworks", "Python, SQL, JavaScript, TypeScript, FastAPI, Next.js"],
+  ["AI-assisted coding", "Claude Code, Codex, custom MCP servers I built"],
+  ["NLP and retrieval", "LangChain, LangGraph, RAG, vector databases"],
+  ["Computer vision", "YOLO, CLIP"],
+  ["Deployment", "Azure, Vercel"],
+  ["Databases", "Supabase, PostgreSQL, MongoDB"],
+  ["MLOps and monitoring", "MLflow, Great Expectations, Evidently AI, LangSmith, Sentry, Axiom"],
+];
+
+export const education = [
+  {
+    title: "B.Tech in Artificial Intelligence",
+    institution: "Kathmandu University",
+    dates: "2021 – Dec 2025",
+  },
+  {
+    title: "Fusemachines AI Fellowship",
+    institution: "Fusemachines Inc.",
+    dates: "Jan 2023 – Dec 2023",
+  },
+];
+
+export const awards = [
+  ["KEC Hackathon", "Winner"],
+  ["KUAIC Datathon ’24", "Winner"],
+  ["Khalisisi “Bin There, Hacked That”", "First runner-up"],
+];
+
+export const profiles = [
+  ["GitHub", "https://github.com/Epein5"],
+  ["LinkedIn", "https://www.linkedin.com/in/aayush-gautam-25b9a5247/"],
+  ["Kaggle", "https://www.kaggle.com/emperorpein"],
+  ["Discord", "https://discord.com/users/epein"],
+];
