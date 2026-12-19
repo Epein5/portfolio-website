@@ -1,0 +1,41 @@
+Portfolio for Aayush Gautam, built with Next.js 16, React 19, Tailwind CSS 4, and Three.js.
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to see the signature draw. It stays centered after the animation finishes and appears immediately on repeat visits in the same browser session or when reduced motion is enabled.
+
+## Avatar assets from the previous homepage
+
+`public/models/avatar.glb` is the original textured Meshy model. `public/models/avatar-run.glb` is a 1.8 m, Y-up character facing +Z, with a 17-joint skeleton and **Running** (jog), **Sprint**, **Walking**, and **Idle** clips. Textures are embedded.
+
+Rebuild that asset with:
+
+```bash
+npm run avatar:prepare
+```
+
+The preparation script is specific to the original Meshy mesh and its measured joint positions. It separates the fingers and forearms from the clothes, places the elbow and wrist joints inside the actual arms, removes the handheld hat fused into the thigh, and reconstructs the damaged trouser leg from the intact side. The cap and backpack remain. The original `avatar.glb` stays untouched. This is a custom performance rig, not a general-purpose auto-rigger; do not run it against a replacement model.
+
+The jog, sprint, and walk come from [Quaternius Universal Animation Library, Standard v3](https://quaternius.itch.io/universal-animation-library), by Quaternius and Gonzalo Furnier, under CC0. `assets/avatar/motion/locomotion.json` contains only the required joint motion data, sampled at 60 fps. The preparation script adapts the library's T-pose to this model's arms-down pose and corrects foot contact. To regenerate the motion data from the free library download, run `node scripts/import-avatar-motions.mjs /path/to/UAL1_Standard.glb`. The license is included in `assets/avatar/motion/LICENSE.txt`. Idle preserves the original relaxed standing pose with a subtle custom breathing loop.
+
+## Tripo replacement
+
+The original Tripo model ended near the knees. A replacement was generated on 2026-10-21 from `assets/avatar/full-body-reference.png`, with complete legs and shoes, separated arms, empty hands, and no backpack or hat. The reference was created with the built-in image generation tool using the original character as the visual reference: preserve the face, beige shirt and black trousers; show the whole body in a neutral A-pose against a plain light background.
+
+[Open the complete Tripo model](https://studio.tripo3d.ai/workspace/animate/adult-male-model-wearing-beige-short-sleeve-shirt-and-black-pants-a84d982c-0b25-48f6-9c17-12fcea5f1cd3). It has 77,628 triangles, a completed Mixamo-preset humanoid rig, and the **run** animation selected and visually checked. Generation used 55 existing credits and rigging used 20; 70 remained afterward.
+
+The export was prepared as **avatar-run**, **GLB**, **4k**, with **Export Current Frame off**. The run preset moves the character forward: after downloading, remove horizontal root translation for an in-place clip, normalize the model to 1.8 m with feet at Y=0, and align its animation names with the loader. Preserve its textures and add an idle clip before replacing the local asset. Use the normalization steps above for the Tripo model.
+
+## Checks
+
+```bash
+npm run lint
+npm run avatar:check
+npx tsc --noEmit
+npm run build
+```
