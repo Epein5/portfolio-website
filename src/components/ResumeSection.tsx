@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
+import { ResumeLabel, ResumeWords } from "./ResumeText";
 
 type Props = {
   title: string;
@@ -24,9 +25,9 @@ export default function ResumeSection({ title, preview, children }: Props) {
           onClick={() => setOpen(!open)}
           className="resume-trigger relative grid w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-x-3 py-3 text-left outline-offset-4 sm:grid-cols-[8rem_1fr_auto] sm:py-4"
         >
-          <span id={`${id}-title`} className="text-sm leading-5 sm:leading-6">{title}</span>
+          <span id={`${id}-title`} className="text-sm leading-5 sm:leading-6"><ResumeLabel>{title}</ResumeLabel></span>
           <span id={`${id}-preview`} className="resume-preview col-start-1 sm:col-start-2">
-            <span className="min-h-0 overflow-hidden text-pretty">{preview}</span>
+            <span className="min-h-0 overflow-hidden text-pretty"><ResumeWords>{preview}</ResumeWords></span>
           </span>
           <span className="resume-icon col-start-2 row-start-1 sm:col-start-3" aria-hidden>
             <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeLinecap="round">

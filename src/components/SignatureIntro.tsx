@@ -27,10 +27,11 @@ function rememberPlayback() {
 
 type Props = {
   darkMode: boolean;
+  painting: boolean;
   onToggle: (button: HTMLButtonElement) => void;
 };
 
-export default function SignatureIntro({ darkMode, onToggle }: Props) {
+export default function SignatureIntro({ darkMode, painting, onToggle }: Props) {
   const signatureRef = useRef<HTMLDivElement>(null);
   const switchRef = useRef<HTMLButtonElement>(null);
   const morphRef = useRef<SVGGElement>(null);
@@ -153,10 +154,11 @@ export default function SignatureIntro({ darkMode, onToggle }: Props) {
         role="switch"
         aria-label="Dark mode"
         aria-checked={darkMode}
+        aria-disabled={painting}
         data-theme={darkMode ? "dark" : "light"}
         onClick={(event) => onToggle(event.currentTarget)}
         style={{ top: CORNER_INSET, right: CORNER_INSET }}
-        className="invisible absolute z-20 grid h-11 w-16 cursor-pointer items-center rounded-full transition-colors duration-300 data-[ready]:data-[theme=light]:text-[#777c80] data-[theme=dark]:text-[#bec8d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none"
+        className="invisible absolute z-20 grid h-11 w-16 cursor-pointer items-center rounded-full transition-colors duration-300 aria-disabled:pointer-events-none aria-disabled:opacity-0 data-[ready]:data-[theme=light]:text-[#777c80] data-[theme=dark]:text-[#bec8d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none"
       >
         <svg aria-hidden="true" className="pointer-events-none block overflow-visible" width="64" height="44" viewBox="0 0 64 44">
           <rect

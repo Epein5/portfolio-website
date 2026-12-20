@@ -1,3 +1,12 @@
+.resume-title {
+  background: linear-gradient(#8b9db5 0 100%) top left / 1.5px 100% no-repeat;
+}
+
+.resume-rows > section {
+  border-top: 1px solid transparent;
+  background: linear-gradient(#ffffff1e 0 100%) top left / 100% 1px no-repeat border-box;
+}
+
 .resume-section {
   --ease: cubic-bezier(.22, .75, .22, 1);
   --fold: 320ms cubic-bezier(.45, 0, .25, 1);
@@ -80,7 +89,7 @@
   }
   .resume-panel {
     grid-template-rows: 1fr;
-    visibility: visible;
+    visibility: inherit;
   }
   .resume-entries > * {
     opacity: 1;

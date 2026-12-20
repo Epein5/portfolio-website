@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { awards, education, experience, profiles, projects, skills } from "@/data/resume";
 import Section from "./ResumeSection";
+import { ResumeLabel, ResumeWords } from "./ResumeText";
 import "./resume.css";
 
 const row = "grid gap-y-1 py-3 sm:grid-cols-[8rem_1fr] sm:gap-x-3 sm:py-4";
@@ -20,13 +21,14 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
 
 export default function Resume() {
   return (
-    <article className="mx-auto w-full max-w-[700px] text-[15px] leading-6 text-[#d4dce8]" aria-labelledby="resume-name">
+    <article className="resume-sheet mx-auto w-full max-w-[700px] text-[15px] leading-6 text-[#d4dce8]" aria-labelledby="resume-name">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-x-5 gap-y-4 sm:mb-9">
-        <div className="border-l border-[#b8c7d862] pl-5">
-          <h1 id="resume-name" className="text-[clamp(2.125rem,5vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.05em] text-[#e4e8ed] text-shadow-[0_0_18px_#c7d8ee23]">
+        <div className="resume-title min-w-0 pl-5">
+          <h1 id="resume-name" className="relative w-fit text-[clamp(1.875rem,9.8vw,2.125rem)] leading-[1.09] font-semibold tracking-[-0.055em] text-[#f1f1ed] text-shadow-[0_0_32px_#bdcdef20] sm:text-[clamp(2.125rem,5.1vw,3.25rem)]">
             Aayush Gautam
+            <canvas width={0} height={0} aria-hidden className="pointer-events-none absolute inset-0 size-full opacity-[.61]" />
           </h1>
-          <p className="mt-2 text-base text-[#adb8c8]">
+          <p className="mt-2 w-fit text-[clamp(0.875rem,1.8vw,1.125rem)] tracking-[-.02em] text-[#aab7ca]">
             AI Engineer <span aria-hidden className="mx-1.5">·</span> Kathmandu, Nepal
           </p>
         </div>
@@ -41,12 +43,11 @@ export default function Resume() {
         </nav>
       </header>
 
-      <div className="divide-y divide-white/12 border-t border-white/12">
+      <div className="resume-rows">
         <section className={row}>
-          <h2 className={label}>About</h2>
+          <h2 className={label}><ResumeLabel>About</ResumeLabel></h2>
           <p className="text-pretty">
-            I’ve spent over three years building AI systems that help people
-            search documents, research patents, and book appointments by voice.
+            <ResumeWords>I’ve spent over three years building AI systems that help people search documents, research patents, and book appointments by voice.</ResumeWords>
           </p>
         </section>
 
@@ -105,8 +106,8 @@ export default function Resume() {
         </Section>
 
         <section className={row}>
-          <h2 className={label}>Contact</h2>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
+          <h2 className={label}><ResumeLabel>Contact</ResumeLabel></h2>
+          <div className="resume-contacts flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
             <a className={link} href="mailto:aayushgtm5@gmail.com">aayushgtm5@gmail.com</a>
             <nav className="flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Social profiles">
               {profiles.map(([name, href]) => <ExternalLink key={name} href={href}>{name}</ExternalLink>)}
