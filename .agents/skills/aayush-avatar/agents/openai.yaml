@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aayush Avatar"
+  short_description: "Animate Aayush 02 with complete 2D drawings only"
+  default_prompt: "Use $aayush-avatar to preview a sequence of saved full-body drawings. Follow the five views and the approved full turn. No Blender, 3D, rigs, warping or generated motion. Code may only handle files, timing and playback."
