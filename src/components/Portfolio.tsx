@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { animatePaint } from "@/lib/paint-roller";
-import SignatureIntro from "./SignatureIntro";
+import LightHero from "./LightHero";
+import SignatureIntro, { type SignaturePlayer } from "./SignatureIntro";
 
 export default function Portfolio({ children }: { children: ReactNode }) {
   const paper = useRef<HTMLDivElement>(null);
+  const signature = useRef<SignaturePlayer>(null);
   const night = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const cancelPaint = useRef<(() => void) | undefined>(undefined);
@@ -28,7 +30,7 @@ export default function Portfolio({ children }: { children: ReactNode }) {
 
   return (
     <main className="relative isolate grid h-dvh place-items-center overflow-clip bg-[#f7f4ed] text-[#252c39]">
-      <SignatureIntro darkMode={darkMode} painting={painting} onToggle={toggleTheme} />
+      <SignatureIntro ref={signature} darkMode={darkMode} painting={painting} onToggle={toggleTheme} />
       <canvas
         ref={canvas}
         width={0}
@@ -38,10 +40,12 @@ export default function Portfolio({ children }: { children: ReactNode }) {
       />
       <div
         ref={paper}
-        aria-hidden
-        className={`absolute inset-0 bg-[#f7f4ed] ${darkMode ? "" : "z-1"}`}
+        aria-hidden={darkMode || painting}
+        inert={darkMode || painting}
+        className={`absolute inset-0 ${darkMode || painting ? "bg-[#f7f4ed]" : ""} ${darkMode ? "" : "z-1"}`}
       >
         <div className="grid-fade invert" />
+        <LightHero signature={signature} active={!darkMode} />
       </div>
       <div
         ref={night}

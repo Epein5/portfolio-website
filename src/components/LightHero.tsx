@@ -1,0 +1,71 @@
+import { useEffect, useRef, type RefObject } from "react";
+import type { SignaturePlayer } from "./SignatureIntro";
+import { mountEntrance, type Entrance } from "@/lib/entrance";
+import "./light-hero.css";
+
+type Props = {
+  active: boolean;
+  signature: RefObject<SignaturePlayer | null>;
+};
+
+export default function LightHero({ active, signature }: Props) {
+  const stage = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const entrance = useRef<Entrance | null>(null);
+
+  useEffect(() => {
+    const player = mountEntrance(stage.current!, canvas.current!, signature.current!);
+    entrance.current = player;
+    return () => {
+      player.dispose();
+      entrance.current = null;
+    };
+  }, [signature]);
+
+  useEffect(() => {
+    entrance.current?.setActive(active);
+  }, [active]);
+
+  return (
+    <div ref={stage} className="light-stage">
+      <div className="light-figure" aria-hidden>
+        <canvas className="light-canvas" ref={canvas} width={0} height={0} />
+        <div className="light-actor">
+          <canvas className="light-pose" width={887} height={1774} />
+          <span className="light-sleep">Z<small>z</small></span>
+        </div>
+      </div>
+      <div className="light-tools">
+        <button type="button" title="Replay intro" aria-label="Replay intro" onClick={() => entrance.current?.play()}>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M4 4v6h6M4.5 10a8 8 0 1 1 .8 6" />
+          </svg>
+        </button>
+      </div>
+      <div className="light-intro">
+        <div className="light-role">AI Engineer</div>
+        <h1>Aayush<br />Gautam<span>.</span></h1>
+        <p>I build AI agents, voice interfaces and search systems. Currently at <strong>Oncefound.</strong></p>
+        <nav aria-label="Contact Aayush">
+          <a className="light-email" href="mailto:aayushgtm5@gmail.com">
+            Let’s talk
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </a>
+          <a href="https://github.com/Epein5" aria-label="GitHub" title="GitHub" rel="noopener noreferrer" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M9 21v-3a3 3 0 0 1 .8-2.2C6 15.3 3 14.1 3 9a5.6 5.6 0 0 1 1.5-4A5.3 5.3 0 0 1 4.7 1.7C6 1.6 8 2.7 8.8 3.2a13 13 0 0 1 6.4 0c.8-.5 2.8-1.6 4.1-1.5a5.3 5.3 0 0 1 .2 3.3A5.6 5.6 0 0 1 21 9c0 5.1-3 6.3-6.8 6.8A3 3 0 0 1 15 18v3M9 19c-4 1.4-4.6-1.8-5.2-2.4-.5-.6-1.1-.9-1.8-1" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/aayush-gautam-25b9a5247/" aria-label="LinkedIn" title="LinkedIn" rel="noopener noreferrer" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden fill="currentColor" stroke="none">
+              <circle cx="5" cy="5" r="2.1" />
+              <path d="M3.1 9h3.8v12H3.1zM9.4 9H13v1.65C14.3 8.5 16 8.6 16.8 8.6c3.4 0 4.4 2.1 4.4 5.6V21h-3.8v-6.2c0-1.6-.3-2.8-2-2.8-1.8 0-2.2 1.2-2.2 3V21H9.4Z" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </div>
+  );
+}

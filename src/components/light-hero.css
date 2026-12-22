@@ -1,0 +1,243 @@
+.light-stage {
+  --accent: #177d89;
+  --stacked: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #202938;
+  isolation: isolate;
+}
+
+/* Move the canvas and the portrait as one piece above a fixed ground shadow. */
+.light-figure {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.light-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.light-stage[data-arrived]:not([data-phase="fallback"])::before {
+  content: "";
+  position: absolute;
+  left: var(--podium-x);
+  top: var(--podium-y);
+  width: calc(1.65 * var(--actor-width));
+  aspect-ratio: 8;
+  translate: -50% 64%;
+  background: radial-gradient(ellipse closest-side, #252c393a, #252c3920 48%, transparent);
+  pointer-events: none;
+}
+
+.light-tools {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2rem);
+  right: calc(clamp(1rem, 3vw, 2rem) + 5rem);
+  display: flex;
+  padding-right: .75rem;
+  align-items: center;
+  color: #565e66;
+  transition: opacity .15s ease;
+}
+
+.light-stage[data-phase="recoil"] .light-tools, .light-stage[data-phase="pause"] .light-tools {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.light-tools::after {
+  content: "";
+  height: 20px;
+  width: 1px;
+  position: absolute;
+  right: 0;
+  background: #252c3933;
+}
+
+.light-tools button, .light-intro a {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+}
+
+.light-tools button:hover { background: #252c390c; }
+.light-tools svg, .light-intro a svg {
+  width: 20px;
+  height: 20px;
+}
+
+.light-stage svg:not([fill]) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.light-intro {
+  position: absolute;
+  width: 39%;
+  top: 51%;
+  left: 10.5%;
+  translate: 0 -50%;
+  visibility: hidden;
+}
+
+.light-role {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 clamp(.69rem, .9vw, .92rem)/1.3 var(--font-geist-mono), monospace;
+  letter-spacing: .145em;
+  text-transform: uppercase;
+  margin-bottom: min(3.2dvh, 2rem);
+}
+.light-role::before { content: ""; background: var(--accent); height: 2px; width: 32px; }
+
+.light-intro h1 {
+  margin-left: -.055em;
+  font-size: min(9.25vw, 14.5dvh);
+  line-height: .93;
+  font-weight: 610;
+  letter-spacing: -.057em;
+}
+.light-intro h1 span { color: var(--accent); display: inline-block; }
+.light-intro p {
+  font-size: clamp(1rem, 1.42vw, 1.6rem);
+  width: min(100%, 21em);
+  line-height: 1.52;
+  margin-block: min(3.7dvh, 2.5rem) min(4.8dvh, 3.3rem);
+  letter-spacing: -.022em;
+  color: #515965;
+  text-wrap: pretty;
+}
+.light-intro strong { font-weight: 560; color: #202938; }
+.light-intro nav { display: flex; gap: .65rem; align-items: center; }
+.light-intro a {
+  border: 1px solid #20293838;
+  transition: transform .2s, border-color .2s;
+  width: clamp(44px, 3.7vw, 60px);
+  height: clamp(44px, 3.7vw, 60px);
+}
+.light-intro .light-email {
+  font-size: clamp(.94rem, 1.2vw, 1.3rem);
+  font-weight: 520;
+  letter-spacing: -.025em;
+  color: #fffdf5;
+  background: #202938;
+  width: auto;
+  gap: 1.2em;
+  padding: 0 1.4em;
+}
+.light-intro .light-email svg { width: 1.1em; height: 1.1em; }
+.light-intro a:hover { transform: translateY(-3px); border-color: currentColor; }
+.light-actor {
+  position: absolute;
+  left: var(--actor-x);
+  top: var(--actor-y);
+  width: var(--actor-width);
+  aspect-ratio: 1 / 2;
+  /* Give the lossless cel its own layer at the display's native resolution. */
+  transform: translateZ(0);
+  visibility: hidden;
+}
+.light-pose { display: block; width: 100%; }
+.light-stage[data-arrived] .light-intro,
+.light-stage:is([data-phase="idle"], [data-phase="fallback"]) .light-actor { visibility: visible; }
+.light-stage[data-phase="fallback"] .light-actor {
+  background: url("/avatar/02/02-original.png") center / contain no-repeat;
+}
+
+.light-sleep {
+  display: none;
+  position: absolute;
+  left: 64%;
+  top: .5%;
+  color: var(--accent);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: calc(var(--actor-width) * .078);
+  font-weight: 600;
+}
+.light-stage :focus-visible { outline: 3px solid #116878; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .light-stage[data-arrived]:not([data-phase="fallback"]) {
+    --float-timing: 5s ease-in-out 5s infinite alternate;
+  }
+  .light-stage[data-arrived] .light-figure { animation: light-float var(--float-timing); }
+  .light-stage[data-arrived]::before { animation: light-shadow-in .3s ease-out, light-shadow var(--float-timing); }
+  [inert] > .light-stage .light-figure, [inert] > .light-stage::before { animation-play-state: paused; }
+  .light-stage[data-napping] .light-sleep {
+    display: block;
+    animation: light-nap 2.8s ease-out both;
+  }
+  .light-stage[data-phase="impact"] .light-canvas { animation: light-impact 80ms linear; }
+  .light-stage[data-phase="landing"] { animation: light-impact 170ms linear; }
+
+  .light-stage[data-arrived] .light-intro > * { animation: light-enter .45s cubic-bezier(.2,.72,.3,1) backwards; }
+  .light-stage[data-arrived] h1 { animation-delay: .05s; }
+  .light-stage[data-arrived] p { animation-delay: .15s; }
+  .light-stage[data-arrived] nav { animation-delay: .23s; }
+  .light-stage[data-arrived] h1 span { animation: light-dot .56s .26s ease-out backwards; }
+}
+@keyframes light-float {
+  to { transform: translateY(var(--podium-lift)); }
+}
+@keyframes light-shadow-in {
+  from { opacity: 0; }
+}
+@keyframes light-shadow {
+  to { transform: scale(.93, .95); opacity: .76; }
+}
+@keyframes light-nap {
+  0% { opacity: 0; transform: translateY(.3em); }
+  24% { opacity: .9; }
+  100% { opacity: 0; transform: translate(.7em,-1.5em) rotate(-10deg); }
+}
+@keyframes light-impact {
+  20% { transform: translate(2px, 3px); }
+  42% { transform: translate(-2px, -2px); }
+  68% { transform: translate(1px, 1px); }
+}
+@keyframes light-enter {
+  from { opacity: 0; transform: translateY(19px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes light-dot {
+  0% { opacity: 0; transform: translateY(-.55em); }
+  38% { opacity: 1; transform: translateY(0); }
+  60% { transform: translateY(-.115em); }
+  78% { transform: translateY(0); }
+  90% { transform: translateY(-.035em); }
+  100% { transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .light-intro { left: 7.5%; width: 42%; }
+}
+@media (max-aspect-ratio: 2/3), (max-width: 680px) and (orientation: portrait) {
+  .light-stage { --stacked: 1; }
+  .light-intro { top: max(4.75rem, 10.5dvh); left: 8%; width: 88%; translate: none; }
+  .light-role { margin-bottom: 1.45dvh; font-size: .65rem; }
+  .light-intro h1 { font-size: min(16vw, 8.3dvh); letter-spacing: -.048em; }
+  .light-intro p { font-size: clamp(.9rem, 1.95dvh, 1.3rem); margin-block: 1.95dvh 2.25dvh; line-height: 1.35; }
+}
+@media (max-height: 675px) and (max-width: 680px) and (orientation: portrait) {
+  .light-intro { top: 3.85rem; }
+  .light-role { margin-bottom: 6px; }
+  .light-intro h1 { font-size: 7.35dvh; }
+  .light-intro p { margin-block: 8px 10px; }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .light-role { margin-bottom: 10px; }
+  .light-intro { top: 53%; left: 6%; width: 43%; }
+  .light-intro h1 { font-size: 13dvh; }
+  .light-intro p { font-size: .88rem; margin-block: 12px 16px; }
+  .light-intro a { width: 40px; height: 40px; }
+  .light-intro .light-email { padding-inline: 1em; }
+}

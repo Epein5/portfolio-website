@@ -1,37 +1,27 @@
-import { useEffect, useId, useRef } from "react";
+import { useId, useImperativeHandle, useRef, type Ref } from "react";
 import signature from "@/data/signature.json";
 import { getSignatureArtwork, type Signature } from "@/lib/signature";
 import { animateSignatureMorph } from "@/lib/signature-morph";
 
 const artwork = getSignatureArtwork(signature as Signature);
-const SEEN_KEY = "signature-intro-v16";
-const START_DELAY = 250;
-const PLAYBACK_SPEED = 2;
 const CORNER_INSET = "clamp(1rem, 3vw, 2rem)";
+const length = Math.max(...artwork.strokes.map((s) => s.start + s.duration));
 
-function hasPlayed() {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function rememberPlayback() {
-  try {
-    sessionStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    // The animation also works with storage disabled.
-  }
-}
+export type SignaturePlayer = {
+  write: (duration: number) => void;
+  contact: () => DOMPoint;
+  launch: (settled: () => void) => void;
+  finish: () => void;
+};
 
 type Props = {
+  ref: Ref<SignaturePlayer>;
   darkMode: boolean;
   painting: boolean;
   onToggle: (button: HTMLButtonElement) => void;
 };
 
-export default function SignatureIntro({ darkMode, painting, onToggle }: Props) {
+export default function SignatureIntro({ ref, darkMode, painting, onToggle }: Props) {
   const signatureRef = useRef<HTMLDivElement>(null);
   const switchRef = useRef<HTMLButtonElement>(null);
   const morphRef = useRef<SVGGElement>(null);
@@ -39,79 +29,60 @@ export default function SignatureIntro({ darkMode, painting, onToggle }: Props) 
   const thumbRef = useRef<SVGCircleElement>(null);
   const id = useId();
 
-  useEffect(() => {
-    const signature = signatureRef.current!;
-    const themeSwitch = switchRef.current!;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const showSwitch = () => {
-      signature.style.visibility = "hidden";
-      themeSwitch.style.visibility = "visible";
-      themeSwitch.dataset.ready = "";
-    };
+  useImperativeHandle(ref, () => {
+    const ink = signatureRef.current!;
+    const button = switchRef.current!;
+    const track = trackRef.current!;
+    const thumb = thumbRef.current!;
+    const paths = Array.from(ink.querySelectorAll<SVGPathElement>("[data-stroke]"));
+    let strokes: Animation[] = [];
+    let stopMorph: (() => void) | undefined;
 
-    if (hasPlayed() || motion.matches) {
-      showSwitch();
-      return;
+    function finish() {
+      strokes.forEach((animation) => animation.cancel());
+      stopMorph?.();
+      stopMorph = undefined;
+      ink.style.visibility = "hidden";
+      button.dataset.ready = "";
+      track.style.opacity = thumb.style.opacity = "";
     }
 
-    themeSwitch.style.visibility = "hidden";
-    const paths = signature.querySelectorAll<SVGPathElement>("[data-stroke]");
-    const animations = artwork.strokes.map((stroke, index) =>
-      paths[index].animate(
-        [
-          { strokeDashoffset: "1", opacity: 0 },
-          { opacity: 1, offset: 0.01 },
-          { strokeDashoffset: "0", opacity: 1 },
-        ],
-        {
-          delay: (START_DELAY + stroke.start) / PLAYBACK_SPEED,
-          duration: stroke.duration / PLAYBACK_SPEED,
-          easing: stroke.easing ?? "cubic-bezier(.3,.16,.64,.94)",
-          fill: "backwards",
-        },
-      ),
-    );
-
-    let stopMorph: (() => void) | undefined;
-    const finishIntro = () => {
-      showSwitch();
-      stopMorph?.();
-      rememberPlayback();
-    };
-
-    signature.style.visibility = "visible";
-    Promise.all(animations.map((animation) => animation.finished)).then(() => {
-      if (motion.matches) return;
-      stopMorph = animateSignatureMorph(
-        Array.from(paths),
-        morphRef.current!,
-        trackRef.current!,
-        thumbRef.current!,
-        () => {
-          signature.style.visibility = "hidden";
-        },
-        finishIntro,
-      );
-    }, () => {
-      // Reduced motion and effect cleanup can cancel the strokes.
-    });
-
-    const onMotionChange = () => {
-      if (!motion.matches) return;
-      animations.forEach((animation) => animation.cancel());
-      finishIntro();
-    };
-    motion.addEventListener("change", onMotionChange);
-    return () => {
-      motion.removeEventListener("change", onMotionChange);
-      animations.forEach((animation) => animation.cancel());
-      stopMorph?.();
+    return {
+      write(duration) {
+        finish();
+        strokes = artwork.strokes.map((stroke, i) => paths[i].animate(
+          [{ strokeDashoffset: "1", opacity: 0 }, { opacity: 1, offset: 0.01 },
+            { strokeDashoffset: "0", opacity: 1 }],
+          {
+            delay: duration * stroke.start / length,
+            duration: duration * stroke.duration / length,
+            easing: stroke.easing ?? "cubic-bezier(.3,.16,.64,.94)",
+            fill: "backwards",
+          },
+        ));
+        ink.style.visibility = "visible";
+      },
+      contact() {
+        // The first pen stroke starts at the foot of the capital A's left leg.
+        const a = paths[0];
+        return a.getPointAtLength(5).matrixTransform(a.getScreenCTM()!);
+      },
+      launch(settled) {
+        delete button.dataset.ready;
+        track.style.opacity = thumb.style.opacity = "0.14";
+        stopMorph = animateSignatureMorph(paths, morphRef.current!, track, thumb, () => {
+          finish();
+          settled();
+        });
+        ink.style.visibility = "hidden";
+      },
+      finish,
     };
   }, []);
 
   return (
     <>
-      <div ref={signatureRef} className="invisible relative z-10 w-4/5 max-w-[640px]">
+      <div ref={signatureRef} className="invisible pointer-events-none relative z-0 w-4/5 max-w-[640px] -translate-y-[7svh] translate-x-[6vw] md:translate-x-0">
         <svg
           className="block h-auto max-h-[80svh] w-full"
           viewBox={artwork.viewBox}
@@ -158,7 +129,8 @@ export default function SignatureIntro({ darkMode, painting, onToggle }: Props) 
         data-theme={darkMode ? "dark" : "light"}
         onClick={(event) => onToggle(event.currentTarget)}
         style={{ top: CORNER_INSET, right: CORNER_INSET }}
-        className="invisible absolute z-20 grid h-11 w-16 cursor-pointer items-center rounded-full transition-colors duration-300 aria-disabled:pointer-events-none aria-disabled:opacity-0 data-[ready]:data-[theme=light]:text-[#777c80] data-[theme=dark]:text-[#bec8d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none"
+        data-ready=""
+        className="absolute z-20 grid h-11 w-16 cursor-pointer items-center rounded-full transition-colors duration-300 aria-disabled:pointer-events-none aria-disabled:opacity-0 data-[ready]:data-[theme=light]:text-[#777c80] data-[theme=dark]:text-[#bec8d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none"
       >
         <svg aria-hidden="true" className="pointer-events-none block overflow-visible" width="64" height="44" viewBox="0 0 64 44">
           <rect

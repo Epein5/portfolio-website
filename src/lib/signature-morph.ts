@@ -18,7 +18,6 @@ export function animateSignatureMorph(
   overlay: SVGGElement,
   track: SVGRectElement,
   thumb: SVGCircleElement,
-  onReady: () => void,
   onFinish: () => void,
 ) {
   const matrix = overlay.getScreenCTM();
@@ -81,7 +80,8 @@ export function animateSignatureMorph(
   overlay.replaceChildren(border.element, ...lettering.map(({ element }) => element), knob);
 
   const render = (elapsed: number) => {
-    const approach = ease(clamp(elapsed / ARRIVAL));
+    // The kick supplies the initial velocity. Decelerate into the switch.
+    const approach = 1 - (1 - clamp(elapsed / ARRIVAL)) ** 2;
     const stretch = 0.9 * approach * (1 - approach);
     const opening = ease(clamp((elapsed - OPEN_START) / (FLOW_START - OPEN_START)));
     const closing = ease(clamp((elapsed - CLOSE_START) / (FINISH - CLOSE_START)));
@@ -153,14 +153,13 @@ export function animateSignatureMorph(
   let frame: number;
   const tick = (now: number) => {
     start ??= now;
-    const elapsed = Math.min(FINISH, now - start);
+    const elapsed = Math.min(FINISH, (now - start) * 3);
     render(elapsed);
     if (elapsed === FINISH) onFinish();
     else frame = requestAnimationFrame(tick);
   };
   render(0);
   overlay.style.visibility = "visible";
-  onReady();
   frame = requestAnimationFrame(tick);
 
   return () => {
