@@ -7,7 +7,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the signature draw and reshape into a light/dark switch as the ink moves toward the top-right corner. The switch appears immediately on repeat visits in the same browser session or when reduced motion is enabled.
+Open [the portfolio](http://localhost:3000). On the first visit, tap the glowing A for a kick with sound. After three seconds the kick starts quietly on its own. Skip or Escape goes straight to the hero. The theme switch works throughout. Repeat visits in the same tab and reduced motion skip the entrance. Use [the intro link](http://localhost:3000/?intro=1) to test the opening again.
 
 ## Illustrated light hero
 
@@ -15,7 +15,9 @@ Use [the avatar skill](.agents/skills/aayush-avatar/SKILL.md) for Aayush 02. The
 
 Run `node .agents/skills/aayush-avatar/scripts/avatar.cjs verify` to check the approved turn and its exposure list.
 
-The [Basanta guitar study](assets/avatar/basanta/WORKFLOW.md) is a separate preview. Run `node assets/avatar/basanta/preview.cjs` and open [the player](http://127.0.0.1:4192/). The public copy contains the artwork and sound effects. Use **Add audio** to play along with a local recording.
+After a full right and left turn, Aayush faces forward. Once the page stays quiet for 5.5 seconds, he summons and plays the guitar once. The [Basanta workflow](assets/avatar/basanta/WORKFLOW.md) covers the transparent drawings, the instrumental mix and the separate review player. A late tap joins the performance in progress. Escape, changing themes or hiding the tab stops the performance.
+
+Run `node assets/avatar/basanta/web.cjs --check` to check the web drawings against the exposure list. For frame-by-frame review run `node assets/avatar/basanta/preview.cjs` and open [the local player](http://127.0.0.1:4192/).
 
 ## Avatar assets from the previous homepage
 

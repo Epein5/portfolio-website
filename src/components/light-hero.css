@@ -31,32 +31,134 @@
   pointer-events: none;
 }
 
-.light-tools {
+/* The prompt and the shoe use the same point on the handwritten A. */
+.light-kick {
+  --drop: min(17.25vw, 19.5svh, 138px);
+  --length: clamp(72px, 15vw, 124px);
+  position: absolute;
+  left: var(--hit-x);
+  top: var(--hit-y);
+  display: none;
+  width: calc(var(--length) + 206px);
+  max-width: calc(100% - var(--hit-x));
+  height: calc(96px + var(--drop));
+  color: #107978;
+  cursor: pointer;
+  text-align: left;
+  touch-action: manipulation;
+}
+.light-stage[data-phase="signature"] { cursor: pointer; }
+.light-stage[data-phase="signature"] .light-kick { display: block; }
+.light-target {
+  position: absolute;
+  width: clamp(46px, 9vw, 56px);
+  aspect-ratio: 1;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  animation: light-aim .34s .32s cubic-bezier(.25,.7,.35,1.48) backwards;
+}
+.light-target::before, .light-target::after {
+  content: "";
+  position: absolute;
+  inset: 36.5%;
+  background: currentColor;
+  border-radius: 50%;
+}
+.light-target::before { animation: light-pulse 1.3s ease-out infinite; }
+.light-target::after { outline: 2px solid #f7f4ed; }
+.light-countdown { animation: light-clock 3s .5s linear forwards; }
+.light-arrow {
+  position: absolute;
+  top: 30px;
+  left: -9px;
+  width: var(--length);
+  height: calc(var(--drop) + 16px);
+  animation: light-hint .34s .42s backwards;
+}
+.light-arrow path:first-child {
+  stroke-dasharray: 1;
+  animation: light-trace .37s .44s ease-out backwards;
+}
+.light-prompt {
+  position: absolute;
+  top: calc(20px + var(--drop));
+  left: var(--length);
+  display: grid;
+  justify-items: center;
+  white-space: nowrap;
+  animation: light-hint .32s .51s ease-out backwards;
+}
+.light-prompt > span {
+  font: 700 clamp(23px, 6.67vw, 31px)/1.13 "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  color: #126d71;
+  rotate: -5deg;
+}
+.light-prompt small {
+  margin-top: clamp(7px, 2vw, 12px);
+  color: #526066;
+  font: 430 clamp(12px, 2.5vw, 13px)/18px var(--font-geist-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.light-sound {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  position: absolute;
+  left: 50%;
+  bottom: 6svh;
+  translate: -50% 0;
+  color: #166e70;
+  font-size: 14px;
+  pointer-events: none;
+}
+.light-stage[data-tapped] .light-sound {
+  display: flex;
+  animation: light-confirm 1.1s ease both;
+}
+@keyframes light-aim { from { scale: 0; opacity: 0; } }
+@keyframes light-clock { to { stroke-dashoffset: 1; } }
+@keyframes light-pulse {
+  from { scale: 1; opacity: .7; }
+  74%, 100% { scale: 5.6; opacity: 0; }
+}
+@keyframes light-trace { from { stroke-dashoffset: -1; } }
+@keyframes light-hint { from { opacity: 0; transform: translateY(6px); } }
+@keyframes light-confirm {
+  0%, 100% { opacity: 0; }
+  17%, 74% { opacity: 1; }
+}
+.light-skip {
   position: absolute;
   top: clamp(1rem, 3vw, 2rem);
   right: calc(clamp(1rem, 3vw, 2rem) + 5rem);
-  display: flex;
-  padding-right: .75rem;
+  display: none;
   align-items: center;
+  gap: 6px;
+  height: 44px;
+  font-size: 14px;
   color: #565e66;
-  transition: opacity .15s ease;
+  cursor: pointer;
 }
-
-.light-stage[data-phase="recoil"] .light-tools, .light-stage[data-phase="pause"] .light-tools {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.light-tools::after {
+.light-skip::after {
   content: "";
   height: 20px;
   width: 1px;
-  position: absolute;
-  right: 0;
   background: #252c3933;
+  margin-left: 12px;
+}
+.light-stage[data-phase]:not([data-arrived]) .light-skip { display: flex; }
+.light-skip:hover { color: #177d89; }
+@media (max-height: 580px) and (orientation: landscape) {
+  .light-kick { --length: 85px; }
+  .light-arrow { top: 25px; }
+  .light-prompt { top: calc(20px + var(--drop)); }
+  .light-prompt > span { font-size: 24px; }
+  .light-prompt small { margin-top: 5px; }
+  .light-sound { display: none !important; }
 }
 
-.light-tools button, .light-intro a {
+.light-intro a {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -66,8 +168,7 @@
   height: 44px;
 }
 
-.light-tools button:hover { background: #252c390c; }
-.light-tools svg, .light-intro a svg {
+.light-intro a svg {
   width: 20px;
   height: 20px;
 }
@@ -85,7 +186,7 @@
   width: 39%;
   top: 51%;
   left: 10.5%;
-  translate: 0 -50%;
+  translate: 0 calc(-50% - var(--intro-lift, 0px));
   visibility: hidden;
 }
 

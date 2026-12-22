@@ -75,6 +75,13 @@ export function layout(stage: HTMLElement, intro: HTMLElement) {
   const actorY = snap(floor - actorWidth * 1770 / 887);
   // Leave room above the head for the contact row on stacked layouts.
   const lift = Math.min(10, 7 * scale, Math.max(0, actorY - (stacked ? introBottom + 8 : 16)));
+  // Keep the contact links clear of the cable at the top of the float.
+  const linksBottom = intro.offsetTop + intro.offsetHeight / 2;
+  const introLift = stacked ? 0 : Math.min(
+    Math.max(0, intro.offsetTop - intro.offsetHeight / 2 - 12),
+    Math.max(0, linksBottom + lift + 18 - floor),
+  );
+  stage.style.setProperty("--intro-lift", introLift + "px");
   stage.style.setProperty("--podium-x", anchor + "px");
   stage.style.setProperty("--podium-y", floor + "px");
   stage.style.setProperty("--podium-lift", -lift + "px");

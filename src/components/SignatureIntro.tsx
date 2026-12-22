@@ -9,6 +9,7 @@ const length = Math.max(...artwork.strokes.map((s) => s.start + s.duration));
 
 export type SignaturePlayer = {
   write: (duration: number) => void;
+  finishWritingWithin: (ms: number) => void;
   contact: () => DOMPoint;
   launch: (settled: () => void) => void;
   finish: () => void;
@@ -36,6 +37,7 @@ export default function SignatureIntro({ ref, darkMode, painting, onToggle }: Pr
     const thumb = thumbRef.current!;
     const paths = Array.from(ink.querySelectorAll<SVGPathElement>("[data-stroke]"));
     let strokes: Animation[] = [];
+    let writeTime = 0;
     let stopMorph: (() => void) | undefined;
 
     function finish() {
@@ -50,6 +52,7 @@ export default function SignatureIntro({ ref, darkMode, painting, onToggle }: Pr
     return {
       write(duration) {
         finish();
+        writeTime = duration;
         strokes = artwork.strokes.map((stroke, i) => paths[i].animate(
           [{ strokeDashoffset: "1", opacity: 0 }, { opacity: 1, offset: 0.01 },
             { strokeDashoffset: "0", opacity: 1 }],
@@ -61,6 +64,15 @@ export default function SignatureIntro({ ref, darkMode, painting, onToggle }: Pr
           },
         ));
         ink.style.visibility = "visible";
+      },
+      finishWritingWithin(ms) {
+        // An early tap speeds up the remaining ink without jumping the pen.
+        for (const stroke of strokes) {
+          const remaining = writeTime - Number(stroke.currentTime ?? 0);
+          if (remaining > ms && stroke.playState !== "finished") {
+            stroke.updatePlaybackRate(remaining / ms);
+          }
+        }
       },
       contact() {
         // The first pen stroke starts at the foot of the capital A's left leg.
@@ -82,7 +94,7 @@ export default function SignatureIntro({ ref, darkMode, painting, onToggle }: Pr
 
   return (
     <>
-      <div ref={signatureRef} className="invisible pointer-events-none relative z-0 w-4/5 max-w-[640px] -translate-y-[7svh] translate-x-[6vw] md:translate-x-0">
+      <div ref={signatureRef} className="invisible pointer-events-none relative z-0 w-4/5 max-w-[min(640px,90svh)] -translate-y-[7svh] translate-x-[6vw] md:translate-x-0">
         <svg
           className="block h-auto max-h-[80svh] w-full"
           viewBox={artwork.viewBox}

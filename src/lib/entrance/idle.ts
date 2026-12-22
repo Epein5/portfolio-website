@@ -50,7 +50,7 @@ export function createIdle(canvas: HTMLCanvasElement, front: HTMLImageElement) {
     cancelAnimationFrame(frame);
   }
 
-  function play(sheets: HTMLImageElement[]) {
+  function play(sheets: HTMLImageElement[], onCenter?: () => void) {
     let index = 0;
     let due = performance.now() + REST_MS;
     function schedule() {
@@ -62,6 +62,9 @@ export function createIdle(canvas: HTMLCanvasElement, front: HTMLImageElement) {
         index = (index + 1) % sequence.length;
         const n = sequence[index];
         show(n, n === 1 ? front : sheets[Math.floor((n - 2) / PER_SHEET)]);
+        // Only the wrap to 01 is a full right → front → left → front.
+        // Drawing 47 looks identical but comes halfway through the turn.
+        if (index === 0 && onCenter) return onCenter();
         due = settled.has(n) ? now + REST_MS
           : Math.max(due, now - FRAME / 2) + (doubles.has(n) ? 2 : 1) * FRAME;
       }
@@ -75,13 +78,13 @@ export function createIdle(canvas: HTMLCanvasElement, front: HTMLImageElement) {
   return {
     stop,
     preload,
-    start(animate: boolean) {
+    start(animate: boolean, onCenter?: () => void) {
       stop();
       show(1, front);
       if (!animate) return;
       const run = generation;
       void preload().then(sheets => {
-        if (sheets && run === generation) play(sheets);
+        if (sheets && run === generation) play(sheets, onCenter);
       });
     },
     sleep() {

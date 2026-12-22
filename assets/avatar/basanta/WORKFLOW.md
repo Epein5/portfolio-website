@@ -42,9 +42,28 @@ Match the first attack at 0.434 seconds in the local MP3 to film time 5.375. App
 
 The [sync check](checks/sync.tsv) compares every marker against its nearest 24 fps frame. The maximum error is 20.33 ms. The [hand check](checks/hammer.tsv) measures motion in the picking-hand area and checks that the fretting area changes. The largest measured shift of the picking hand during a tap is 0.52 px. These checks test registration and timing. Finger anatomy still needs visual review. The [pitch check](checks/tones.tsv) compares the recorded bass notes around each tap. [Audio verification](checks/audio-report.txt) checks the private mix against the source, the silence after the final chord and the release effects.
 
-## Play or export from the repository
+## Light portfolio
 
-Run `node assets/avatar/basanta/preview.cjs` from the repository root. Open [the local player](http://127.0.0.1:4192/). Set `PORT` if that port is already occupied. The [film in Git](Preview.mp4) has the two effects with silence during the music. Select **Add audio** to audition a local copy of the recording. The MP3 and personal photo stay outside Git. A file named `basantaa.mp3` uses the marked 0.434-second offset. Other files use an estimated first note that you can adjust. The player never fetches the lesson as audio.
+The website uses the approved Take 06 drawings. The three entrance studies were reviewed separately. Only **Kick the A** is on the light portfolio. The handwritten cue points to the same SVG point as the shoe. The first 500 ms of writing lead into a three-second countdown. A tap, Enter or Space starts the kick with sound. Without input, the entrance advances silently. A later light-side tap joins the sound at the current offset. The site has no replay controls.
+
+1. Preserve the five-second rests and all drawings in the right → front → left → front cycle. At the final front drawing, wait 5.5 seconds from the later of that return and the last activity. Pointer, keyboard and wheel activity reset the quiet interval.
+2. During the turns, fetch the compressed guitar drawings. The first play uses the idle front at the same scale. The cable, seal, guitar and vortex are already in the full drawings. On wider screens the leftmost column of the straight cable continues to the edge. The canvas and podium float together. Preserve the 1,580 exposures and the original hand timing.
+3. The one-time performance returns to idle. Escape, leaving the light theme, hiding the document or enabling reduced motion cancels playback. Release the decoded images and sound. Keep the contact links and theme switch available.
+4. To rebuild the web drawings after the source steps below, run `node web.cjs` from this directory. Each transparent PNG is trimmed to its nonempty bounds and compressed at its original pixel scale. The file starts with a four-byte little-endian header length, a JSON exposure list and placement table, then 137 WebPs. The browser decodes half a second ahead. Run `node web.cjs --check` on a clean checkout to decode every image and compare all frames with `exposure.tsv`.
+5. The public web mix contains the **55-second instrumental edit** with the summon and exit sounds. Keep the original source, vocals, working PCM and private movies outside Git. The public file runs 65.83 seconds including the effects and pause. To reproduce it from the matching local source, run the following from this directory.
+
+```sh
+node audio/mix.cjs
+ffmpeg -f f32le -ar 48000 -ac 2 -i audio/mix.f32 -map_metadata -1 \
+  -c:a libmp3lame -b:a 192k -metadata title="Basanta (instrumental intro) — Aayush 02" \
+  -metadata artist="JPT Rockerz" ../../../public/avatar/02/guitar.mp3
+```
+
+Check [the entrance](http://127.0.0.1:3000/?intro=1) with and without a tap. Check that the cable clears the contact links in landscape and the avatar keeps both shoes on the podium on a phone. For the integrated take, the recorded pause was silent from 60.405 s to 63.8 s. The browser started the summon 5.56 seconds after a test pointer movement at center. Browser scheduling and network speed can add a small delay.
+
+## Play or export the review film
+
+Run `node assets/avatar/basanta/preview.cjs` from the repository root. Open [the local player](http://127.0.0.1:4192/). Set `PORT` if that port is already occupied. The [review film](Preview.mp4) has the two effects with silence during the music. Select **Add audio** to audition a local copy of the recording. The full MP3 and personal photo stay outside Git. A file named `basantaa.mp3` uses the marked 0.434-second offset. Other files use an estimated first note that you can adjust. The player never fetches the lesson as audio.
 
 For an art rebuild, install the root dependencies with `npm ci` and have FFmpeg with libx264 and AAC available. The scripts accept an explicit FFmpeg executable in `FF`. Run the following in a working copy.
 

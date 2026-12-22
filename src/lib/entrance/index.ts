@@ -5,9 +5,13 @@ import {
   loadRecovery, RUN, UPRIGHT, WAVE,
 } from "./draw";
 import { createIdle } from "./idle";
+import { loadGuitar } from "./guitar";
 
-const SEEN = "aayush-kick-v2";
-const CONTACT = 1560;
+const SEEN = "aayush-kick-v3";
+const WRITE = 1540;
+const PROMPT_DELAY = 500;
+const COUNTDOWN = 3000;
+const QUIET = 5500;
 const HOLD = 2 * FRAME;
 
 function firstVisit() {
@@ -24,6 +28,12 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   let recovery: Awaited<ReturnType<typeof loadRecovery>> | undefined;
   let loadingRecovery = false;
   let idle: ReturnType<typeof createIdle> | undefined;
+  const seconds = stage.querySelector<HTMLElement>("[data-seconds]")!;
+  let kick: (() => void) | undefined;
+  let performed = false;
+  let guitar: Awaited<ReturnType<typeof loadGuitar>> | undefined;
+  let guitarRequest: AbortController | undefined;
+  let warmup = 0;
   let active = true, disposed = false;
   let nap = 0;
   let lastInput = performance.now();
@@ -42,6 +52,7 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     pose = time;
     clear();
     if (art && time) drawArrival(ctx, art, time, scene, recovery);
+    if (stage.dataset.phase === "guitar") guitar?.draw(ctx, scene);
   }
   function resize() {
     scene = layout(stage, intro);
@@ -55,13 +66,21 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     ctx.imageSmoothingQuality = "high";
     target = signature.contact();
-    clear();
-    if (art && pose) drawArrival(ctx, art, pose, scene, recovery);
+    stage.style.setProperty("--hit-x", target.x + "px");
+    stage.style.setProperty("--hit-y", target.y + "px");
+    draw(pose);
     resolution?.removeEventListener("change", resize);
     resolution = matchMedia("(resolution: " + devicePixelRatio + "dppx)");
     resolution.addEventListener("change", resize);
   }
   function stop() {
+    kick = undefined;
+    delete stage.dataset.tapped;
+    clearTimeout(warmup);
+    guitarRequest?.abort();
+    audio.releaseGuitar();
+    guitarRequest = undefined;
+    guitar = undefined;
     idle?.stop();
     cancelAnimationFrame(frame);
     clearTimeout(nap);
@@ -71,7 +90,67 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   }
   function wake() {
     delete stage.dataset.napping;
-    idle?.start(active && !reduced.matches && !document.hidden);
+    const animate = active && !reduced.matches && !document.hidden;
+    if (!animate || performed || !idle) {
+      idle?.start(animate);
+      return;
+    }
+
+    // Leave a short visit free of any guitar downloads. Use the turns
+    // to fetch the drawings in time for the return to the front.
+    const request = guitarRequest = new AbortController();
+    let loading: ReturnType<typeof loadGuitar> | undefined;
+    function preload() {
+      if (!loading) {
+        audio.prepareGuitar();
+        loading = loadGuitar(request.signal);
+        void loading.catch(() => {}); // Handled at the end of the turn.
+      }
+      return loading;
+    }
+    warmup = window.setTimeout(preload, QUIET);
+    idle.start(true, () => {
+      clearTimeout(nap);
+      const centered = performance.now();
+      function checkQuiet() {
+        if (request.signal.aborted) return;
+        const remaining = QUIET - (performance.now() - Math.max(centered, lastInput));
+        if (remaining > 0) nap = window.setTimeout(checkQuiet, remaining);
+        else perform();
+      }
+      void preload().then(clip => {
+        if (request.signal.aborted) return;
+        guitar = clip;
+        checkQuiet();
+      }, () => {
+        if (request.signal.aborted) return;
+        performed = true;
+        rest();
+      });
+    });
+  }
+  function perform() {
+    if (!guitar || !active || document.hidden || reduced.matches) return;
+    const clip = guitar;
+    performed = true;
+    stage.dataset.phase = "guitar";
+    const start = performance.now();
+    audio.play("guitar");
+    function tick(now: number) {
+      const elapsed = Math.max(0, now - start);
+      const index = Math.floor(elapsed * clip.fps / 1000);
+      if (index >= clip.length) return rest();
+      try {
+        if (clip.advance(index)) draw(LAST);
+      } catch {
+        return rest();
+      }
+      // Exposure times and the soundtrack share a single clock.
+      nap = window.setTimeout(() => {
+        frame = requestAnimationFrame(tick);
+      }, Math.max(0, (index + 1) * 1000 / clip.fps - elapsed - 16));
+    }
+    tick(start);
   }
   function activity() {
     if (!active) return;
@@ -86,6 +165,7 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     if (!active) return;
     audio.unlock();
     activity();
+    kick?.();
   }
   function doze() {
     if (document.hidden || !active || reduced.matches) return;
@@ -111,7 +191,7 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     wake();
     if (active && art && !reduced.matches && !document.hidden) {
       lastInput = performance.now();
-      nap = window.setTimeout(doze, 35000);
+      if (performed) nap = window.setTimeout(doze, 35000);
     }
   }
   function arrive() {
@@ -119,6 +199,7 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     if (!reduced.matches) void idle?.preload();
     const start = performance.now();
     stage.dataset.phase = "run";
+    delete stage.dataset.tapped;
     audio.play("footing");
     function tick(now: number) {
       // Keep travel continuous in flight. After impact a slow refresh must
@@ -164,18 +245,38 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     draw(0);
     delete stage.dataset.arrived;
     stage.dataset.phase = "signature";
-    signature.write(CONTACT - 20);
+    signature.write(WRITE);
     target = signature.contact();
     const start = performance.now();
+    let launchAt = start + PROMPT_DELAY + COUNTDOWN;
+    let count = COUNTDOWN / 1000;
+    seconds.textContent = String(count);
+    kick = () => {
+      kick = undefined;
+      stage.dataset.tapped = "";
+      const now = performance.now();
+      launchAt = Math.min(launchAt, Math.max(start + 360, now + 70));
+      signature.finishWritingWithin(launchAt - now + LEAD - 30);
+    };
     let entering = false;
     let impactAt: number | undefined;
     let launched = false;
     let settled = 0;
     function tick(now: number) {
+      if (now < launchAt) {
+        const remaining = Math.ceil((launchAt - now) / 1000);
+        if (remaining < count && kick) {
+          count = remaining;
+          seconds.textContent = String(count);
+        }
+        frame = requestAnimationFrame(tick);
+        return;
+      }
       // Even a late paint must show the connected kick before the ink moves.
-      if (now >= start + CONTACT) impactAt ??= now;
-      const t = now - (impactAt ?? start + CONTACT);
-      if (t >= -LEAD && !entering) {
+      if (now >= launchAt + LEAD) impactAt ??= now;
+      const t = now - (impactAt ?? launchAt + LEAD);
+      if (!entering) {
+        kick = undefined;
         entering = true;
         stage.dataset.phase = "kick";
         audio.play("kick", t + LEAD);
@@ -206,12 +307,26 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   observer.observe(stage);
   observer.observe(intro);
   resize();
-  const skip = () => { if (active && art) rest(); };
+  const skip = () => { if (active) rest(); };
   const onVisibility = () => { if (document.hidden || stage.dataset.phase === "idle") skip(); };
-  const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") skip(); };
-  const unlockEvents = ["pointerdown", "touchend", "keydown"];
-  for (const event of unlockEvents) window.addEventListener(event, gesture, true);
+  const onKey = (event: KeyboardEvent) => {
+    if (!active) return;
+    activity();
+    if (event.key === "Escape") skip();
+    else if (!event.repeat && event.target === document.body &&
+      (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      gesture();
+    }
+  };
+  const onClick = (event: MouseEvent) => {
+    if (event.target instanceof Element && event.target.closest("a,.light-skip")) return;
+    gesture();
+  };
+  stage.addEventListener("click", onClick);
   window.addEventListener("pointermove", activity);
+  window.addEventListener("pointerdown", activity);
+  window.addEventListener("wheel", activity, { passive: true });
   reduced.addEventListener("change", skip);
   document.addEventListener("visibilitychange", onVisibility);
   document.addEventListener("keydown", onKey);
@@ -225,15 +340,17 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   }, () => { if (!disposed) rest(); });
 
   return {
-    play,
+    skip,
     setActive(value: boolean) {
       if (value === active) return;
       active = value;
       rest();
     },
     dispose() {
-      for (const event of unlockEvents) window.removeEventListener(event, gesture, true);
+      stage.removeEventListener("click", onClick);
       window.removeEventListener("pointermove", activity);
+      window.removeEventListener("pointerdown", activity);
+      window.removeEventListener("wheel", activity);
       disposed = true;
       stop();
       audio.close();
