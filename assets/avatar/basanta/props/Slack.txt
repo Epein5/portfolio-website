@@ -1,0 +1,7 @@
+Image references in order
+
+./props/Lead.png
+
+Create TWO long black electric guitar cable drawings for the elbow of a lead as it lifts, two rows, UPPER AND LOWER, both against TRANSPARENT BACKGROUND. Each row is a SEPARATE animation cel with a single complete black instrument lead exactly like the image reference. Same thin, clean supple black rubber, hairline gray highlight, tiny black and silver 1/4 inch jack, NO exposed metal rod. Nothing else. Wide landscape sheet aspect 1.7:1. No drawing touches the other, keep a generous horizontal gutter. Both cables run horizontal along the invisible ground, cut at the LEFT edge and rise up vertically at the right like the example, almost flat along 2/3 width with a hint of S slack. Keep them thin as the example, about 0.55 percent of image WIDTH, the tiny diagonal plug no longer than 2.5 percent of width.
+UPPER cel fills the upper 45% of the sheet. At far right the little plug is angled UP-RIGHT and hanging at a height of one QUARTER of the sheet's WIDTH, so about 40 percent of the sheet's HEIGHT above its base. It curves round and down gracefully almost vertically over most of its height. Keep the ground cable with shallow S-shaped slack just like reference.
+LOWER cel fills the bottom 45% of the sheet. Again the cable hanging down from upper right, but the cable arcs slightly outward as the plug is being pulled. Tall rounded turn at the far right, plug height is 30 percent of sheet width. Keep ends extending all the way OFF left edge. Pure transparent and no text, shadows or additional objects.

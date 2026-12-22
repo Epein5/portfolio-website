@@ -1,0 +1,12 @@
+Image references in order
+
+./keys/topX.png
+./keys/contactX.png
+./keys/topY.png
+./keys/contactY.png
+./keys/middleX.png
+
+Create a production-ready clean-up sheet of hand drawn anime cels with precisely THREE complete tall full-body figures in a single row left to right. Wide 2 to 1 white canvas. Preserve full size of each figure, 97% sheet height with shoes and hair inside picture and a clear white gutter between. Reference 1 and 2 show a pair of guitar poses. Reference 3 and 4 another pair. Trace the exact same original illustrated man, the same metallic gray guitar and tuning pegs, black capo, exact tall slim proportions, watch and shoes, face, black wavy curls and natural angled shading, same clothing folds. No text, no ground marks, no effects, shadows or dividers. Extremely subtle inbetween variations. Keep left hand on viewer RIGHT wearing black watch gripping the chord and do not move guitar, feet or body at all.
+LEFT CELL: missing HALF WAY pose between image 1 and 2. Face down like 1 and 2. Picking hand sits a small distance just ABOVE the bass string angled to come DOWN, elbow halfway between 1 and 2, hand at upper edge of the neck pickup, do not obscure strings.
+MIDDLE CELL: same strum height as picture 1, so wrist high and elbow bent. But CHIN SLIGHTLY LIFTED, eyes at mid-angle exactly half way from image 1 to 3. Fretting hand gripping the second chord like picture 3.
+RIGHT CELL: missing HALF WAY between image 3 and 4, chin UP and eyes peacefully shut just like image 3, hand and pick a short way ABOVE strings at neck pickup, right elbow coming down halfway to image 4. Left hand gripping same exact chord as image 4. Keep all other details perfectly consistent across all three.

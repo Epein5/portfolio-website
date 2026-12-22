@@ -1,0 +1,79 @@
+[
+  {
+    "time": 11216,
+    "frame": 388,
+    "string": "A",
+    "from": 2,
+    "to": 3,
+    "finger": "Middle",
+    "prep": 379,
+    "landing": 388,
+    "drawings": "AQ1 AQ2 AQ3 AQ3"
+  },
+  {
+    "time": 20357,
+    "frame": 607,
+    "string": "D",
+    "from": 0,
+    "to": 2,
+    "finger": "Index",
+    "prep": 605,
+    "landing": 607,
+    "drawings": "BA1 BA2 BA3 BA3"
+  },
+  {
+    "time": 23164,
+    "frame": 675,
+    "string": "A",
+    "from": 0,
+    "to": 2,
+    "finger": "Index",
+    "prep": 667,
+    "landing": 675,
+    "drawings": "BL1 BL2 BL3 BL3"
+  },
+  {
+    "time": 35136,
+    "frame": 962,
+    "string": "A",
+    "from": 0,
+    "to": 2,
+    "finger": "Index",
+    "prep": 957,
+    "landing": 962,
+    "drawings": "BL1 BL2 BL3 BL3"
+  },
+  {
+    "time": 38672,
+    "frame": 1047,
+    "string": "A",
+    "from": 0,
+    "to": 2,
+    "finger": "Index",
+    "prep": 1042,
+    "landing": 1047,
+    "drawings": "BL1 BL2 BL3 BL3"
+  },
+  {
+    "time": 49468,
+    "frame": 1306,
+    "string": "A",
+    "from": 0,
+    "to": 2,
+    "finger": "Index",
+    "prep": 1301,
+    "landing": 1306,
+    "drawings": "BL1 BL2 BL3 BL3"
+  },
+  {
+    "time": 53012,
+    "frame": 1391,
+    "string": "A",
+    "from": 0,
+    "to": 2,
+    "finger": "Index",
+    "prep": 1386,
+    "landing": 1391,
+    "drawings": "BL1 BL2 BL3 BL3"
+  }
+]

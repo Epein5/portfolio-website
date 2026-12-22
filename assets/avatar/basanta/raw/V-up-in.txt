@@ -1,0 +1,11 @@
+Image references in order
+
+./raw/S-up.png
+./raw/Q-pick.png
+
+Draw three MISSING in-between poses of this exact adult musician playing the guitar, full-body 2D animation cels. Use the first reference sheet as a template. ONE ROW of EXACTLY THREE separate near identical full height character drawings on a 2:1 WIDE pure white canvas. No shadows on floor or letters, borders, labels or diagram details. Full hair and soles inside canvas with extremely thin 1% top and bottom margins. Every guitar in view, no overlap. Keep ALL aspects of the first strip frame accurate and perfectly matched. Same face expression and direction, height, hair, features, clothes including all folds and loose pants and sneakers in exactly same place, standing posture, warm skin, same beautiful cel shading, black watch position on his fretting wrist on the RIGHT, exact metallic gray guitar, black strap, pickups, 6 black inline tuning pegs and headstock. Fretting arm stays LOCKED EXACTLY as first reference all three drawings.
+Only his picking forearm on viewer LEFT is moving across the strings in three slightly different subtle poses halfway between each of the poses of reference 1. The art is for a small and controlled quick wrist strum, pivoting around the elbow. The picking hand position in each drawing should match the hand height of the corresponding frame on reference 2, but you MUST preserve reference 1 for the rest of the drawing including the chord position.
+1. Pick head just ABOVE the strings, the hand is starting to move toward the strings just above neck pickup.
+2. Pick has JUST exited the strings, a little BELOW the pickups but right near them.
+3. A few inches farther down below the pickups. Picking wrist midway through downstroke by the upper control knob, BEFORE reaching lower bout. Do not extend the arm too far down to the bottom rim.
+The left WATCH hand remains close to body, FINGERS CLOSE TO UPPER HORN like first reference. His head tilted up with eyes closed and a little smile like first reference.

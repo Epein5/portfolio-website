@@ -1,0 +1,11 @@
+Image references in order
+
+./keys/front.png
+./raw/B-seals.png
+
+Original 2D anime animation in-between assignment. First input is our original character. The second is a five-pose keyframe sheet. Your job: make a NEW sheet of exactly FOUR FULL FIGURES in ONE row depicting the brief hand positions HALFWAY BETWEEN the five key poses in reference 2. Wide landscape 2:1. First figure's head centered at 12.5%, then 37.5%, 62.5%, 87.5%. All men almost the exact full height of canvas leaving only 2% margin above hair and below soles with white space between all elbows, identical scale and positions. NO cropping. Pure white paper background, no extra ink or props, no letters captions or labels, no shadow on floor. Reproduce input two with uncanny accuracy, same precise drawings, head height, proportions, hairstyle, thin moustache and goatee, focused expression and clothing, same black watch on the wrist to viewer RIGHT only. Same leg proportions and shoe positions. He only moves his forearms, hands and elbows very slightly so that he is switching grips. Four DIFFERENT TRANSITION poses.
+1. Just left the first seal. His two bent fists untwist, watch hand lifting off and starting to open while the opposite fist settles.
+2. Between 2 and 3, he is releasing his flat left hand off his right fist. Spread and arch his hands into a loose open triangular shape with fingers about to interlock. Fingers are separated, palms face inward at an angle.
+3. Between 3 and 4, both hands beginning to separate from an arch and pivoting to lie across each other horizontally. One set of fingertips pointing diagonally up, other set angled down, a small gap between these hands.
+4. Between 4 and 5, his hands are switching from a horizontal grip to a short vertical one, fingers hooking around one another. His elbows drop a little closer to his torso, his head starts to bow slightly.
+Keep all 4 readable full height male figures with hands together over sternum and elbows fully in frame. No added accessories. Every hand has correct anatomy.

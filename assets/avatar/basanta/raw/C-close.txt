@@ -1,0 +1,14 @@
+Image references in order
+
+./keys/bite.png
+./keys/boar.png
+./keys/front.png
+
+Draw a production-ready 2D anime animation strip, WIDE 2:1 landscape 1774 by 887, pure WHITE #FFFFFF paper. ONE ROW of exactly FIVE evenly spaced full body drawings, centered at 10%,30%,50%,70%,90% of canvas. Keep each WHOLE from every hair to both soles, almost entire height with slim 1.5% top/bottom margins, white air gaps between figures. No dividers, lettering, marks, effects, accessories, bag, floor line or cast shadows. Straight-on orthographic view. Faithfully repeat the very same adult Nepali man in the first reference. His long face, warm matte brown skin, narrow moustache, short pointed goatee, dark eyebrows, slightly tousled black waves, fine ink texture, exactly same realistic tall 7.5-head proportions, short sleeve warm taupe collared shirt and loose black trousers, same folds and angular dark shadows. Keep his gray/cream sneakers, shoes, legs and body exactly like input 1, shoes planted on same line and same spacing in each pose. The ONE black watch stays always on his anatomical LEFT wrist, which is on the RIGHT side of each drawing for us looking at him. Right arm bare, screen LEFT. Natural carefully inked hands, four fingers and a thumb, all joints connected. NO changes in scale, same model as input 1.
+The first reference shows the end of the thumb gesture. The second shows the new final mark. Draw the FIVE DIFFERENT consecutive in-between steps going from pose in first reference TO the second. He raises his watch hand, closes the distance and rolls his wrists into an inverted fist seal. Calm focused brows. At first the same tiny red spot on his bare right thumb still visible then obscured by closed hands; no other red.
+1. Watch hand has started swinging up over hip, his other fist starts lowering toward his breastbone.
+2. Watch wrist halfway up in front of stomach, fingers bending, while other fist sinks slightly.
+3. Both arms bent: watch hand swinging up and inward, right hand coming down and inward toward it at chest level, left and right knuckles 4 inches apart.
+4. Both hands at equal height facing each other, two loose half fists almost touching at lower chest, elbows opening out.
+5. Both elbows rise farther apart, forearms nearing horizontal, both fists touching and starting to tip down, about halfway through rolling both wrists down towards the second reference.
+Keep both shoes, shirt, head and face at exactly the same position. Complete elbows within frame.

@@ -1,0 +1,6213 @@
+{
+  "fps": 24,
+  "frames": [
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "rise1",
+    "rise1",
+    "rise2",
+    "rise2",
+    "rise3",
+    "rise4",
+    "A1",
+    "A1",
+    "A2",
+    "A2",
+    "A3",
+    "A3",
+    "A4",
+    "A4",
+    "A4",
+    "A4",
+    "A5",
+    "A5",
+    "A5",
+    "A5",
+    "C2",
+    "C2",
+    "C3",
+    "C3",
+    "C4",
+    "C4",
+    "C5",
+    "B1",
+    "B1",
+    "B1",
+    "B1",
+    "E1",
+    "E1",
+    "B2",
+    "B2",
+    "B2",
+    "B2",
+    "E2",
+    "E2",
+    "B3",
+    "B3",
+    "B3",
+    "B3",
+    "E3",
+    "E3",
+    "B4",
+    "B4",
+    "B4",
+    "B4",
+    "E4",
+    "E4",
+    "B5",
+    "B5",
+    "B5",
+    "B5",
+    "B5",
+    "B5",
+    "D1",
+    "D1",
+    "D2",
+    "D2",
+    "D3",
+    "D4",
+    "palm",
+    "palm",
+    "palm",
+    "AB1",
+    "AB1",
+    "AG1",
+    "AG1",
+    "AB2",
+    "AB2",
+    "AB2",
+    "AB2",
+    "AB2",
+    "AB2",
+    "AG2",
+    "AG2",
+    "AG2",
+    "AB3",
+    "AB3",
+    "AG3",
+    "AG3",
+    "AB4",
+    "AB4",
+    "AB4",
+    "G1",
+    "G1",
+    "AG4",
+    "AG4",
+    "G2",
+    "G2",
+    "G3",
+    "G3",
+    "I1",
+    "I1",
+    "I2",
+    "I2",
+    "I3",
+    "I3",
+    "I4",
+    "I4",
+    "H1",
+    "H1",
+    "H2",
+    "H2",
+    "H3",
+    "H3",
+    "H4",
+    "H4",
+    "H4",
+    "J1",
+    "J1",
+    "J1",
+    "J1",
+    "AI1",
+    "AI1",
+    "X1",
+    "X1",
+    "X1",
+    "X1",
+    "X2",
+    "X2",
+    "X2",
+    "X2",
+    "X3",
+    "X3",
+    "X3",
+    "X3",
+    "X3",
+    "X3",
+    "AH1",
+    "AH1",
+    "AH1",
+    "AH1",
+    "AH1",
+    "AH1",
+    "AH1",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "AH1",
+    "AH1",
+    "AH1",
+    "AH1",
+    "AH1",
+    "AH1",
+    "X3",
+    "X3",
+    "X3",
+    "X3",
+    "X3",
+    "X2",
+    "X2",
+    "X2",
+    "X2",
+    "X2",
+    "X2",
+    "Z1",
+    "Z1",
+    "Z1",
+    "Z1",
+    "Z2",
+    "Z2",
+    "Z2",
+    "Z2",
+    "Z3",
+    "Z3",
+    "Z3",
+    "Z3",
+    "Y1",
+    "Y1",
+    "Y1",
+    "AI3",
+    "AI3",
+    "AI3",
+    "AI3",
+    "Y1",
+    "Y1",
+    "Y1",
+    "Y1",
+    "Y1",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y1",
+    "Y1",
+    "Y1",
+    "Y1",
+    "Y1",
+    "AI3",
+    "AI3",
+    "AI3",
+    "AI3",
+    "AI3",
+    "AI3",
+    "AI3",
+    "Y1",
+    "Y1",
+    "Y1",
+    "Y1",
+    "Y1",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Z3",
+    "Z3",
+    "Z3",
+    "Z3",
+    "Z2",
+    "Z2",
+    "Z2",
+    "Z2",
+    "Z2",
+    "Z1",
+    "Z1",
+    "Z1",
+    "Z1",
+    "K2",
+    "K2",
+    "K2",
+    "K2",
+    "K2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "AJ2",
+    "AJ2",
+    "AJ2",
+    "AJ2",
+    "AJ2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "AV1",
+    "AV1",
+    "AV1",
+    "AV2",
+    "AV2",
+    "AV3",
+    "AV3",
+    "AV3",
+    "AV3",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "M2",
+    "M2",
+    "M2",
+    "M2",
+    "M2",
+    "M2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "K2",
+    "K2",
+    "K2",
+    "K2",
+    "O2",
+    "O2",
+    "O2",
+    "AJ2",
+    "AJ2",
+    "AJ2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "AV1",
+    "AV1",
+    "AV1",
+    "AQ1",
+    "AQ1",
+    "AQ1",
+    "AQ1",
+    "AQ1",
+    "AQ1",
+    "AQ1",
+    "AQ1",
+    "AQ2",
+    "AQ3",
+    "AQ3",
+    "AQ3",
+    "AQ3",
+    "AQ3",
+    "AQ3",
+    "AQ3",
+    "AW1",
+    "AW1",
+    "AW1",
+    "AW1",
+    "AW2",
+    "AW2",
+    "AW2",
+    "AW1",
+    "AW1",
+    "AW2",
+    "AW2",
+    "AW2",
+    "AW2",
+    "AW3",
+    "AW3",
+    "AW3",
+    "AW3",
+    "AW2",
+    "AW2",
+    "AW2",
+    "AW2",
+    "AW2",
+    "AW1",
+    "AW1",
+    "AW1",
+    "AW3",
+    "AW3",
+    "AW3",
+    "AW3",
+    "N3",
+    "N3",
+    "N3",
+    "N3",
+    "AK3",
+    "AK3",
+    "AK3",
+    "AK3",
+    "AK3",
+    "M3",
+    "M3",
+    "M3",
+    "M3",
+    "M3",
+    "M3",
+    "AK3",
+    "AK3",
+    "AK3",
+    "AK3",
+    "AK3",
+    "N3",
+    "N3",
+    "N3",
+    "N3",
+    "K3",
+    "K3",
+    "K3",
+    "K3",
+    "K3",
+    "K3",
+    "O3",
+    "O3",
+    "O3",
+    "O3",
+    "K3",
+    "K3",
+    "K3",
+    "K3",
+    "K3",
+    "K3",
+    "X2",
+    "X2",
+    "X2",
+    "X2",
+    "X1",
+    "X1",
+    "X1",
+    "X1",
+    "AI1",
+    "AI1",
+    "J1",
+    "J1",
+    "AI1",
+    "X1",
+    "X1",
+    "X1",
+    "X1",
+    "X1",
+    "X1",
+    "X1",
+    "X1",
+    "X1",
+    "X2",
+    "X2",
+    "X2",
+    "X2",
+    "X2",
+    "X2",
+    "X2",
+    "X2",
+    "X3",
+    "X3",
+    "X3",
+    "X3",
+    "X3",
+    "X3",
+    "X3",
+    "X3",
+    "X3",
+    "AH1",
+    "AH1",
+    "AH1",
+    "AH1",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "AH2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "J2",
+    "AH1",
+    "AH1",
+    "AH1",
+    "AH1",
+    "X3",
+    "X3",
+    "X3",
+    "Z1",
+    "Z1",
+    "Z2",
+    "Z2",
+    "Z2",
+    "Z3",
+    "Z3",
+    "Z3",
+    "Y1",
+    "Y1",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y3",
+    "Y3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Z3",
+    "Z3",
+    "Z3",
+    "Z2",
+    "Z2",
+    "Z2",
+    "Z1",
+    "Z1",
+    "Z1",
+    "K3",
+    "K3",
+    "K3",
+    "K3",
+    "O3",
+    "O3",
+    "O3",
+    "O3",
+    "O3",
+    "AR2",
+    "AR2",
+    "AR1",
+    "BA1",
+    "BA1",
+    "BA2",
+    "BA3",
+    "BA3",
+    "Y2",
+    "Y2",
+    "Y3",
+    "Y3",
+    "Y3",
+    "Y3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AA2",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Y2",
+    "Z3",
+    "Z3",
+    "Z3",
+    "Z2",
+    "Z2",
+    "Z2",
+    "Z1",
+    "Z1",
+    "Z1",
+    "K1",
+    "K1",
+    "K1",
+    "K1",
+    "O1",
+    "O1",
+    "O1",
+    "O1",
+    "O1",
+    "AJ1",
+    "AJ1",
+    "AJ1",
+    "AJ1",
+    "AJ1",
+    "O1",
+    "O1",
+    "O1",
+    "K1",
+    "N1",
+    "AK1",
+    "AP1",
+    "AP1",
+    "AP1",
+    "AP1",
+    "AP2",
+    "AP3",
+    "AP3",
+    "AP3",
+    "AP3",
+    "AP3",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "K2",
+    "K2",
+    "K2",
+    "K2",
+    "K2",
+    "K2",
+    "K2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "AJ2",
+    "AJ2",
+    "AJ2",
+    "AJ2",
+    "AJ2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "AV1",
+    "AV1",
+    "AV1",
+    "AV1",
+    "AV1",
+    "AV1",
+    "AV2",
+    "AV2",
+    "AV3",
+    "AV3",
+    "AV3",
+    "AV3",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "M2",
+    "M2",
+    "M2",
+    "M2",
+    "M2",
+    "M2",
+    "M2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "K2",
+    "K2",
+    "K2",
+    "K2",
+    "O2",
+    "O2",
+    "O2",
+    "X1",
+    "X1",
+    "AI1",
+    "AI1",
+    "AI1",
+    "AI1",
+    "J1",
+    "J1",
+    "J1",
+    "J1",
+    "J1",
+    "AI1",
+    "AI1",
+    "AI1",
+    "AI1",
+    "X2",
+    "X3",
+    "AH1",
+    "J2",
+    "J2",
+    "AH1",
+    "AH1",
+    "AH1",
+    "X3",
+    "X3",
+    "AH1",
+    "AH1",
+    "AH1",
+    "J2",
+    "J2",
+    "AH1",
+    "X3",
+    "X2",
+    "X1",
+    "AI1",
+    "AI1",
+    "AI1",
+    "AY1",
+    "AY2",
+    "AY2",
+    "AY3",
+    "AH1",
+    "AK3",
+    "N3",
+    "K3",
+    "O3",
+    "O3",
+    "AI2",
+    "AI3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "AI3",
+    "AA1",
+    "AA1",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "AI3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "Y1",
+    "AI3",
+    "AI3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "Y3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "AI3",
+    "AI2",
+    "AI1",
+    "X1",
+    "X2",
+    "X3",
+    "AH1",
+    "J2",
+    "J2",
+    "AH1",
+    "AH1",
+    "AH1",
+    "X3",
+    "X3",
+    "AH1",
+    "AH1",
+    "AH1",
+    "J2",
+    "J2",
+    "AH1",
+    "X3",
+    "X2",
+    "X1",
+    "AI1",
+    "AI1",
+    "AY1",
+    "AY2",
+    "AY2",
+    "AY3",
+    "AH1",
+    "AK3",
+    "N3",
+    "K3",
+    "O3",
+    "AI2",
+    "AI3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y3",
+    "AH3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "AI3",
+    "AA1",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "AI3",
+    "AI3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "Y1",
+    "AI3",
+    "AI3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "AI2",
+    "O1",
+    "O1",
+    "K1",
+    "N1",
+    "AK1",
+    "AP1",
+    "AP2",
+    "AP3",
+    "AP3",
+    "AK2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "AJ2",
+    "O3",
+    "O3",
+    "K3",
+    "N3",
+    "AK3",
+    "M3",
+    "M3",
+    "AK3",
+    "M2",
+    "M2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "AJ2",
+    "O2",
+    "O2",
+    "K2",
+    "N2",
+    "AK2",
+    "M2",
+    "M2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "N2",
+    "N2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "M2",
+    "M2",
+    "M2",
+    "M2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "N2",
+    "AK2",
+    "M2",
+    "M2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "AJ2",
+    "AJ2",
+    "AJ2",
+    "AJ2",
+    "AJ2",
+    "AJ2",
+    "O2",
+    "O2",
+    "K2",
+    "N2",
+    "AK2",
+    "M2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "O1",
+    "O1",
+    "K1",
+    "N1",
+    "AK1",
+    "AP1",
+    "AP2",
+    "AP3",
+    "AP3",
+    "AK2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "AJ2",
+    "O3",
+    "O3",
+    "K3",
+    "N3",
+    "AK3",
+    "M3",
+    "AK3",
+    "AK3",
+    "M2",
+    "M2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "K2",
+    "N2",
+    "AK2",
+    "M2",
+    "M2",
+    "M2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "N2",
+    "N2",
+    "AK2",
+    "AK2",
+    "M2",
+    "M2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "K2",
+    "N2",
+    "AK2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "AJ2",
+    "O2",
+    "K2",
+    "N3",
+    "AK3",
+    "AK3",
+    "AK3",
+    "N3",
+    "K3",
+    "O3",
+    "AJ3",
+    "O3",
+    "O3",
+    "K3",
+    "N3",
+    "AK3",
+    "AK3",
+    "AK3",
+    "N3",
+    "K3",
+    "O3",
+    "AJ3",
+    "AI1",
+    "X1",
+    "X2",
+    "X3",
+    "AH1",
+    "J2",
+    "J2",
+    "AH1",
+    "AH1",
+    "X3",
+    "X3",
+    "AH1",
+    "AH1",
+    "AH1",
+    "J2",
+    "J2",
+    "AH1",
+    "X3",
+    "X2",
+    "X1",
+    "AI1",
+    "AI1",
+    "AY1",
+    "AY2",
+    "AY2",
+    "AY3",
+    "AH1",
+    "AK3",
+    "N3",
+    "K3",
+    "O3",
+    "AJ3",
+    "AI2",
+    "AI3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AH3",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y3",
+    "AH3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "AI3",
+    "AA1",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "AI3",
+    "AI3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AA2",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "Y1",
+    "AI3",
+    "AI3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "Y1",
+    "AI2",
+    "AI1",
+    "X1",
+    "X2",
+    "X3",
+    "AH1",
+    "J2",
+    "J2",
+    "AH1",
+    "AH1",
+    "X3",
+    "X3",
+    "AH1",
+    "AH1",
+    "AH1",
+    "J2",
+    "J2",
+    "AH1",
+    "X3",
+    "X2",
+    "X1",
+    "AI1",
+    "AI1",
+    "AI1",
+    "AY1",
+    "AY2",
+    "AY2",
+    "AY3",
+    "AK3",
+    "N3",
+    "K3",
+    "O3",
+    "O3",
+    "AI2",
+    "AI3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y3",
+    "AH3",
+    "AH3",
+    "AH3",
+    "AA2",
+    "AA2",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "AI3",
+    "AA1",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "AI3",
+    "AI3",
+    "AI3",
+    "AI3",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "Y1",
+    "AI3",
+    "AI3",
+    "Y1",
+    "Y1",
+    "Y2",
+    "Y3",
+    "AH3",
+    "Y3",
+    "Y2",
+    "Y1",
+    "AI2",
+    "O1",
+    "O1",
+    "K1",
+    "N1",
+    "AK1",
+    "AP1",
+    "AP2",
+    "AP3",
+    "AP3",
+    "AK2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "AJ2",
+    "O3",
+    "O3",
+    "K3",
+    "N3",
+    "AK3",
+    "M3",
+    "AK3",
+    "AK3",
+    "M2",
+    "M2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "K2",
+    "N2",
+    "AK2",
+    "M2",
+    "AK2",
+    "AK2",
+    "N2",
+    "N2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "M2",
+    "M2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "O2",
+    "AJ2",
+    "O2",
+    "K2",
+    "N2",
+    "AK2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "AJ2",
+    "O2",
+    "O2",
+    "K2",
+    "N2",
+    "AK2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "O2",
+    "O2",
+    "K2",
+    "K2",
+    "N2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "O2",
+    "O1",
+    "O1",
+    "K1",
+    "N1",
+    "AK1",
+    "AP1",
+    "AP2",
+    "AP3",
+    "AP3",
+    "AK2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "AJ2",
+    "AJ3",
+    "O3",
+    "O3",
+    "K3",
+    "N3",
+    "AK3",
+    "AK3",
+    "N3",
+    "AU1",
+    "AU1",
+    "N2",
+    "AK2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "AJ2",
+    "O2",
+    "O2",
+    "K2",
+    "N2",
+    "AK2",
+    "M2",
+    "M2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "N2",
+    "N2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "M2",
+    "M2",
+    "M2",
+    "M2",
+    "M2",
+    "AK2",
+    "AK2",
+    "AK2",
+    "N2",
+    "AK2",
+    "M2",
+    "M2",
+    "AK2",
+    "N2",
+    "K2",
+    "O2",
+    "AY1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AU1",
+    "AX1",
+    "AX1",
+    "AU2",
+    "AU2",
+    "AN1",
+    "AN1",
+    "AU3",
+    "AN2",
+    "AN3",
+    "AN3",
+    "AX2",
+    "AX2",
+    "AO1",
+    "AO1",
+    "AO1",
+    "AX3",
+    "AX3",
+    "AX3",
+    "AX3",
+    "AX3",
+    "AX3",
+    "AX3",
+    "AX3",
+    "AS1",
+    "AS1",
+    "AS2",
+    "AS2",
+    "AS3",
+    "AS3",
+    "AO2",
+    "AO2",
+    "AT1",
+    "AZ1",
+    "AZ2",
+    "AZ3",
+    "AT2",
+    "AT3",
+    "AO3",
+    "AD1",
+    "AM1",
+    "AM2",
+    "AL1",
+    "AF2",
+    "AD2",
+    "AM3",
+    "AF3",
+    "AF3",
+    "AD3",
+    "AD3",
+    "AL2",
+    "AL2",
+    "AL3",
+    "AL3",
+    "AL3",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle",
+    "idle"
+  ],
+  "sections": [
+    {
+      "frame": 0,
+      "text": "The bite"
+    },
+    {
+      "frame": 39,
+      "text": "Five signs"
+    },
+    {
+      "frame": 69,
+      "text": "Summon"
+    },
+    {
+      "frame": 129,
+      "text": "First notes"
+    },
+    {
+      "frame": 778,
+      "text": "Strumming"
+    },
+    {
+      "frame": 1449,
+      "text": "Strings muted"
+    },
+    {
+      "frame": 1509,
+      "text": "Let go with the picking hand"
+    },
+    {
+      "frame": 1532,
+      "text": "Vortex"
+    }
+  ],
+  "cues": [
+    {
+      "frame": 0,
+      "text": "At rest"
+    },
+    {
+      "frame": 12,
+      "text": "Thumb bite"
+    },
+    {
+      "frame": 28,
+      "text": "A drop of red"
+    },
+    {
+      "frame": 39,
+      "text": "Boar"
+    },
+    {
+      "frame": 45,
+      "text": "Dog"
+    },
+    {
+      "frame": 51,
+      "text": "Bird"
+    },
+    {
+      "frame": 57,
+      "text": "Monkey"
+    },
+    {
+      "frame": 63,
+      "text": "Ram"
+    },
+    {
+      "frame": 69,
+      "text": "Drop to one knee"
+    },
+    {
+      "frame": 75,
+      "text": "Palm strike"
+    },
+    {
+      "frame": 78,
+      "text": "Ink seal"
+    },
+    {
+      "frame": 91,
+      "text": "Catch the neck"
+    },
+    {
+      "frame": 102,
+      "text": "Lift"
+    },
+    {
+      "frame": 114,
+      "text": "Shoulder the strap"
+    },
+    {
+      "frame": 123,
+      "text": "Set the chord"
+    },
+    {
+      "frame": 129,
+      "text": "A string"
+    },
+    {
+      "frame": 133,
+      "text": "D string"
+    },
+    {
+      "frame": 137,
+      "text": "G string"
+    },
+    {
+      "frame": 217,
+      "text": "A string"
+    },
+    {
+      "frame": 219,
+      "text": "D string"
+    },
+    {
+      "frame": 220,
+      "text": "G string"
+    },
+    {
+      "frame": 325,
+      "text": "A string"
+    },
+    {
+      "frame": 328,
+      "text": "D string"
+    },
+    {
+      "frame": 330,
+      "text": "G string"
+    },
+    {
+      "frame": 379,
+      "text": "A string"
+    },
+    {
+      "frame": 388,
+      "text": "Hammer-on"
+    },
+    {
+      "frame": 395,
+      "text": "D string"
+    },
+    {
+      "frame": 404,
+      "text": "G string"
+    },
+    {
+      "frame": 420,
+      "text": "B string"
+    },
+    {
+      "frame": 477,
+      "text": "A string"
+    },
+    {
+      "frame": 486,
+      "text": "D string"
+    },
+    {
+      "frame": 494,
+      "text": "G string"
+    },
+    {
+      "frame": 503,
+      "text": "B string"
+    },
+    {
+      "frame": 546,
+      "text": "A string"
+    },
+    {
+      "frame": 547,
+      "text": "D string"
+    },
+    {
+      "frame": 548,
+      "text": "G string"
+    },
+    {
+      "frame": 605,
+      "text": "D string"
+    },
+    {
+      "frame": 607,
+      "text": "Hammer-on"
+    },
+    {
+      "frame": 609,
+      "text": "G string"
+    },
+    {
+      "frame": 667,
+      "text": "Bass pickup"
+    },
+    {
+      "frame": 675,
+      "text": "Hammer-on"
+    },
+    {
+      "frame": 719,
+      "text": "A string"
+    },
+    {
+      "frame": 721,
+      "text": "D string"
+    },
+    {
+      "frame": 723,
+      "text": "G string"
+    },
+    {
+      "frame": 778,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 795,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 801,
+      "text": "Mute"
+    },
+    {
+      "frame": 807,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 813,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 829,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 841,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 845,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 852,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 863,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 869,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 886,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 891,
+      "text": "Mute"
+    },
+    {
+      "frame": 897,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 902,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 919,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 930,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 935,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 942,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 952,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 957,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 962,
+      "text": "Hammer-on"
+    },
+    {
+      "frame": 967,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 973,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 983,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 989,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1020,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1031,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1037,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1042,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1047,
+      "text": "Hammer-on"
+    },
+    {
+      "frame": 1052,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1058,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1068,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1073,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1090,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1095,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1100,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1111,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1116,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1122,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1127,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1143,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1148,
+      "text": "Mute"
+    },
+    {
+      "frame": 1154,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1160,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1176,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1187,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1192,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1198,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1208,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1214,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1230,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1236,
+      "text": "Mute"
+    },
+    {
+      "frame": 1241,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1247,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1263,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1273,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1280,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1285,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1296,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1301,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1306,
+      "text": "Hammer-on"
+    },
+    {
+      "frame": 1311,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1317,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1327,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1332,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1348,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1359,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1364,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1369,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1381,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1386,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1391,
+      "text": "Hammer-on"
+    },
+    {
+      "frame": 1396,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1402,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1407,
+      "text": "Mute"
+    },
+    {
+      "frame": 1413,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1418,
+      "text": "Downstroke"
+    },
+    {
+      "frame": 1446,
+      "text": "Upstroke"
+    },
+    {
+      "frame": 1449,
+      "text": "Strings muted"
+    },
+    {
+      "frame": 1509,
+      "text": "Let go with the picking hand"
+    },
+    {
+      "frame": 1521,
+      "text": "Hold the neck"
+    },
+    {
+      "frame": 1532,
+      "text": "Vortex"
+    },
+    {
+      "frame": 1541,
+      "text": "Release the neck"
+    },
+    {
+      "frame": 1554,
+      "text": "Settle"
+    },
+    {
+      "frame": 1563,
+      "text": "Back to idle"
+    }
+  ],
+  "hits": [
+    {
+      "frame": 129,
+      "shape": "X",
+      "strings": "A",
+      "style": "pick",
+      "velocity": 0.82,
+      "detail": "",
+      "offset": 0,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        }
+      ],
+      "id": "X1",
+      "sourceMs": 434,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 133,
+      "shape": "X",
+      "strings": "D",
+      "style": "pick",
+      "velocity": 1,
+      "detail": "",
+      "offset": 4,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 4,
+          "physicalFret": 6,
+          "midi": 56,
+          "note": "G♯3"
+        }
+      ],
+      "id": "X2",
+      "sourceMs": 598,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 137,
+      "shape": "X",
+      "strings": "G",
+      "style": "pick",
+      "velocity": 0.81,
+      "detail": "",
+      "offset": 8,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "X3",
+      "sourceMs": 760,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 217,
+      "shape": "Y",
+      "strings": "A",
+      "style": "pick",
+      "velocity": 0.79,
+      "detail": "",
+      "offset": 88,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        }
+      ],
+      "id": "Y1",
+      "sourceMs": 4116,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 219,
+      "shape": "Y",
+      "strings": "D",
+      "style": "pick",
+      "velocity": 0.87,
+      "detail": "",
+      "offset": 90,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 4176,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 220,
+      "shape": "Y",
+      "strings": "G",
+      "style": "pick",
+      "velocity": 0.85,
+      "detail": "",
+      "offset": 91,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y3",
+      "sourceMs": 4232,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 325,
+      "shape": "E",
+      "strings": "A",
+      "style": "pick",
+      "velocity": 0.57,
+      "detail": "",
+      "offset": 196,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        }
+      ],
+      "id": "AV1",
+      "sourceMs": 8612,
+      "fingers": [
+        "",
+        "1",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 328,
+      "shape": "E",
+      "strings": "D",
+      "style": "pick",
+      "velocity": 0.56,
+      "detail": "",
+      "offset": 199,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "AV2",
+      "sourceMs": 8712,
+      "fingers": [
+        "",
+        "1",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 330,
+      "shape": "E",
+      "strings": "G",
+      "style": "pick",
+      "velocity": 0.6,
+      "detail": "",
+      "offset": 201,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "AV3",
+      "sourceMs": 8790,
+      "fingers": [
+        "",
+        "1",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 379,
+      "shape": "E",
+      "strings": "A",
+      "style": "pick",
+      "velocity": 0.81,
+      "detail": "",
+      "offset": 250,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        }
+      ],
+      "id": "AQ1",
+      "sourceMs": 10865,
+      "fingers": [
+        "",
+        "1",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 388,
+      "shape": "C",
+      "strings": "A",
+      "style": "hammer",
+      "velocity": 0.76,
+      "detail": "",
+      "offset": 259,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        }
+      ],
+      "id": "AQ3",
+      "sourceMs": 11216,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ],
+      "hammer": {
+        "string": "A",
+        "from": 2,
+        "to": 3,
+        "finger": "Middle",
+        "prep": 379,
+        "landing": 388
+      }
+    },
+    {
+      "frame": 395,
+      "shape": "C",
+      "strings": "D",
+      "style": "pick",
+      "velocity": 0.9,
+      "detail": "",
+      "offset": 266,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "AW1",
+      "sourceMs": 11533,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 404,
+      "shape": "C",
+      "strings": "G",
+      "style": "pick",
+      "velocity": 0.81,
+      "detail": "",
+      "offset": 275,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "AW2",
+      "sourceMs": 11878,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 420,
+      "shape": "C",
+      "strings": "B",
+      "style": "pick",
+      "velocity": 0.73,
+      "detail": "",
+      "offset": 291,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "AW3",
+      "sourceMs": 12572,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 477,
+      "shape": "X",
+      "strings": "A",
+      "style": "pick",
+      "velocity": 0.9,
+      "detail": "",
+      "offset": 348,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        }
+      ],
+      "id": "X1",
+      "sourceMs": 14932,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 486,
+      "shape": "X",
+      "strings": "D",
+      "style": "pick",
+      "velocity": 1,
+      "detail": "",
+      "offset": 357,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 4,
+          "physicalFret": 6,
+          "midi": 56,
+          "note": "G♯3"
+        }
+      ],
+      "id": "X2",
+      "sourceMs": 15292,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 494,
+      "shape": "X",
+      "strings": "G",
+      "style": "pick",
+      "velocity": 0.79,
+      "detail": "",
+      "offset": 365,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "X3",
+      "sourceMs": 15636,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 503,
+      "shape": "X",
+      "strings": "B",
+      "style": "pick",
+      "velocity": 0.84,
+      "detail": "",
+      "offset": 374,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "AH1",
+      "sourceMs": 16008,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 546,
+      "shape": "Y",
+      "strings": "A",
+      "style": "pick",
+      "velocity": 0.7,
+      "detail": "",
+      "offset": 417,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        }
+      ],
+      "id": "Y1",
+      "sourceMs": 17817,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 547,
+      "shape": "Y",
+      "strings": "D",
+      "style": "pick",
+      "velocity": 0.93,
+      "detail": "",
+      "offset": 418,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 17856,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 548,
+      "shape": "Y",
+      "strings": "G",
+      "style": "pick",
+      "velocity": 0.89,
+      "detail": "",
+      "offset": 419,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y3",
+      "sourceMs": 17900,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 605,
+      "shape": "C",
+      "strings": "D",
+      "style": "pick",
+      "velocity": 0.81,
+      "detail": "",
+      "offset": 476,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "BA1",
+      "sourceMs": 20254,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 607,
+      "shape": "Y",
+      "strings": "D",
+      "style": "hammer",
+      "velocity": 0.82,
+      "detail": "",
+      "offset": 478,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        }
+      ],
+      "id": "BA3",
+      "sourceMs": 20357,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ],
+      "hammer": {
+        "string": "D",
+        "from": 0,
+        "to": 2,
+        "finger": "Index",
+        "prep": 605,
+        "landing": 607
+      }
+    },
+    {
+      "frame": 609,
+      "shape": "Y",
+      "strings": "G",
+      "style": "pick",
+      "velocity": 0.67,
+      "detail": "",
+      "offset": 480,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 20452,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 667,
+      "shape": "O",
+      "strings": "AD",
+      "style": "bass",
+      "velocity": 0.73,
+      "detail": "",
+      "offset": 538,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 47,
+          "note": "B2"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "K1",
+      "sourceMs": 22842,
+      "fingers": [
+        "",
+        "",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 675,
+      "shape": "E",
+      "strings": "A",
+      "style": "hammer",
+      "velocity": 0.84,
+      "detail": "",
+      "offset": 546,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        }
+      ],
+      "id": "AP3",
+      "sourceMs": 23164,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ],
+      "hammer": {
+        "string": "A",
+        "from": 0,
+        "to": 2,
+        "finger": "Middle",
+        "prep": 667,
+        "landing": 675
+      }
+    },
+    {
+      "frame": 719,
+      "shape": "E",
+      "strings": "A",
+      "style": "pick",
+      "velocity": 0.49,
+      "detail": "",
+      "offset": 590,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        }
+      ],
+      "id": "AV1",
+      "sourceMs": 25016,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 721,
+      "shape": "E",
+      "strings": "D",
+      "style": "pick",
+      "velocity": 0.5,
+      "detail": "",
+      "offset": 592,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "AV2",
+      "sourceMs": 25116,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 723,
+      "shape": "E",
+      "strings": "G",
+      "style": "pick",
+      "velocity": 0.55,
+      "detail": "",
+      "offset": 594,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "AV3",
+      "sourceMs": 25192,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 778,
+      "shape": "X",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.88,
+      "detail": "",
+      "offset": 649,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 4,
+          "physicalFret": 6,
+          "midi": 56,
+          "note": "G♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "X2",
+      "sourceMs": 27458,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 795,
+      "shape": "X",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.6,
+      "detail": "",
+      "offset": 666,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 4,
+          "physicalFret": 6,
+          "midi": 56,
+          "note": "G♯3"
+        }
+      ],
+      "id": "X2",
+      "sourceMs": 28200,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 801,
+      "shape": "X",
+      "strings": "",
+      "style": "mute",
+      "velocity": 0.47,
+      "detail": "",
+      "offset": 672,
+      "notes": [],
+      "id": "AY2",
+      "sourceMs": 28416,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 807,
+      "shape": "C",
+      "strings": "GDA",
+      "style": "up",
+      "velocity": 0.46,
+      "detail": "",
+      "offset": 678,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        }
+      ],
+      "id": "K3",
+      "sourceMs": 28672,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 813,
+      "shape": "Y",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.94,
+      "detail": "",
+      "offset": 684,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 28918,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 829,
+      "shape": "Y",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.4,
+      "detail": "",
+      "offset": 700,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 29596,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 841,
+      "shape": "Y",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.38,
+      "detail": "",
+      "offset": 712,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 30088,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 845,
+      "shape": "Y",
+      "strings": "DG",
+      "style": "down",
+      "velocity": 0.68,
+      "detail": "",
+      "offset": 716,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 30284,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 852,
+      "shape": "Y",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.47,
+      "detail": "",
+      "offset": 723,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 30540,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 863,
+      "shape": "Y",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.4,
+      "detail": "",
+      "offset": 734,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 31012,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 869,
+      "shape": "X",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.88,
+      "detail": "",
+      "offset": 740,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 4,
+          "physicalFret": 6,
+          "midi": 56,
+          "note": "G♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "X2",
+      "sourceMs": 31252,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 886,
+      "shape": "X",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.6,
+      "detail": "",
+      "offset": 757,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 4,
+          "physicalFret": 6,
+          "midi": 56,
+          "note": "G♯3"
+        }
+      ],
+      "id": "X2",
+      "sourceMs": 31956,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 891,
+      "shape": "X",
+      "strings": "",
+      "style": "mute",
+      "velocity": 0.47,
+      "detail": "",
+      "offset": 762,
+      "notes": [],
+      "id": "AY2",
+      "sourceMs": 32184,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 897,
+      "shape": "C",
+      "strings": "GDA",
+      "style": "up",
+      "velocity": 0.46,
+      "detail": "",
+      "offset": 768,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        }
+      ],
+      "id": "K3",
+      "sourceMs": 32416,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 902,
+      "shape": "Y",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.94,
+      "detail": "",
+      "offset": 773,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 32660,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 919,
+      "shape": "Y",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.43,
+      "detail": "",
+      "offset": 790,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 33352,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 930,
+      "shape": "Y",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.38,
+      "detail": "",
+      "offset": 801,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 33812,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 935,
+      "shape": "Y",
+      "strings": "DG",
+      "style": "down",
+      "velocity": 0.68,
+      "detail": "",
+      "offset": 806,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 34028,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 942,
+      "shape": "Y",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.47,
+      "detail": "",
+      "offset": 813,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 34296,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 952,
+      "shape": "Y",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.4,
+      "detail": "",
+      "offset": 823,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 34728,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 957,
+      "shape": "O",
+      "strings": "ADG",
+      "style": "down",
+      "velocity": 0.76,
+      "detail": "",
+      "offset": 828,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 47,
+          "note": "B2"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K1",
+      "sourceMs": 34932,
+      "fingers": [
+        "",
+        "",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 962,
+      "shape": "E",
+      "strings": "A",
+      "style": "hammer",
+      "velocity": 0.87,
+      "detail": "",
+      "offset": 833,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        }
+      ],
+      "id": "AP3",
+      "sourceMs": 35136,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ],
+      "hammer": {
+        "string": "A",
+        "from": 0,
+        "to": 2,
+        "finger": "Middle",
+        "prep": 957,
+        "landing": 962
+      }
+    },
+    {
+      "frame": 967,
+      "shape": "E",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.42,
+      "detail": "",
+      "offset": 838,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 35344,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 973,
+      "shape": "C",
+      "strings": "ADG",
+      "style": "down",
+      "velocity": 0.79,
+      "detail": "",
+      "offset": 844,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K3",
+      "sourceMs": 35584,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 983,
+      "shape": "E",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.49,
+      "detail": "",
+      "offset": 854,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 36036,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 989,
+      "shape": "E",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.87,
+      "detail": "",
+      "offset": 860,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 36272,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1020,
+      "shape": "E",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.54,
+      "detail": "",
+      "offset": 891,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 37564,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1031,
+      "shape": "E",
+      "strings": "DG",
+      "style": "down",
+      "velocity": 0.56,
+      "detail": "",
+      "offset": 902,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 38004,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1037,
+      "shape": "E",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.5,
+      "detail": "",
+      "offset": 908,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 38264,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1042,
+      "shape": "O",
+      "strings": "ADG",
+      "style": "down",
+      "velocity": 0.76,
+      "detail": "",
+      "offset": 913,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 47,
+          "note": "B2"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K1",
+      "sourceMs": 38476,
+      "fingers": [
+        "",
+        "",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1047,
+      "shape": "E",
+      "strings": "A",
+      "style": "hammer",
+      "velocity": 0.87,
+      "detail": "",
+      "offset": 918,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        }
+      ],
+      "id": "AP3",
+      "sourceMs": 38672,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ],
+      "hammer": {
+        "string": "A",
+        "from": 0,
+        "to": 2,
+        "finger": "Middle",
+        "prep": 1042,
+        "landing": 1047
+      }
+    },
+    {
+      "frame": 1052,
+      "shape": "E",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.42,
+      "detail": "",
+      "offset": 923,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 38888,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1058,
+      "shape": "C",
+      "strings": "ADG",
+      "style": "down",
+      "velocity": 0.79,
+      "detail": "",
+      "offset": 929,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K3",
+      "sourceMs": 39136,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1068,
+      "shape": "E",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.49,
+      "detail": "",
+      "offset": 939,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 39572,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1073,
+      "shape": "E",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.87,
+      "detail": "",
+      "offset": 944,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 39776,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1090,
+      "shape": "E",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.48,
+      "detail": "",
+      "offset": 961,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 40460,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1095,
+      "shape": "E",
+      "strings": "DG",
+      "style": "down",
+      "velocity": 0.62,
+      "detail": "",
+      "offset": 966,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 40666,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1100,
+      "shape": "E",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.52,
+      "detail": "",
+      "offset": 971,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 40872,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1111,
+      "shape": "C",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.55,
+      "detail": "",
+      "offset": 982,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "K3",
+      "sourceMs": 41348,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1116,
+      "shape": "C",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.67,
+      "detail": "",
+      "offset": 987,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "K3",
+      "sourceMs": 41552,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1122,
+      "shape": "C",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.46,
+      "detail": "",
+      "offset": 993,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K3",
+      "sourceMs": 41800,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1127,
+      "shape": "X",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.88,
+      "detail": "",
+      "offset": 998,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 4,
+          "physicalFret": 6,
+          "midi": 56,
+          "note": "G♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "X2",
+      "sourceMs": 42008,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1143,
+      "shape": "X",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.6,
+      "detail": "",
+      "offset": 1014,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 4,
+          "physicalFret": 6,
+          "midi": 56,
+          "note": "G♯3"
+        }
+      ],
+      "id": "X2",
+      "sourceMs": 42684,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1148,
+      "shape": "X",
+      "strings": "",
+      "style": "mute",
+      "velocity": 0.47,
+      "detail": "",
+      "offset": 1019,
+      "notes": [],
+      "id": "AY2",
+      "sourceMs": 42908,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1154,
+      "shape": "C",
+      "strings": "GDA",
+      "style": "up",
+      "velocity": 0.46,
+      "detail": "",
+      "offset": 1025,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        }
+      ],
+      "id": "K3",
+      "sourceMs": 43148,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1160,
+      "shape": "Y",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.94,
+      "detail": "",
+      "offset": 1031,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 43401,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1176,
+      "shape": "Y",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.43,
+      "detail": "",
+      "offset": 1047,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 44056,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1187,
+      "shape": "Y",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.38,
+      "detail": "",
+      "offset": 1058,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 44508,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1192,
+      "shape": "Y",
+      "strings": "DG",
+      "style": "down",
+      "velocity": 0.68,
+      "detail": "",
+      "offset": 1063,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 44735,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1198,
+      "shape": "Y",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.47,
+      "detail": "",
+      "offset": 1069,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 44968,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1208,
+      "shape": "Y",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.4,
+      "detail": "",
+      "offset": 1079,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 45412,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1214,
+      "shape": "X",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.88,
+      "detail": "",
+      "offset": 1085,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 4,
+          "physicalFret": 6,
+          "midi": 56,
+          "note": "G♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "X2",
+      "sourceMs": 45656,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1230,
+      "shape": "X",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.6,
+      "detail": "",
+      "offset": 1101,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 4,
+          "physicalFret": 6,
+          "midi": 56,
+          "note": "G♯3"
+        }
+      ],
+      "id": "X2",
+      "sourceMs": 46324,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1236,
+      "shape": "X",
+      "strings": "",
+      "style": "mute",
+      "velocity": 0.47,
+      "detail": "",
+      "offset": 1107,
+      "notes": [],
+      "id": "AY2",
+      "sourceMs": 46540,
+      "fingers": [
+        "",
+        "2",
+        "4",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1241,
+      "shape": "C",
+      "strings": "GDA",
+      "style": "up",
+      "velocity": 0.46,
+      "detail": "",
+      "offset": 1112,
+      "notes": [
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        }
+      ],
+      "id": "K3",
+      "sourceMs": 46776,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1247,
+      "shape": "Y",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.94,
+      "detail": "",
+      "offset": 1118,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 47004,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1263,
+      "shape": "Y",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.43,
+      "detail": "",
+      "offset": 1134,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 47684,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1273,
+      "shape": "Y",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.38,
+      "detail": "",
+      "offset": 1144,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 48116,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1280,
+      "shape": "Y",
+      "strings": "DG",
+      "style": "down",
+      "velocity": 0.68,
+      "detail": "",
+      "offset": 1151,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 48372,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1285,
+      "shape": "Y",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.47,
+      "detail": "",
+      "offset": 1156,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 48592,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1296,
+      "shape": "Y",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.4,
+      "detail": "",
+      "offset": 1167,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 54,
+          "note": "F♯3"
+        }
+      ],
+      "id": "Y2",
+      "sourceMs": 49044,
+      "fingers": [
+        "",
+        "2",
+        "1",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1301,
+      "shape": "O",
+      "strings": "ADG",
+      "style": "down",
+      "velocity": 0.76,
+      "detail": "",
+      "offset": 1172,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 47,
+          "note": "B2"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K1",
+      "sourceMs": 49252,
+      "fingers": [
+        "",
+        "",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1306,
+      "shape": "E",
+      "strings": "A",
+      "style": "hammer",
+      "velocity": 0.87,
+      "detail": "",
+      "offset": 1177,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        }
+      ],
+      "id": "AP3",
+      "sourceMs": 49468,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ],
+      "hammer": {
+        "string": "A",
+        "from": 0,
+        "to": 2,
+        "finger": "Middle",
+        "prep": 1301,
+        "landing": 1306
+      }
+    },
+    {
+      "frame": 1311,
+      "shape": "E",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.42,
+      "detail": "",
+      "offset": 1182,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 49668,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1317,
+      "shape": "C",
+      "strings": "ADG",
+      "style": "down",
+      "velocity": 0.79,
+      "detail": "",
+      "offset": 1188,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K3",
+      "sourceMs": 49916,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1327,
+      "shape": "E",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.49,
+      "detail": "",
+      "offset": 1198,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 50356,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1332,
+      "shape": "E",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.87,
+      "detail": "",
+      "offset": 1203,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 50570,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1348,
+      "shape": "E",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.4,
+      "detail": "",
+      "offset": 1219,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 51240,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1359,
+      "shape": "E",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.52,
+      "detail": "",
+      "offset": 1230,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 51692,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1364,
+      "shape": "E",
+      "strings": "DG",
+      "style": "down",
+      "velocity": 0.58,
+      "detail": "",
+      "offset": 1235,
+      "notes": [
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 51892,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1369,
+      "shape": "E",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.45,
+      "detail": "",
+      "offset": 1240,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 52092,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1381,
+      "shape": "E",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.49,
+      "detail": "",
+      "offset": 1252,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 52592,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1386,
+      "shape": "O",
+      "strings": "ADG",
+      "style": "down",
+      "velocity": 0.76,
+      "detail": "",
+      "offset": 1257,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 47,
+          "note": "B2"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K1",
+      "sourceMs": 52804,
+      "fingers": [
+        "",
+        "",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1391,
+      "shape": "E",
+      "strings": "A",
+      "style": "hammer",
+      "velocity": 0.87,
+      "detail": "",
+      "offset": 1262,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        }
+      ],
+      "id": "AP3",
+      "sourceMs": 53012,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ],
+      "hammer": {
+        "string": "A",
+        "from": 0,
+        "to": 2,
+        "finger": "Middle",
+        "prep": 1386,
+        "landing": 1391
+      }
+    },
+    {
+      "frame": 1396,
+      "shape": "E",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.42,
+      "detail": "",
+      "offset": 1267,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 53240,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1402,
+      "shape": "C",
+      "strings": "ADG",
+      "style": "down",
+      "velocity": 0.79,
+      "detail": "",
+      "offset": 1273,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 50,
+          "note": "D3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K3",
+      "sourceMs": 53468,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1407,
+      "shape": "C",
+      "strings": "",
+      "style": "mute",
+      "velocity": 0.35,
+      "detail": "",
+      "offset": 1278,
+      "notes": [],
+      "id": "AU1",
+      "sourceMs": 53682,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1413,
+      "shape": "E",
+      "strings": "BGD",
+      "style": "up",
+      "velocity": 0.49,
+      "detail": "",
+      "offset": 1284,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 53920,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1418,
+      "shape": "E",
+      "strings": "ADGB",
+      "style": "down",
+      "velocity": 0.87,
+      "detail": "",
+      "offset": 1289,
+      "notes": [
+        {
+          "string": "A",
+          "fret": 2,
+          "physicalFret": 4,
+          "midi": 49,
+          "note": "C♯3"
+        },
+        {
+          "string": "D",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 52,
+          "note": "E3"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        },
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 54150,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    },
+    {
+      "frame": 1446,
+      "shape": "E",
+      "strings": "BG",
+      "style": "up",
+      "velocity": 0.43,
+      "detail": "",
+      "offset": 1317,
+      "notes": [
+        {
+          "string": "B",
+          "fret": 3,
+          "physicalFret": 5,
+          "midi": 64,
+          "note": "E4"
+        },
+        {
+          "string": "G",
+          "fret": 0,
+          "physicalFret": null,
+          "midi": 57,
+          "note": "A3"
+        }
+      ],
+      "id": "K2",
+      "sourceMs": 55310,
+      "fingers": [
+        "",
+        "2",
+        "",
+        "",
+        "3",
+        ""
+      ]
+    }
+  ],
+  "shapes": {
+    "X": {
+      "title": "Csus2(♯11)",
+      "tab": [
+        null,
+        3,
+        4,
+        0,
+        3,
+        null
+      ]
+    },
+    "Y": {
+      "title": "Cadd9",
+      "tab": [
+        null,
+        3,
+        2,
+        0,
+        3,
+        null
+      ]
+    },
+    "O": {
+      "title": "Open A bass",
+      "tab": [
+        null,
+        0,
+        0,
+        0,
+        3,
+        null
+      ]
+    },
+    "E": {
+      "title": "G/B",
+      "tab": [
+        null,
+        2,
+        0,
+        0,
+        3,
+        null
+      ]
+    },
+    "C": {
+      "title": "Csus2",
+      "tab": [
+        null,
+        3,
+        0,
+        0,
+        3,
+        null
+      ]
+    }
+  },
+  "capo": 2,
+  "tuning": [
+    40,
+    45,
+    50,
+    55,
+    59,
+    64
+  ],
+  "impact": 75,
+  "reveal": 91,
+  "start": 129,
+  "smoke": 1532,
+  "musicEnd": 1449,
+  "release": 1509,
+  "oneHand": 1521,
+  "still": 1449
+}

@@ -1,0 +1,9 @@
+Image references in order
+
+./raw/BC-bassTap.png
+./keys/firstTwo.png
+
+Edit only the HAND holding the guitar NECK on the right of each man. Preserve the three complete figure sheet in input 1 precisely, keep the head positions, the lowered pick by the knobs and all guitar details. Trace all three on white in three equal columns, head to shoe, 2:1 wide ratio. Correct that fretting hand. Show the entire left forearm, black wristwatch, full palm and FOUR well drawn curved fingers. Match the real finger length and size of the SECOND reference, very important.
+
+Add a clear THUMB HOOK over the upper edge of the neck in every picture, the thumb should stick up against white by 15 pixels above the black neck! The thumb locks the hand. Hook his long MIDDLE finger all the way over the neck next to his thumb like for a low G note. His short ring finger touches the thinnest strings. Tuck his pinky downwards in a relaxed curve UNDER the neck in every pose. All of these fingers stay fixed in every panel.
+ONLY his first finger (the one on the far right beside the black capo) articulates. On the LEFT man the index is curved in the air away from the guitar, at the level of the underside of neck pointing up right, the space above it is a triangle of white air. On the MIDDLE man this one finger is midway up, parallel to the middle finger. On the RIGHT man this finger comes up very high, it presses the A string just next to the already high middle finger forming a two-finger arch on the two THICKEST strings, two frets in from the capo. Round realistic knuckles. The finger positions should read like a guitar player making a G major chord. No barres. No floating elbows. No changes anywhere else to input 1. Maintain the entire feet and hair and guitar of each individual in the frame. No lettering or marks.

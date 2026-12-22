@@ -1,0 +1,12 @@
+Image references in order
+
+./keys/front.png
+./keys/waist.png
+
+Draw a production-ready 2D anime animation strip, WIDE 2:1 landscape 1774 by 887, pure WHITE #FFFFFF paper. ONE ROW of exactly FIVE evenly spaced full body drawings, centered at 10%,30%,50%,70%,90% of canvas. Keep each WHOLE from every hair to both soles, almost entire height with slim 1.5% top/bottom margins, white air gaps between figures. No dividers, lettering, marks, effects, accessories, bag, floor line or cast shadows. Straight-on orthographic view. Faithfully repeat the very same adult Nepali man in the first reference. His long face, warm matte brown skin, narrow moustache, short pointed goatee, dark eyebrows, slightly tousled black waves, fine ink texture, exactly same realistic tall 7.5-head proportions, short sleeve warm taupe collared shirt and loose black trousers, same folds and angular dark shadows. Keep his gray/cream sneakers, shoes, legs and body exactly like input 1, shoes planted on same line and same spacing in each pose. The ONE black watch stays always on his anatomical LEFT wrist, which is on the RIGHT side of each drawing for us looking at him. Right arm bare, screen LEFT. Natural carefully inked hands, four fingers and a thumb, all joints connected. NO changes in scale, same model as input 1.
+Animate the first beat of an original fantasy summoning gesture. Five consecutive drawings of bringing his RIGHT thumb to his mouth, lightly nipping the tip, then taking his hand away. His left arm with watch stays relaxed by his thigh until the last drawing. His bare right hand starts just above the pose from reference 2.
+1. Bare hand passing just above solar plexus, curling the four fingers, thumb up, eyes look down subtly towards thumb.
+2. Bent elbow, fist with thumb extended rising to just below collar, thumb is pointing to his own chin.
+3. He lowers his chin slightly, looking at his hand, brings thumb tip to the corner of his lips, relaxed fist under his cheek.
+4. He gently bites the very end of that right thumb between his lips for an instant, his chin dips, brows lower in focus, eyes gently closed. His four fingers curled below, no wound or gore.
+5. He has visibly lowered that right thumb to just below his chin; head rises, mouth closed and eyes open focused. Show a single tiny ruby-red bead on the tip of his right thumb ONLY in frame 5. His opposite watch wrist starts to lift slightly off his thigh. No other marks, drips, symbols or props.

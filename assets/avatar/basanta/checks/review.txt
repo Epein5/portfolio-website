@@ -1,0 +1,18 @@
+Changed playing exposures 1115
+{
+  old: { posesInOrder: 611, longestExposure: 11 },
+  current: { posesInOrder: 613, longestExposure: 11 }
+}
+{
+  length: 65.83333333333333,
+  frames: 1580,
+  celCount: 137,
+  meanLumaError: 0.02550115330520405,
+  maxLumaError: 0.056666666666666664,
+  worst: '101 / AG4',
+  maxAG2Error: 0.0424,
+  pitchedNotes: 236,
+  cues: 109,
+  hammer: 7,
+  pickedSection: 27.041666666666668
+}

@@ -9,6 +9,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to see the signature draw and reshape into a light/dark switch as the ink moves toward the top-right corner. The switch appears immediately on repeat visits in the same browser session or when reduced motion is enabled.
 
+## Illustrated light hero
+
+Use [the avatar skill](.agents/skills/aayush-avatar/SKILL.md) for Aayush 02. The light hero uses the saved drawings in `public/avatar/02`. Its entrance, landing, one-time greeting and idle turns are in [src/lib/entrance](src/lib/entrance). The dark résumé remains accessible from the theme switch.
+
+Run `node .agents/skills/aayush-avatar/scripts/avatar.cjs verify` to check the approved turn and its exposure list.
+
+The [Basanta guitar study](assets/avatar/basanta/WORKFLOW.md) is a separate preview. Run `node assets/avatar/basanta/preview.cjs` and open [the player](http://127.0.0.1:4192/). The public copy contains the artwork and sound effects. Use **Add audio** to play along with a local recording.
+
 ## Avatar assets from the previous homepage
 
 `public/models/avatar.glb` is the original textured Meshy model. `public/models/avatar-run.glb` is a 1.8 m, Y-up character facing +Z, with a 17-joint skeleton and **Running** (jog), **Sprint**, **Walking**, and **Idle** clips. Textures are embedded.

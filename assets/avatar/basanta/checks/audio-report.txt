@@ -1,0 +1,22 @@
+{
+  duration: 65.83333333333333,
+  musicStart: 5.375,
+  cutoff: 55.434,
+  musicEnd: 60.375,
+  vortex: 63.833333333333336,
+  cues: 109,
+  meanCueErrorMs: 10.26,
+  maxCueErrorMs: 20.33,
+  samplePeakDb: -2.87,
+  correlations: {
+    palm: 0.999869,
+    firstPick: 0.999993,
+    firstStrum: 0.99999,
+    finalChord: 0.99999,
+    vortex: 0.999951,
+    introFile: 0.999967,
+    summonClip: 0.999993,
+    vortexClip: 0.999961,
+    vortexEffect: 0.999916
+  }
+}

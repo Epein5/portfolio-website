@@ -1,0 +1,1581 @@
+frame_0	seconds	drawing	cue
+0	0.0000	idle	At rest
+1	0.0417	idle	At rest
+2	0.0833	idle	At rest
+3	0.1250	idle	At rest
+4	0.1667	idle	At rest
+5	0.2083	idle	At rest
+6	0.2500	idle	At rest
+7	0.2917	idle	At rest
+8	0.3333	idle	At rest
+9	0.3750	idle	At rest
+10	0.4167	idle	At rest
+11	0.4583	idle	At rest
+12	0.5000	rise1	Thumb bite
+13	0.5417	rise1	Thumb bite
+14	0.5833	rise2	Thumb bite
+15	0.6250	rise2	Thumb bite
+16	0.6667	rise3	Thumb bite
+17	0.7083	rise4	Thumb bite
+18	0.7500	A1	Thumb bite
+19	0.7917	A1	Thumb bite
+20	0.8333	A2	Thumb bite
+21	0.8750	A2	Thumb bite
+22	0.9167	A3	Thumb bite
+23	0.9583	A3	Thumb bite
+24	1.0000	A4	Thumb bite
+25	1.0417	A4	Thumb bite
+26	1.0833	A4	Thumb bite
+27	1.1250	A4	Thumb bite
+28	1.1667	A5	A drop of red
+29	1.2083	A5	A drop of red
+30	1.2500	A5	A drop of red
+31	1.2917	A5	A drop of red
+32	1.3333	C2	A drop of red
+33	1.3750	C2	A drop of red
+34	1.4167	C3	A drop of red
+35	1.4583	C3	A drop of red
+36	1.5000	C4	A drop of red
+37	1.5417	C4	A drop of red
+38	1.5833	C5	A drop of red
+39	1.6250	B1	Boar
+40	1.6667	B1	Boar
+41	1.7083	B1	Boar
+42	1.7500	B1	Boar
+43	1.7917	E1	Boar
+44	1.8333	E1	Boar
+45	1.8750	B2	Dog
+46	1.9167	B2	Dog
+47	1.9583	B2	Dog
+48	2.0000	B2	Dog
+49	2.0417	E2	Dog
+50	2.0833	E2	Dog
+51	2.1250	B3	Bird
+52	2.1667	B3	Bird
+53	2.2083	B3	Bird
+54	2.2500	B3	Bird
+55	2.2917	E3	Bird
+56	2.3333	E3	Bird
+57	2.3750	B4	Monkey
+58	2.4167	B4	Monkey
+59	2.4583	B4	Monkey
+60	2.5000	B4	Monkey
+61	2.5417	E4	Monkey
+62	2.5833	E4	Monkey
+63	2.6250	B5	Ram
+64	2.6667	B5	Ram
+65	2.7083	B5	Ram
+66	2.7500	B5	Ram
+67	2.7917	B5	Ram
+68	2.8333	B5	Ram
+69	2.8750	D1	Drop to one knee
+70	2.9167	D1	Drop to one knee
+71	2.9583	D2	Drop to one knee
+72	3.0000	D2	Drop to one knee
+73	3.0417	D3	Drop to one knee
+74	3.0833	D4	Drop to one knee
+75	3.1250	palm	Palm strike
+76	3.1667	palm	Palm strike
+77	3.2083	palm	Palm strike
+78	3.2500	AB1	Ink seal
+79	3.2917	AB1	Ink seal
+80	3.3333	AG1	Ink seal
+81	3.3750	AG1	Ink seal
+82	3.4167	AB2	Ink seal
+83	3.4583	AB2	Ink seal
+84	3.5000	AB2	Ink seal
+85	3.5417	AB2	Ink seal
+86	3.5833	AB2	Ink seal
+87	3.6250	AB2	Ink seal
+88	3.6667	AG2	Ink seal
+89	3.7083	AG2	Ink seal
+90	3.7500	AG2	Ink seal
+91	3.7917	AB3	Catch the neck
+92	3.8333	AB3	Catch the neck
+93	3.8750	AG3	Catch the neck
+94	3.9167	AG3	Catch the neck
+95	3.9583	AB4	Catch the neck
+96	4.0000	AB4	Catch the neck
+97	4.0417	AB4	Catch the neck
+98	4.0833	G1	Catch the neck
+99	4.1250	G1	Catch the neck
+100	4.1667	AG4	Catch the neck
+101	4.2083	AG4	Catch the neck
+102	4.2500	G2	Lift
+103	4.2917	G2	Lift
+104	4.3333	G3	Lift
+105	4.3750	G3	Lift
+106	4.4167	I1	Lift
+107	4.4583	I1	Lift
+108	4.5000	I2	Lift
+109	4.5417	I2	Lift
+110	4.5833	I3	Lift
+111	4.6250	I3	Lift
+112	4.6667	I4	Lift
+113	4.7083	I4	Lift
+114	4.7500	H1	Shoulder the strap
+115	4.7917	H1	Shoulder the strap
+116	4.8333	H2	Shoulder the strap
+117	4.8750	H2	Shoulder the strap
+118	4.9167	H3	Shoulder the strap
+119	4.9583	H3	Shoulder the strap
+120	5.0000	H4	Shoulder the strap
+121	5.0417	H4	Shoulder the strap
+122	5.0833	H4	Shoulder the strap
+123	5.1250	J1	Set the chord
+124	5.1667	J1	Set the chord
+125	5.2083	J1	Set the chord
+126	5.2500	J1	Set the chord
+127	5.2917	AI1	Set the chord
+128	5.3333	AI1	Set the chord
+129	5.3750	BN1	A string
+130	5.4167	BN1	A string
+131	5.4583	BN1	A string
+132	5.5000	BN1	A string
+133	5.5417	BN2	D string
+134	5.5833	BN2	D string
+135	5.6250	BN2	D string
+136	5.6667	BN2	D string
+137	5.7083	BN3	G string
+138	5.7500	BN3	G string
+139	5.7917	BN3	G string
+140	5.8333	BN3	G string
+141	5.8750	BN3	G string
+142	5.9167	BN3	G string
+143	5.9583	BO2	G string
+144	6.0000	BO2	G string
+145	6.0417	BO2	G string
+146	6.0833	BO2	G string
+147	6.1250	BO2	G string
+148	6.1667	BO2	G string
+149	6.2083	BO2	G string
+150	6.2500	BO3	G string
+151	6.2917	BO3	G string
+152	6.3333	BO3	G string
+153	6.3750	BO3	G string
+154	6.4167	BO3	G string
+155	6.4583	BO3	G string
+156	6.5000	BO3	G string
+157	6.5417	BO3	G string
+158	6.5833	BO3	G string
+159	6.6250	AH2	G string
+160	6.6667	AH2	G string
+161	6.7083	AH2	G string
+162	6.7500	AH2	G string
+163	6.7917	AH2	G string
+164	6.8333	AH2	G string
+165	6.8750	AH2	G string
+166	6.9167	AH2	G string
+167	6.9583	AH2	G string
+168	7.0000	AH2	G string
+169	7.0417	BO3	G string
+170	7.0833	BO3	G string
+171	7.1250	BO3	G string
+172	7.1667	BO3	G string
+173	7.2083	BO3	G string
+174	7.2500	BO3	G string
+175	7.2917	BO3	G string
+176	7.3333	BO3	G string
+177	7.3750	BO2	G string
+178	7.4167	BO2	G string
+179	7.4583	BO2	G string
+180	7.5000	BO2	G string
+181	7.5417	BO2	G string
+182	7.5833	BO2	G string
+183	7.6250	BN3	G string
+184	7.6667	BN3	G string
+185	7.7083	BN3	G string
+186	7.7500	BN3	G string
+187	7.7917	BN3	G string
+188	7.8333	BN2	G string
+189	7.8750	BN2	G string
+190	7.9167	BN2	G string
+191	7.9583	BN2	G string
+192	8.0000	BN2	G string
+193	8.0417	BN2	G string
+194	8.0833	Z1	G string
+195	8.1250	Z1	G string
+196	8.1667	Z1	G string
+197	8.2083	Z1	G string
+198	8.2500	Z2	G string
+199	8.2917	Z2	G string
+200	8.3333	Z2	G string
+201	8.3750	Z2	G string
+202	8.4167	BQ3	G string
+203	8.4583	BQ3	G string
+204	8.5000	BQ3	G string
+205	8.5417	BQ3	G string
+206	8.5833	BH1	G string
+207	8.6250	BH1	G string
+208	8.6667	BH1	G string
+209	8.7083	BJ1	G string
+210	8.7500	BJ1	G string
+211	8.7917	BJ1	G string
+212	8.8333	BJ1	G string
+213	8.8750	BH1	G string
+214	8.9167	BH1	G string
+215	8.9583	BH1	G string
+216	9.0000	BH1	G string
+217	9.0417	BH1	A string
+218	9.0833	BH1	A string
+219	9.1250	BH2	D string
+220	9.1667	BH3	G string
+221	9.2083	BH3	G string
+222	9.2500	BH3	G string
+223	9.2917	BH3	G string
+224	9.3333	BH3	G string
+225	9.3750	BJ2	G string
+226	9.4167	BJ2	G string
+227	9.4583	BJ2	G string
+228	9.5000	BJ2	G string
+229	9.5417	BJ2	G string
+230	9.5833	BJ2	G string
+231	9.6250	BJ3	G string
+232	9.6667	BJ3	G string
+233	9.7083	BJ3	G string
+234	9.7500	BJ3	G string
+235	9.7917	BJ3	G string
+236	9.8333	BJ3	G string
+237	9.8750	BJ3	G string
+238	9.9167	BJ3	G string
+239	9.9583	BJ3	G string
+240	10.0000	BJ3	G string
+241	10.0417	BJ2	G string
+242	10.0833	BJ2	G string
+243	10.1250	BJ2	G string
+244	10.1667	BJ2	G string
+245	10.2083	BJ2	G string
+246	10.2500	BJ2	G string
+247	10.2917	BJ2	G string
+248	10.3333	BJ2	G string
+249	10.3750	BJ2	G string
+250	10.4167	BJ2	G string
+251	10.4583	BH3	G string
+252	10.5000	BH3	G string
+253	10.5417	BH3	G string
+254	10.5833	BH3	G string
+255	10.6250	BH3	G string
+256	10.6667	BH3	G string
+257	10.7083	BH3	G string
+258	10.7500	BH3	G string
+259	10.7917	BH2	G string
+260	10.8333	BH2	G string
+261	10.8750	BH2	G string
+262	10.9167	BH2	G string
+263	10.9583	BH2	G string
+264	11.0000	BH2	G string
+265	11.0417	BH1	G string
+266	11.0833	BH1	G string
+267	11.1250	BH1	G string
+268	11.1667	BH1	G string
+269	11.2083	BH1	G string
+270	11.2500	BJ1	G string
+271	11.2917	BJ1	G string
+272	11.3333	BJ1	G string
+273	11.3750	BJ1	G string
+274	11.4167	BJ1	G string
+275	11.4583	BJ1	G string
+276	11.5000	BJ1	G string
+277	11.5417	BH1	G string
+278	11.5833	BH1	G string
+279	11.6250	BH1	G string
+280	11.6667	BH1	G string
+281	11.7083	BH1	G string
+282	11.7500	BH2	G string
+283	11.7917	BH2	G string
+284	11.8333	BH2	G string
+285	11.8750	BH2	G string
+286	11.9167	BH2	G string
+287	11.9583	BH2	G string
+288	12.0000	BH2	G string
+289	12.0417	BH2	G string
+290	12.0833	BH2	G string
+291	12.1250	BH2	G string
+292	12.1667	BH2	G string
+293	12.2083	BQ3	G string
+294	12.2500	BQ3	G string
+295	12.2917	BQ3	G string
+296	12.3333	BQ3	G string
+297	12.3750	Z2	G string
+298	12.4167	Z2	G string
+299	12.4583	Z2	G string
+300	12.5000	Z2	G string
+301	12.5417	Z2	G string
+302	12.5833	Z1	G string
+303	12.6250	Z1	G string
+304	12.6667	Z1	G string
+305	12.7083	Z1	G string
+306	12.7500	BK2	G string
+307	12.7917	BK2	G string
+308	12.8333	BK2	G string
+309	12.8750	BK2	G string
+310	12.9167	BK2	G string
+311	12.9583	BK1	G string
+312	13.0000	BK1	G string
+313	13.0417	BK1	G string
+314	13.0833	BK1	G string
+315	13.1250	BK1	G string
+316	13.1667	BM1	G string
+317	13.2083	BM1	G string
+318	13.2500	BM1	G string
+319	13.2917	BM1	G string
+320	13.3333	BM1	G string
+321	13.3750	BK1	G string
+322	13.4167	BK1	G string
+323	13.4583	BK1	G string
+324	13.5000	BK1	G string
+325	13.5417	AV1	A string
+326	13.5833	AV1	A string
+327	13.6250	AV1	A string
+328	13.6667	AV2	D string
+329	13.7083	AV2	D string
+330	13.7500	AV3	G string
+331	13.7917	AV3	G string
+332	13.8333	AV3	G string
+333	13.8750	AV3	G string
+334	13.9167	BK3	G string
+335	13.9583	BK3	G string
+336	14.0000	BK3	G string
+337	14.0417	BK3	G string
+338	14.0833	BK3	G string
+339	14.1250	BI2	G string
+340	14.1667	BI2	G string
+341	14.2083	BI2	G string
+342	14.2500	BI2	G string
+343	14.2917	BI2	G string
+344	14.3333	BI2	G string
+345	14.3750	BM2	G string
+346	14.4167	BM2	G string
+347	14.4583	BM2	G string
+348	14.5000	BM2	G string
+349	14.5417	BM2	G string
+350	14.5833	BM2	G string
+351	14.6250	BI2	G string
+352	14.6667	BI2	G string
+353	14.7083	BI2	G string
+354	14.7500	BI2	G string
+355	14.7917	BI2	G string
+356	14.8333	BI2	G string
+357	14.8750	BK3	G string
+358	14.9167	BK3	G string
+359	14.9583	BK3	G string
+360	15.0000	BK3	G string
+361	15.0417	BK3	G string
+362	15.0833	BK2	G string
+363	15.1250	BK2	G string
+364	15.1667	BK2	G string
+365	15.2083	BK2	G string
+366	15.2500	BK1	G string
+367	15.2917	BK1	G string
+368	15.3333	BK1	G string
+369	15.3750	BM1	G string
+370	15.4167	BM1	G string
+371	15.4583	BM1	G string
+372	15.5000	BK1	G string
+373	15.5417	BK1	G string
+374	15.5833	BK1	G string
+375	15.6250	BK1	G string
+376	15.6667	AV1	G string
+377	15.7083	AV1	G string
+378	15.7500	AV1	G string
+379	15.7917	AQ1	A string
+380	15.8333	AQ1	A string
+381	15.8750	AQ1	A string
+382	15.9167	AQ1	A string
+383	15.9583	AQ1	A string
+384	16.0000	AQ1	A string
+385	16.0417	AQ1	A string
+386	16.0833	AQ1	A string
+387	16.1250	AQ2	A string
+388	16.1667	AQ3	Hammer-on
+389	16.2083	AQ3	Hammer-on
+390	16.2500	AQ3	Hammer-on
+391	16.2917	AQ3	Hammer-on
+392	16.3333	AQ3	Hammer-on
+393	16.3750	AQ3	Hammer-on
+394	16.4167	AQ3	Hammer-on
+395	16.4583	AW1	D string
+396	16.5000	AW1	D string
+397	16.5417	AW1	D string
+398	16.5833	AW1	D string
+399	16.6250	AW2	D string
+400	16.6667	AW2	D string
+401	16.7083	AW2	D string
+402	16.7500	AW1	D string
+403	16.7917	AW1	D string
+404	16.8333	AW2	G string
+405	16.8750	AW2	G string
+406	16.9167	AW2	G string
+407	16.9583	AW2	G string
+408	17.0000	AW3	G string
+409	17.0417	AW3	G string
+410	17.0833	AW3	G string
+411	17.1250	AW3	G string
+412	17.1667	AW2	G string
+413	17.2083	AW2	G string
+414	17.2500	AW2	G string
+415	17.2917	AW2	G string
+416	17.3333	AW2	G string
+417	17.3750	AW1	G string
+418	17.4167	AW1	G string
+419	17.4583	AW1	G string
+420	17.5000	AW3	B string
+421	17.5417	AW3	B string
+422	17.5833	AW3	B string
+423	17.6250	AW3	B string
+424	17.6667	BM3	B string
+425	17.7083	BM3	B string
+426	17.7500	BM3	B string
+427	17.7917	BM3	B string
+428	17.8333	BI3	B string
+429	17.8750	BI3	B string
+430	17.9167	BI3	B string
+431	17.9583	BI3	B string
+432	18.0000	BI3	B string
+433	18.0417	BP3	B string
+434	18.0833	BP3	B string
+435	18.1250	BP3	B string
+436	18.1667	BP3	B string
+437	18.2083	BP3	B string
+438	18.2500	BP3	B string
+439	18.2917	BI3	B string
+440	18.3333	BI3	B string
+441	18.3750	BI3	B string
+442	18.4167	BI3	B string
+443	18.4583	BI3	B string
+444	18.5000	BM3	B string
+445	18.5417	BM3	B string
+446	18.5833	BM3	B string
+447	18.6250	BM3	B string
+448	18.6667	BP2	B string
+449	18.7083	BP2	B string
+450	18.7500	BP2	B string
+451	18.7917	BP2	B string
+452	18.8333	BP2	B string
+453	18.8750	BP2	B string
+454	18.9167	BP1	B string
+455	18.9583	BP1	B string
+456	19.0000	BP1	B string
+457	19.0417	BP1	B string
+458	19.0833	BP2	B string
+459	19.1250	BP2	B string
+460	19.1667	BP2	B string
+461	19.2083	BP2	B string
+462	19.2500	BP2	B string
+463	19.2917	BP2	B string
+464	19.3333	BN2	B string
+465	19.3750	BN2	B string
+466	19.4167	BN2	B string
+467	19.4583	BN2	B string
+468	19.5000	BN1	B string
+469	19.5417	BN1	B string
+470	19.5833	BN1	B string
+471	19.6250	BN1	B string
+472	19.6667	BO1	B string
+473	19.7083	BO1	B string
+474	19.7500	J1	B string
+475	19.7917	J1	B string
+476	19.8333	BO1	B string
+477	19.8750	BN1	A string
+478	19.9167	BN1	A string
+479	19.9583	BN1	A string
+480	20.0000	BN1	A string
+481	20.0417	BN1	A string
+482	20.0833	BN1	A string
+483	20.1250	BN1	A string
+484	20.1667	BN1	A string
+485	20.2083	BN1	A string
+486	20.2500	BN2	D string
+487	20.2917	BN2	D string
+488	20.3333	BN2	D string
+489	20.3750	BN2	D string
+490	20.4167	BN2	D string
+491	20.4583	BN2	D string
+492	20.5000	BN2	D string
+493	20.5417	BN2	D string
+494	20.5833	BN3	G string
+495	20.6250	BN3	G string
+496	20.6667	BN3	G string
+497	20.7083	BN3	G string
+498	20.7500	BN3	G string
+499	20.7917	BN3	G string
+500	20.8333	BN3	G string
+501	20.8750	BN3	G string
+502	20.9167	BN3	G string
+503	20.9583	BO2	B string
+504	21.0000	BO2	B string
+505	21.0417	BO2	B string
+506	21.0833	BO2	B string
+507	21.1250	BO3	B string
+508	21.1667	BO3	B string
+509	21.2083	BO3	B string
+510	21.2500	BO3	B string
+511	21.2917	BO3	B string
+512	21.3333	BO3	B string
+513	21.3750	BO3	B string
+514	21.4167	BO3	B string
+515	21.4583	AH2	B string
+516	21.5000	AH2	B string
+517	21.5417	AH2	B string
+518	21.5833	AH2	B string
+519	21.6250	AH2	B string
+520	21.6667	AH2	B string
+521	21.7083	AH2	B string
+522	21.7500	AH2	B string
+523	21.7917	AH2	B string
+524	21.8333	BO3	B string
+525	21.8750	BO3	B string
+526	21.9167	BO3	B string
+527	21.9583	BO3	B string
+528	22.0000	BO3	B string
+529	22.0417	BO2	B string
+530	22.0833	BO2	B string
+531	22.1250	BO2	B string
+532	22.1667	BO2	B string
+533	22.2083	BN3	B string
+534	22.2500	BN3	B string
+535	22.2917	BN3	B string
+536	22.3333	Z1	B string
+537	22.3750	Z1	B string
+538	22.4167	Z2	B string
+539	22.4583	Z2	B string
+540	22.5000	Z2	B string
+541	22.5417	BQ3	B string
+542	22.5833	BQ3	B string
+543	22.6250	BQ3	B string
+544	22.6667	BH1	B string
+545	22.7083	BH1	B string
+546	22.7500	BH1	A string
+547	22.7917	BH2	D string
+548	22.8333	BH3	G string
+549	22.8750	BH3	G string
+550	22.9167	BH3	G string
+551	22.9583	BJ2	G string
+552	23.0000	BJ2	G string
+553	23.0417	BJ2	G string
+554	23.0833	BJ2	G string
+555	23.1250	BJ2	G string
+556	23.1667	BJ3	G string
+557	23.2083	BJ3	G string
+558	23.2500	BJ3	G string
+559	23.2917	BJ3	G string
+560	23.3333	BJ3	G string
+561	23.3750	BJ3	G string
+562	23.4167	BJ3	G string
+563	23.4583	BJ3	G string
+564	23.5000	BJ3	G string
+565	23.5417	BJ2	G string
+566	23.5833	BJ2	G string
+567	23.6250	BJ2	G string
+568	23.6667	BJ2	G string
+569	23.7083	BJ2	G string
+570	23.7500	BJ2	G string
+571	23.7917	BJ2	G string
+572	23.8333	BJ2	G string
+573	23.8750	BH3	G string
+574	23.9167	BH3	G string
+575	23.9583	BH3	G string
+576	24.0000	BH3	G string
+577	24.0417	BH3	G string
+578	24.0833	BH3	G string
+579	24.1250	BH2	G string
+580	24.1667	BH2	G string
+581	24.2083	BH2	G string
+582	24.2500	BH2	G string
+583	24.2917	BQ3	G string
+584	24.3333	BQ3	G string
+585	24.3750	BQ3	G string
+586	24.4167	Z2	G string
+587	24.4583	Z2	G string
+588	24.5000	Z2	G string
+589	24.5417	Z1	G string
+590	24.5833	Z1	G string
+591	24.6250	Z1	G string
+592	24.6667	BP2	G string
+593	24.7083	BP2	G string
+594	24.7500	BP2	G string
+595	24.7917	BP2	G string
+596	24.8333	BP1	G string
+597	24.8750	BP1	G string
+598	24.9167	BP1	G string
+599	24.9583	BP1	G string
+600	25.0000	BP1	G string
+601	25.0417	AR2	G string
+602	25.0833	AR2	G string
+603	25.1250	AR1	G string
+604	25.1667	BA1	G string
+605	25.2083	BA1	D string
+606	25.2500	BA2	D string
+607	25.2917	BA3	Hammer-on
+608	25.3333	BA3	Hammer-on
+609	25.3750	BH2	G string
+610	25.4167	BH2	G string
+611	25.4583	BH3	G string
+612	25.5000	BH3	G string
+613	25.5417	BH3	G string
+614	25.5833	BH3	G string
+615	25.6250	BJ2	G string
+616	25.6667	BJ2	G string
+617	25.7083	BJ2	G string
+618	25.7500	BJ2	G string
+619	25.7917	BJ2	G string
+620	25.8333	BJ2	G string
+621	25.8750	BJ2	G string
+622	25.9167	BJ2	G string
+623	25.9583	BJ2	G string
+624	26.0000	BJ3	G string
+625	26.0417	BJ3	G string
+626	26.0833	BJ3	G string
+627	26.1250	BJ3	G string
+628	26.1667	BJ3	G string
+629	26.2083	BJ3	G string
+630	26.2500	BJ2	G string
+631	26.2917	BJ2	G string
+632	26.3333	BJ2	G string
+633	26.3750	BJ2	G string
+634	26.4167	BJ2	G string
+635	26.4583	BJ2	G string
+636	26.5000	BH3	G string
+637	26.5417	BH2	G string
+638	26.5833	BH2	G string
+639	26.6250	BH2	G string
+640	26.6667	BH2	G string
+641	26.7083	BQ3	G string
+642	26.7500	BQ3	G string
+643	26.7917	BQ3	G string
+644	26.8333	Z2	G string
+645	26.8750	Z2	G string
+646	26.9167	Z2	G string
+647	26.9583	Z1	G string
+648	27.0000	Z1	G string
+649	27.0417	Z1	G string
+650	27.0833	K1	G string
+651	27.1250	K1	G string
+652	27.1667	K1	G string
+653	27.2083	K1	G string
+654	27.2500	O1	G string
+655	27.2917	O1	G string
+656	27.3333	O1	G string
+657	27.3750	O1	G string
+658	27.4167	O1	G string
+659	27.4583	AJ1	G string
+660	27.5000	AJ1	G string
+661	27.5417	AJ1	G string
+662	27.5833	AJ1	G string
+663	27.6250	AJ1	G string
+664	27.6667	O1	G string
+665	27.7083	O1	G string
+666	27.7500	O1	G string
+667	27.7917	K1	Bass pickup
+668	27.8333	N1	Bass pickup
+669	27.8750	BI1	Bass pickup
+670	27.9167	BL1	Bass pickup
+671	27.9583	BL1	Bass pickup
+672	28.0000	BL1	Bass pickup
+673	28.0417	BL1	Bass pickup
+674	28.0833	BL2	Bass pickup
+675	28.1250	BL3	Hammer-on
+676	28.1667	BL3	Hammer-on
+677	28.2083	BL3	Hammer-on
+678	28.2500	BL3	Hammer-on
+679	28.2917	BL3	Hammer-on
+680	28.3333	BI2	Hammer-on
+681	28.3750	BI2	Hammer-on
+682	28.4167	BI2	Hammer-on
+683	28.4583	BI2	Hammer-on
+684	28.5000	BI2	Hammer-on
+685	28.5417	BI2	Hammer-on
+686	28.5833	BK3	Hammer-on
+687	28.6250	BK3	Hammer-on
+688	28.6667	BK3	Hammer-on
+689	28.7083	BK3	Hammer-on
+690	28.7500	BK3	Hammer-on
+691	28.7917	BK3	Hammer-on
+692	28.8333	BK2	Hammer-on
+693	28.8750	BK2	Hammer-on
+694	28.9167	BK2	Hammer-on
+695	28.9583	BK2	Hammer-on
+696	29.0000	BK2	Hammer-on
+697	29.0417	BK2	Hammer-on
+698	29.0833	BK2	Hammer-on
+699	29.1250	BK1	Hammer-on
+700	29.1667	BK1	Hammer-on
+701	29.2083	BK1	Hammer-on
+702	29.2500	BK1	Hammer-on
+703	29.2917	BK1	Hammer-on
+704	29.3333	BK1	Hammer-on
+705	29.3750	BM1	Hammer-on
+706	29.4167	BM1	Hammer-on
+707	29.4583	BM1	Hammer-on
+708	29.5000	BM1	Hammer-on
+709	29.5417	BM1	Hammer-on
+710	29.5833	BK1	Hammer-on
+711	29.6250	BK1	Hammer-on
+712	29.6667	BK1	Hammer-on
+713	29.7083	BK1	Hammer-on
+714	29.7500	BK1	Hammer-on
+715	29.7917	AV1	Hammer-on
+716	29.8333	AV1	Hammer-on
+717	29.8750	AV1	Hammer-on
+718	29.9167	AV1	Hammer-on
+719	29.9583	AV1	A string
+720	30.0000	AV1	A string
+721	30.0417	AV2	D string
+722	30.0833	AV2	D string
+723	30.1250	AV3	G string
+724	30.1667	AV3	G string
+725	30.2083	AV3	G string
+726	30.2500	AV3	G string
+727	30.2917	BK3	G string
+728	30.3333	BK3	G string
+729	30.3750	BK3	G string
+730	30.4167	BK3	G string
+731	30.4583	BK3	G string
+732	30.5000	BI2	G string
+733	30.5417	BI2	G string
+734	30.5833	BI2	G string
+735	30.6250	BI2	G string
+736	30.6667	BI2	G string
+737	30.7083	BI2	G string
+738	30.7500	BM2	G string
+739	30.7917	BM2	G string
+740	30.8333	BM2	G string
+741	30.8750	BM2	G string
+742	30.9167	BM2	G string
+743	30.9583	BM2	G string
+744	31.0000	BM2	G string
+745	31.0417	BI2	G string
+746	31.0833	BI2	G string
+747	31.1250	BI2	G string
+748	31.1667	BI2	G string
+749	31.2083	BI2	G string
+750	31.2500	BI2	G string
+751	31.2917	BK3	G string
+752	31.3333	BK3	G string
+753	31.3750	BK3	G string
+754	31.4167	BK3	G string
+755	31.4583	BK3	G string
+756	31.5000	BK2	G string
+757	31.5417	BK2	G string
+758	31.5833	BK2	G string
+759	31.6250	BK2	G string
+760	31.6667	BK1	G string
+761	31.7083	BK1	G string
+762	31.7500	BK1	G string
+763	31.7917	BN1	G string
+764	31.8333	BN1	G string
+765	31.8750	BO1	G string
+766	31.9167	BO1	G string
+767	31.9583	BO1	G string
+768	32.0000	BO1	G string
+769	32.0417	J1	G string
+770	32.0833	J1	G string
+771	32.1250	J1	G string
+772	32.1667	J1	G string
+773	32.2083	J1	G string
+774	32.2500	BO1	G string
+775	32.2917	BO1	G string
+776	32.3333	BO1	G string
+777	32.3750	BO1	G string
+778	32.4167	BN2	Downstroke
+779	32.4583	BN3	Downstroke
+780	32.5000	BO2	Downstroke
+781	32.5417	BO3	Downstroke
+782	32.5833	BO3	Downstroke
+783	32.6250	BO2	Downstroke
+784	32.6667	BO2	Downstroke
+785	32.7083	BO2	Downstroke
+786	32.7500	BN3	Downstroke
+787	32.7917	BN3	Downstroke
+788	32.8333	BO2	Downstroke
+789	32.8750	BO2	Downstroke
+790	32.9167	BO2	Downstroke
+791	32.9583	BO3	Downstroke
+792	33.0000	BO3	Downstroke
+793	33.0417	BO2	Downstroke
+794	33.0833	BN3	Downstroke
+795	33.1250	BN2	Upstroke
+796	33.1667	BN1	Upstroke
+797	33.2083	BO1	Upstroke
+798	33.2500	BO1	Upstroke
+799	33.2917	BO1	Upstroke
+800	33.3333	AY1	Upstroke
+801	33.3750	AY2	Mute
+802	33.4167	AY2	Mute
+803	33.4583	AY3	Mute
+804	33.5000	BO3	Mute
+805	33.5417	BO2	Mute
+806	33.5833	BN3	Mute
+807	33.6250	BN2	Upstroke
+808	33.6667	BQ1	Upstroke
+809	33.7083	BO1	Upstroke
+810	33.7500	AI2	Upstroke
+811	33.7917	BJ1	Upstroke
+812	33.8333	BH1	Upstroke
+813	33.8750	BH2	Downstroke
+814	33.9167	BH3	Downstroke
+815	33.9583	BJ2	Downstroke
+816	34.0000	BJ3	Downstroke
+817	34.0417	BJ3	Downstroke
+818	34.0833	BJ2	Downstroke
+819	34.1250	BJ2	Downstroke
+820	34.1667	BH3	Downstroke
+821	34.2083	BH3	Downstroke
+822	34.2500	BJ2	Downstroke
+823	34.2917	BJ2	Downstroke
+824	34.3333	BJ2	Downstroke
+825	34.3750	BJ3	Downstroke
+826	34.4167	BJ3	Downstroke
+827	34.4583	BJ2	Downstroke
+828	34.5000	BH3	Downstroke
+829	34.5417	BH2	Upstroke
+830	34.5833	BH1	Upstroke
+831	34.6250	BJ1	Upstroke
+832	34.6667	AA1	Upstroke
+833	34.7083	AA1	Upstroke
+834	34.7500	BH1	Upstroke
+835	34.7917	BH2	Upstroke
+836	34.8333	BH3	Upstroke
+837	34.8750	BJ2	Upstroke
+838	34.9167	BJ2	Upstroke
+839	34.9583	BJ2	Upstroke
+840	35.0000	BH3	Upstroke
+841	35.0417	BH2	Upstroke
+842	35.0833	BH1	Upstroke
+843	35.1250	BJ1	Upstroke
+844	35.1667	BH1	Upstroke
+845	35.2083	BH2	Downstroke
+846	35.2500	BH3	Downstroke
+847	35.2917	BJ2	Downstroke
+848	35.3333	BJ3	Downstroke
+849	35.3750	BJ3	Downstroke
+850	35.4167	BJ2	Downstroke
+851	35.4583	BH3	Downstroke
+852	35.5000	BH2	Upstroke
+853	35.5417	BH1	Upstroke
+854	35.5833	BH1	Upstroke
+855	35.6250	BJ1	Upstroke
+856	35.6667	BJ1	Upstroke
+857	35.7083	BH1	Upstroke
+858	35.7500	BH2	Upstroke
+859	35.7917	BH3	Upstroke
+860	35.8333	BJ2	Upstroke
+861	35.8750	BH3	Upstroke
+862	35.9167	BH3	Upstroke
+863	35.9583	BH2	Upstroke
+864	36.0000	BH1	Upstroke
+865	36.0417	BJ1	Upstroke
+866	36.0833	AI2	Upstroke
+867	36.1250	BO1	Upstroke
+868	36.1667	BN1	Upstroke
+869	36.2083	BN2	Downstroke
+870	36.2500	BN3	Downstroke
+871	36.2917	BO2	Downstroke
+872	36.3333	BO3	Downstroke
+873	36.3750	BO3	Downstroke
+874	36.4167	BO2	Downstroke
+875	36.4583	BO2	Downstroke
+876	36.5000	BO2	Downstroke
+877	36.5417	BN3	Downstroke
+878	36.5833	BN3	Downstroke
+879	36.6250	BO2	Downstroke
+880	36.6667	BO2	Downstroke
+881	36.7083	BO2	Downstroke
+882	36.7500	BO3	Downstroke
+883	36.7917	BO3	Downstroke
+884	36.8333	BO2	Downstroke
+885	36.8750	BN3	Downstroke
+886	36.9167	BN2	Upstroke
+887	36.9583	BN1	Upstroke
+888	37.0000	BO1	Upstroke
+889	37.0417	BO1	Upstroke
+890	37.0833	AY1	Upstroke
+891	37.1250	AY2	Mute
+892	37.1667	AY2	Mute
+893	37.2083	AY3	Mute
+894	37.2500	BO3	Mute
+895	37.2917	BO2	Mute
+896	37.3333	BN3	Mute
+897	37.3750	BN2	Upstroke
+898	37.4167	BQ1	Upstroke
+899	37.4583	AI2	Upstroke
+900	37.5000	BJ1	Upstroke
+901	37.5417	BH1	Upstroke
+902	37.5833	BH2	Downstroke
+903	37.6250	BH3	Downstroke
+904	37.6667	BJ2	Downstroke
+905	37.7083	BJ3	Downstroke
+906	37.7500	BJ3	Downstroke
+907	37.7917	BJ2	Downstroke
+908	37.8333	BJ2	Downstroke
+909	37.8750	BJ2	Downstroke
+910	37.9167	BJ2	Downstroke
+911	37.9583	BH3	Downstroke
+912	38.0000	BH3	Downstroke
+913	38.0417	BJ2	Downstroke
+914	38.0833	BJ2	Downstroke
+915	38.1250	BJ3	Downstroke
+916	38.1667	BJ3	Downstroke
+917	38.2083	BJ2	Downstroke
+918	38.2500	BH3	Downstroke
+919	38.2917	BH2	Upstroke
+920	38.3333	BH1	Upstroke
+921	38.3750	BJ1	Upstroke
+922	38.4167	AA1	Upstroke
+923	38.4583	BH1	Upstroke
+924	38.5000	BH2	Upstroke
+925	38.5417	BH3	Upstroke
+926	38.5833	BJ2	Upstroke
+927	38.6250	BJ2	Upstroke
+928	38.6667	BJ2	Upstroke
+929	38.7083	BH3	Upstroke
+930	38.7500	BH2	Upstroke
+931	38.7917	BH1	Upstroke
+932	38.8333	BJ1	Upstroke
+933	38.8750	BJ1	Upstroke
+934	38.9167	BH1	Upstroke
+935	38.9583	BH2	Downstroke
+936	39.0000	BH3	Downstroke
+937	39.0417	BJ2	Downstroke
+938	39.0833	BJ3	Downstroke
+939	39.1250	BJ3	Downstroke
+940	39.1667	BJ2	Downstroke
+941	39.2083	BH3	Downstroke
+942	39.2500	BH2	Upstroke
+943	39.2917	BH1	Upstroke
+944	39.3333	BH1	Upstroke
+945	39.3750	BJ1	Upstroke
+946	39.4167	BJ1	Upstroke
+947	39.4583	BH1	Upstroke
+948	39.5000	BH2	Upstroke
+949	39.5417	BH3	Upstroke
+950	39.5833	BJ2	Upstroke
+951	39.6250	BH3	Upstroke
+952	39.6667	BH2	Upstroke
+953	39.7083	BH1	Upstroke
+954	39.7500	AI2	Upstroke
+955	39.7917	O1	Upstroke
+956	39.8333	O1	Upstroke
+957	39.8750	K1	Downstroke
+958	39.9167	N1	Downstroke
+959	39.9583	BI1	Downstroke
+960	40.0000	BL1	Downstroke
+961	40.0417	BL2	Downstroke
+962	40.0833	BL3	Hammer-on
+963	40.1250	BL3	Hammer-on
+964	40.1667	BI2	Hammer-on
+965	40.2083	BI2	Hammer-on
+966	40.2500	BK3	Hammer-on
+967	40.2917	BK2	Upstroke
+968	40.3333	BK1	Upstroke
+969	40.3750	BK1	Upstroke
+970	40.4167	BM1	Upstroke
+971	40.4583	BP1	Upstroke
+972	40.5000	BP1	Upstroke
+973	40.5417	BP2	Downstroke
+974	40.5833	BM3	Downstroke
+975	40.6250	BI3	Downstroke
+976	40.6667	BP3	Downstroke
+977	40.7083	BP3	Downstroke
+978	40.7500	BI3	Downstroke
+979	40.7917	BM2	Downstroke
+980	40.8333	BM2	Downstroke
+981	40.8750	BI2	Downstroke
+982	40.9167	BK3	Downstroke
+983	40.9583	BK2	Upstroke
+984	41.0000	BK1	Upstroke
+985	41.0417	BK1	Upstroke
+986	41.0833	BM1	Upstroke
+987	41.1250	BK1	Upstroke
+988	41.1667	BK1	Upstroke
+989	41.2083	BK2	Downstroke
+990	41.2500	BK3	Downstroke
+991	41.2917	BI2	Downstroke
+992	41.3333	BM2	Downstroke
+993	41.3750	BM2	Downstroke
+994	41.4167	BI2	Downstroke
+995	41.4583	BI2	Downstroke
+996	41.5000	BI2	Downstroke
+997	41.5417	BK3	Downstroke
+998	41.5833	BK3	Downstroke
+999	41.6250	BI2	Downstroke
+1000	41.6667	BI2	Downstroke
+1001	41.7083	BI2	Downstroke
+1002	41.7500	BI2	Downstroke
+1003	41.7917	BM2	Downstroke
+1004	41.8333	BM2	Downstroke
+1005	41.8750	BM2	Downstroke
+1006	41.9167	BM2	Downstroke
+1007	41.9583	BI2	Downstroke
+1008	42.0000	BI2	Downstroke
+1009	42.0417	BI2	Downstroke
+1010	42.0833	BK3	Downstroke
+1011	42.1250	BK3	Downstroke
+1012	42.1667	BK3	Downstroke
+1013	42.2083	BK3	Downstroke
+1014	42.2500	BK3	Downstroke
+1015	42.2917	BI2	Downstroke
+1016	42.3333	BM2	Downstroke
+1017	42.3750	BM2	Downstroke
+1018	42.4167	BI2	Downstroke
+1019	42.4583	BK3	Downstroke
+1020	42.5000	BK2	Upstroke
+1021	42.5417	BK1	Upstroke
+1022	42.5833	BK1	Upstroke
+1023	42.6250	BM1	Upstroke
+1024	42.6667	BM1	Upstroke
+1025	42.7083	BM1	Upstroke
+1026	42.7500	BM1	Upstroke
+1027	42.7917	BM1	Upstroke
+1028	42.8333	BM1	Upstroke
+1029	42.8750	BK1	Upstroke
+1030	42.9167	BK1	Upstroke
+1031	42.9583	BK2	Downstroke
+1032	43.0000	BK3	Downstroke
+1033	43.0417	BI2	Downstroke
+1034	43.0833	BM2	Downstroke
+1035	43.1250	BI2	Downstroke
+1036	43.1667	BK3	Downstroke
+1037	43.2083	BK2	Upstroke
+1038	43.2500	BK1	Upstroke
+1039	43.2917	BK1	Upstroke
+1040	43.3333	O1	Upstroke
+1041	43.3750	O1	Upstroke
+1042	43.4167	K1	Downstroke
+1043	43.4583	N1	Downstroke
+1044	43.5000	BI1	Downstroke
+1045	43.5417	BL1	Downstroke
+1046	43.5833	BL2	Downstroke
+1047	43.6250	BL3	Hammer-on
+1048	43.6667	BL3	Hammer-on
+1049	43.7083	BI2	Hammer-on
+1050	43.7500	BI2	Hammer-on
+1051	43.7917	BK3	Hammer-on
+1052	43.8333	BK2	Upstroke
+1053	43.8750	BK1	Upstroke
+1054	43.9167	BK1	Upstroke
+1055	43.9583	BM1	Upstroke
+1056	44.0000	BP1	Upstroke
+1057	44.0417	BP1	Upstroke
+1058	44.0833	BP2	Downstroke
+1059	44.1250	BM3	Downstroke
+1060	44.1667	BI3	Downstroke
+1061	44.2083	BP3	Downstroke
+1062	44.2500	BI3	Downstroke
+1063	44.2917	BI3	Downstroke
+1064	44.3333	BM2	Downstroke
+1065	44.3750	BM2	Downstroke
+1066	44.4167	BI2	Downstroke
+1067	44.4583	BK3	Downstroke
+1068	44.5000	BK2	Upstroke
+1069	44.5417	BK1	Upstroke
+1070	44.5833	BK1	Upstroke
+1071	44.6250	BK1	Upstroke
+1072	44.6667	BK1	Upstroke
+1073	44.7083	BK2	Downstroke
+1074	44.7500	BK3	Downstroke
+1075	44.7917	BI2	Downstroke
+1076	44.8333	BM2	Downstroke
+1077	44.8750	BM2	Downstroke
+1078	44.9167	BM2	Downstroke
+1079	44.9583	BI2	Downstroke
+1080	45.0000	BI2	Downstroke
+1081	45.0417	BI2	Downstroke
+1082	45.0833	BK3	Downstroke
+1083	45.1250	BK3	Downstroke
+1084	45.1667	BI2	Downstroke
+1085	45.2083	BI2	Downstroke
+1086	45.2500	BM2	Downstroke
+1087	45.2917	BM2	Downstroke
+1088	45.3333	BI2	Downstroke
+1089	45.3750	BK3	Downstroke
+1090	45.4167	BK2	Upstroke
+1091	45.4583	BK1	Upstroke
+1092	45.5000	BK1	Upstroke
+1093	45.5417	BK1	Upstroke
+1094	45.5833	BK1	Upstroke
+1095	45.6250	BK2	Downstroke
+1096	45.6667	BK3	Downstroke
+1097	45.7083	BI2	Downstroke
+1098	45.7500	BI2	Downstroke
+1099	45.7917	BK3	Downstroke
+1100	45.8333	BK2	Upstroke
+1101	45.8750	BK1	Upstroke
+1102	45.9167	BK1	Upstroke
+1103	45.9583	BM1	Upstroke
+1104	46.0000	BK1	Upstroke
+1105	46.0417	BK2	Upstroke
+1106	46.0833	BM3	Upstroke
+1107	46.1250	BI3	Upstroke
+1108	46.1667	BI3	Upstroke
+1109	46.2083	BI3	Upstroke
+1110	46.2500	BM3	Upstroke
+1111	46.2917	BP2	Upstroke
+1112	46.3333	BP1	Upstroke
+1113	46.3750	AJ3	Upstroke
+1114	46.4167	BP1	Upstroke
+1115	46.4583	BP1	Upstroke
+1116	46.5000	BP2	Downstroke
+1117	46.5417	BM3	Downstroke
+1118	46.5833	BI3	Downstroke
+1119	46.6250	BI3	Downstroke
+1120	46.6667	BI3	Downstroke
+1121	46.7083	BM3	Downstroke
+1122	46.7500	BP2	Upstroke
+1123	46.7917	BP1	Upstroke
+1124	46.8333	AJ3	Upstroke
+1125	46.8750	BO1	Upstroke
+1126	46.9167	BN1	Upstroke
+1127	46.9583	BN2	Downstroke
+1128	47.0000	BN3	Downstroke
+1129	47.0417	BO2	Downstroke
+1130	47.0833	BO3	Downstroke
+1131	47.1250	BO3	Downstroke
+1132	47.1667	BO2	Downstroke
+1133	47.2083	BO2	Downstroke
+1134	47.2500	BN3	Downstroke
+1135	47.2917	BN3	Downstroke
+1136	47.3333	BO2	Downstroke
+1137	47.3750	BO2	Downstroke
+1138	47.4167	BO2	Downstroke
+1139	47.4583	BO3	Downstroke
+1140	47.5000	BO3	Downstroke
+1141	47.5417	BO2	Downstroke
+1142	47.5833	BN3	Downstroke
+1143	47.6250	BN2	Upstroke
+1144	47.6667	BN1	Upstroke
+1145	47.7083	BO1	Upstroke
+1146	47.7500	BO1	Upstroke
+1147	47.7917	AY1	Upstroke
+1148	47.8333	AY2	Mute
+1149	47.8750	AY2	Mute
+1150	47.9167	AY3	Mute
+1151	47.9583	BO3	Mute
+1152	48.0000	BO2	Mute
+1153	48.0417	BN3	Mute
+1154	48.0833	BN2	Upstroke
+1155	48.1250	BQ1	Upstroke
+1156	48.1667	BO1	Upstroke
+1157	48.2083	AI2	Upstroke
+1158	48.2500	BJ1	Upstroke
+1159	48.2917	BH1	Upstroke
+1160	48.3333	BH2	Downstroke
+1161	48.3750	BH3	Downstroke
+1162	48.4167	BJ2	Downstroke
+1163	48.4583	BJ3	Downstroke
+1164	48.5000	BJ3	Downstroke
+1165	48.5417	BJ2	Downstroke
+1166	48.5833	BJ2	Downstroke
+1167	48.6250	BJ2	Downstroke
+1168	48.6667	BH3	Downstroke
+1169	48.7083	BH3	Downstroke
+1170	48.7500	BJ2	Downstroke
+1171	48.7917	BJ2	Downstroke
+1172	48.8333	BJ3	Downstroke
+1173	48.8750	BJ3	Downstroke
+1174	48.9167	BJ2	Downstroke
+1175	48.9583	BH3	Downstroke
+1176	49.0000	BH2	Upstroke
+1177	49.0417	BH1	Upstroke
+1178	49.0833	BJ1	Upstroke
+1179	49.1250	AA1	Upstroke
+1180	49.1667	BH1	Upstroke
+1181	49.2083	BH2	Upstroke
+1182	49.2500	BH3	Upstroke
+1183	49.2917	BJ2	Upstroke
+1184	49.3333	BJ2	Upstroke
+1185	49.3750	BJ2	Upstroke
+1186	49.4167	BH3	Upstroke
+1187	49.4583	BH2	Upstroke
+1188	49.5000	BH1	Upstroke
+1189	49.5417	BJ1	Upstroke
+1190	49.5833	BJ1	Upstroke
+1191	49.6250	BH1	Upstroke
+1192	49.6667	BH2	Downstroke
+1193	49.7083	BH3	Downstroke
+1194	49.7500	BJ2	Downstroke
+1195	49.7917	BJ3	Downstroke
+1196	49.8333	BJ2	Downstroke
+1197	49.8750	BH3	Downstroke
+1198	49.9167	BH2	Upstroke
+1199	49.9583	BH1	Upstroke
+1200	50.0000	BH1	Upstroke
+1201	50.0417	BJ1	Upstroke
+1202	50.0833	BJ1	Upstroke
+1203	50.1250	BH1	Upstroke
+1204	50.1667	BH2	Upstroke
+1205	50.2083	BH3	Upstroke
+1206	50.2500	BJ2	Upstroke
+1207	50.2917	BH3	Upstroke
+1208	50.3333	BH2	Upstroke
+1209	50.3750	BH1	Upstroke
+1210	50.4167	BH1	Upstroke
+1211	50.4583	AI2	Upstroke
+1212	50.5000	BO1	Upstroke
+1213	50.5417	BN1	Upstroke
+1214	50.5833	BN2	Downstroke
+1215	50.6250	BN3	Downstroke
+1216	50.6667	BO2	Downstroke
+1217	50.7083	BO3	Downstroke
+1218	50.7500	BO3	Downstroke
+1219	50.7917	BO2	Downstroke
+1220	50.8333	BO2	Downstroke
+1221	50.8750	BN3	Downstroke
+1222	50.9167	BN3	Downstroke
+1223	50.9583	BO2	Downstroke
+1224	51.0000	BO2	Downstroke
+1225	51.0417	BO2	Downstroke
+1226	51.0833	BO3	Downstroke
+1227	51.1250	BO3	Downstroke
+1228	51.1667	BO2	Downstroke
+1229	51.2083	BN3	Downstroke
+1230	51.2500	BN2	Upstroke
+1231	51.2917	BN1	Upstroke
+1232	51.3333	BO1	Upstroke
+1233	51.3750	BO1	Upstroke
+1234	51.4167	BO1	Upstroke
+1235	51.4583	AY1	Upstroke
+1236	51.5000	AY2	Mute
+1237	51.5417	AY2	Mute
+1238	51.5833	AY3	Mute
+1239	51.6250	BO2	Mute
+1240	51.6667	BN3	Mute
+1241	51.7083	BN2	Upstroke
+1242	51.7500	BQ1	Upstroke
+1243	51.7917	BO1	Upstroke
+1244	51.8333	AI2	Upstroke
+1245	51.8750	BJ1	Upstroke
+1246	51.9167	BH1	Upstroke
+1247	51.9583	BH2	Downstroke
+1248	52.0000	BH3	Downstroke
+1249	52.0417	BJ2	Downstroke
+1250	52.0833	BJ3	Downstroke
+1251	52.1250	BJ3	Downstroke
+1252	52.1667	BJ2	Downstroke
+1253	52.2083	BJ2	Downstroke
+1254	52.2500	BH3	Downstroke
+1255	52.2917	BH3	Downstroke
+1256	52.3333	BJ2	Downstroke
+1257	52.3750	BJ2	Downstroke
+1258	52.4167	BJ2	Downstroke
+1259	52.4583	BJ3	Downstroke
+1260	52.5000	BJ3	Downstroke
+1261	52.5417	BJ2	Downstroke
+1262	52.5833	BH3	Downstroke
+1263	52.6250	BH2	Upstroke
+1264	52.6667	BH1	Upstroke
+1265	52.7083	BJ1	Upstroke
+1266	52.7500	AA1	Upstroke
+1267	52.7917	BH1	Upstroke
+1268	52.8333	BH2	Upstroke
+1269	52.8750	BH3	Upstroke
+1270	52.9167	BJ2	Upstroke
+1271	52.9583	BJ2	Upstroke
+1272	53.0000	BH3	Upstroke
+1273	53.0417	BH2	Upstroke
+1274	53.0833	BH1	Upstroke
+1275	53.1250	BJ1	Upstroke
+1276	53.1667	BJ1	Upstroke
+1277	53.2083	BJ1	Upstroke
+1278	53.2500	BJ1	Upstroke
+1279	53.2917	BH1	Upstroke
+1280	53.3333	BH2	Downstroke
+1281	53.3750	BH3	Downstroke
+1282	53.4167	BJ2	Downstroke
+1283	53.4583	BJ2	Downstroke
+1284	53.5000	BH3	Downstroke
+1285	53.5417	BH2	Upstroke
+1286	53.5833	BH1	Upstroke
+1287	53.6250	BH1	Upstroke
+1288	53.6667	BJ1	Upstroke
+1289	53.7083	BJ1	Upstroke
+1290	53.7500	BH1	Upstroke
+1291	53.7917	BH1	Upstroke
+1292	53.8333	BH2	Upstroke
+1293	53.8750	BH3	Upstroke
+1294	53.9167	BJ2	Upstroke
+1295	53.9583	BH3	Upstroke
+1296	54.0000	BH2	Upstroke
+1297	54.0417	BH1	Upstroke
+1298	54.0833	AI2	Upstroke
+1299	54.1250	O1	Upstroke
+1300	54.1667	O1	Upstroke
+1301	54.2083	K1	Downstroke
+1302	54.2500	N1	Downstroke
+1303	54.2917	BI1	Downstroke
+1304	54.3333	BL1	Downstroke
+1305	54.3750	BL2	Downstroke
+1306	54.4167	BL3	Hammer-on
+1307	54.4583	BL3	Hammer-on
+1308	54.5000	BI2	Hammer-on
+1309	54.5417	BI2	Hammer-on
+1310	54.5833	BK3	Hammer-on
+1311	54.6250	BK2	Upstroke
+1312	54.6667	BK1	Upstroke
+1313	54.7083	BK1	Upstroke
+1314	54.7500	BM1	Upstroke
+1315	54.7917	BP1	Upstroke
+1316	54.8333	BP1	Upstroke
+1317	54.8750	BP2	Downstroke
+1318	54.9167	BM3	Downstroke
+1319	54.9583	BI3	Downstroke
+1320	55.0000	BP3	Downstroke
+1321	55.0417	BI3	Downstroke
+1322	55.0833	BI3	Downstroke
+1323	55.1250	BM2	Downstroke
+1324	55.1667	BM2	Downstroke
+1325	55.2083	BI2	Downstroke
+1326	55.2500	BK3	Downstroke
+1327	55.2917	BK2	Upstroke
+1328	55.3333	BK1	Upstroke
+1329	55.3750	BK1	Upstroke
+1330	55.4167	BK1	Upstroke
+1331	55.4583	BK1	Upstroke
+1332	55.5000	BK2	Downstroke
+1333	55.5417	BK3	Downstroke
+1334	55.5833	BI2	Downstroke
+1335	55.6250	BM2	Downstroke
+1336	55.6667	BI2	Downstroke
+1337	55.7083	BI2	Downstroke
+1338	55.7500	BK3	Downstroke
+1339	55.7917	BK3	Downstroke
+1340	55.8333	BI2	Downstroke
+1341	55.8750	BI2	Downstroke
+1342	55.9167	BI2	Downstroke
+1343	55.9583	BI2	Downstroke
+1344	56.0000	BM2	Downstroke
+1345	56.0417	BM2	Downstroke
+1346	56.0833	BI2	Downstroke
+1347	56.1250	BK3	Downstroke
+1348	56.1667	BK2	Upstroke
+1349	56.2083	BK1	Upstroke
+1350	56.2500	BK1	Upstroke
+1351	56.2917	BK1	Upstroke
+1352	56.3333	BM1	Upstroke
+1353	56.3750	BK1	Upstroke
+1354	56.4167	BK2	Upstroke
+1355	56.4583	BK3	Upstroke
+1356	56.5000	BI2	Upstroke
+1357	56.5417	BI2	Upstroke
+1358	56.5833	BK3	Upstroke
+1359	56.6250	BK2	Upstroke
+1360	56.6667	BK1	Upstroke
+1361	56.7083	BM1	Upstroke
+1362	56.7500	BK1	Upstroke
+1363	56.7917	BK1	Upstroke
+1364	56.8333	BK2	Downstroke
+1365	56.8750	BK3	Downstroke
+1366	56.9167	BI2	Downstroke
+1367	56.9583	BI2	Downstroke
+1368	57.0000	BK3	Downstroke
+1369	57.0417	BK2	Upstroke
+1370	57.0833	BK1	Upstroke
+1371	57.1250	BK1	Upstroke
+1372	57.1667	BK1	Upstroke
+1373	57.2083	BK1	Upstroke
+1374	57.2500	BK2	Upstroke
+1375	57.2917	BK2	Upstroke
+1376	57.3333	BK3	Upstroke
+1377	57.3750	BI2	Upstroke
+1378	57.4167	BI2	Upstroke
+1379	57.4583	BI2	Upstroke
+1380	57.5000	BK3	Upstroke
+1381	57.5417	BK2	Upstroke
+1382	57.5833	BK1	Upstroke
+1383	57.6250	BK1	Upstroke
+1384	57.6667	O1	Upstroke
+1385	57.7083	O1	Upstroke
+1386	57.7500	K1	Downstroke
+1387	57.7917	N1	Downstroke
+1388	57.8333	BI1	Downstroke
+1389	57.8750	BL1	Downstroke
+1390	57.9167	BL2	Downstroke
+1391	57.9583	BL3	Hammer-on
+1392	58.0000	BL3	Hammer-on
+1393	58.0417	BI2	Hammer-on
+1394	58.0833	BI2	Hammer-on
+1395	58.1250	BK3	Hammer-on
+1396	58.1667	BK2	Upstroke
+1397	58.2083	BK1	Upstroke
+1398	58.2500	BM1	Upstroke
+1399	58.2917	AJ3	Upstroke
+1400	58.3333	BP1	Upstroke
+1401	58.3750	BP1	Upstroke
+1402	58.4167	BP2	Downstroke
+1403	58.4583	BM3	Downstroke
+1404	58.5000	BI3	Downstroke
+1405	58.5417	BI3	Downstroke
+1406	58.5833	BM3	Downstroke
+1407	58.6250	BQ2	Mute
+1408	58.6667	BQ2	Mute
+1409	58.7083	BK3	Mute
+1410	58.7500	BI2	Mute
+1411	58.7917	BI2	Mute
+1412	58.8333	BK3	Mute
+1413	58.8750	BK2	Upstroke
+1414	58.9167	BK1	Upstroke
+1415	58.9583	BM1	Upstroke
+1416	59.0000	BK1	Upstroke
+1417	59.0417	BK1	Upstroke
+1418	59.0833	BK2	Downstroke
+1419	59.1250	BK3	Downstroke
+1420	59.1667	BI2	Downstroke
+1421	59.2083	BM2	Downstroke
+1422	59.2500	BM2	Downstroke
+1423	59.2917	BI2	Downstroke
+1424	59.3333	BI2	Downstroke
+1425	59.3750	BI2	Downstroke
+1426	59.4167	BK3	Downstroke
+1427	59.4583	BK3	Downstroke
+1428	59.5000	BI2	Downstroke
+1429	59.5417	BI2	Downstroke
+1430	59.5833	BI2	Downstroke
+1431	59.6250	BI2	Downstroke
+1432	59.6667	BM2	Downstroke
+1433	59.7083	BM2	Downstroke
+1434	59.7500	BM2	Downstroke
+1435	59.7917	BM2	Downstroke
+1436	59.8333	BM2	Downstroke
+1437	59.8750	BI2	Downstroke
+1438	59.9167	BI2	Downstroke
+1439	59.9583	BI2	Downstroke
+1440	60.0000	BK3	Downstroke
+1441	60.0417	BI2	Downstroke
+1442	60.0833	BM2	Downstroke
+1443	60.1250	BM2	Downstroke
+1444	60.1667	BI2	Downstroke
+1445	60.2083	BK3	Downstroke
+1446	60.2500	BK2	Upstroke
+1447	60.2917	BK1	Upstroke
+1448	60.3333	AY1	Upstroke
+1449	60.3750	BQ2	Strings muted
+1450	60.4167	BQ2	Strings muted
+1451	60.4583	BQ2	Strings muted
+1452	60.5000	BQ2	Strings muted
+1453	60.5417	BQ2	Strings muted
+1454	60.5833	BQ2	Strings muted
+1455	60.6250	BQ2	Strings muted
+1456	60.6667	BQ2	Strings muted
+1457	60.7083	BQ2	Strings muted
+1458	60.7500	BQ2	Strings muted
+1459	60.7917	BQ2	Strings muted
+1460	60.8333	BQ2	Strings muted
+1461	60.8750	BQ2	Strings muted
+1462	60.9167	BQ2	Strings muted
+1463	60.9583	BQ2	Strings muted
+1464	61.0000	BQ2	Strings muted
+1465	61.0417	BQ2	Strings muted
+1466	61.0833	BQ2	Strings muted
+1467	61.1250	BQ2	Strings muted
+1468	61.1667	BQ2	Strings muted
+1469	61.2083	BQ2	Strings muted
+1470	61.2500	BQ2	Strings muted
+1471	61.2917	BQ2	Strings muted
+1472	61.3333	BQ2	Strings muted
+1473	61.3750	BQ2	Strings muted
+1474	61.4167	BQ2	Strings muted
+1475	61.4583	BQ2	Strings muted
+1476	61.5000	BQ2	Strings muted
+1477	61.5417	BQ2	Strings muted
+1478	61.5833	BQ2	Strings muted
+1479	61.6250	BQ2	Strings muted
+1480	61.6667	BQ2	Strings muted
+1481	61.7083	BQ2	Strings muted
+1482	61.7500	BQ2	Strings muted
+1483	61.7917	BQ2	Strings muted
+1484	61.8333	BQ2	Strings muted
+1485	61.8750	BQ2	Strings muted
+1486	61.9167	BQ2	Strings muted
+1487	61.9583	BQ2	Strings muted
+1488	62.0000	BQ2	Strings muted
+1489	62.0417	BQ2	Strings muted
+1490	62.0833	BQ2	Strings muted
+1491	62.1250	BQ2	Strings muted
+1492	62.1667	BQ2	Strings muted
+1493	62.2083	BQ2	Strings muted
+1494	62.2500	BQ2	Strings muted
+1495	62.2917	BQ2	Strings muted
+1496	62.3333	BQ2	Strings muted
+1497	62.3750	BQ2	Strings muted
+1498	62.4167	BQ2	Strings muted
+1499	62.4583	BQ2	Strings muted
+1500	62.5000	BQ2	Strings muted
+1501	62.5417	BQ2	Strings muted
+1502	62.5833	BQ2	Strings muted
+1503	62.6250	BQ2	Strings muted
+1504	62.6667	BQ2	Strings muted
+1505	62.7083	BQ2	Strings muted
+1506	62.7500	BQ2	Strings muted
+1507	62.7917	BQ2	Strings muted
+1508	62.8333	BQ2	Strings muted
+1509	62.8750	AX1	Let go with the picking hand
+1510	62.9167	AX1	Let go with the picking hand
+1511	62.9583	AU2	Let go with the picking hand
+1512	63.0000	AU2	Let go with the picking hand
+1513	63.0417	AN1	Let go with the picking hand
+1514	63.0833	AN1	Let go with the picking hand
+1515	63.1250	AU3	Let go with the picking hand
+1516	63.1667	AN2	Let go with the picking hand
+1517	63.2083	AN3	Let go with the picking hand
+1518	63.2500	AN3	Let go with the picking hand
+1519	63.2917	AX2	Let go with the picking hand
+1520	63.3333	AX2	Let go with the picking hand
+1521	63.3750	AO1	Hold the neck
+1522	63.4167	AO1	Hold the neck
+1523	63.4583	AO1	Hold the neck
+1524	63.5000	AX3	Hold the neck
+1525	63.5417	AX3	Hold the neck
+1526	63.5833	AX3	Hold the neck
+1527	63.6250	AX3	Hold the neck
+1528	63.6667	AX3	Hold the neck
+1529	63.7083	AX3	Hold the neck
+1530	63.7500	AX3	Hold the neck
+1531	63.7917	AX3	Hold the neck
+1532	63.8333	AS1	Vortex
+1533	63.8750	AS1	Vortex
+1534	63.9167	AS2	Vortex
+1535	63.9583	AS2	Vortex
+1536	64.0000	AS3	Vortex
+1537	64.0417	AS3	Vortex
+1538	64.0833	AO2	Vortex
+1539	64.1250	AO2	Vortex
+1540	64.1667	AT1	Vortex
+1541	64.2083	AZ1	Release the neck
+1542	64.2500	AZ2	Release the neck
+1543	64.2917	AZ3	Release the neck
+1544	64.3333	AT2	Release the neck
+1545	64.3750	AT3	Release the neck
+1546	64.4167	AO3	Release the neck
+1547	64.4583	AD1	Release the neck
+1548	64.5000	AM1	Release the neck
+1549	64.5417	AM2	Release the neck
+1550	64.5833	AL1	Release the neck
+1551	64.6250	AF2	Release the neck
+1552	64.6667	AD2	Release the neck
+1553	64.7083	AM3	Release the neck
+1554	64.7500	AF3	Settle
+1555	64.7917	AF3	Settle
+1556	64.8333	AD3	Settle
+1557	64.8750	AD3	Settle
+1558	64.9167	AL2	Settle
+1559	64.9583	AL2	Settle
+1560	65.0000	AL3	Settle
+1561	65.0417	AL3	Settle
+1562	65.0833	AL3	Settle
+1563	65.1250	idle	Back to idle
+1564	65.1667	idle	Back to idle
+1565	65.2083	idle	Back to idle
+1566	65.2500	idle	Back to idle
+1567	65.2917	idle	Back to idle
+1568	65.3333	idle	Back to idle
+1569	65.3750	idle	Back to idle
+1570	65.4167	idle	Back to idle
+1571	65.4583	idle	Back to idle
+1572	65.5000	idle	Back to idle
+1573	65.5417	idle	Back to idle
+1574	65.5833	idle	Back to idle
+1575	65.6250	idle	Back to idle
+1576	65.6667	idle	Back to idle
+1577	65.7083	idle	Back to idle
+1578	65.7500	idle	Back to idle
+1579	65.7917	idle	Back to idle
