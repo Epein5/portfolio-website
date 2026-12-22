@@ -15,9 +15,9 @@ Use [the avatar skill](.agents/skills/aayush-avatar/SKILL.md) for Aayush 02. The
 
 Run `node .agents/skills/aayush-avatar/scripts/avatar.cjs verify` to check the approved turn and its exposure list.
 
-After a full right and left turn, Aayush faces forward. Once the page stays quiet for 5.5 seconds, he summons and plays the guitar once. The [Basanta workflow](assets/avatar/basanta/WORKFLOW.md) covers the transparent drawings, the instrumental mix and the separate review player. A late tap joins the performance in progress. Escape, changing themes or hiding the tab stops the performance.
+After a full right and left turn, Aayush faces forward. Once the page stays quiet for 5.5 seconds, he summons the guitar, fits the capo and plays the Basanta instrumental while watching the fretboard. Basketball follows immediately with crossovers, a fingertip spin and a jump shot. He then resumes his idle turns. A late tap joins the guitar audio in progress. Escape, changing themes or hiding the tab stops the sequence.
 
-Run `node assets/avatar/basanta/web.cjs --check` to check the web drawings against the exposure list. For frame-by-frame review run `node assets/avatar/basanta/preview.cjs` and open [the local player](http://127.0.0.1:4192/).
+Run `node assets/avatar/basanta/web.cjs --check` to verify both sets of drawings, their shared standing pose and the approved mix. The [performance guide](assets/avatar/basanta/performance/WORKFLOW.md) covers the current takes. The [Take 06 player](assets/avatar/basanta/WORKFLOW.md) remains a separate study of the guitar technique.
 
 ## Avatar assets from the previous homepage
 

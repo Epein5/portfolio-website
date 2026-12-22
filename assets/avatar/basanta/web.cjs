@@ -1,31 +1,45 @@
 // Package the approved transparent drawings. Keep their native resolution,
 // registration and exact holds. Only empty pixels outside the ink are removed.
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
-const target = path.join(__dirname,'../../../public/avatar/02/guitar.bin');
-const frames = fs.readFileSync(path.join(__dirname, 'exposure.tsv'), 'utf8').trim()
-  .split(/\r?\n/).slice(1).map(row => row.split('\t')[2]);
-const ids = [...new Set(frames)];
+const target = path.join(__dirname, '../../../public/avatar/02');
 const fps = 24;
-assert.equal(frames.length, 1580);
-assert.equal(ids.length, 137);
-assert.equal(frames[0], 'idle');
-assert.equal(frames.at(-1), 'idle');
+const mixHash = '09d1eb46462c46dcde716186897a599fec9b8ee1e773fb5de261ac22131819ff';
 
-async function build() {
-  assert.deepEqual(require('./timeline.json').frames, frames);
+function rows(name) {
+  return fs.readFileSync(path.join(__dirname, 'performance', name + '.tsv'), 'utf8')
+    .trim().split(/\r?\n/).slice(1).map(row => row.split('\t'));
+}
+
+function clip(name, folder, height, duration, count) {
+  const frames = rows(name).map(([frame, , id], i) => {
+    assert.equal(Number(frame), i);
+    return id;
+  });
+  const ids = [...new Set(frames)];
+  assert.equal(frames.length, duration);
+  assert.equal(ids.length, count);
+  assert.equal(frames[0], 'idle');
+  assert.equal(frames.at(-1), 'idle');
+  return { name, folder, height, frames, ids };
+}
+
+async function build(root, { folder, height: sheetHeight, frames, ids }) {
+  const source = path.join(root, folder);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(source, 'timeline.json'))).frames, frames);
   const exposures = frames.map(id => ids.indexOf(id));
   const pictures = [];
   const entries = [];
   let offset = 0;
   for (const id of ids) {
-    const file = path.join(__dirname, 'cels', id + '.png');
+    const file = path.join(source, 'cels', id + '.png');
     const {data, info} = await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true});
     const {width, height, channels} = info;
     assert.equal(width, 2400);
-    assert.equal(height, 1056);
+    assert.equal(height, sheetHeight);
     let left = width, top = height, right = -1, bottom = -1;
     for (let y=0; y<height; y++) {
       for (let x=0; x<width; x++) {
@@ -47,29 +61,58 @@ async function build() {
   const header = Buffer.from(JSON.stringify({fps,exposures,entries}));
   const length = Buffer.alloc(4);
   length.writeUInt32LE(header.length);
-  fs.writeFileSync(target, Buffer.concat([length,header,...pictures]));
-  console.log(ids.length,'drawings,',exposures.length,'exposures,',offset,'bytes');
+  return Buffer.concat([length,header,...pictures]);
 }
-// This check runs on a clean checkout without the original PNGs or MP3.
-async function check() {
-  const data = fs.readFileSync(target);
+
+async function check(data, { name, height, ids, frames }) {
   const start = 4 + data.readUInt32LE();
   const take = JSON.parse(data.subarray(4, start));
   assert.equal(take.fps, fps);
   assert.equal(take.entries.length, ids.length);
   assert.deepEqual(take.exposures.map(n => ids[n]), frames);
   let end = start;
+  let front;
   for (const [x, y, offset, length] of take.entries) {
     assert.equal(start + offset, end);
     const image = sharp(data.subarray(end, end + length));
     const meta = await image.metadata();
     assert.equal(meta.format, 'webp');
-    assert.ok(meta.hasAlpha && x >= 0 && y >= 0 && x + meta.width <= 2400 && y + meta.height <= 1056);
-    await image.raw().toBuffer();
+    assert.ok(meta.hasAlpha && x >= 0 && y >= 0 && x + meta.width <= 2400 && y + meta.height <= height);
+    const pixels = await image.raw().toBuffer();
+    // Compare the first and last pose in coordinates measured from the floor.
+    if (offset === 0) front = { x, y: y - height, width: meta.width, height: meta.height, pixels };
     end += length;
   }
   assert.equal(end, data.length);
-  console.log('Checked all 137 transparent WebPs and 1,580 exposures at 24 fps.');
+  console.log('Checked', name, ids.length, 'drawings and', frames.length, 'exposures at', fps, 'fps.');
+  return front;
 }
-(process.argv.includes('--check') ? check() : build().then(check))
-  .catch(error => { console.error(error); process.exitCode = 1; });
+
+async function main() {
+  const [, , action = '--check', root] = process.argv;
+  assert(action === '--check' || (action === '--from' && root), 'Use --check or --from <take directory>');
+  const guitar = clip('guitar', 'Drawn-Guitar-08', 1056, 1712, 124);
+  const basketball = clip('basketball', 'Drawn-Basketball-01', 1420, 200, 62);
+  const score = rows('score');
+  assert.equal(score.length, 109);
+  assert.equal(score.filter(row => row[4] === 'hammer').length, 7);
+  for (const [frame, , id] of score) assert.equal(guitar.frames[frame], id);
+
+  // Check the approved instrumental edit before copying any bytes to public.
+  const from = action === '--from';
+  const audio = fs.readFileSync(path.join(from ? path.join(root, guitar.folder) : target, 'guitar.mp3'));
+  assert.equal(createHash('sha256').update(audio).digest('hex'), mixHash, 'Unexpected guitar mix');
+  const files = new Map([['guitar.mp3', audio]]);
+  let idle;
+  for (const take of [guitar, basketball]) {
+    const name = take.name + '.bin';
+    const data = from ? await build(root, take) : fs.readFileSync(path.join(target, name));
+    const front = await check(data, take);
+    if (idle) assert.deepEqual(front, idle, 'Front drawing or placement changed at the cut');
+    idle = front;
+    files.set(name, data);
+  }
+  if (from) for (const [name, data] of files) fs.writeFileSync(path.join(target, name), data);
+  console.log('Matched the guitar score, audio and standing pose at the basketball cut.');
+}
+main().catch(error => { console.error(error); process.exitCode = 1; });

@@ -1,0 +1,1713 @@
+frame_0	seconds	drawing	cue
+0	0.0000	idle	At rest
+1	0.0417	idle	At rest
+2	0.0833	idle	At rest
+3	0.1250	idle	At rest
+4	0.1667	idle	At rest
+5	0.2083	idle	At rest
+6	0.2500	idle	At rest
+7	0.2917	idle	At rest
+8	0.3333	idle	At rest
+9	0.3750	idle	At rest
+10	0.4167	idle	At rest
+11	0.4583	idle	At rest
+12	0.5000	rise1	Thumb bite
+13	0.5417	rise1	Thumb bite
+14	0.5833	rise2	Thumb bite
+15	0.6250	rise2	Thumb bite
+16	0.6667	rise3	Thumb bite
+17	0.7083	rise4	Thumb bite
+18	0.7500	A1	Thumb bite
+19	0.7917	A1	Thumb bite
+20	0.8333	A2	Thumb bite
+21	0.8750	A2	Thumb bite
+22	0.9167	A3	Thumb bite
+23	0.9583	A3	Thumb bite
+24	1.0000	A4	Thumb bite
+25	1.0417	A4	Thumb bite
+26	1.0833	A4	Thumb bite
+27	1.1250	A4	Thumb bite
+28	1.1667	A5	A drop of red
+29	1.2083	A5	A drop of red
+30	1.2500	A5	A drop of red
+31	1.2917	A5	A drop of red
+32	1.3333	C2	A drop of red
+33	1.3750	C2	A drop of red
+34	1.4167	C3	A drop of red
+35	1.4583	C3	A drop of red
+36	1.5000	C4	A drop of red
+37	1.5417	C4	A drop of red
+38	1.5833	C5	A drop of red
+39	1.6250	B1	Boar
+40	1.6667	B1	Boar
+41	1.7083	B1	Boar
+42	1.7500	B1	Boar
+43	1.7917	E1	Boar
+44	1.8333	E1	Boar
+45	1.8750	B2	Dog
+46	1.9167	B2	Dog
+47	1.9583	B2	Dog
+48	2.0000	B2	Dog
+49	2.0417	E2	Dog
+50	2.0833	E2	Dog
+51	2.1250	B3	Bird
+52	2.1667	B3	Bird
+53	2.2083	B3	Bird
+54	2.2500	B3	Bird
+55	2.2917	E3	Bird
+56	2.3333	E3	Bird
+57	2.3750	B4	Monkey
+58	2.4167	B4	Monkey
+59	2.4583	B4	Monkey
+60	2.5000	B4	Monkey
+61	2.5417	E4	Monkey
+62	2.5833	E4	Monkey
+63	2.6250	B5	Ram
+64	2.6667	B5	Ram
+65	2.7083	B5	Ram
+66	2.7500	B5	Ram
+67	2.7917	B5	Ram
+68	2.8333	B5	Ram
+69	2.8750	D1	Drop to one knee
+70	2.9167	D1	Drop to one knee
+71	2.9583	D2	Drop to one knee
+72	3.0000	D2	Drop to one knee
+73	3.0417	D3	Drop to one knee
+74	3.0833	D4	Drop to one knee
+75	3.1250	palm	Palm strike
+76	3.1667	palm	Palm strike
+77	3.2083	palm	Palm strike
+78	3.2500	AB1	Ink seal
+79	3.2917	AB1	Ink seal
+80	3.3333	AG1	Ink seal
+81	3.3750	AG1	Ink seal
+82	3.4167	AB2	Ink seal
+83	3.4583	AB2	Ink seal
+84	3.5000	AB2	Ink seal
+85	3.5417	AB2	Ink seal
+86	3.5833	AB2	Ink seal
+87	3.6250	AB2	Ink seal
+88	3.6667	AG2	Ink seal
+89	3.7083	AG2	Ink seal
+90	3.7500	AG2	Ink seal
+91	3.7917	AB3	Catch the neck
+92	3.8333	AB3	Catch the neck
+93	3.8750	AG3	Catch the neck
+94	3.9167	AG3	Catch the neck
+95	3.9583	AB4	Catch the neck
+96	4.0000	AB4	Catch the neck
+97	4.0417	AB4	Catch the neck
+98	4.0833	G1	Catch the neck
+99	4.1250	G1	Catch the neck
+100	4.1667	AG4	Catch the neck
+101	4.2083	AG4	Catch the neck
+102	4.2500	G2	Lift
+103	4.2917	G2	Lift
+104	4.3333	G3	Lift
+105	4.3750	G3	Lift
+106	4.4167	I1	Lift
+107	4.4583	I1	Lift
+108	4.5000	I2	Lift
+109	4.5417	I2	Lift
+110	4.5833	I3	Lift
+111	4.6250	I3	Lift
+112	4.6667	I4	Lift
+113	4.7083	I4	Lift
+114	4.7500	H1	Shoulder the strap
+115	4.7917	H1	Shoulder the strap
+116	4.8333	H2	Shoulder the strap
+117	4.8750	H2	Shoulder the strap
+118	4.9167	H3	Shoulder the strap
+119	4.9583	H3	Shoulder the strap
+120	5.0000	H4	Shoulder the strap
+121	5.0417	H4	Shoulder the strap
+122	5.0833	H4	Shoulder the strap
+123	5.1250	EA1	Reach for the capo
+124	5.1667	EA1	Reach for the capo
+125	5.2083	EA1	Reach for the capo
+126	5.2500	EA1	Reach for the capo
+127	5.2917	EA2	Reach for the capo
+128	5.3333	EA2	Reach for the capo
+129	5.3750	EA2	Reach for the capo
+130	5.4167	EA3	Reach for the capo
+131	5.4583	EA3	Reach for the capo
+132	5.5000	EA3	Reach for the capo
+133	5.5417	EA3	Reach for the capo
+134	5.5833	EA3	Reach for the capo
+135	5.6250	EB1	Reach for the capo
+136	5.6667	EB1	Reach for the capo
+137	5.7083	EB1	Reach for the capo
+138	5.7500	EB1	Reach for the capo
+139	5.7917	EB1	Reach for the capo
+140	5.8333	EB1	Reach for the capo
+141	5.8750	EB1	Reach for the capo
+142	5.9167	EB1	Reach for the capo
+143	5.9583	EB1	Reach for the capo
+144	6.0000	EE1	Reach for the capo
+145	6.0417	EE1	Reach for the capo
+146	6.0833	EE1	Reach for the capo
+147	6.1250	EE1	Reach for the capo
+148	6.1667	EE2	Lift the capo
+149	6.2083	EE2	Lift the capo
+150	6.2500	EE2	Lift the capo
+151	6.2917	EB2	Lift the capo
+152	6.3333	EB2	Lift the capo
+153	6.3750	EB2	Lift the capo
+154	6.4167	EE3	Lift the capo
+155	6.4583	EE3	Lift the capo
+156	6.5000	EE3	Lift the capo
+157	6.5417	EE3	Lift the capo
+158	6.5833	EE3	Lift the capo
+159	6.6250	EC1	Lift the capo
+160	6.6667	EC1	Lift the capo
+161	6.7083	EC1	Lift the capo
+162	6.7500	EC1	Lift the capo
+163	6.7917	EC1	Lift the capo
+164	6.8333	EC2	Lift the capo
+165	6.8750	EC2	Lift the capo
+166	6.9167	EC2	Lift the capo
+167	6.9583	EC2	Lift the capo
+168	7.0000	EC2	Lift the capo
+169	7.0417	EC2	Lift the capo
+170	7.0833	EC3	Position at fret two
+171	7.1250	EC3	Position at fret two
+172	7.1667	EC3	Position at fret two
+173	7.2083	EC3	Position at fret two
+174	7.2500	EC3	Position at fret two
+175	7.2917	EC3	Position at fret two
+176	7.3333	EC3	Position at fret two
+177	7.3750	ED1	Clamp at fret two
+178	7.4167	ED1	Clamp at fret two
+179	7.4583	ED1	Clamp at fret two
+180	7.5000	ED1	Clamp at fret two
+181	7.5417	ED1	Clamp at fret two
+182	7.5833	ED1	Clamp at fret two
+183	7.6250	ED1	Clamp at fret two
+184	7.6667	ED1	Clamp at fret two
+185	7.7083	ED1	Clamp at fret two
+186	7.7500	ED1	Clamp at fret two
+187	7.7917	ED2	Release clamp
+188	7.8333	ED2	Release clamp
+189	7.8750	ED2	Release clamp
+190	7.9167	ED2	Release clamp
+191	7.9583	ED2	Release clamp
+192	8.0000	EF1	Set the chord
+193	8.0417	EF1	Set the chord
+194	8.0833	EF1	Set the chord
+195	8.1250	EF1	Set the chord
+196	8.1667	EF1	Watch the frets
+197	8.2083	EF1	Watch the frets
+198	8.2500	EF1	Watch the frets
+199	8.2917	FA1	Watch the frets
+200	8.3333	FA1	Watch the frets
+201	8.3750	FA1	Watch the frets
+202	8.4167	FA1	Watch the frets
+203	8.4583	FA1	Watch the frets
+204	8.5000	FA1	Watch the frets
+205	8.5417	FA1	Watch the frets
+206	8.5833	FA1	Watch the frets
+207	8.6250	FN1	Rest the picking hand
+208	8.6667	FN1	Rest the picking hand
+209	8.7083	FN1	Rest the picking hand
+210	8.7500	FN1	Rest the picking hand
+211	8.7917	FN1	Rest the picking hand
+212	8.8333	FN1	Rest the picking hand
+213	8.8750	FN1	Rest the picking hand
+214	8.9167	FN1	Rest the picking hand
+215	8.9583	FN1	Rest the picking hand
+216	9.0000	FN1	Rest the picking hand
+217	9.0417	FN1	Rest the picking hand
+218	9.0833	FN1	Rest the picking hand
+219	9.1250	FN1	Rest the picking hand
+220	9.1667	FN1	Rest the picking hand
+221	9.2083	FN1	Rest the picking hand
+222	9.2500	FN1	Rest the picking hand
+223	9.2917	FN1	Rest the picking hand
+224	9.3333	FN1	Rest the picking hand
+225	9.3750	FN1	Rest the picking hand
+226	9.4167	FN1	Rest the picking hand
+227	9.4583	FN1	Rest the picking hand
+228	9.5000	FN1	Rest the picking hand
+229	9.5417	FN1	Rest the picking hand
+230	9.5833	FN1	Rest the picking hand
+231	9.6250	FN1	Rest the picking hand
+232	9.6667	FN1	Rest the picking hand
+233	9.7083	FN1	Rest the picking hand
+234	9.7500	FN1	Rest the picking hand
+235	9.7917	FN1	Rest the picking hand
+236	9.8333	FN1	Rest the picking hand
+237	9.8750	FN1	Rest the picking hand
+238	9.9167	FN1	Rest the picking hand
+239	9.9583	FN1	Rest the picking hand
+240	10.0000	FN1	Rest the picking hand
+241	10.0417	FN1	Rest the picking hand
+242	10.0833	FN1	Rest the picking hand
+243	10.1250	FN1	Rest the picking hand
+244	10.1667	FN1	Rest the picking hand
+245	10.2083	FN1	Rest the picking hand
+246	10.2500	FN1	Rest the picking hand
+247	10.2917	FN1	Rest the picking hand
+248	10.3333	FN1	Rest the picking hand
+249	10.3750	FA1	Lift the pick
+250	10.4167	FA1	Lift the pick
+251	10.4583	FA1	Lift the pick
+252	10.5000	FA1	Lift the pick
+253	10.5417	FA1	Lift the pick
+254	10.5833	FA1	Lift the pick
+255	10.6250	FA1	Lift the pick
+256	10.6667	FB3	Lift the pick
+257	10.7083	FB3	Lift the pick
+258	10.7500	FB3	Lift the pick
+259	10.7917	FB3	Lift the pick
+260	10.8333	FB3	Lift the pick
+261	10.8750	FC1	A string
+262	10.9167	FC1	A string
+263	10.9583	FC1	A string
+264	11.0000	FC1	A string
+265	11.0417	FC2	D string
+266	11.0833	FC2	D string
+267	11.1250	FC2	D string
+268	11.1667	FC2	D string
+269	11.2083	FC3	G string
+270	11.2500	FC3	G string
+271	11.2917	FC3	G string
+272	11.3333	FC3	G string
+273	11.3750	FC3	G string
+274	11.4167	FC3	G string
+275	11.4583	GH2	G string
+276	11.5000	GH2	G string
+277	11.5417	GH2	G string
+278	11.5833	GH2	G string
+279	11.6250	GH2	G string
+280	11.6667	GH2	G string
+281	11.7083	GH2	G string
+282	11.7500	FD2	G string
+283	11.7917	FD2	G string
+284	11.8333	FD2	G string
+285	11.8750	FD2	G string
+286	11.9167	GA1	G string
+287	11.9583	GA1	G string
+288	12.0000	GA1	G string
+289	12.0417	GA1	G string
+290	12.0833	GA2	G string
+291	12.1250	GA2	G string
+292	12.1667	GA2	G string
+293	12.2083	GA1	G string
+294	12.2500	GA1	G string
+295	12.2917	GA1	G string
+296	12.3333	GA1	G string
+297	12.3750	GA1	G string
+298	12.4167	GA1	G string
+299	12.4583	GA1	G string
+300	12.5000	FD2	G string
+301	12.5417	FD2	G string
+302	12.5833	FD2	G string
+303	12.6250	FD2	G string
+304	12.6667	FD2	G string
+305	12.7083	FD2	G string
+306	12.7500	FD2	G string
+307	12.7917	FD2	G string
+308	12.8333	FD2	G string
+309	12.8750	GH2	G string
+310	12.9167	GH2	G string
+311	12.9583	GH2	G string
+312	13.0000	GH2	G string
+313	13.0417	GH2	G string
+314	13.0833	GH2	G string
+315	13.1250	FC3	G string
+316	13.1667	FC3	G string
+317	13.2083	FC3	G string
+318	13.2500	FC3	G string
+319	13.2917	FC3	G string
+320	13.3333	FC2	G string
+321	13.3750	FC2	G string
+322	13.4167	FC2	G string
+323	13.4583	FC2	G string
+324	13.5000	FC2	G string
+325	13.5417	FC2	G string
+326	13.5833	FC1	G string
+327	13.6250	FC1	G string
+328	13.6667	FC1	G string
+329	13.7083	FC1	G string
+330	13.7500	FK2	G string
+331	13.7917	FK2	G string
+332	13.8333	FK2	G string
+333	13.8750	FK2	G string
+334	13.9167	FA2	G string
+335	13.9583	FA2	G string
+336	14.0000	FA2	G string
+337	14.0417	FA2	G string
+338	14.0833	FA1	G string
+339	14.1250	FA1	G string
+340	14.1667	FA1	G string
+341	14.2083	FB3	G string
+342	14.2500	FB3	G string
+343	14.2917	FB3	G string
+344	14.3333	FB3	G string
+345	14.3750	FA1	G string
+346	14.4167	FA1	G string
+347	14.4583	FA1	G string
+348	14.5000	FA1	G string
+349	14.5417	FA1	A string
+350	14.5833	FA1	A string
+351	14.6250	FA2	D string
+352	14.6667	FA3	G string
+353	14.7083	FA3	G string
+354	14.7500	FA3	G string
+355	14.7917	FA3	G string
+356	14.8333	FA3	G string
+357	14.8750	GH1	G string
+358	14.9167	GH1	G string
+359	14.9583	GH1	G string
+360	15.0000	GH1	G string
+361	15.0417	GH1	G string
+362	15.0833	GH1	G string
+363	15.1250	FB2	G string
+364	15.1667	FB2	G string
+365	15.2083	FB2	G string
+366	15.2500	FB2	G string
+367	15.2917	FB2	G string
+368	15.3333	FB2	G string
+369	15.3750	FB2	G string
+370	15.4167	FB2	G string
+371	15.4583	FB2	G string
+372	15.5000	FB2	G string
+373	15.5417	GH1	G string
+374	15.5833	GH1	G string
+375	15.6250	GH1	G string
+376	15.6667	GH1	G string
+377	15.7083	GH1	G string
+378	15.7500	GH1	G string
+379	15.7917	GH1	G string
+380	15.8333	GH1	G string
+381	15.8750	GH1	G string
+382	15.9167	GH1	G string
+383	15.9583	FA3	G string
+384	16.0000	FA3	G string
+385	16.0417	FA3	G string
+386	16.0833	FA3	G string
+387	16.1250	FA3	G string
+388	16.1667	FA3	G string
+389	16.2083	FA3	G string
+390	16.2500	FA3	G string
+391	16.2917	FA2	G string
+392	16.3333	FA2	G string
+393	16.3750	FA2	G string
+394	16.4167	FA2	G string
+395	16.4583	FA2	G string
+396	16.5000	FA2	G string
+397	16.5417	FA1	G string
+398	16.5833	FA1	G string
+399	16.6250	FA1	G string
+400	16.6667	FA1	G string
+401	16.7083	FA1	G string
+402	16.7500	FB3	G string
+403	16.7917	FB3	G string
+404	16.8333	FB3	G string
+405	16.8750	FB3	G string
+406	16.9167	FB3	G string
+407	16.9583	FB3	G string
+408	17.0000	FB3	G string
+409	17.0417	FA1	G string
+410	17.0833	FA1	G string
+411	17.1250	FA1	G string
+412	17.1667	FA1	G string
+413	17.2083	FA1	G string
+414	17.2500	FA2	G string
+415	17.2917	FA2	G string
+416	17.3333	FA2	G string
+417	17.3750	FA2	G string
+418	17.4167	FA2	G string
+419	17.4583	FA2	G string
+420	17.5000	FA2	G string
+421	17.5417	FA2	G string
+422	17.5833	FA2	G string
+423	17.6250	FA2	G string
+424	17.6667	FA2	G string
+425	17.7083	FA2	G string
+426	17.7500	FA2	G string
+427	17.7917	FA2	G string
+428	17.8333	FA2	G string
+429	17.8750	FK2	G string
+430	17.9167	FK2	G string
+431	17.9583	FK2	G string
+432	18.0000	FK2	G string
+433	18.0417	FK2	G string
+434	18.0833	FC1	G string
+435	18.1250	FC1	G string
+436	18.1667	FC1	G string
+437	18.2083	FC1	G string
+438	18.2500	FE2	G string
+439	18.2917	FE2	G string
+440	18.3333	FE2	G string
+441	18.3750	FE2	G string
+442	18.4167	FE2	G string
+443	18.4583	FE1	G string
+444	18.5000	FE1	G string
+445	18.5417	FE1	G string
+446	18.5833	FE1	G string
+447	18.6250	FE1	G string
+448	18.6667	GF3	G string
+449	18.7083	GF3	G string
+450	18.7500	GF3	G string
+451	18.7917	GF3	G string
+452	18.8333	GF3	G string
+453	18.8750	FE1	G string
+454	18.9167	FE1	G string
+455	18.9583	FE1	G string
+456	19.0000	FE1	G string
+457	19.0417	FH3	A string
+458	19.0833	FH3	A string
+459	19.1250	FH3	A string
+460	19.1667	FE2	D string
+461	19.2083	FE2	D string
+462	19.2500	FE3	G string
+463	19.2917	FE3	G string
+464	19.3333	FE3	G string
+465	19.3750	FE3	G string
+466	19.4167	FE3	G string
+467	19.4583	FE3	G string
+468	19.5000	FE3	G string
+469	19.5417	FE3	G string
+470	19.5833	FE3	G string
+471	19.6250	GJ2	G string
+472	19.6667	GJ2	G string
+473	19.7083	GJ2	G string
+474	19.7500	GJ2	G string
+475	19.7917	GJ2	G string
+476	19.8333	GJ2	G string
+477	19.8750	GJ1	G string
+478	19.9167	GJ1	G string
+479	19.9583	GJ1	G string
+480	20.0000	GJ1	G string
+481	20.0417	GJ1	G string
+482	20.0833	GJ1	G string
+483	20.1250	GJ2	G string
+484	20.1667	GJ2	G string
+485	20.2083	GJ2	G string
+486	20.2500	GJ2	G string
+487	20.2917	GJ2	G string
+488	20.3333	GJ2	G string
+489	20.3750	FE3	G string
+490	20.4167	FE3	G string
+491	20.4583	FE3	G string
+492	20.5000	FE3	G string
+493	20.5417	FE3	G string
+494	20.5833	FE2	G string
+495	20.6250	FE2	G string
+496	20.6667	FE2	G string
+497	20.7083	FE2	G string
+498	20.7500	FE1	G string
+499	20.7917	FE1	G string
+500	20.8333	FE1	G string
+501	20.8750	GF3	G string
+502	20.9167	GF3	G string
+503	20.9583	GF3	G string
+504	21.0000	FE1	G string
+505	21.0417	FE1	G string
+506	21.0833	FE1	G string
+507	21.1250	FE1	G string
+508	21.1667	FH3	G string
+509	21.2083	FH3	G string
+510	21.2500	FH3	G string
+511	21.2917	GI1	A string
+512	21.3333	GI1	A string
+513	21.3750	GI1	A string
+514	21.4167	GI1	A string
+515	21.4583	GI1	A string
+516	21.5000	GI1	A string
+517	21.5417	GI1	A string
+518	21.5833	GI1	A string
+519	21.6250	FK2	A string
+520	21.6667	FK3	Hammer-on
+521	21.7083	FK3	Hammer-on
+522	21.7500	FK3	Hammer-on
+523	21.7917	FK3	Hammer-on
+524	21.8333	FK3	Hammer-on
+525	21.8750	FK3	Hammer-on
+526	21.9167	FK3	Hammer-on
+527	21.9583	FK3	D string
+528	22.0000	FK3	D string
+529	22.0417	FK3	D string
+530	22.0833	FK3	D string
+531	22.1250	FG2	D string
+532	22.1667	FG2	D string
+533	22.2083	FG2	D string
+534	22.2500	FK3	D string
+535	22.2917	FK3	D string
+536	22.3333	FG2	G string
+537	22.3750	FG2	G string
+538	22.4167	FG2	G string
+539	22.4583	FG2	G string
+540	22.5000	FE3	G string
+541	22.5417	FE3	G string
+542	22.5833	FE3	G string
+543	22.6250	FE3	G string
+544	22.6667	FG2	G string
+545	22.7083	FG2	G string
+546	22.7500	FG2	G string
+547	22.7917	FG2	G string
+548	22.8333	FG2	G string
+549	22.8750	FK3	G string
+550	22.9167	FK3	G string
+551	22.9583	FK3	G string
+552	23.0000	FE3	B string
+553	23.0417	FE3	B string
+554	23.0833	FE3	B string
+555	23.1250	FE3	B string
+556	23.1667	FE3	B string
+557	23.2083	FE3	B string
+558	23.2500	FE3	B string
+559	23.2917	FE3	B string
+560	23.3333	FH1	B string
+561	23.3750	FH1	B string
+562	23.4167	FH1	B string
+563	23.4583	FH1	B string
+564	23.5000	FH1	B string
+565	23.5417	FH2	B string
+566	23.5833	FH2	B string
+567	23.6250	FH2	B string
+568	23.6667	FH2	B string
+569	23.7083	FH2	B string
+570	23.7500	FH2	B string
+571	23.7917	FH1	B string
+572	23.8333	FH1	B string
+573	23.8750	FH1	B string
+574	23.9167	FH1	B string
+575	23.9583	FH1	B string
+576	24.0000	FE3	B string
+577	24.0417	FE3	B string
+578	24.0833	FE3	B string
+579	24.1250	FE3	B string
+580	24.1667	FG2	B string
+581	24.2083	FG2	B string
+582	24.2500	FG2	B string
+583	24.2917	FG2	B string
+584	24.3333	FG2	B string
+585	24.3750	FG2	B string
+586	24.4167	FG1	B string
+587	24.4583	FG1	B string
+588	24.5000	FG1	B string
+589	24.5417	FG1	B string
+590	24.5833	FG2	B string
+591	24.6250	FG2	B string
+592	24.6667	FG2	B string
+593	24.7083	FG2	B string
+594	24.7500	FG2	B string
+595	24.7917	FG2	B string
+596	24.8333	FC2	B string
+597	24.8750	FC2	B string
+598	24.9167	FC2	B string
+599	24.9583	FC2	B string
+600	25.0000	FC1	B string
+601	25.0417	FC1	B string
+602	25.0833	FC1	B string
+603	25.1250	FC1	B string
+604	25.1667	FB3	B string
+605	25.2083	FB3	B string
+606	25.2500	GF3	B string
+607	25.2917	GF3	B string
+608	25.3333	FB3	B string
+609	25.3750	FC1	A string
+610	25.4167	FC1	A string
+611	25.4583	FC1	A string
+612	25.5000	FC1	A string
+613	25.5417	FC1	A string
+614	25.5833	FC1	A string
+615	25.6250	FC1	A string
+616	25.6667	FC1	A string
+617	25.7083	FC1	A string
+618	25.7500	FC2	D string
+619	25.7917	FC2	D string
+620	25.8333	FC2	D string
+621	25.8750	FC2	D string
+622	25.9167	FC2	D string
+623	25.9583	FC2	D string
+624	26.0000	FC2	D string
+625	26.0417	FC2	D string
+626	26.0833	FC3	G string
+627	26.1250	FC3	G string
+628	26.1667	FC3	G string
+629	26.2083	FC3	G string
+630	26.2500	FC3	G string
+631	26.2917	FC3	G string
+632	26.3333	FC3	G string
+633	26.3750	FC3	G string
+634	26.4167	FC3	G string
+635	26.4583	GH2	B string
+636	26.5000	GH2	B string
+637	26.5417	GH2	B string
+638	26.5833	GH2	B string
+639	26.6250	FD2	B string
+640	26.6667	FD2	B string
+641	26.7083	FD2	B string
+642	26.7500	FD2	B string
+643	26.7917	GA1	B string
+644	26.8333	GA1	B string
+645	26.8750	GA1	B string
+646	26.9167	GA1	B string
+647	26.9583	GA2	B string
+648	27.0000	GA2	B string
+649	27.0417	GA1	B string
+650	27.0833	GA1	B string
+651	27.1250	GA1	B string
+652	27.1667	GA1	B string
+653	27.2083	GA1	B string
+654	27.2500	GA1	B string
+655	27.2917	FD2	B string
+656	27.3333	FD2	B string
+657	27.3750	FD2	B string
+658	27.4167	FD2	B string
+659	27.4583	FD2	B string
+660	27.5000	FD2	B string
+661	27.5417	GH2	B string
+662	27.5833	GH2	B string
+663	27.6250	GH2	B string
+664	27.6667	GH2	B string
+665	27.7083	FC3	B string
+666	27.7500	FC3	B string
+667	27.7917	FC3	B string
+668	27.8333	FC1	B string
+669	27.8750	FC1	B string
+670	27.9167	FK2	B string
+671	27.9583	FK2	B string
+672	28.0000	FK2	B string
+673	28.0417	FA2	B string
+674	28.0833	FA2	B string
+675	28.1250	FA2	B string
+676	28.1667	FA1	B string
+677	28.2083	FA1	B string
+678	28.2500	FA1	A string
+679	28.2917	FA2	D string
+680	28.3333	FA3	G string
+681	28.3750	FA3	G string
+682	28.4167	FA3	G string
+683	28.4583	GH1	G string
+684	28.5000	GH1	G string
+685	28.5417	GH1	G string
+686	28.5833	GH1	G string
+687	28.6250	GH1	G string
+688	28.6667	FB2	G string
+689	28.7083	FB2	G string
+690	28.7500	FB2	G string
+691	28.7917	FB2	G string
+692	28.8333	FB2	G string
+693	28.8750	FB2	G string
+694	28.9167	FB2	G string
+695	28.9583	FB2	G string
+696	29.0000	FB2	G string
+697	29.0417	GH1	G string
+698	29.0833	GH1	G string
+699	29.1250	GH1	G string
+700	29.1667	GH1	G string
+701	29.2083	GH1	G string
+702	29.2500	GH1	G string
+703	29.2917	GH1	G string
+704	29.3333	GH1	G string
+705	29.3750	FA3	G string
+706	29.4167	FA3	G string
+707	29.4583	FA3	G string
+708	29.5000	FA3	G string
+709	29.5417	FA3	G string
+710	29.5833	FA3	G string
+711	29.6250	FA2	G string
+712	29.6667	FA2	G string
+713	29.7083	FA2	G string
+714	29.7500	FA2	G string
+715	29.7917	FA2	G string
+716	29.8333	FA2	G string
+717	29.8750	FA2	G string
+718	29.9167	FK2	G string
+719	29.9583	FK2	G string
+720	30.0000	FK2	G string
+721	30.0417	FC1	G string
+722	30.0833	FC1	G string
+723	30.1250	FC1	G string
+724	30.1667	FG2	G string
+725	30.2083	FG2	G string
+726	30.2500	FG2	G string
+727	30.2917	FG2	G string
+728	30.3333	FG1	G string
+729	30.3750	FG1	G string
+730	30.4167	FG1	G string
+731	30.4583	FG1	G string
+732	30.5000	FG1	G string
+733	30.5417	FG2	G string
+734	30.5833	FG2	G string
+735	30.6250	FK2	G string
+736	30.6667	GI2	G string
+737	30.7083	GI2	D string
+738	30.7500	GI3	D string
+739	30.7917	FL3	Hammer-on
+740	30.8333	FL3	Hammer-on
+741	30.8750	FA2	G string
+742	30.9167	FA2	G string
+743	30.9583	FA3	G string
+744	31.0000	FA3	G string
+745	31.0417	FA3	G string
+746	31.0833	FA3	G string
+747	31.1250	GH1	G string
+748	31.1667	GH1	G string
+749	31.2083	GH1	G string
+750	31.2500	GH1	G string
+751	31.2917	GH1	G string
+752	31.3333	GH1	G string
+753	31.3750	GH1	G string
+754	31.4167	GH1	G string
+755	31.4583	GH1	G string
+756	31.5000	FB2	G string
+757	31.5417	FB2	G string
+758	31.5833	FB2	G string
+759	31.6250	FB2	G string
+760	31.6667	FB2	G string
+761	31.7083	FB2	G string
+762	31.7500	GH1	G string
+763	31.7917	GH1	G string
+764	31.8333	GH1	G string
+765	31.8750	GH1	G string
+766	31.9167	GH1	G string
+767	31.9583	GH1	G string
+768	32.0000	FA3	G string
+769	32.0417	FA2	G string
+770	32.0833	FA2	G string
+771	32.1250	FA2	G string
+772	32.1667	FA2	G string
+773	32.2083	FA2	G string
+774	32.2500	FA2	G string
+775	32.2917	FA2	G string
+776	32.3333	FK2	G string
+777	32.3750	FK2	G string
+778	32.4167	FK2	G string
+779	32.4583	FC1	G string
+780	32.5000	FC1	G string
+781	32.5417	FC1	G string
+782	32.5833	GG1	G string
+783	32.6250	GG1	G string
+784	32.6667	GG1	G string
+785	32.7083	GG1	G string
+786	32.7500	FE1	G string
+787	32.7917	FE1	G string
+788	32.8333	FE1	G string
+789	32.8750	FE1	G string
+790	32.9167	FE1	G string
+791	32.9583	GF3	G string
+792	33.0000	GF3	G string
+793	33.0417	GF3	G string
+794	33.0833	GF3	G string
+795	33.1250	GF3	G string
+796	33.1667	FE1	G string
+797	33.2083	FE1	G string
+798	33.2500	FE1	G string
+799	33.2917	GG1	Bass pickup
+800	33.3333	GG2	Bass pickup
+801	33.3750	GG3	Bass pickup
+802	33.4167	FJ1	Bass pickup
+803	33.4583	FJ1	Bass pickup
+804	33.5000	FJ1	Bass pickup
+805	33.5417	FJ1	Bass pickup
+806	33.5833	FJ2	Bass pickup
+807	33.6250	FJ3	Hammer-on
+808	33.6667	FJ3	Hammer-on
+809	33.7083	FJ3	Hammer-on
+810	33.7500	FJ3	Hammer-on
+811	33.7917	FJ3	Hammer-on
+812	33.8333	GF1	Hammer-on
+813	33.8750	GF1	Hammer-on
+814	33.9167	GF1	Hammer-on
+815	33.9583	GF1	Hammer-on
+816	34.0000	GF1	Hammer-on
+817	34.0417	GF1	Hammer-on
+818	34.0833	FE3	Hammer-on
+819	34.1250	FE3	Hammer-on
+820	34.1667	FE3	Hammer-on
+821	34.2083	FE3	Hammer-on
+822	34.2500	FE3	Hammer-on
+823	34.2917	FE3	Hammer-on
+824	34.3333	FE2	Hammer-on
+825	34.3750	FE2	Hammer-on
+826	34.4167	FE2	Hammer-on
+827	34.4583	FE2	Hammer-on
+828	34.5000	FE2	Hammer-on
+829	34.5417	FE2	Hammer-on
+830	34.5833	FE2	Hammer-on
+831	34.6250	FE1	Hammer-on
+832	34.6667	FE1	Hammer-on
+833	34.7083	FE1	Hammer-on
+834	34.7500	FE1	Hammer-on
+835	34.7917	FE1	Hammer-on
+836	34.8333	FE1	Hammer-on
+837	34.8750	GF3	Hammer-on
+838	34.9167	GF3	Hammer-on
+839	34.9583	GF3	Hammer-on
+840	35.0000	GF3	Hammer-on
+841	35.0417	GF3	Hammer-on
+842	35.0833	FE1	Hammer-on
+843	35.1250	FE1	Hammer-on
+844	35.1667	FE1	Hammer-on
+845	35.2083	FE1	Hammer-on
+846	35.2500	FE1	Hammer-on
+847	35.2917	FH3	Hammer-on
+848	35.3333	FH3	Hammer-on
+849	35.3750	FH3	Hammer-on
+850	35.4167	FH3	Hammer-on
+851	35.4583	FH3	A string
+852	35.5000	FH3	A string
+853	35.5417	FE2	D string
+854	35.5833	FE2	D string
+855	35.6250	FE3	G string
+856	35.6667	FE3	G string
+857	35.7083	FE3	G string
+858	35.7500	FE3	G string
+859	35.7917	FE3	G string
+860	35.8333	FE3	G string
+861	35.8750	FE3	G string
+862	35.9167	FE3	G string
+863	35.9583	FE3	G string
+864	36.0000	GF1	G string
+865	36.0417	GF1	G string
+866	36.0833	GF1	G string
+867	36.1250	GF1	G string
+868	36.1667	GF1	G string
+869	36.2083	GF1	G string
+870	36.2500	GF2	G string
+871	36.2917	GF2	G string
+872	36.3333	GF2	G string
+873	36.3750	GF2	G string
+874	36.4167	GF2	G string
+875	36.4583	GF2	G string
+876	36.5000	GF2	G string
+877	36.5417	GF1	G string
+878	36.5833	GF1	G string
+879	36.6250	GF1	G string
+880	36.6667	GF1	G string
+881	36.7083	GF1	G string
+882	36.7500	GF1	G string
+883	36.7917	FE3	G string
+884	36.8333	FE3	G string
+885	36.8750	FE3	G string
+886	36.9167	FE3	G string
+887	36.9583	FE3	G string
+888	37.0000	FE2	G string
+889	37.0417	FE2	G string
+890	37.0833	FE2	G string
+891	37.1250	FE2	G string
+892	37.1667	FE1	G string
+893	37.2083	FE1	G string
+894	37.2500	FE1	G string
+895	37.2917	FC1	G string
+896	37.3333	FC1	G string
+897	37.3750	FB3	G string
+898	37.4167	FB3	G string
+899	37.4583	FB3	G string
+900	37.5000	FB3	G string
+901	37.5417	GF3	G string
+902	37.5833	GF3	G string
+903	37.6250	GF3	G string
+904	37.6667	GF3	G string
+905	37.7083	GF3	G string
+906	37.7500	FB3	G string
+907	37.7917	FB3	G string
+908	37.8333	FB3	G string
+909	37.8750	FB3	G string
+910	37.9167	FC2	Downstroke
+911	37.9583	FC3	Downstroke
+912	38.0000	GH2	Downstroke
+913	38.0417	FD2	Downstroke
+914	38.0833	FD2	Downstroke
+915	38.1250	GH2	Downstroke
+916	38.1667	GH2	Downstroke
+917	38.2083	GH2	Downstroke
+918	38.2500	FC3	Downstroke
+919	38.2917	FC3	Downstroke
+920	38.3333	GH2	Downstroke
+921	38.3750	GH2	Downstroke
+922	38.4167	GH2	Downstroke
+923	38.4583	FD2	Downstroke
+924	38.5000	FD2	Downstroke
+925	38.5417	GH2	Downstroke
+926	38.5833	FC3	Downstroke
+927	38.6250	FC2	Upstroke
+928	38.6667	FC1	Upstroke
+929	38.7083	FB3	Upstroke
+930	38.7500	FB3	Upstroke
+931	38.7917	FB3	Upstroke
+932	38.8333	FM1	Upstroke
+933	38.8750	FM2	Mute
+934	38.9167	FM2	Mute
+935	38.9583	FM3	Mute
+936	39.0000	FD2	Mute
+937	39.0417	GH2	Mute
+938	39.0833	FC3	Mute
+939	39.1250	FC2	Upstroke
+940	39.1667	FA1	Upstroke
+941	39.2083	FB3	Upstroke
+942	39.2500	FE1	Upstroke
+943	39.2917	FB3	Upstroke
+944	39.3333	FA1	Upstroke
+945	39.3750	FA2	Downstroke
+946	39.4167	FA3	Downstroke
+947	39.4583	GH1	Downstroke
+948	39.5000	FB2	Downstroke
+949	39.5417	FB2	Downstroke
+950	39.5833	GH1	Downstroke
+951	39.6250	GH1	Downstroke
+952	39.6667	FA3	Downstroke
+953	39.7083	FA3	Downstroke
+954	39.7500	GH1	Downstroke
+955	39.7917	GH1	Downstroke
+956	39.8333	GH1	Downstroke
+957	39.8750	FB2	Downstroke
+958	39.9167	FB2	Downstroke
+959	39.9583	GH1	Downstroke
+960	40.0000	FA3	Downstroke
+961	40.0417	FA2	Upstroke
+962	40.0833	FA1	Upstroke
+963	40.1250	FB3	Upstroke
+964	40.1667	FE1	Upstroke
+965	40.2083	FE1	Upstroke
+966	40.2500	FA1	Upstroke
+967	40.2917	FA2	Upstroke
+968	40.3333	FA3	Upstroke
+969	40.3750	GH1	Upstroke
+970	40.4167	GH1	Upstroke
+971	40.4583	GH1	Upstroke
+972	40.5000	FA3	Upstroke
+973	40.5417	FA2	Upstroke
+974	40.5833	FA1	Upstroke
+975	40.6250	FB3	Upstroke
+976	40.6667	FA1	Upstroke
+977	40.7083	FA2	Downstroke
+978	40.7500	FA3	Downstroke
+979	40.7917	GH1	Downstroke
+980	40.8333	FB2	Downstroke
+981	40.8750	FB2	Downstroke
+982	40.9167	GH1	Downstroke
+983	40.9583	FA3	Downstroke
+984	41.0000	FA2	Upstroke
+985	41.0417	FA1	Upstroke
+986	41.0833	FA1	Upstroke
+987	41.1250	FB3	Upstroke
+988	41.1667	FB3	Upstroke
+989	41.2083	FA1	Upstroke
+990	41.2500	FA2	Upstroke
+991	41.2917	FA3	Upstroke
+992	41.3333	GH1	Upstroke
+993	41.3750	FA3	Upstroke
+994	41.4167	FA3	Upstroke
+995	41.4583	FA2	Upstroke
+996	41.5000	FA1	Upstroke
+997	41.5417	FB3	Upstroke
+998	41.5833	FE1	Upstroke
+999	41.6250	FB3	Upstroke
+1000	41.6667	FC1	Upstroke
+1001	41.7083	FC2	Downstroke
+1002	41.7500	FC3	Downstroke
+1003	41.7917	GH2	Downstroke
+1004	41.8333	FD2	Downstroke
+1005	41.8750	FD2	Downstroke
+1006	41.9167	GH2	Downstroke
+1007	41.9583	GH2	Downstroke
+1008	42.0000	GH2	Downstroke
+1009	42.0417	FC3	Downstroke
+1010	42.0833	FC3	Downstroke
+1011	42.1250	GH2	Downstroke
+1012	42.1667	GH2	Downstroke
+1013	42.2083	GH2	Downstroke
+1014	42.2500	FD2	Downstroke
+1015	42.2917	FD2	Downstroke
+1016	42.3333	GH2	Downstroke
+1017	42.3750	FC3	Downstroke
+1018	42.4167	FC2	Upstroke
+1019	42.4583	FC1	Upstroke
+1020	42.5000	FB3	Upstroke
+1021	42.5417	FB3	Upstroke
+1022	42.5833	FM1	Upstroke
+1023	42.6250	FM2	Mute
+1024	42.6667	FM2	Mute
+1025	42.7083	FM3	Mute
+1026	42.7500	FD2	Mute
+1027	42.7917	GH2	Mute
+1028	42.8333	FC3	Mute
+1029	42.8750	FC2	Upstroke
+1030	42.9167	FA1	Upstroke
+1031	42.9583	FE1	Upstroke
+1032	43.0000	FB3	Upstroke
+1033	43.0417	FA1	Upstroke
+1034	43.0833	FA2	Downstroke
+1035	43.1250	FA3	Downstroke
+1036	43.1667	GH1	Downstroke
+1037	43.2083	FB2	Downstroke
+1038	43.2500	FB2	Downstroke
+1039	43.2917	GH1	Downstroke
+1040	43.3333	GH1	Downstroke
+1041	43.3750	GH1	Downstroke
+1042	43.4167	GH1	Downstroke
+1043	43.4583	FA3	Downstroke
+1044	43.5000	FA3	Downstroke
+1045	43.5417	GH1	Downstroke
+1046	43.5833	GH1	Downstroke
+1047	43.6250	FB2	Downstroke
+1048	43.6667	FB2	Downstroke
+1049	43.7083	GH1	Downstroke
+1050	43.7500	FA3	Downstroke
+1051	43.7917	FA2	Upstroke
+1052	43.8333	FA1	Upstroke
+1053	43.8750	FB3	Upstroke
+1054	43.9167	FE1	Upstroke
+1055	43.9583	FA1	Upstroke
+1056	44.0000	FA2	Upstroke
+1057	44.0417	FA3	Upstroke
+1058	44.0833	GH1	Upstroke
+1059	44.1250	GH1	Upstroke
+1060	44.1667	GH1	Upstroke
+1061	44.2083	FA3	Upstroke
+1062	44.2500	FA2	Upstroke
+1063	44.2917	FA1	Upstroke
+1064	44.3333	FB3	Upstroke
+1065	44.3750	FB3	Upstroke
+1066	44.4167	FA1	Upstroke
+1067	44.4583	FA2	Downstroke
+1068	44.5000	FA3	Downstroke
+1069	44.5417	GH1	Downstroke
+1070	44.5833	FB2	Downstroke
+1071	44.6250	FB2	Downstroke
+1072	44.6667	GH1	Downstroke
+1073	44.7083	FA3	Downstroke
+1074	44.7500	FA2	Upstroke
+1075	44.7917	FA1	Upstroke
+1076	44.8333	FA1	Upstroke
+1077	44.8750	FB3	Upstroke
+1078	44.9167	FB3	Upstroke
+1079	44.9583	FA1	Upstroke
+1080	45.0000	FA2	Upstroke
+1081	45.0417	FA3	Upstroke
+1082	45.0833	GH1	Upstroke
+1083	45.1250	FA3	Upstroke
+1084	45.1667	FA2	Upstroke
+1085	45.2083	FA1	Upstroke
+1086	45.2500	FE1	Upstroke
+1087	45.2917	FE1	Upstroke
+1088	45.3333	FE1	Upstroke
+1089	45.3750	GG1	Downstroke
+1090	45.4167	GG2	Downstroke
+1091	45.4583	GG3	Downstroke
+1092	45.5000	FJ1	Downstroke
+1093	45.5417	FJ2	Downstroke
+1094	45.5833	FJ3	Hammer-on
+1095	45.6250	FJ3	Hammer-on
+1096	45.6667	GF1	Hammer-on
+1097	45.7083	GF1	Hammer-on
+1098	45.7500	FE3	Hammer-on
+1099	45.7917	FE2	Upstroke
+1100	45.8333	FE1	Upstroke
+1101	45.8750	FE1	Upstroke
+1102	45.9167	GF3	Upstroke
+1103	45.9583	FG1	Upstroke
+1104	46.0000	FG1	Upstroke
+1105	46.0417	FG2	Downstroke
+1106	46.0833	FE3	Downstroke
+1107	46.1250	FH1	Downstroke
+1108	46.1667	FH2	Downstroke
+1109	46.2083	FH2	Downstroke
+1110	46.2500	FH1	Downstroke
+1111	46.2917	GF2	Downstroke
+1112	46.3333	GF2	Downstroke
+1113	46.3750	GF1	Downstroke
+1114	46.4167	FE3	Downstroke
+1115	46.4583	FE2	Upstroke
+1116	46.5000	FE1	Upstroke
+1117	46.5417	FE1	Upstroke
+1118	46.5833	GF3	Upstroke
+1119	46.6250	FE1	Upstroke
+1120	46.6667	FE1	Upstroke
+1121	46.7083	FE2	Downstroke
+1122	46.7500	FE3	Downstroke
+1123	46.7917	GF1	Downstroke
+1124	46.8333	GF2	Downstroke
+1125	46.8750	GF2	Downstroke
+1126	46.9167	GF1	Downstroke
+1127	46.9583	GF1	Downstroke
+1128	47.0000	GF1	Downstroke
+1129	47.0417	FE3	Downstroke
+1130	47.0833	FE3	Downstroke
+1131	47.1250	GJ2	Downstroke
+1132	47.1667	GJ2	Downstroke
+1133	47.2083	GJ2	Downstroke
+1134	47.2500	GJ2	Downstroke
+1135	47.2917	GJ1	Downstroke
+1136	47.3333	GJ1	Downstroke
+1137	47.3750	GJ1	Downstroke
+1138	47.4167	GJ1	Downstroke
+1139	47.4583	GJ2	Downstroke
+1140	47.5000	GJ2	Downstroke
+1141	47.5417	GJ2	Downstroke
+1142	47.5833	FE3	Downstroke
+1143	47.6250	FE3	Downstroke
+1144	47.6667	FE3	Downstroke
+1145	47.7083	FE3	Downstroke
+1146	47.7500	FE3	Downstroke
+1147	47.7917	GF1	Downstroke
+1148	47.8333	GF2	Downstroke
+1149	47.8750	GF2	Downstroke
+1150	47.9167	GF1	Downstroke
+1151	47.9583	FE3	Downstroke
+1152	48.0000	FE2	Upstroke
+1153	48.0417	FE1	Upstroke
+1154	48.0833	FE1	Upstroke
+1155	48.1250	GF3	Upstroke
+1156	48.1667	GF3	Upstroke
+1157	48.2083	GF3	Upstroke
+1158	48.2500	GF3	Upstroke
+1159	48.2917	GF3	Upstroke
+1160	48.3333	GF3	Upstroke
+1161	48.3750	FE1	Upstroke
+1162	48.4167	FE1	Upstroke
+1163	48.4583	FE2	Downstroke
+1164	48.5000	FE3	Downstroke
+1165	48.5417	GF1	Downstroke
+1166	48.5833	GF2	Downstroke
+1167	48.6250	GF1	Downstroke
+1168	48.6667	FE3	Downstroke
+1169	48.7083	FE2	Upstroke
+1170	48.7500	FE1	Upstroke
+1171	48.7917	FE1	Upstroke
+1172	48.8333	FE1	Upstroke
+1173	48.8750	FE1	Upstroke
+1174	48.9167	GG1	Downstroke
+1175	48.9583	GG2	Downstroke
+1176	49.0000	GG3	Downstroke
+1177	49.0417	FJ1	Downstroke
+1178	49.0833	FJ2	Downstroke
+1179	49.1250	FJ3	Hammer-on
+1180	49.1667	FJ3	Hammer-on
+1181	49.2083	GF1	Hammer-on
+1182	49.2500	GF1	Hammer-on
+1183	49.2917	FE3	Hammer-on
+1184	49.3333	FE2	Upstroke
+1185	49.3750	FE1	Upstroke
+1186	49.4167	FE1	Upstroke
+1187	49.4583	GF3	Upstroke
+1188	49.5000	FG1	Upstroke
+1189	49.5417	FG1	Upstroke
+1190	49.5833	FG2	Downstroke
+1191	49.6250	FE3	Downstroke
+1192	49.6667	FH1	Downstroke
+1193	49.7083	FH2	Downstroke
+1194	49.7500	FH1	Downstroke
+1195	49.7917	FH1	Downstroke
+1196	49.8333	GF2	Downstroke
+1197	49.8750	GF2	Downstroke
+1198	49.9167	GF1	Downstroke
+1199	49.9583	FE3	Downstroke
+1200	50.0000	FE2	Upstroke
+1201	50.0417	FE1	Upstroke
+1202	50.0833	FE1	Upstroke
+1203	50.1250	FE1	Upstroke
+1204	50.1667	FE1	Upstroke
+1205	50.2083	FE2	Downstroke
+1206	50.2500	FE3	Downstroke
+1207	50.2917	GF1	Downstroke
+1208	50.3333	GF2	Downstroke
+1209	50.3750	GF2	Downstroke
+1210	50.4167	GF2	Downstroke
+1211	50.4583	GF1	Downstroke
+1212	50.5000	GF1	Downstroke
+1213	50.5417	GF1	Downstroke
+1214	50.5833	FE3	Downstroke
+1215	50.6250	FE3	Downstroke
+1216	50.6667	GF1	Downstroke
+1217	50.7083	GF1	Downstroke
+1218	50.7500	GF2	Downstroke
+1219	50.7917	GF2	Downstroke
+1220	50.8333	GF1	Downstroke
+1221	50.8750	FE3	Downstroke
+1222	50.9167	FE2	Upstroke
+1223	50.9583	FE1	Upstroke
+1224	51.0000	FE1	Upstroke
+1225	51.0417	FE1	Upstroke
+1226	51.0833	FE1	Upstroke
+1227	51.1250	FE2	Downstroke
+1228	51.1667	FE3	Downstroke
+1229	51.2083	GF1	Downstroke
+1230	51.2500	GF1	Downstroke
+1231	51.2917	FE3	Downstroke
+1232	51.3333	FE2	Upstroke
+1233	51.3750	FE1	Upstroke
+1234	51.4167	FE1	Upstroke
+1235	51.4583	GF3	Upstroke
+1236	51.5000	FE1	Upstroke
+1237	51.5417	FE2	Upstroke
+1238	51.5833	FE3	Upstroke
+1239	51.6250	FH1	Upstroke
+1240	51.6667	FH1	Upstroke
+1241	51.7083	FH1	Upstroke
+1242	51.7500	FE3	Upstroke
+1243	51.7917	FG2	Upstroke
+1244	51.8333	FG1	Upstroke
+1245	51.8750	FG3	Upstroke
+1246	51.9167	FG1	Upstroke
+1247	51.9583	FG1	Upstroke
+1248	52.0000	FG2	Downstroke
+1249	52.0417	FE3	Downstroke
+1250	52.0833	FH1	Downstroke
+1251	52.1250	FH1	Downstroke
+1252	52.1667	FH1	Downstroke
+1253	52.2083	FE3	Downstroke
+1254	52.2500	FG2	Upstroke
+1255	52.2917	FG1	Upstroke
+1256	52.3333	FG3	Upstroke
+1257	52.3750	FB3	Upstroke
+1258	52.4167	FC1	Upstroke
+1259	52.4583	FC2	Downstroke
+1260	52.5000	FC3	Downstroke
+1261	52.5417	GH2	Downstroke
+1262	52.5833	FD2	Downstroke
+1263	52.6250	FD2	Downstroke
+1264	52.6667	GH2	Downstroke
+1265	52.7083	GH2	Downstroke
+1266	52.7500	FC3	Downstroke
+1267	52.7917	FC3	Downstroke
+1268	52.8333	GH2	Downstroke
+1269	52.8750	GH2	Downstroke
+1270	52.9167	GH2	Downstroke
+1271	52.9583	FD2	Downstroke
+1272	53.0000	FD2	Downstroke
+1273	53.0417	GH2	Downstroke
+1274	53.0833	FC3	Downstroke
+1275	53.1250	FC2	Upstroke
+1276	53.1667	FC1	Upstroke
+1277	53.2083	FB3	Upstroke
+1278	53.2500	FB3	Upstroke
+1279	53.2917	FM1	Upstroke
+1280	53.3333	FM2	Mute
+1281	53.3750	FM2	Mute
+1282	53.4167	FM3	Mute
+1283	53.4583	FD2	Mute
+1284	53.5000	GH2	Mute
+1285	53.5417	FC3	Mute
+1286	53.5833	FC2	Upstroke
+1287	53.6250	FA1	Upstroke
+1288	53.6667	FB3	Upstroke
+1289	53.7083	FE1	Upstroke
+1290	53.7500	FB3	Upstroke
+1291	53.7917	FA1	Upstroke
+1292	53.8333	FA2	Downstroke
+1293	53.8750	FA3	Downstroke
+1294	53.9167	GH1	Downstroke
+1295	53.9583	FB2	Downstroke
+1296	54.0000	FB2	Downstroke
+1297	54.0417	GH1	Downstroke
+1298	54.0833	GH1	Downstroke
+1299	54.1250	GH1	Downstroke
+1300	54.1667	FA3	Downstroke
+1301	54.2083	FA3	Downstroke
+1302	54.2500	GH1	Downstroke
+1303	54.2917	GH1	Downstroke
+1304	54.3333	FB2	Downstroke
+1305	54.3750	FB2	Downstroke
+1306	54.4167	GH1	Downstroke
+1307	54.4583	FA3	Downstroke
+1308	54.5000	FA2	Upstroke
+1309	54.5417	FA1	Upstroke
+1310	54.5833	FB3	Upstroke
+1311	54.6250	FE1	Upstroke
+1312	54.6667	FA1	Upstroke
+1313	54.7083	FA2	Upstroke
+1314	54.7500	FA3	Upstroke
+1315	54.7917	GH1	Upstroke
+1316	54.8333	GH1	Upstroke
+1317	54.8750	GH1	Upstroke
+1318	54.9167	FA3	Upstroke
+1319	54.9583	FA2	Upstroke
+1320	55.0000	FA1	Upstroke
+1321	55.0417	FB3	Upstroke
+1322	55.0833	FB3	Upstroke
+1323	55.1250	FA1	Upstroke
+1324	55.1667	FA2	Downstroke
+1325	55.2083	FA3	Downstroke
+1326	55.2500	GH1	Downstroke
+1327	55.2917	FB2	Downstroke
+1328	55.3333	GH1	Downstroke
+1329	55.3750	FA3	Downstroke
+1330	55.4167	FA2	Upstroke
+1331	55.4583	FA1	Upstroke
+1332	55.5000	FA1	Upstroke
+1333	55.5417	FB3	Upstroke
+1334	55.5833	FB3	Upstroke
+1335	55.6250	FA1	Upstroke
+1336	55.6667	FA2	Upstroke
+1337	55.7083	FA3	Upstroke
+1338	55.7500	GH1	Upstroke
+1339	55.7917	FA3	Upstroke
+1340	55.8333	FA2	Upstroke
+1341	55.8750	FA1	Upstroke
+1342	55.9167	FA1	Upstroke
+1343	55.9583	FE1	Upstroke
+1344	56.0000	FB3	Upstroke
+1345	56.0417	FC1	Upstroke
+1346	56.0833	FC2	Downstroke
+1347	56.1250	FC3	Downstroke
+1348	56.1667	GH2	Downstroke
+1349	56.2083	FD2	Downstroke
+1350	56.2500	FD2	Downstroke
+1351	56.2917	GH2	Downstroke
+1352	56.3333	GH2	Downstroke
+1353	56.3750	FC3	Downstroke
+1354	56.4167	FC3	Downstroke
+1355	56.4583	GH2	Downstroke
+1356	56.5000	GH2	Downstroke
+1357	56.5417	GH2	Downstroke
+1358	56.5833	FD2	Downstroke
+1359	56.6250	FD2	Downstroke
+1360	56.6667	GH2	Downstroke
+1361	56.7083	FC3	Downstroke
+1362	56.7500	FC2	Upstroke
+1363	56.7917	FC1	Upstroke
+1364	56.8333	FB3	Upstroke
+1365	56.8750	FB3	Upstroke
+1366	56.9167	FB3	Upstroke
+1367	56.9583	FM1	Upstroke
+1368	57.0000	FM2	Mute
+1369	57.0417	FM2	Mute
+1370	57.0833	FM3	Mute
+1371	57.1250	GH2	Mute
+1372	57.1667	FC3	Mute
+1373	57.2083	FC2	Upstroke
+1374	57.2500	FA1	Upstroke
+1375	57.2917	FB3	Upstroke
+1376	57.3333	FE1	Upstroke
+1377	57.3750	FB3	Upstroke
+1378	57.4167	FA1	Upstroke
+1379	57.4583	FA2	Downstroke
+1380	57.5000	FA3	Downstroke
+1381	57.5417	GH1	Downstroke
+1382	57.5833	FB2	Downstroke
+1383	57.6250	FB2	Downstroke
+1384	57.6667	GH1	Downstroke
+1385	57.7083	GH1	Downstroke
+1386	57.7500	FA3	Downstroke
+1387	57.7917	FA3	Downstroke
+1388	57.8333	GH1	Downstroke
+1389	57.8750	GH1	Downstroke
+1390	57.9167	GH1	Downstroke
+1391	57.9583	FB2	Downstroke
+1392	58.0000	FB2	Downstroke
+1393	58.0417	GH1	Downstroke
+1394	58.0833	FA3	Downstroke
+1395	58.1250	FA2	Upstroke
+1396	58.1667	FA1	Upstroke
+1397	58.2083	FB3	Upstroke
+1398	58.2500	FE1	Upstroke
+1399	58.2917	FA1	Upstroke
+1400	58.3333	FA2	Upstroke
+1401	58.3750	FA3	Upstroke
+1402	58.4167	GH1	Upstroke
+1403	58.4583	GH1	Upstroke
+1404	58.5000	FA3	Upstroke
+1405	58.5417	FA2	Upstroke
+1406	58.5833	FA1	Upstroke
+1407	58.6250	FB3	Upstroke
+1408	58.6667	FB3	Upstroke
+1409	58.7083	FB3	Upstroke
+1410	58.7500	FB3	Upstroke
+1411	58.7917	FA1	Upstroke
+1412	58.8333	FA2	Downstroke
+1413	58.8750	FA3	Downstroke
+1414	58.9167	GH1	Downstroke
+1415	58.9583	GH1	Downstroke
+1416	59.0000	FA3	Downstroke
+1417	59.0417	FA2	Upstroke
+1418	59.0833	FA1	Upstroke
+1419	59.1250	FA1	Upstroke
+1420	59.1667	FB3	Upstroke
+1421	59.2083	FB3	Upstroke
+1422	59.2500	FA1	Upstroke
+1423	59.2917	FA1	Upstroke
+1424	59.3333	FA2	Upstroke
+1425	59.3750	FA3	Upstroke
+1426	59.4167	GH1	Upstroke
+1427	59.4583	FA3	Upstroke
+1428	59.5000	FA2	Upstroke
+1429	59.5417	FA1	Upstroke
+1430	59.5833	FE1	Upstroke
+1431	59.6250	FE1	Upstroke
+1432	59.6667	FE1	Upstroke
+1433	59.7083	GG1	Downstroke
+1434	59.7500	GG2	Downstroke
+1435	59.7917	GG3	Downstroke
+1436	59.8333	FJ1	Downstroke
+1437	59.8750	FJ2	Downstroke
+1438	59.9167	FJ3	Hammer-on
+1439	59.9583	FJ3	Hammer-on
+1440	60.0000	GF1	Hammer-on
+1441	60.0417	GF1	Hammer-on
+1442	60.0833	FE3	Hammer-on
+1443	60.1250	FE2	Upstroke
+1444	60.1667	FE1	Upstroke
+1445	60.2083	FE1	Upstroke
+1446	60.2500	GF3	Upstroke
+1447	60.2917	FG1	Upstroke
+1448	60.3333	FG1	Upstroke
+1449	60.3750	FG2	Downstroke
+1450	60.4167	FE3	Downstroke
+1451	60.4583	FH1	Downstroke
+1452	60.5000	FH2	Downstroke
+1453	60.5417	FH1	Downstroke
+1454	60.5833	FH1	Downstroke
+1455	60.6250	GF2	Downstroke
+1456	60.6667	GF2	Downstroke
+1457	60.7083	GF1	Downstroke
+1458	60.7500	FE3	Downstroke
+1459	60.7917	FE2	Upstroke
+1460	60.8333	FE1	Upstroke
+1461	60.8750	FE1	Upstroke
+1462	60.9167	FE1	Upstroke
+1463	60.9583	FE1	Upstroke
+1464	61.0000	FE2	Downstroke
+1465	61.0417	FE3	Downstroke
+1466	61.0833	GF1	Downstroke
+1467	61.1250	GF2	Downstroke
+1468	61.1667	GF1	Downstroke
+1469	61.2083	GF1	Downstroke
+1470	61.2500	FE3	Downstroke
+1471	61.2917	FE3	Downstroke
+1472	61.3333	GF1	Downstroke
+1473	61.3750	GF1	Downstroke
+1474	61.4167	GF1	Downstroke
+1475	61.4583	GF1	Downstroke
+1476	61.5000	GF2	Downstroke
+1477	61.5417	GF2	Downstroke
+1478	61.5833	GF1	Downstroke
+1479	61.6250	FE3	Downstroke
+1480	61.6667	FE2	Upstroke
+1481	61.7083	FE1	Upstroke
+1482	61.7500	FE1	Upstroke
+1483	61.7917	FE1	Upstroke
+1484	61.8333	GF3	Upstroke
+1485	61.8750	FE1	Upstroke
+1486	61.9167	FE2	Upstroke
+1487	61.9583	FE3	Upstroke
+1488	62.0000	GF1	Upstroke
+1489	62.0417	GF1	Upstroke
+1490	62.0833	FE3	Upstroke
+1491	62.1250	FE2	Upstroke
+1492	62.1667	FE1	Upstroke
+1493	62.2083	GF3	Upstroke
+1494	62.2500	FE1	Upstroke
+1495	62.2917	FE1	Upstroke
+1496	62.3333	FE2	Downstroke
+1497	62.3750	FE3	Downstroke
+1498	62.4167	GF1	Downstroke
+1499	62.4583	GF1	Downstroke
+1500	62.5000	FE3	Downstroke
+1501	62.5417	FE2	Upstroke
+1502	62.5833	FE1	Upstroke
+1503	62.6250	FE1	Upstroke
+1504	62.6667	FE1	Upstroke
+1505	62.7083	FE1	Upstroke
+1506	62.7500	FE2	Upstroke
+1507	62.7917	FE2	Upstroke
+1508	62.8333	FE3	Upstroke
+1509	62.8750	GF1	Upstroke
+1510	62.9167	GF1	Upstroke
+1511	62.9583	GF1	Upstroke
+1512	63.0000	FE3	Upstroke
+1513	63.0417	FE2	Upstroke
+1514	63.0833	FE1	Upstroke
+1515	63.1250	FE1	Upstroke
+1516	63.1667	FE1	Upstroke
+1517	63.2083	FE1	Upstroke
+1518	63.2500	GG1	Downstroke
+1519	63.2917	GG2	Downstroke
+1520	63.3333	GG3	Downstroke
+1521	63.3750	FJ1	Downstroke
+1522	63.4167	FJ2	Downstroke
+1523	63.4583	FJ3	Hammer-on
+1524	63.5000	FJ3	Hammer-on
+1525	63.5417	GF1	Hammer-on
+1526	63.5833	GF1	Hammer-on
+1527	63.6250	FE3	Hammer-on
+1528	63.6667	FE2	Upstroke
+1529	63.7083	FE1	Upstroke
+1530	63.7500	GF3	Upstroke
+1531	63.7917	FG3	Upstroke
+1532	63.8333	FG1	Upstroke
+1533	63.8750	FG1	Upstroke
+1534	63.9167	FG2	Downstroke
+1535	63.9583	FE3	Downstroke
+1536	64.0000	FH1	Downstroke
+1537	64.0417	FH1	Downstroke
+1538	64.0833	FE3	Downstroke
+1539	64.1250	FN1	Mute
+1540	64.1667	FN1	Mute
+1541	64.2083	FE3	Mute
+1542	64.2500	GF1	Mute
+1543	64.2917	GF1	Mute
+1544	64.3333	FE3	Mute
+1545	64.3750	FE2	Upstroke
+1546	64.4167	FE1	Upstroke
+1547	64.4583	GF3	Upstroke
+1548	64.5000	FE1	Upstroke
+1549	64.5417	FE1	Upstroke
+1550	64.5833	FE2	Downstroke
+1551	64.6250	FE3	Downstroke
+1552	64.6667	GF1	Downstroke
+1553	64.7083	GF2	Downstroke
+1554	64.7500	GF2	Downstroke
+1555	64.7917	GF1	Downstroke
+1556	64.8333	GF1	Downstroke
+1557	64.8750	GF1	Downstroke
+1558	64.9167	FE3	Downstroke
+1559	64.9583	FE3	Downstroke
+1560	65.0000	GJ2	Downstroke
+1561	65.0417	GJ2	Downstroke
+1562	65.0833	GJ2	Downstroke
+1563	65.1250	GJ2	Downstroke
+1564	65.1667	GJ1	Downstroke
+1565	65.2083	GJ1	Downstroke
+1566	65.2500	GJ1	Downstroke
+1567	65.2917	GJ1	Downstroke
+1568	65.3333	GJ1	Downstroke
+1569	65.3750	GJ2	Downstroke
+1570	65.4167	GJ2	Downstroke
+1571	65.4583	GJ2	Downstroke
+1572	65.5000	FE3	Downstroke
+1573	65.5417	GF1	Downstroke
+1574	65.5833	GF2	Downstroke
+1575	65.6250	GF2	Downstroke
+1576	65.6667	GF1	Downstroke
+1577	65.7083	FE3	Downstroke
+1578	65.7500	FE2	Upstroke
+1579	65.7917	FE1	Upstroke
+1580	65.8333	FM1	Upstroke
+1581	65.8750	FN1	Strings muted
+1582	65.9167	FN1	Strings muted
+1583	65.9583	FN1	Strings muted
+1584	66.0000	FN1	Strings muted
+1585	66.0417	FN1	Strings muted
+1586	66.0833	FN1	Strings muted
+1587	66.1250	FN1	Strings muted
+1588	66.1667	FN1	Strings muted
+1589	66.2083	FN1	Strings muted
+1590	66.2500	FN1	Strings muted
+1591	66.2917	FN1	Strings muted
+1592	66.3333	FN1	Strings muted
+1593	66.3750	FN1	Strings muted
+1594	66.4167	FN1	Strings muted
+1595	66.4583	FN1	Strings muted
+1596	66.5000	FN1	Strings muted
+1597	66.5417	FN1	Strings muted
+1598	66.5833	FN1	Strings muted
+1599	66.6250	FN1	Strings muted
+1600	66.6667	FN1	Strings muted
+1601	66.7083	FN1	Strings muted
+1602	66.7500	FN1	Strings muted
+1603	66.7917	FN1	Strings muted
+1604	66.8333	FN1	Strings muted
+1605	66.8750	FN1	Strings muted
+1606	66.9167	FN1	Strings muted
+1607	66.9583	FN1	Strings muted
+1608	67.0000	FN1	Strings muted
+1609	67.0417	FN1	Strings muted
+1610	67.0833	FN1	Strings muted
+1611	67.1250	FN1	Strings muted
+1612	67.1667	FN1	Strings muted
+1613	67.2083	FN1	Strings muted
+1614	67.2500	FN1	Strings muted
+1615	67.2917	FN1	Strings muted
+1616	67.3333	FN1	Strings muted
+1617	67.3750	FN1	Strings muted
+1618	67.4167	FN1	Strings muted
+1619	67.4583	FN1	Strings muted
+1620	67.5000	FN1	Strings muted
+1621	67.5417	FN1	Strings muted
+1622	67.5833	FN1	Strings muted
+1623	67.6250	FN1	Strings muted
+1624	67.6667	FN1	Strings muted
+1625	67.7083	FN1	Strings muted
+1626	67.7500	FN1	Strings muted
+1627	67.7917	FN1	Strings muted
+1628	67.8333	FN1	Strings muted
+1629	67.8750	FN1	Strings muted
+1630	67.9167	FN1	Strings muted
+1631	67.9583	FN1	Strings muted
+1632	68.0000	FN1	Strings muted
+1633	68.0417	FN1	Strings muted
+1634	68.0833	FN1	Strings muted
+1635	68.1250	FN1	Strings muted
+1636	68.1667	FN1	Strings muted
+1637	68.2083	FN1	Strings muted
+1638	68.2500	FN1	Strings muted
+1639	68.2917	FN1	Strings muted
+1640	68.3333	FN1	Strings muted
+1641	68.3750	FN2	Let go with the picking hand
+1642	68.4167	FN2	Let go with the picking hand
+1643	68.4583	FN2	Let go with the picking hand
+1644	68.5000	FN3	Let go with the picking hand
+1645	68.5417	FN3	Let go with the picking hand
+1646	68.5833	FN3	Let go with the picking hand
+1647	68.6250	GB1	Let go with the picking hand
+1648	68.6667	GB1	Let go with the picking hand
+1649	68.7083	GB1	Let go with the picking hand
+1650	68.7500	GB2	Let go with the picking hand
+1651	68.7917	GB2	Let go with the picking hand
+1652	68.8333	GB2	Let go with the picking hand
+1653	68.8750	GB3	Hold the neck
+1654	68.9167	GB3	Relax after the last chord
+1655	68.9583	GK2	Relax after the last chord
+1656	69.0000	GK2	Relax after the last chord
+1657	69.0417	GK3	Relax after the last chord
+1658	69.0833	GK3	Relax after the last chord
+1659	69.1250	CO3	Relax after the last chord
+1660	69.1667	CO3	Relax after the last chord
+1661	69.2083	CO3	Relax after the last chord
+1662	69.2500	CO3	Relax after the last chord
+1663	69.2917	CO3	Relax after the last chord
+1664	69.3333	CP1	Vortex
+1665	69.3750	CP1	Vortex
+1666	69.4167	CP2	Vortex
+1667	69.4583	CP2	Vortex
+1668	69.5000	CP3	Vortex
+1669	69.5417	CP3	Vortex
+1670	69.5833	CQ1	Vortex
+1671	69.6250	CQ1	Vortex
+1672	69.6667	CQ2	Vortex
+1673	69.7083	CQ2	Release the neck
+1674	69.7500	CQ3	Release the neck
+1675	69.7917	CQ3	Release the neck
+1676	69.8333	CR1	Release the neck
+1677	69.8750	CR1	Release the neck
+1678	69.9167	CR2	Release the neck
+1679	69.9583	CR2	Release the neck
+1680	70.0000	CR3	Release the neck
+1681	70.0417	CR3	Release the neck
+1682	70.0833	CS1	Release the neck
+1683	70.1250	CS1	Release the neck
+1684	70.1667	CS1	Release the neck
+1685	70.2083	CS2	Release the neck
+1686	70.2500	CS2	Settle
+1687	70.2917	CS2	Settle
+1688	70.3333	CS3	Settle
+1689	70.3750	CS3	Settle
+1690	70.4167	idle	Settle
+1691	70.4583	idle	Settle
+1692	70.5000	idle	Settle
+1693	70.5417	idle	Settle
+1694	70.5833	idle	Settle
+1695	70.6250	idle	Back to idle
+1696	70.6667	idle	Back to idle
+1697	70.7083	idle	Back to idle
+1698	70.7500	idle	Back to idle
+1699	70.7917	idle	Back to idle
+1700	70.8333	idle	Back to idle
+1701	70.8750	idle	Back to idle
+1702	70.9167	idle	Back to idle
+1703	70.9583	idle	Back to idle
+1704	71.0000	idle	Back to idle
+1705	71.0417	idle	Back to idle
+1706	71.0833	idle	Back to idle
+1707	71.1250	idle	Back to idle
+1708	71.1667	idle	Back to idle
+1709	71.2083	idle	Back to idle
+1710	71.2500	idle	Back to idle
+1711	71.2917	idle	Back to idle

@@ -1,0 +1,201 @@
+frame_0	seconds	drawing	cue
+0	0.0000	idle	Ready
+1	0.0417	idle	Ready
+2	0.0833	idle	Ready
+3	0.1250	idle	Ready
+4	0.1667	idle	Ready
+5	0.2083	idle	Ready
+6	0.2500	idle	Ready
+7	0.2917	idle	Ready
+8	0.3333	idle	Ready
+9	0.3750	J2	Incoming
+10	0.4167	J2	Incoming
+11	0.4583	J3	Incoming
+12	0.5000	J3	Incoming
+13	0.5417	J4	Incoming
+14	0.5833	J4	Incoming
+15	0.6250	A1	First bounce
+16	0.6667	A1	First bounce
+17	0.7083	A2	First bounce
+18	0.7500	A2	First bounce
+19	0.7917	A3	First bounce
+20	0.8333	A3	First bounce
+21	0.8750	A3	First bounce
+22	0.9167	A4	First bounce
+23	0.9583	A4	First bounce
+24	1.0000	A4	First bounce
+25	1.0417	A5	First bounce
+26	1.0833	A5	First bounce
+27	1.1250	A6	First bounce
+28	1.1667	A6	First bounce
+29	1.2083	B1	Through the legs
+30	1.2500	B1	Through the legs
+31	1.2917	B2	Through the legs
+32	1.3333	B2	Through the legs
+33	1.3750	L1	Through the legs
+34	1.4167	B3	Through the legs
+35	1.4583	B4	Through the legs
+36	1.5000	L3	Through the legs
+37	1.5417	B5	Through the legs
+38	1.5833	B5	Through the legs
+39	1.6250	B6	Through the legs
+40	1.6667	B6	Through the legs
+41	1.7083	C1	Through the legs
+42	1.7500	C1	Through the legs
+43	1.7917	C2	Through the legs
+44	1.8333	C2	Through the legs
+45	1.8750	L4	Through the legs
+46	1.9167	L5	Through the legs
+47	1.9583	C4	Through the legs
+48	2.0000	L6	Through the legs
+49	2.0417	C5	Through the legs
+50	2.0833	C5	Through the legs
+51	2.1250	C6	Through the legs
+52	2.1667	C6	Through the legs
+53	2.2083	B2	Return
+54	2.2500	B2	Return
+55	2.2917	L1	Return
+56	2.3333	B3	Return
+57	2.3750	B4	Return
+58	2.4167	L3	Return
+59	2.4583	B5	Return
+60	2.5000	B6	Return
+61	2.5417	B6	Return
+62	2.5833	C1	Return
+63	2.6250	C2	Return
+64	2.6667	C2	Return
+65	2.7083	L4	Return
+66	2.7500	L5	Return
+67	2.7917	C4	Return
+68	2.8333	L6	Return
+69	2.8750	C5	Return
+70	2.9167	C6	Return
+71	2.9583	C6	Return
+72	3.0000	B1	Return
+73	3.0417	D1	Lift
+74	3.0833	D1	Lift
+75	3.1250	D2	Lift
+76	3.1667	D2	Lift
+77	3.2083	D2	Lift
+78	3.2500	D3	Lift
+79	3.2917	D3	Lift
+80	3.3333	D3	Lift
+81	3.3750	D4	Lift
+82	3.4167	D4	Lift
+83	3.4583	D4	Lift
+84	3.5000	D5	Lift
+85	3.5417	D5	Lift
+86	3.5833	D6	Lift
+87	3.6250	D6	Lift
+88	3.6667	E1	Fingertip spin
+89	3.7083	E1	Fingertip spin
+90	3.7500	E2	Fingertip spin
+91	3.7917	E2	Fingertip spin
+92	3.8333	E3	Fingertip spin
+93	3.8750	E3	Fingertip spin
+94	3.9167	E4	Fingertip spin
+95	3.9583	E4	Fingertip spin
+96	4.0000	E5	Fingertip spin
+97	4.0417	E5	Fingertip spin
+98	4.0833	E6	Fingertip spin
+99	4.1250	E6	Fingertip spin
+100	4.1667	E1	Fingertip spin
+101	4.2083	E1	Fingertip spin
+102	4.2500	E2	Fingertip spin
+103	4.2917	E2	Fingertip spin
+104	4.3333	E3	Fingertip spin
+105	4.3750	E3	Fingertip spin
+106	4.4167	E4	Fingertip spin
+107	4.4583	E4	Fingertip spin
+108	4.5000	E5	Fingertip spin
+109	4.5417	E5	Fingertip spin
+110	4.5833	E6	Fingertip spin
+111	4.6250	E6	Fingertip spin
+112	4.6667	E1	Fingertip spin
+113	4.7083	E1	Fingertip spin
+114	4.7500	E2	Fingertip spin
+115	4.7917	E2	Fingertip spin
+116	4.8333	E3	Fingertip spin
+117	4.8750	E3	Fingertip spin
+118	4.9167	E3	Fingertip spin
+119	4.9583	E4	Fingertip spin
+120	5.0000	E4	Fingertip spin
+121	5.0417	E4	Fingertip spin
+122	5.0833	E5	Fingertip spin
+123	5.1250	E5	Fingertip spin
+124	5.1667	E5	Fingertip spin
+125	5.2083	E6	Fingertip spin
+126	5.2500	E6	Fingertip spin
+127	5.2917	E6	Fingertip spin
+128	5.3333	E6	Fingertip spin
+129	5.3750	H1	Gather
+130	5.4167	H1	Gather
+131	5.4583	H2	Gather
+132	5.5000	H2	Gather
+133	5.5417	H2	Gather
+134	5.5833	H3	Gather
+135	5.6250	H3	Gather
+136	5.6667	H3	Gather
+137	5.7083	H3	Gather
+138	5.7500	H4	Gather
+139	5.7917	H4	Gather
+140	5.8333	H4	Gather
+141	5.8750	H5	Gather
+142	5.9167	H5	Gather
+143	5.9583	H6	Gather
+144	6.0000	H6	Gather
+145	6.0417	F1	Gather
+146	6.0833	F1	Gather
+147	6.1250	F1	Gather
+148	6.1667	F2	Three-pointer
+149	6.2083	F2	Three-pointer
+150	6.2500	I1	Three-pointer
+151	6.2917	F3	Three-pointer
+152	6.3333	I2	Three-pointer
+153	6.3750	F4	Three-pointer
+154	6.4167	I3	Three-pointer
+155	6.4583	I4	Three-pointer
+156	6.5000	F5	Three-pointer
+157	6.5417	F6	Three-pointer
+158	6.5833	K2	Follow through
+159	6.6250	K3	Follow through
+160	6.6667	I6	Land
+161	6.7083	I6	Land
+162	6.7500	I6	Land
+163	6.7917	G2	Land
+164	6.8333	G2	Land
+165	6.8750	G2	Land
+166	6.9167	G3	Land
+167	6.9583	G3	Land
+168	7.0000	G3	Land
+169	7.0417	G4	Land
+170	7.0833	G4	Land
+171	7.1250	G4	Land
+172	7.1667	G4	Land
+173	7.2083	G5	Land
+174	7.2500	G5	Land
+175	7.2917	G5	Land
+176	7.3333	G5	Land
+177	7.3750	G5	Land
+178	7.4167	G6	Land
+179	7.4583	G6	Land
+180	7.5000	G6	Land
+181	7.5417	idle	Land
+182	7.5833	idle	Land
+183	7.6250	idle	Land
+184	7.6667	idle	Land
+185	7.7083	idle	Land
+186	7.7500	idle	Land
+187	7.7917	idle	Land
+188	7.8333	idle	Land
+189	7.8750	idle	Land
+190	7.9167	idle	Land
+191	7.9583	idle	Land
+192	8.0000	idle	Land
+193	8.0417	idle	Land
+194	8.0833	idle	Land
+195	8.1250	idle	Land
+196	8.1667	idle	Land
+197	8.2083	idle	Land
+198	8.2500	idle	Land
+199	8.2917	idle	Land

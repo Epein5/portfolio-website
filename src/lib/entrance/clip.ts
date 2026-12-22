@@ -1,22 +1,26 @@
 import type { layout } from "./draw";
 
-// Take 06 uses a 2400 × 1056 registration area. The front pose in this
-// take starts 50px below the top of that sheet, centered at x = 1200.
+// Both packs share the same front drawing. Basketball has 364 more
+// pixels of headroom above it to accommodate the shot.
+const frontTop = { guitar: 50, basketball: 414 } as const;
+
 type Take = {
   fps: number;
   exposures: number[];
   entries: [left: number, top: number, offset: number, size: number][];
 };
 
-export async function loadGuitar(signal: AbortSignal) {
-  const response = await fetch("/avatar/02/guitar.bin", { signal });
-  if (!response.ok) throw new Error("Missing guitar drawings");
+export type Clip = Awaited<ReturnType<typeof loadClip>>;
+
+export async function loadClip(name: keyof typeof frontTop, signal: AbortSignal) {
+  const response = await fetch(`/avatar/02/${name}.bin`, { signal });
+  if (!response.ok) throw new Error(`Missing ${name} drawings`);
   const file = await response.blob();
   const start = 4 + new DataView(await file.slice(0, 4).arrayBuffer()).getUint32(0, true);
   const { fps, exposures, entries }: Take = JSON.parse(await file.slice(4, start).text());
 
   // Keep the compressed drawings and decode only the next half second.
-  // A decoded copy of all 137 full-size drawings would cost hundreds of MB.
+  // A decoded copy of all full-size drawings would cost hundreds of MB.
   const cache = new Map<number, ImageBitmap | null>();
   let failed = false;
   let current = -1;
@@ -47,10 +51,11 @@ export async function loadGuitar(signal: AbortSignal) {
   signal.throwIfAborted();
   await prepare(0);
   return {
+    name,
     fps,
     length: exposures.length,
     advance(frame: number) {
-      if (failed) throw new Error("Could not decode guitar drawing");
+      if (failed) throw new Error(`Could not decode ${name} drawing`);
       const id = exposures[frame];
       void prepare(frame).catch(() => { failed = true; });
       if (current === id || !cache.get(id)) return false;
@@ -62,12 +67,12 @@ export async function loadGuitar(signal: AbortSignal) {
       if (!image) return;
       const [left, top] = entries[current];
       const unit = scene.actorWidth / 887;
-      const scale = unit * 1800 / 887;
+      const scale = scene.clipScale;
       const x = scene.actorX + 431 * unit + (left - 1200) * scale;
-      const y = scene.actorY - 20 * unit + (top - 50) * scale;
+      const y = scene.actorY - 20 * unit + (top - frontTop[name]) * scale;
       // On wide screens the straight end of the drawn cable needs to
       // reach beyond the original left edge. Only repeat its last pixel.
-      if (left === 0 && x > 0) {
+      if (name === "guitar" && left === 0 && x > 0) {
         ctx.drawImage(image, 0, 0, 1, image.height, 0, y, x + 1, image.height * scale);
       }
       ctx.drawImage(image, x, y, image.width * scale, image.height * scale);

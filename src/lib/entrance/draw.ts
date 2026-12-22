@@ -88,9 +88,21 @@ export function layout(stage: HTMLElement, intro: HTMLElement) {
   stage.style.setProperty("--actor-x", actorX + "px");
   stage.style.setProperty("--actor-y", actorY + "px");
   stage.style.setProperty("--actor-width", actorWidth + "px");
-  return { width, height, anchor, floor, scale, actorX, actorY, actorWidth };
+  // At release the ball reaches 1,236 source pixels above the shoe line.
+  // Reserve the contact row on phones and the theme switch on wide screens.
+  const clipScale = actorWidth / 887 * 1800 / 887;
+  const headroom = floor - lift - (stacked ? introBottom + 12 : 80);
+  const shotScale = Math.min(1, Math.max(1, headroom) / (1240 * clipScale));
+  return { width, height, anchor, floor, scale, actorX, actorY, actorWidth, clipScale, shotScale };
 }
 type Layout = ReturnType<typeof layout>;
+
+// Pull the entire stage back during the spin, hold through the release,
+// then return to the original framing by the final standing drawing.
+export function shotZoom(scene: Layout, frame: number) {
+  const t = clamp(Math.min((frame - 100) / 46, (199 - frame) / 35));
+  return 1 - (1 - scene.shotScale) * t * t * (3 - 2 * t);
+}
 
 function sprite(ctx: Ink, image: HTMLImageElement, rect: number[]) {
   const [sx, sy, sw, sh, x, y, w, h] = rect;

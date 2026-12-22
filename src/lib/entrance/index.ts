@@ -2,10 +2,10 @@ import { effects } from "./audio";
 import type { SignaturePlayer } from "@/components/SignatureIntro";
 import {
   drawArrival, drawKick, FRAME, LAND, LAST, layout, LEAD, loadArt,
-  loadRecovery, RUN, UPRIGHT, WAVE,
+  loadRecovery, RUN, shotZoom, UPRIGHT, WAVE,
 } from "./draw";
 import { createIdle } from "./idle";
-import { loadGuitar } from "./guitar";
+import { loadClip, type Clip } from "./clip";
 
 const SEEN = "aayush-kick-v3";
 const WRITE = 1540;
@@ -31,8 +31,9 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   const seconds = stage.querySelector<HTMLElement>("[data-seconds]")!;
   let kick: (() => void) | undefined;
   let performed = false;
-  let guitar: Awaited<ReturnType<typeof loadGuitar>> | undefined;
-  let guitarRequest: AbortController | undefined;
+  let playing: Clip | undefined;
+  let clipFrame = 0;
+  let performanceRequest: AbortController | undefined;
   let warmup = 0;
   let active = true, disposed = false;
   let nap = 0;
@@ -51,8 +52,17 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   function draw(time: number) {
     pose = time;
     clear();
+    const zoom = playing?.name === "basketball" ? shotZoom(scene, clipFrame) : 1;
+    if (zoom !== 1) {
+      ctx.save();
+      ctx.translate(scene.anchor, scene.floor);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-scene.anchor, -scene.floor);
+    }
     if (art && time) drawArrival(ctx, art, time, scene, recovery);
-    if (stage.dataset.phase === "guitar") guitar?.draw(ctx, scene);
+    playing?.draw(ctx, scene);
+    if (zoom !== 1) ctx.restore();
+    if (playing?.name === "basketball") stage.style.setProperty("--shot-zoom", String(zoom));
   }
   function resize() {
     scene = layout(stage, intro);
@@ -77,10 +87,11 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     kick = undefined;
     delete stage.dataset.tapped;
     clearTimeout(warmup);
-    guitarRequest?.abort();
+    performanceRequest?.abort();
     audio.releaseGuitar();
-    guitarRequest = undefined;
-    guitar = undefined;
+    performanceRequest = undefined;
+    playing = undefined;
+    stage.style.removeProperty("--shot-zoom");
     idle?.stop();
     cancelAnimationFrame(frame);
     clearTimeout(nap);
@@ -98,12 +109,12 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
 
     // Leave a short visit free of any guitar downloads. Use the turns
     // to fetch the drawings in time for the return to the front.
-    const request = guitarRequest = new AbortController();
-    let loading: ReturnType<typeof loadGuitar> | undefined;
+    const request = performanceRequest = new AbortController();
+    let loading: Promise<Clip> | undefined;
     function preload() {
       if (!loading) {
         audio.prepareGuitar();
-        loading = loadGuitar(request.signal);
+        loading = loadClip("guitar", request.signal);
         void loading.catch(() => {}); // Handled at the end of the turn.
       }
       return loading;
@@ -112,15 +123,13 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     idle.start(true, () => {
       clearTimeout(nap);
       const centered = performance.now();
-      function checkQuiet() {
-        if (request.signal.aborted) return;
-        const remaining = QUIET - (performance.now() - Math.max(centered, lastInput));
-        if (remaining > 0) nap = window.setTimeout(checkQuiet, remaining);
-        else perform();
-      }
       void preload().then(clip => {
-        if (request.signal.aborted) return;
-        guitar = clip;
+        function checkQuiet() {
+          if (request.signal.aborted) return;
+          const remaining = QUIET - (performance.now() - Math.max(centered, lastInput));
+          if (remaining > 0) nap = window.setTimeout(checkQuiet, remaining);
+          else perform(clip, request.signal);
+        }
         checkQuiet();
       }, () => {
         if (request.signal.aborted) return;
@@ -129,19 +138,37 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
       });
     });
   }
-  function perform() {
-    if (!guitar || !active || document.hidden || reduced.matches) return;
-    const clip = guitar;
+  function perform(guitar: Clip, signal: AbortSignal) {
+    if (!active || document.hidden || reduced.matches) return;
     performed = true;
-    stage.dataset.phase = "guitar";
-    const start = performance.now();
+    // Load the follow-up during the song. Hold the shared front drawing
+    // across the cut, without restarting the turns or quiet timer.
+    const basketball = loadClip("basketball", signal).catch(() => null);
     audio.play("guitar");
+    playClip(guitar, () => {
+      audio.stop();
+      audio.releaseGuitar();
+      void basketball.then(next => {
+        if (signal.aborted) return;
+        if (!next) return rest();
+        playClip(next, rest);
+      });
+    });
+  }
+  function playClip(clip: Clip, done: () => void) {
+    playing = clip;
+    stage.dataset.phase = clip.name;
+    const start = performance.now();
     function tick(now: number) {
       const elapsed = Math.max(0, now - start);
       const index = Math.floor(elapsed * clip.fps / 1000);
-      if (index >= clip.length) return rest();
+      if (index >= clip.length) return done();
       try {
-        if (clip.advance(index)) draw(LAST);
+        const moved = clip.advance(index);
+        const reframed = clip.name === "basketball" && index !== clipFrame &&
+          shotZoom(scene, index) !== shotZoom(scene, clipFrame);
+        clipFrame = index;
+        if (moved || reframed) draw(LAST);
       } catch {
         return rest();
       }
