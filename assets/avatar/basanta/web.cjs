@@ -6,7 +6,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
 const target = path.join(__dirname, '../../../public/avatar/02');
-const fps = 24;
 const mixHash = '09d1eb46462c46dcde716186897a599fec9b8ee1e773fb5de261ac22131819ff';
 
 function rows(name) {
@@ -14,22 +13,36 @@ function rows(name) {
     .trim().split(/\r?\n/).slice(1).map(row => row.split('\t'));
 }
 
-function clip(name, folder, height, duration, count) {
-  const frames = rows(name).map(([frame, , id], i) => {
-    assert.equal(Number(frame), i);
-    return id;
+function clip(name, { folder, height, fps, duration, count, origin }) {
+  const timeline = rows(name);
+  const frames = timeline.map((row, i) => {
+    assert.equal(Number(row[0]), i);
+    assert.ok(Math.abs(Number(row[1]) - i / fps) < .0001);
+    // Effects change on held poses. Keep the finished cel ID for each exposure.
+    return name === 'basketball' ? path.parse(row[8]).name : row[2];
   });
   const ids = [...new Set(frames)];
   assert.equal(frames.length, duration);
   assert.equal(ids.length, count);
-  assert.equal(frames[0], 'idle');
-  assert.equal(frames.at(-1), 'idle');
-  return { name, folder, height, frames, ids };
+  assert.equal(frames[0], name === 'basketball' ? 'idle-1060' : 'idle');
+  assert.equal(frames.at(-1), frames[0]);
+  if (name === 'basketball') {
+    assert.equal(timeline.filter(row => row[7].includes('hand')).length, 56);
+    for (const start of [70, 135]) {
+      assert.deepEqual(timeline.slice(start, start + 3).map(row => row[6]), ['depart', 'lines', 'arrive']);
+    }
+  }
+  return { name, folder, height, fps, origin, frames, ids };
 }
 
-async function build(root, { folder, height: sheetHeight, frames, ids }) {
+async function build(root, { name, folder, height: sheetHeight, fps, origin, frames, ids }) {
   const source = path.join(root, folder);
-  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(source, 'timeline.json'))).frames, frames);
+  if (name === 'basketball') {
+    const timing = fs.readFileSync(path.join(source, 'exposure.tsv'), 'utf8');
+    assert.equal(timing, fs.readFileSync(path.join(__dirname, 'performance/basketball.tsv'), 'utf8'));
+  } else {
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(source, 'timeline.json'))).frames, frames);
+  }
   const exposures = frames.map(id => ids.indexOf(id));
   const pictures = [];
   const entries = [];
@@ -51,23 +64,25 @@ async function build(root, { folder, height: sheetHeight, frames, ids }) {
     assert.ok(right > left && bottom > top);
     const image = await sharp(data, {raw:{width,height,channels}})
       .extract({left,top,width:right-left+1,height:bottom-top+1})
-      .webp({quality:93, alphaQuality:100, lossless:id==='idle', effort:4, smartSubsample:true})
+      .webp({quality:93, alphaQuality:100, lossless:id===frames[0], effort:4, smartSubsample:true})
       .toBuffer();
     entries.push([left,top,offset,image.length]);
     pictures.push(image);
     offset += image.length;
   }
   // A single fetch, with byte offsets for decoding a short window at a time.
-  const header = Buffer.from(JSON.stringify({fps,exposures,entries}));
+  const header = Buffer.from(JSON.stringify({fps,exposures,entries,origin}));
   const length = Buffer.alloc(4);
   length.writeUInt32LE(header.length);
   return Buffer.concat([length,header,...pictures]);
 }
 
-async function check(data, { name, height, ids, frames }) {
+async function check(data, { name, height, fps, origin, ids, frames }) {
   const start = 4 + data.readUInt32LE();
   const take = JSON.parse(data.subarray(4, start));
   assert.equal(take.fps, fps);
+  assert.deepEqual(take.origin, origin);
+  const [center, top] = take.origin ?? [1200, 50];
   assert.equal(take.entries.length, ids.length);
   assert.deepEqual(take.exposures.map(n => ids[n]), frames);
   let end = start;
@@ -79,20 +94,25 @@ async function check(data, { name, height, ids, frames }) {
     assert.equal(meta.format, 'webp');
     assert.ok(meta.hasAlpha && x >= 0 && y >= 0 && x + meta.width <= 2400 && y + meta.height <= height);
     const pixels = await image.raw().toBuffer();
-    // Compare the first and last pose in coordinates measured from the floor.
-    if (offset === 0) front = { x, y: y - height, width: meta.width, height: meta.height, pixels };
+    // Compare the shared front pose relative to each take's standing position.
+    if (offset === 0) front = { x: x - center, y: y - top, width: meta.width, height: meta.height, pixels };
     end += length;
   }
   assert.equal(end, data.length);
-  console.log('Checked', name, ids.length, 'drawings and', frames.length, 'exposures at', fps, 'fps.');
+  console.log('Checked', name, ids.length, 'cels and', frames.length, 'exposures at', fps, 'fps.');
   return front;
 }
 
 async function main() {
   const [, , action = '--check', root] = process.argv;
   assert(action === '--check' || (action === '--from' && root), 'Use --check or --from <take directory>');
-  const guitar = clip('guitar', 'Drawn-Guitar-08', 1056, 1712, 124);
-  const basketball = clip('basketball', 'Drawn-Basketball-01', 1420, 200, 62);
+  const guitar = clip('guitar', {
+    folder: 'Drawn-Guitar-08', height: 1056, fps: 24, duration: 1712, count: 124,
+  });
+  const basketball = clip('basketball', {
+    folder: '../../Basketball-Speed-02', height: 1350, fps: 48, duration: 400, count: 131,
+    origin: [1060, 408],
+  });
   const score = rows('score');
   assert.equal(score.length, 109);
   assert.equal(score.filter(row => row[4] === 'hammer').length, 7);

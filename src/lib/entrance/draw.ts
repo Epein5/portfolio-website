@@ -92,16 +92,33 @@ export function layout(stage: HTMLElement, intro: HTMLElement) {
   // Reserve the contact row on phones and the theme switch on wide screens.
   const clipScale = actorWidth / 887 * 1800 / 887;
   const headroom = floor - lift - (stacked ? introBottom + 12 : 80);
-  const shotScale = Math.min(1, Math.max(1, headroom) / (1240 * clipScale));
-  return { width, height, anchor, floor, scale, actorX, actorY, actorWidth, clipScale, shotScale };
+  // Half the space available for basketball, in pixels of the original art.
+  const leftEdge = stacked ? 0 : width * .495;
+  const room = Math.max(1, Math.min(width - anchor, anchor - leftEdge) - 12) / clipScale;
+  const shotScale = Math.min(1, Math.max(1, headroom) / (1240 * clipScale), room / 720);
+  return { width, height, anchor, floor, scale, actorX, actorY, actorWidth, clipScale, room, shotScale };
 }
 type Layout = ReturnType<typeof layout>;
 
-// Pull the entire stage back during the spin, hold through the release,
-// then return to the original framing by the final standing drawing.
-export function shotZoom(scene: Layout, frame: number) {
-  const t = clamp(Math.min((frame - 100) / 46, (199 - frame) / 35));
-  return 1 - (1 - scene.shotScale) * t * t * (3 - 2 * t);
+// The 48 fps drawings travel 800 source pixels across the deck. Open it
+// before the first dash and keep the camera still through both flickers.
+export function basketballView(scene: Layout, frame: number) {
+  const ease = (t: number) => clamp(t) ** 2 * (3 - 2 * clamp(t));
+  const wide = ease(Math.min(frame / 18, (190 - frame) / 44));
+  const cross = ease(Math.min((frame - 26) / 38, (190 - frame) / 44));
+  const shot = ease(Math.min((frame - 200) / 92, (398 - frame) / 70));
+  // Allow for the ball entering 959px left, the trails ending 856px
+  // right of the midpoint, and the release 1088px right of the stance.
+  const wideScale = Math.min(1, scene.room / 860);
+  const zoom = 1 + (wideScale - 1) * wide + (scene.shotScale - 1) * shot;
+  const pan = (wide - cross) * Math.max(0, 960 * wideScale - scene.room)
+    + shot * Math.min(0, scene.room - 1090 * scene.shotScale);
+  return {
+    zoom,
+    pan: pan * scene.clipScale,
+    offset: -400 * cross * scene.clipScale,
+    deck: 1 + 1.35 * cross,
+  };
 }
 
 function sprite(ctx: Ink, image: HTMLImageElement, rect: number[]) {
@@ -236,12 +253,12 @@ export function showPose(ctx: Ink, sheet: HTMLImageElement, tile: number) {
   cel(ctx, sheet, tile, 384);
 }
 
-export function drawArrival(ctx: Ink, art: Art, time: number, scene: Layout, recovery?: Recovery) {
+export function drawArrival(ctx: Ink, art: Art, time: number, scene: Layout, recovery?: Recovery, deck = 1) {
   const n = Math.floor(time);
   const { anchor, floor, scale } = scene;
   ctx.save();
   ctx.translate(anchor, floor);
-  ctx.scale(scale, scale);
+  ctx.scale(scale * deck, scale);
   platform(ctx, time);
   if (n >= LAND && n < LAND + 7) {
     ctx.save();

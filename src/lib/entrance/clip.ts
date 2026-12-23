@@ -1,25 +1,24 @@
 import type { layout } from "./draw";
 
-// Both packs share the same front drawing. Basketball has 364 more
-// pixels of headroom above it to accommodate the shot.
-const frontTop = { guitar: 50, basketball: 414 } as const;
-
 type Take = {
   fps: number;
+  origin?: [center: number, top: number];
   exposures: number[];
   entries: [left: number, top: number, offset: number, size: number][];
 };
 
 export type Clip = Awaited<ReturnType<typeof loadClip>>;
 
-export async function loadClip(name: keyof typeof frontTop, signal: AbortSignal) {
+export async function loadClip(name: "guitar" | "basketball", signal: AbortSignal) {
   const response = await fetch(`/avatar/02/${name}.bin`, { signal });
   if (!response.ok) throw new Error(`Missing ${name} drawings`);
   const file = await response.blob();
   const start = 4 + new DataView(await file.slice(0, 4).arrayBuffer()).getUint32(0, true);
-  const { fps, exposures, entries }: Take = JSON.parse(await file.slice(4, start).text());
+  // Guitar uses the original registration. The wider basketball take
+  // records where the shared standing pose sits on its own sheet.
+  const { fps, origin = [1200, 50], exposures, entries }: Take = JSON.parse(await file.slice(4, start).text());
 
-  // Keep the compressed drawings and decode only the next half second.
+  // Bound the window by frame count even during the 48 fps speed lines.
   // A decoded copy of all full-size drawings would cost hundreds of MB.
   const cache = new Map<number, ImageBitmap | null>();
   let failed = false;
@@ -68,8 +67,8 @@ export async function loadClip(name: keyof typeof frontTop, signal: AbortSignal)
       const [left, top] = entries[current];
       const unit = scene.actorWidth / 887;
       const scale = scene.clipScale;
-      const x = scene.actorX + 431 * unit + (left - 1200) * scale;
-      const y = scene.actorY - 20 * unit + (top - frontTop[name]) * scale;
+      const x = scene.actorX + 431 * unit + (left - origin[0]) * scale;
+      const y = scene.actorY - 20 * unit + (top - origin[1]) * scale;
       // On wide screens the straight end of the drawn cable needs to
       // reach beyond the original left edge. Only repeat its last pixel.
       if (name === "guitar" && left === 0 && x > 0) {

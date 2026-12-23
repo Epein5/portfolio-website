@@ -1,8 +1,8 @@
 import { effects } from "./audio";
 import type { SignaturePlayer } from "@/components/SignatureIntro";
 import {
-  drawArrival, drawKick, FRAME, LAND, LAST, layout, LEAD, loadArt,
-  loadRecovery, RUN, shotZoom, UPRIGHT, WAVE,
+  basketballView, drawArrival, drawKick, FRAME, LAND, LAST, layout, LEAD,
+  loadArt, loadRecovery, RUN, UPRIGHT, WAVE,
 } from "./draw";
 import { createIdle } from "./idle";
 import { loadClip, type Clip } from "./clip";
@@ -52,17 +52,19 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   function draw(time: number) {
     pose = time;
     clear();
-    const zoom = playing?.name === "basketball" ? shotZoom(scene, clipFrame) : 1;
-    if (zoom !== 1) {
+    const view = playing?.name === "basketball" ? basketballView(scene, clipFrame) : null;
+    if (view) {
       ctx.save();
-      ctx.translate(scene.anchor, scene.floor);
-      ctx.scale(zoom, zoom);
+      ctx.translate(scene.anchor + view.pan, scene.floor);
+      ctx.scale(view.zoom, view.zoom);
       ctx.translate(-scene.anchor, -scene.floor);
+      stage.style.setProperty("--shot-zoom", `${view.zoom * view.deck} ${view.zoom}`);
+      stage.style.setProperty("--shot-pan", `${view.pan}px`);
     }
-    if (art && time) drawArrival(ctx, art, time, scene, recovery);
+    if (art && time) drawArrival(ctx, art, time, scene, recovery, view?.deck);
+    if (view) ctx.translate(view.offset, 0);
     playing?.draw(ctx, scene);
-    if (zoom !== 1) ctx.restore();
-    if (playing?.name === "basketball") stage.style.setProperty("--shot-zoom", String(zoom));
+    if (view) ctx.restore();
   }
   function resize() {
     scene = layout(stage, intro);
@@ -92,6 +94,7 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     performanceRequest = undefined;
     playing = undefined;
     stage.style.removeProperty("--shot-zoom");
+    stage.style.removeProperty("--shot-pan");
     idle?.stop();
     cancelAnimationFrame(frame);
     clearTimeout(nap);
@@ -165,17 +168,21 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
       if (index >= clip.length) return done();
       try {
         const moved = clip.advance(index);
-        const reframed = clip.name === "basketball" && index !== clipFrame &&
-          shotZoom(scene, index) !== shotZoom(scene, clipFrame);
+        const reframed = clip.name === "basketball" && index !== clipFrame;
         clipFrame = index;
         if (moved || reframed) draw(LAST);
       } catch {
         return rest();
       }
       // Exposure times and the soundtrack share a single clock.
-      nap = window.setTimeout(() => {
+      // At 48 fps even a short timer can miss the single lines-only frame.
+      if (clip.name === "basketball") {
         frame = requestAnimationFrame(tick);
-      }, Math.max(0, (index + 1) * 1000 / clip.fps - elapsed - 16));
+      } else {
+        nap = window.setTimeout(() => {
+          frame = requestAnimationFrame(tick);
+        }, Math.max(0, (index + 1) * 1000 / clip.fps - elapsed - 16));
+      }
     }
     tick(start);
   }

@@ -30,7 +30,10 @@
   background: radial-gradient(ellipse closest-side, #252c393a, #252c3920 48%, transparent);
   pointer-events: none;
 }
-.light-stage[data-phase="basketball"]::before { scale: var(--shot-zoom, 1); }
+.light-stage[data-phase="basketball"]::before {
+  left: calc(var(--podium-x) + var(--shot-pan, 0px));
+  scale: var(--shot-zoom, 1);
+}
 
 /* The prompt and the shoe use the same point on the handwritten A. */
 .light-kick {
