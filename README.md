@@ -11,7 +11,7 @@ Open [the portfolio](http://localhost:3000). On the first visit, tap the glowing
 
 ## Illustrated light hero
 
-Use [the avatar skill](.agents/skills/aayush-avatar/SKILL.md) for Aayush 02. The light hero uses the saved drawings in `public/avatar/02`. Its entrance, landing, one-time greeting and idle turns are in [src/lib/entrance](src/lib/entrance). The dark résumé remains accessible from the theme switch.
+Use [the avatar skill](.agents/skills/aayush-avatar/SKILL.md) for Aayush 02. The light hero uses the saved drawings in `public/avatar/02`. Its entrance, landing, one-time greeting and idle turns are in [src/lib/entrance](src/lib/entrance). The light player samples the [reviewed 60 fps sequence](assets/avatar/motion/WORKFLOW.md) from the kick through basketball. Run `node assets/avatar/motion/pack.mjs --check` to validate the frame packs. The dark résumé remains accessible from the theme switch.
 
 Run `node .agents/skills/aayush-avatar/scripts/avatar.cjs verify` to check the approved turn and its exposure list.
 

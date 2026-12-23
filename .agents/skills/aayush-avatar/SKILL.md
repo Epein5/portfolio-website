@@ -15,6 +15,10 @@ Start from the approved no-bag 2D character. Use the existing drawings for playb
 - Keep Current 2D artwork limited to approved original illustrations, their source sheets and approved sequences of full drawings. Use the five views and Drawn-Turn-02 as the standard. Keep older playback assets and 3D studies in their separate archives. Never import a website asset automatically.
 - Preview each new action privately and wait for Aayush’s approval before adding it to the current gallery. Website integration is a separate step and requires an explicit request. These rules stay in effect until Aayush changes them.
 
+## Approved light-side playback exception
+
+Aayush authorized the reviewed Portfolio-60fps-01 interpolation for the light website, from the opening kick through the basketball shot. Preserve the selected 60 Hz exposures in `public/avatar/02/motion60/` and the original key drawings. The RIFE estimates are specific to this take. Keep the gallery, new artwork and pose references drawings-only. Check `assets/avatar/motion/WORKFLOW.md` and run `node assets/avatar/motion/pack.mjs --check` before changing playback.
+
 ## Portfolio scope
 
 The light side is Aayush’s interactive portfolio. Keep the character, entrance, speed lines, sounds and playful interactions there. Keep the left side clear for now and retain the signature intro. Aayush rests on the right on wide screens. Keep the podium in place at its usual size. The basketball run starts at the left edge and uses the open ground in front of the podium. After the spin, he teleports onto the podium with the ball and takes a three-pointer from there. Keep one character scale through the turns, guitar and basketball.

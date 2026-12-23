@@ -1,6 +1,6 @@
 # Aayush 02 on the light portfolio
 
-The light hero plays [Guitar 08](guitar.tsv) for 1,712 frames at 24 fps and [Basketball Entrance 01](basketball.tsv) for 470 frames at 48 fps. Both timelines start at zero. The combined performance lasts 81.125 seconds.
+The source timelines are [Guitar 08](guitar.tsv) for 1,712 frames at 24 fps and [Basketball Entrance 01](basketball.tsv) for 470 frames at 48 fps. Both timelines start at zero. The [60 fps web player](../../motion/WORKFLOW.md) maps those source frames to 4,280 and 588 exposures respectively, for 81.133 seconds in total. All frame numbers below refer to the original source timelines.
 
 ## Artwork and music
 
@@ -11,13 +11,13 @@ The light hero plays [Guitar 08](guitar.tsv) for 1,712 frames at 24 fps and [Bas
 
 ## Basketball timing
 
-| Web frames at 48 fps | What to check |
+| Source frames at 48 fps | What to check |
 | --- | --- |
 | 0–26 | The right hand rises edge-on under the chin. Keep the index behind the middle finger and the last two fingers curled. Hold S4 from frame 9. |
 | 27–48 | The puff rises from the shoes. The figure disappears at 32. The platform stays visible. |
 | 49–72 | Aayush runs in at the left edge. The last wisps remain on the podium through 51. The pass enters from the right. |
 | 73–91 | Show departure, lines and arrival on 73–75. The reach starts at 76. Both hands close on the ball at 79. |
-| 92–127 | Turn into the dribble. Web frame 108 joins Speed 02 at its frame 38, drawing A3. Skip the earlier ball toss. |
+| 92–127 | Turn into the dribble. Source frame 108 joins Speed 02 at its frame 38, drawing A3. Skip the earlier ball toss. |
 | 128–215 | Keep all four hand trails and both crossover flickers at 140–142 and 205–207. |
 | 216–350 | Lift the ball, spin it at 246 and gather it in both hands at 328. |
 | 351–356 | Start the streaks. Show the violet silhouette on the ground at 354, only speed lines at 355 and the cyan silhouette on the podium at 356. |
@@ -27,13 +27,13 @@ The light hero plays [Guitar 08](guitar.tsv) for 1,712 frames at 24 fps and [Bas
 
 ## Effects and interpolation
 
-Follow the file column of the basketball table. Every row is 1/48 second, and a held character drawing can have a different trail on every frame. The 56 hand overlays and the four full-body flickers are baked into the transparent cels. Keep the original face and hands together. The earlier private tests compared original drawings, added drawings, RIFE alone and drawings plus RIFE. The speed take uses only the complete drawings with their effects. Interpolation sometimes doubled the ball or blurred finger contact.
+Follow the file column of the basketball table. Every row is 1/48 second, and a held character drawing can have a different trail on every frame. The 56 hand overlays and the four full-body flickers are baked into the transparent cels. Keep the original face and hands together. The earlier private tests compared original drawings, added drawings, RIFE alone and drawings plus RIFE. The source speed take contains the complete drawings with their effects. The published 60 fps take uses reviewed RIFE estimates between them. Keep the original contact frames where estimates doubled the ball or blurred finger contact. All four flickers retain their sharp departure, lines and arrival drawings.
 
 ## Playback
 
 [The entrance](../../../../src/lib/entrance/index.ts) keeps the kick, greeting, five-second rests during turns and 5.5-second quiet period after returning from the left. It fetches the guitar during the turns and preloads basketball during the song. A tap enables audio at the current playback position. The guitar and basketball play once with no extra idle cycle between them. Escape, switching to the résumé, hiding the page or enabling reduced motion cancels both parts.
 
-[The player](../../../../src/lib/entrance/clip.ts) holds a 13-frame decoding window. Use the standing origin (1200, 50) for the 2400 × 1056 guitar sheet and (1060, 408) for the 2400 × 1350 basketball sheet. The [framing](../../../../src/lib/entrance/draw.ts) positions the whole player on the open floor below the platform. Keep the left side empty. Pause the idle float during basketball and keep the platform at the original size and coordinates. Choose the character scale once per viewport to fit both the widest lunge and the highest release. Keep it the same across idle, guitar, the run and the shot. Only the speed lines cross the gap to the podium at frame 355. From 356 onward the player stays aligned to the podium. The jump comes from the drawings.
+[The player](../../../../src/lib/entrance/clip.ts) holds a 15-frame decoding window. Use the standing origin (1200, 50) for the 2400 × 1056 guitar sheet and (1060, 408) for the 2400 × 1350 basketball sheet. The [framing](../../../../src/lib/entrance/draw.ts) positions the whole player on the open floor below the platform. Keep the left side empty. Pause the idle float during basketball and keep the platform at the original size and coordinates. Choose the character scale once per viewport to fit both the widest lunge and the highest release. Keep it the same across idle, guitar, the run and the shot. Only the speed lines cross the gap to the podium at frame 355. From 356 onward the player stays aligned to the podium. The jump comes from the drawings.
 
 The packer checks for transparent gaps at source x=320 on frames 49–51, x=1360 on 53–76 and x=1420 on 384–389. These let the browser align the last smoke, incoming pass and released shot independently on different screens. From the reach at 77 through the start of the release, the hands and ball always use the same placement. Never separate any part of the player.
 

@@ -1,11 +1,11 @@
 import { effects } from "./audio";
 import type { SignaturePlayer } from "@/components/SignatureIntro";
 import {
-  basketballView, drawArrival, drawKick, FRAME, LAND, LAST, layout, LEAD,
-  loadArt, loadRecovery, RUN, UPRIGHT, WAVE,
+  drawArrival, drawKick, drawPerformance, FRAME, LAND, LAST, layout, LEAD,
+  loadArt, RUN, UPRIGHT, WAVE,
 } from "./draw";
 import { createIdle } from "./idle";
-import { loadClip, type Clip } from "./clip";
+import { FPS, loadClip, type Clip } from "./clip";
 
 const SEEN = "aayush-kick-v3";
 const WRITE = 1540;
@@ -25,14 +25,14 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const audio = effects();
   let art: Awaited<ReturnType<typeof loadArt>> | undefined;
-  let recovery: Awaited<ReturnType<typeof loadRecovery>> | undefined;
-  let loadingRecovery = false;
+  let entranceRequest: AbortController | undefined;
+  let strike: Clip | undefined;
+  let arrival: Clip | undefined;
   let idle: ReturnType<typeof createIdle> | undefined;
   const seconds = stage.querySelector<HTMLElement>("[data-seconds]")!;
   let kick: (() => void) | undefined;
   let performed = false;
   let playing: Clip | undefined;
-  let clipFrame = 0;
   let performanceRequest: AbortController | undefined;
   let warmup = 0;
   let active = true, disposed = false;
@@ -51,9 +51,9 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   function draw(time: number) {
     pose = time;
     clear();
-    const view = playing?.name === "basketball" ? basketballView(scene, clipFrame) : undefined;
-    if (art && time) drawArrival(ctx, art, time, scene, recovery);
-    playing?.draw(ctx, scene, view);
+    if (art && time) drawArrival(ctx, art, time, scene, arrival?.current());
+    const cel = playing?.current();
+    if (cel) drawPerformance(ctx, scene, playing?.name === "basketball", cel);
   }
   function resize() {
     scene = layout(stage);
@@ -78,11 +78,14 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     kick = undefined;
     delete stage.dataset.tapped;
     clearTimeout(warmup);
+    entranceRequest?.abort();
+    entranceRequest = undefined;
+    strike = arrival = undefined;
     performanceRequest?.abort();
     audio.releaseGuitar();
     performanceRequest = undefined;
     playing = undefined;
-    idle?.stop();
+    idle?.stop(disposed);
     cancelAnimationFrame(frame);
     clearTimeout(nap);
     delete stage.dataset.napping;
@@ -151,25 +154,16 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     const start = performance.now();
     function tick(now: number) {
       const elapsed = Math.max(0, now - start);
-      const index = Math.floor(elapsed * clip.fps / 1000);
+      const index = Math.floor(elapsed * FPS / 1000);
       if (index >= clip.length) return done();
       try {
-        if (clip.advance(index)) {
-          clipFrame = index;
-          draw(LAST);
-        }
+        if (clip.advance(index)) draw(LAST);
       } catch {
         return rest();
       }
-      // Exposure times and the soundtrack share a single clock.
-      // At 48 fps even a short timer can miss the single lines-only frame.
-      if (clip.name === "basketball") {
-        frame = requestAnimationFrame(tick);
-      } else {
-        nap = window.setTimeout(() => {
-          frame = requestAnimationFrame(tick);
-        }, Math.max(0, (index + 1) * 1000 / clip.fps - elapsed - 16));
-      }
+      // Sample the shared playhead on each refresh. A timer here can miss
+      // the single lines-only frame in a teleport.
+      frame = requestAnimationFrame(tick);
     }
     tick(start);
   }
@@ -215,31 +209,32 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
       if (performed) nap = window.setTimeout(doze, 35000);
     }
   }
-  function arrive() {
-    // Give the entrance artwork priority over the later idle sheets.
+  function arrive(clip: Clip) {
+    // Give the entrance artwork priority over the later turn pack.
     if (!reduced.matches) void idle?.preload();
     const start = performance.now();
     stage.dataset.phase = "run";
     delete stage.dataset.tapped;
     audio.play("footing");
     function tick(now: number) {
-      // Keep travel continuous in flight. After impact a slow refresh must
-      // still show every drawing, including the landing and the first wave.
-      const elapsed = RUN + Math.max(0, now - start) / FRAME;
-      const n = elapsed < LAND ? elapsed
-        : Math.min(LAST, Math.floor(elapsed), Math.max(LAND, Math.floor(pose) + 1));
-      if (n === LAST) return rest();
-      if (n !== pose) {
-        if (n === LAND) {
-          stage.dataset.arrived = "";
-          stage.dataset.phase = "landing";
-        }
-        if (n === UPRIGHT) stage.dataset.phase = "stand";
-        if (n === WAVE) {
-          stage.dataset.phase = "wave";
-          audio.play("wave");
-        }
-        draw(n);
+      const index = Math.floor(Math.max(0, now - start) * FPS / 1000);
+      if (index >= clip.length) return rest();
+      const n = RUN + index * 1000 / (FPS * FRAME);
+      // A late paint may cross a cue without landing exactly on it.
+      if (pose < LAND && n >= LAND) {
+        stage.dataset.arrived = "";
+        stage.dataset.phase = "landing";
+      }
+      if (pose < UPRIGHT && n >= UPRIGHT) stage.dataset.phase = "stand";
+      if (stage.dataset.phase !== "wave" && n >= WAVE) {
+        stage.dataset.phase = "wave";
+        audio.play("wave");
+      }
+      try {
+        const changed = clip.advance(index);
+        if (changed || (n < WAVE && n !== pose)) draw(n);
+      } catch {
+        return rest();
       }
       frame = requestAnimationFrame(tick);
     }
@@ -250,18 +245,17 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     requested = true;
     if (!art) return;
     stop();
-    // Decode the new sheets during the signature. Visitors skipping the
-    // entrance never have to fetch these drawings.
-    if (!recovery && !loadingRecovery) {
-      loadingRecovery = true;
-      void loadRecovery().then(images => {
-        loadingRecovery = false;
-        if (!disposed) recovery = images;
-      }, () => {
-        loadingRecovery = false;
-        if (!disposed && requested) rest();
-      });
-    }
+    // Download only the entrance here. The native kick still works on
+    // an early tap before the extra drawings have reached the browser.
+    const request = entranceRequest = new AbortController();
+    void loadClip("kick", request.signal).then(clip => {
+      if (!request.signal.aborted) strike = clip;
+    }, () => {});
+    void loadClip("arrival", request.signal).then(clip => {
+      if (!request.signal.aborted) arrival = clip;
+    }, () => {
+      if (!request.signal.aborted) rest();
+    });
     audio.prepare();
     draw(0);
     delete stage.dataset.arrived;
@@ -310,11 +304,18 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
       }
       if (entering && stage.dataset.phase !== "pause") {
         clear();
-        if (t < 450) drawKick(ctx, art!, target, scene, t);
-        else stage.dataset.phase = "pause";
+        if (t < 450) {
+          const index = Math.floor((t + LEAD) * FPS / 1000);
+          try {
+            strike?.advance(index);
+          } catch {
+            strike = undefined;
+          }
+          drawKick(ctx, art!, target, scene, t, strike?.current());
+        } else stage.dataset.phase = "pause";
       }
       if (settled && now - settled >= 110) {
-        if (recovery) return arrive();
+        if (arrival) return arrive(arrival);
         // An indefinitely stalled image must not hide the portfolio.
         if (now - settled > 3000) return rest();
       }

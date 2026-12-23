@@ -1,3 +1,4 @@
+import type { Cel } from "./clip";
 import frames from "@/data/arrival.json";
 import { impact, kickArc, platform, speedLines } from "./ink";
 
@@ -7,22 +8,11 @@ export const LEAD = 8 * FRAME;
 export const RUN = 6;
 export const LAND = frames.length;
 
-// Drawn-Recovery-01. Each entry holds a complete drawing for 1/24 second.
-// Settle on the knee, look up, then push off and bring the trailing shoe in.
-const contact = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 3, 4, 5, 6, 7];
-const RISE = LAND + 1 + contact.length;
-// Hold the last rise drawing directly into the lift of the hand. Switching
-// to the idle portrait here would flash a different shirt texture.
-const rise = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 11, 11];
-export const WAVE = RISE + rise.length;
+// Ink, audio and the flight path use the original 24 Hz timing units.
+// The foreground drawings are sampled independently at 60 Hz.
+export const WAVE = LAND + 33;
 export const UPRIGHT = WAVE - 4;
-const greeting = [
-  0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9,
-  10, 11, 12, 13, 14, 15, 15, 15, 14, 13, 12, 11,
-  11, 11, 12, 13, 14, 14, 14, 13, 12, 11, 11, 10,
-  9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0, 0,
-];
-export const LAST = WAVE + greeting.length;
+export const LAST = WAVE + 48;
 
 type Ink = CanvasRenderingContext2D;
 const clamp = (t: number) => Math.max(0, Math.min(t, 1));
@@ -33,14 +23,6 @@ async function file(name: string) {
   await image.decode();
   return image;
 }
-
-export async function loadRecovery() {
-  const [contact, rise, hello] = await Promise.all([
-    file("arrival/contact"), file("arrival/rise"), file("arrival/hello"),
-  ]);
-  return { contact, rise, hello };
-}
-type Recovery = Awaited<ReturnType<typeof loadRecovery>>;
 
 export async function loadArt() {
   const [kick, body, front] = await Promise.all([file("kick"), file("body"), file("turn/front")]);
@@ -90,13 +72,22 @@ export function layout(stage: HTMLElement) {
 }
 type Layout = ReturnType<typeof layout>;
 
+// Registration of the intact drawings in the approved review. Apply the
+// live camera displacement separately so a phone gets the same choreography.
+const reference = {
+  width: 1600, height: 1000, actorX: 1056, actorY: 313, actorWidth: 264,
+  anchor: 1184, floor: 840, scale: 264 * 1763 / (887 * 430),
+  clipScale: 264 * 1800 / (887 * 887),
+};
+type View = typeof reference;
+
 const ease = (t: number) => clamp(t) ** 2 * (3 - 2 * clamp(t));
 const mix = (from: number, to: number, t: number) => from + (to - from) * t;
 
-export type Placement = { center: number; baseline: number };
-export type BasketballView = Placement & { separate?: Placement & { cut: number } };
+type Placement = { center: number; baseline: number };
+type BasketballView = Placement & { separate?: Placement & { cut: number } };
 
-export function basketballView(scene: Layout, frame: number): BasketballView {
+function basketballView(scene: View, frame: number): BasketballView {
   const { anchor, floor, width, height, actorWidth, clipScale: unit } = scene;
   const home = { center: anchor, baseline: floor };
   // The arrival silhouette is already on the podium. Keep the player
@@ -164,7 +155,7 @@ const strike = [
   [5, 7, -553, -40],
 ] as const;
 
-export function drawKick(ctx: Ink, art: Art, target: DOMPoint, scene: Layout, ms: number) {
+export function drawKick(ctx: Ink, art: Art, target: DOMPoint, scene: Layout, ms: number, cel?: Cel) {
   const f = ms / FRAME;
   const scale = Math.min((scene.height * .97 - target.y) / 425, target.x / 401, 1.65);
   const left = target.x / scale;
@@ -194,7 +185,13 @@ export function drawKick(ctx: Ink, art: Art, target: DOMPoint, scene: Layout, ms
     ctx.globalAlpha = 1;
   }
   if (ms >= -135 && ms <= 115) kickArc(ctx, ms);
-  if (exit < 1) sprite(ctx, art.kick, rect);
+  if (exit < 1 && cel) {
+    // The estimates were registered on the striking shoe before travel.
+    const unit = 1 / 1.2719126263786764;
+    const x = (cel.x - 670) * unit - left * approach ** 1.45 - (left - 130) * exit ** 1.45;
+    const y = (cel.y - 150) * unit + 110 * exit ** 2;
+    ctx.drawImage(cel.image, x, y, cel.image.width * unit, cel.image.height * unit);
+  } else if (exit < 1) sprite(ctx, art.kick, rect);
   if (ms >= 0 && ms < 225) impact(ctx, ms / 225);
   ctx.restore();
 }
@@ -208,7 +205,7 @@ const plant = [193, 124, 84, 72];
 // the torso rather than letting the changing width of the pose move the body.
 const torso = [.55, .405, .405, .42, .42, .39, .39, .545, .545, .545, .53, .53, .52, .52];
 
-function flight(scene: Layout, time: number) {
+function flight(scene: View, time: number) {
   const { anchor, floor, height, scale } = scene;
   const n = Math.floor(time);
   const [sx, sy, sw, sh, , y, w, h] = frames[n - 1];
@@ -266,63 +263,108 @@ function streak(ctx: Ink, art: Art, scene: Layout, time: number) {
   ctx.restore();
 }
 
-// Register the wide kneeling drawings and the narrow standing drawings on
-// the same center and shoe line. Every sheet uses four columns of 887px cels.
-function cel(ctx: Ink, sheet: HTMLImageElement, tile: number, width: number) {
-  const w = width * 780 / 384;
-  ctx.drawImage(sheet, tile % 4 * width, Math.floor(tile / 4) * 887, width, 887,
-    431 - w / 2, -20, w, 1800);
+// Reapply the camera motion taken out before interpolation. Anchor both
+// ends of each interval at the torso, including the first kneeling drawing.
+function flightAnchor(scene: View, n: number) {
+  if (n === LAND) {
+    const [, , , , x, y, w, h] = frames[n - 1];
+    return [scene.anchor + (x - 576 + .5 * w) * scene.scale,
+      scene.floor + (y - 481 + .38 * h) * scene.scale];
+  }
+  const [, , , , x, y, w, h] = flight(scene, n);
+  return [x + w * (torso[n - 14] ?? .5), y + h * .38];
 }
 
-export function showPose(ctx: Ink, sheet: HTMLImageElement, tile: number) {
+function drawFlight(ctx: Ink, scene: Layout, cel: Cel, air: NonNullable<Cel["air"]>) {
+  const [from, to, fraction] = air;
+  const [ax, ay] = flightAnchor(scene, from);
+  const [bx, by] = flightAnchor(scene, to);
+  const time = mix(from, to, fraction);
+  const unit = flight(scene, time)[6] / flight(reference, time)[6];
+  let y = mix(ay, by, fraction);
+  if (from >= 14 && fraction) {
+    const chord = mix(flight(scene, from)[5], flight(scene, Math.min(to, LAND - .001))[5], fraction);
+    y += flight(scene, time)[5] - chord;
+  }
+  ctx.drawImage(cel.image, mix(ax, bx, fraction) + (cel.x - 750) * unit,
+    y + (cel.y - 420) * unit, cel.image.width * unit, cel.image.height * unit);
+}
+
+export function showPose(ctx: Ink, front: HTMLImageElement, cel?: Cel) {
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-  cel(ctx, sheet, tile, 384);
+  if (!cel || cel.profile) {
+    ctx.drawImage(cel?.image ?? front, 41, -20, 780, 1800);
+    return;
+  }
+  const unit = 887 / reference.actorWidth;
+  ctx.drawImage(cel.image, (cel.x - reference.actorX) * unit, (cel.y - reference.actorY) * unit,
+    cel.image.width * unit, cel.image.height * unit);
 }
 
-export function drawArrival(ctx: Ink, art: Art, time: number, scene: Layout, recovery?: Recovery) {
+export function drawArrival(ctx: Ink, art: Art, time: number, scene: Layout, cel?: Cel) {
   const n = Math.floor(time);
   const { anchor, floor, scale } = scene;
   ctx.save();
   ctx.translate(anchor, floor);
-  ctx.save();
   ctx.scale(scene.podiumScale, scene.podiumScale);
   platform(ctx, time);
   ctx.restore();
-  ctx.scale(scale, scale);
+  if (time >= LAST) return;
   if (n >= LAND && n < LAND + 7) {
     ctx.save();
+    ctx.translate(anchor, floor);
+    ctx.scale(scale, scale);
     ctx.translate(-28, -3);
     ctx.scale(1, .47);
-    impact(ctx, (n - LAND + 1) / 8, true);
+    impact(ctx, (time - LAND + 1) / 8, true);
     ctx.restore();
   }
-  if (n === LAND) {
-    ctx.translate(-576, -481);
-    sprite(ctx, art.body, frames[n - 1]);
-  }
-  ctx.restore();
-  // Use the same visible canvas for the whole action. A layer switch at the
-  // start of the arm lift can drop the first few drawings on the compositor.
-  if (n > LAND && n < LAST && recovery) {
+  if (time < 26) streak(ctx, art, scene, time);
+  if (time < 20) {
+    const [, , , , x, y, w, h] = flight(scene, time);
     ctx.save();
-    ctx.translate(scene.actorX, scene.actorY);
-    ctx.scale(scene.actorWidth / 887, scene.actorWidth / 887);
-    if (n < RISE) cel(ctx, recovery.contact, contact[n - LAND - 1], 672);
-    else if (n < WAVE) cel(ctx, recovery.rise, rise[n - RISE], 544);
-    else cel(ctx, recovery.hello, greeting[n - WAVE], 384);
+    ctx.translate(x + w / 2, y + h / 2);
+    ctx.rotate(time < 14 ? 0 : -.64 * (20 - time) / 6);
+    ctx.scale(scale, scale);
+    speedLines(ctx, time / 18, time < 14 ? 1.5 : (20 - time) * .22);
     ctx.restore();
-  } else if (n < LAND) {
-    const rect = flight(scene, time);
-    if (time < 26) streak(ctx, art, scene, time);
-    if (time < 20) {
-      const [, , , , x, y, w, h] = rect;
-      ctx.save();
-      ctx.translate(x + w / 2, y + h / 2);
-      ctx.rotate(time < 14 ? 0 : -.64 * (20 - time) / 6);
-      ctx.scale(scale, scale);
-      speedLines(ctx, time / 18, time < 14 ? 1.5 : (20 - time) * .22);
-      ctx.restore();
-    }
-    sprite(ctx, art.body, rect);
   }
+  if (!cel) return;
+  if (cel.air) return drawFlight(ctx, scene, cel, cel.air);
+  const unit = scene.actorWidth / reference.actorWidth;
+  ctx.drawImage(cel.image, scene.actorX + (cel.x - reference.actorX) * unit,
+    scene.actorY + (cel.y - reference.actorY) * unit, cel.image.width * unit, cel.image.height * unit);
+}
+
+export function drawPerformance(ctx: Ink, scene: Layout, basketball: boolean, cel: Cel) {
+  const { image, x, y, native, pose } = cel;
+  const width = scene.actorWidth;
+  const scale = native ? scene.clipScale : width / reference.actorWidth;
+  const view = basketball ? basketballView(scene, pose) : undefined;
+  const ref = basketball && !native ? basketballView(reference, pose) : undefined;
+  // The native sources are registered on a sheet. The estimates already
+  // include the reference camera, which must be subtracted exactly once.
+  const left = native ? scene.actorX + 431 * width / 887 + (x - (basketball ? 1060 : 1200)) * scale
+    : scene.actorX + (x - reference.actorX) * scale;
+  const top = native ? scene.actorY - 20 * width / 887 + (y - (basketball ? 408 : 50)) * scale
+    : scene.actorY + (y - reference.actorY) * scale;
+  if (view) {
+    const paint = (from: number, to: number, live: Placement, staged?: Placement) => {
+      const dx = live.center - scene.anchor - (staged ? (staged.center - reference.anchor) * scale : 0);
+      const dy = live.baseline - scene.floor - (staged ? (staged.baseline - reference.floor) * scale : 0);
+      ctx.drawImage(image, from, 0, to - from, image.height, left + dx + from * scale, top + dy,
+        (to - from) * scale, image.height * scale);
+    };
+    if (!view.separate) return paint(0, image.width, view, ref);
+    // Only the smoke or a free ball crosses this transparent gutter.
+    const cut = ref ? Math.round(ref.center + (view.separate.cut - 1060) * reference.clipScale) - x
+      : view.separate.cut - x;
+    paint(0, cut, view, ref);
+    paint(cut, image.width, view.separate, ref?.separate);
+    return;
+  }
+  if (x === 0 && left > 0) {
+    ctx.drawImage(image, 0, 0, 1, image.height, 0, top, left + 1, image.height * scale);
+  }
+  ctx.drawImage(image, left, top, image.width * scale, image.height * scale);
 }

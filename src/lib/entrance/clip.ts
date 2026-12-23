@@ -1,29 +1,91 @@
-import type { BasketballView, layout, Placement } from "./draw";
-
+// A negative exposure names an original drawing in the companion pack.
+// The kick sheet and front portrait already live in the entrance's image cache.
+type Entry = [left: number, top: number, offset: number, size: number, kind?: "rife" | "key" | "profile"];
 type Take = {
-  fps: number;
-  origin?: [center: number, top: number];
+  entries: Entry[];
   exposures: number[];
-  entries: [left: number, top: number, offset: number, size: number][];
+  fps: number;
+  poses: number[];
+  air: [from: number, to: number, fraction: number][];
+};
+type Name = "kick" | "arrival" | "turn" | "guitar" | "basketball";
+
+export const FPS = 60;
+export type Clip = Awaited<ReturnType<typeof loadClip>>;
+export type Cel = {
+  image: ImageBitmap;
+  x: number;
+  y: number;
+  native: boolean;
+  profile: boolean;
+  pose: number;
+  air?: Take["air"][number];
 };
 
-export type Clip = Awaited<ReturnType<typeof loadClip>>;
+type Pack = Take & {
+  bitmap(id: number): Promise<ImageBitmap>;
+  ready?(id: number): boolean;
+};
 
-export async function loadClip(name: "guitar" | "basketball", signal: AbortSignal) {
-  const response = await fetch(`/avatar/02/${name}.bin`, { signal });
-  if (!response.ok) throw new Error(`Missing ${name} drawings`);
+// Guitar estimates are stored in order of first use. Start with the header
+// and stream the rest during the turns and song, even on a slow connection.
+async function streamGuitar(body: ReadableStream<Uint8Array>): Promise<Pack> {
+  const reader = body.getReader();
+  let chunk: Uint8Array = new Uint8Array();
+  async function read(size: number) {
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    while (offset < size) {
+      if (!chunk.length) {
+        const result = await reader.read();
+        if (result.done) throw new Error("Incomplete guitar pack");
+        chunk = result.value;
+      }
+      const count = Math.min(size - offset, chunk.length);
+      bytes.set(chunk.subarray(0, count), offset);
+      chunk = chunk.subarray(count);
+      offset += count;
+    }
+    return bytes;
+  }
+  const size = new DataView((await read(4)).buffer).getUint32(0, true);
+  const take: Take = JSON.parse(new TextDecoder().decode(await read(size)));
+  const images: Blob[] = [];
+  async function stream() {
+    for (const [, , , length] of take.entries) {
+      images.push(new Blob([await read(length)], { type: "image/webp" }));
+    }
+  }
+  // A cancelled or incomplete stream still has the original score to play.
+  void stream().catch(() => {});
+  return { ...take, ready: id => id < images.length, bitmap: id => createImageBitmap(images[id]) };
+}
+
+async function pack(path: string, signal: AbortSignal): Promise<Pack> {
+  const response = await fetch(`/avatar/02/${path}.bin`, { signal });
+  if (!response.ok) throw new Error(`Missing ${path} drawings`);
+  if (path === "motion60/guitar" && response.body) return streamGuitar(response.body);
   const file = await response.blob();
   const start = 4 + new DataView(await file.slice(0, 4).arrayBuffer()).getUint32(0, true);
-  // Guitar uses the original registration. The wider basketball take
-  // records where the shared standing pose sits on its own sheet.
-  const { fps, origin = [1200, 50], exposures, entries }: Take = JSON.parse(await file.slice(4, start).text());
+  const take: Take = JSON.parse(await file.slice(4, start).text());
+  return { ...take, bitmap(id: number) {
+    const [, , offset, length] = take.entries[id];
+    return createImageBitmap(file.slice(start + offset, start + offset + length, "image/webp"));
+  } };
+}
 
-  // Bound the window by frame count even during the 48 fps speed lines.
-  // A decoded copy of all full-size drawings would cost hundreds of MB.
+export async function loadClip(name: Name, signal: AbortSignal) {
+  const [motion, original] = await Promise.all([
+    pack("motion60/" + name, signal),
+    name === "guitar" || name === "basketball" ? pack(name, signal) : undefined,
+  ]);
+  if (motion.fps !== FPS) throw new Error(`Wrong timing for ${name}`);
+  const { exposures } = motion;
   const cache = new Map<number, ImageBitmap | null>();
   let failed = false;
-  let current = -1;
   let displayed = -1;
+  let current = NaN;
+  signal.throwIfAborted();
   signal.addEventListener("abort", () => {
     for (const image of cache.values()) image?.close();
     cache.clear();
@@ -31,67 +93,61 @@ export async function loadClip(name: "guitar" | "basketball", signal: AbortSigna
 
   async function decode(id: number) {
     cache.set(id, null);
-    const [, , offset, length] = entries[id];
-    const source = file.slice(start + offset, start + offset + length, "image/webp");
-    const image = await createImageBitmap(source);
+    const image = await (id < 0 ? original!.bitmap(-1 - id) : motion.bitmap(id));
     if (signal.aborted || !cache.has(id)) image.close();
     else cache.set(id, image);
   }
 
+  function drawing(frame: number) {
+    const id = exposures[frame];
+    if (id < 0 || !original || !motion.ready || motion.ready(id)) return id;
+    // Stay on the preceding key until its in-between is available.
+    while (frame > 0 && exposures[frame] >= 0) frame--;
+    return exposures[frame];
+  }
+
+  // About a quarter second of lookahead. Keep the current image until the
+  // replacement has decoded, including during a slow frame or a resize.
   function prepare(frame: number) {
-    const next = new Set(exposures.slice(frame, frame + 13));
+    const next = new Set<number>();
+    for (let n = frame; n < Math.min(frame + 15, exposures.length); n++) next.add(drawing(n));
     for (const [id, image] of cache) {
       if (id === current || next.has(id)) continue;
       image?.close();
       cache.delete(id);
     }
-    return Promise.all([...next].filter(id => !cache.has(id)).map(decode));
+    return Promise.all([...next].filter(id => (id >= 0 || original) && !cache.has(id)).map(decode));
   }
 
-  signal.throwIfAborted();
   await prepare(0);
+  signal.throwIfAborted();
   return {
     name,
-    fps,
     length: exposures.length,
     advance(frame: number) {
       if (failed) throw new Error(`Could not decode ${name} drawing`);
-      const id = exposures[frame];
+      if (displayed === frame || frame >= exposures.length) return false;
+      const id = drawing(frame);
       void prepare(frame).catch(() => { failed = true; });
-      // A held drawing can have a moving camera. If decoding falls behind,
-      // keep the last drawing and its framing together until both are ready.
-      if (!cache.get(id) || displayed === frame || (current === id && name !== "basketball")) return false;
+      if ((id >= 0 || original) && !cache.get(id)) return false;
+      const changed = current !== id || motion.poses[displayed] !== motion.poses[frame]
+        || Boolean(motion.air[frame]);
       current = id;
       displayed = frame;
-      return true;
+      return changed;
     },
-    draw(ctx: CanvasRenderingContext2D, scene: ReturnType<typeof layout>, view?: BasketballView) {
-      const image = cache.get(current);
+    current(): Cel | undefined {
+      const id = current;
+      const image = cache.get(id);
       if (!image) return;
-      const [left, top] = entries[current];
-      const unit = scene.actorWidth / 887;
-      const scale = scene.clipScale;
-      const x = scene.actorX + 431 * unit + (left - origin[0]) * scale;
-      const y = scene.actorY - 20 * unit + (top - origin[1]) * scale;
-      if (view) {
-        const paint = (from: number, to: number, { center, baseline }: Placement) => {
-          const dx = x + center - scene.anchor + from * scale;
-          const dy = y + baseline - scene.floor;
-          ctx.drawImage(image, from, 0, to - from, image.height, dx, dy,
-            (to - from) * scale, image.height * scale);
-        };
-        const { separate } = view;
-        const cut = separate ? separate.cut - left : image.width;
-        paint(0, cut, view);
-        if (separate) paint(cut, image.width, separate);
-        return;
-      }
-      // On wide screens the straight end of the drawn cable needs to
-      // reach beyond the original left edge. Only repeat its last pixel.
-      if (name === "guitar" && left === 0 && x > 0) {
-        ctx.drawImage(image, 0, 0, 1, image.height, 0, y, x + 1, image.height * scale);
-      }
-      ctx.drawImage(image, x, y, image.width * scale, image.height * scale);
+      const [x, y, , , kind] = id < 0 ? original!.entries[-1 - id] : motion.entries[id];
+      return { image, x, y, native: id < 0, profile: kind === "profile",
+        pose: motion.poses[displayed], air: motion.air[displayed] };
+    },
+    holdEnd(frame: number) {
+      let end = frame + 1;
+      while (end < exposures.length && exposures[end] === exposures[frame]) end++;
+      return end;
     },
   };
 }
