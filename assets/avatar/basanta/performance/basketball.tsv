@@ -350,21 +350,21 @@ frame	seconds	action	phase	effects	file
 348	7.25000	Gather	drawing	-	../Basketball-Speed-02/cels/H4-1060.png
 349	7.27083	Gather	drawing	-	../Basketball-Speed-02/cels/H4-1060.png
 350	7.29167	Gather	drawing	-	../Basketball-Speed-02/cels/H4-1060.png
-351	7.31250	Gather	drawing	-	../Basketball-Speed-02/cels/H4-1060.png
-352	7.33333	Gather	drawing	-	../Basketball-Speed-02/cels/H5-1060.png
-353	7.35417	Gather	drawing	-	../Basketball-Speed-02/cels/H5-1060.png
-354	7.37500	Gather	drawing	-	../Basketball-Speed-02/cels/H5-1060.png
-355	7.39583	Gather	drawing	-	../Basketball-Speed-02/cels/H5-1060.png
-356	7.41667	Gather	drawing	-	../Basketball-Speed-02/cels/H6-1060.png
-357	7.43750	Gather	drawing	-	../Basketball-Speed-02/cels/H6-1060.png
-358	7.45833	Gather	drawing	-	../Basketball-Speed-02/cels/H6-1060.png
-359	7.47917	Gather	drawing	-	../Basketball-Speed-02/cels/H6-1060.png
-360	7.50000	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
-361	7.52083	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
-362	7.54167	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
-363	7.56250	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
-364	7.58333	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
-365	7.60417	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
+351	7.31250	Teleport to podium	drawing	body	../Basketball-Podium-Flash-01/cels/flash-351.png
+352	7.33333	Teleport to podium	drawing	body+skid	../Basketball-Podium-Flash-01/cels/flash-352.png
+353	7.35417	Teleport to podium	drawing	body+skid	../Basketball-Podium-Flash-01/cels/flash-353.png
+354	7.37500	Teleport to podium	depart	body+skid	../Basketball-Podium-Flash-01/cels/flash-354.png
+355	7.39583	Teleport to podium	lines	body+skid	../Basketball-Podium-Flash-01/cels/flash-355.png
+356	7.41667	Teleport to podium	arrive	body+skid	../Basketball-Podium-Flash-01/cels/flash-356.png
+357	7.43750	Shot setup	drawing	body+skid	../Basketball-Podium-Flash-01/cels/flash-357.png
+358	7.45833	Shot setup	drawing	body+skid	../Basketball-Podium-Flash-01/cels/flash-358.png
+359	7.47917	Shot setup	drawing	body+skid	../Basketball-Podium-Flash-01/cels/flash-359.png
+360	7.50000	Shot setup	drawing	body+skid	../Basketball-Podium-Flash-01/cels/flash-360.png
+361	7.52083	Shot setup	drawing	body+skid	../Basketball-Podium-Flash-01/cels/flash-361.png
+362	7.54167	Shot setup	drawing	body+skid	../Basketball-Podium-Flash-01/cels/flash-362.png
+363	7.56250	Shot setup	drawing	body+skid	../Basketball-Podium-Flash-01/cels/flash-363.png
+364	7.58333	Shot setup	drawing	body+skid	../Basketball-Podium-Flash-01/cels/flash-364.png
+365	7.60417	Shot setup	drawing	body+skid	../Basketball-Podium-Flash-01/cels/flash-365.png
 366	7.62500	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F2-1060.png
 367	7.64583	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F2-1060.png
 368	7.66667	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F2-1060.png

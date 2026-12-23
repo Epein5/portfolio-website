@@ -18,7 +18,7 @@ function clip(name, { folder, height, fps, duration, count, origin }) {
   const frames = timeline.map((row, i) => {
     assert.equal(Number(row[0]), i);
     assert.ok(Math.abs(Number(row[1]) - i / fps) < .0001);
-    // Basketball joins two takes, so keep the whole source path as the ID.
+    // Basketball joins multiple takes, so keep the whole source path as the ID.
     return name === 'basketball' ? row[5] : row[2];
   });
   const ids = [...new Set(frames)];
@@ -33,8 +33,14 @@ function clip(name, { folder, height, fps, duration, count, origin }) {
     assert.equal(frames[79], 'cels/sprint-79.png');
     assert.equal(frames[107], 'cels/set-C6.png');
     assert.equal(frames[108], '../Basketball-Speed-02/cels/A3-1060.png');
+    for (let i = 351; i <= 365; i++) {
+      assert.equal(frames[i], `../Basketball-Podium-Flash-01/cels/flash-${i}.png`);
+    }
+    assert.equal(frames[366], '../Basketball-Speed-02/cels/F2-1060.png');
+    assert.equal(frames[382], '../Basketball-Speed-02/cels/F5-1060.png');
+    assert.equal(frames[396], '../Basketball-Speed-02/cels/G2-1060.png');
     assert.equal(timeline.filter(row => row[4].includes('hand')).length, 56);
-    for (const start of [73, 140, 205]) {
+    for (const start of [73, 140, 205, 354]) {
       assert.deepEqual(timeline.slice(start, start + 3).map(row => row[3]), ['depart', 'lines', 'arrive']);
     }
   } else {
@@ -46,10 +52,13 @@ function clip(name, { folder, height, fps, duration, count, origin }) {
 async function build(root, { name, folder, height: sheetHeight, fps, origin, frames, ids, idle }) {
   const source = path.join(root, folder);
   if (name === 'basketball') {
-    // The review film starts with 120 exposures of the existing guitar exit.
+    // The original review starts with the guitar exit. Only the 15
+    // exposures around the return to the podium get replacement effects.
     const review = fs.readFileSync(path.join(source, 'exposure.tsv'), 'utf8')
       .trim().split(/\r?\n/).slice(1).map(line => line.split('\t')[3]);
-    assert.deepEqual(review.slice(120), frames);
+    const expected = review.slice(120);
+    expected.splice(351, 15, ...frames.slice(351, 366));
+    assert.deepEqual(expected, frames);
   } else {
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(source, 'timeline.json'))).frames, frames);
   }
@@ -137,7 +146,7 @@ async function main() {
     folder: 'Drawn-Guitar-08', height: 1056, fps: 24, duration: 1712, count: 124,
   });
   const basketball = clip('basketball', {
-    folder: '../../Basketball-Entrance-01', height: 1350, fps: 48, duration: 470, count: 183,
+    folder: '../../Basketball-Entrance-01', height: 1350, fps: 48, duration: 470, count: 195,
     origin: [1060, 408],
   });
   const score = rows('score');

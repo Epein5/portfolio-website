@@ -74,11 +74,11 @@ export async function loadClip(name: "guitar" | "basketball", signal: AbortSigna
       const x = scene.actorX + 431 * unit + (left - origin[0]) * scale;
       const y = scene.actorY - 20 * unit + (top - origin[1]) * scale;
       if (view) {
-        const paint = (from: number, to: number, { center, baseline, zoom }: Placement) => {
-          const dx = center + (x - scene.anchor + from * scale) * zoom;
-          const dy = baseline + (y - scene.floor) * zoom;
+        const paint = (from: number, to: number, { center, baseline }: Placement) => {
+          const dx = x + center - scene.anchor + from * scale;
+          const dy = y + baseline - scene.floor;
           ctx.drawImage(image, from, 0, to - from, image.height, dx, dy,
-            (to - from) * scale * zoom, image.height * scale * zoom);
+            (to - from) * scale, image.height * scale);
         };
         const { separate } = view;
         const cut = separate ? separate.cut - left : image.width;

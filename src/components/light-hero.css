@@ -24,7 +24,7 @@
   position: absolute;
   left: var(--podium-x);
   top: var(--podium-y);
-  width: calc(1.65 * var(--actor-width));
+  width: var(--shadow-width);
   aspect-ratio: 8;
   translate: -50% 64%;
   background: radial-gradient(ellipse closest-side, #252c393a, #252c3920 48%, transparent);

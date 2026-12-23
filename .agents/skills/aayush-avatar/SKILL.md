@@ -17,7 +17,7 @@ Start from the approved no-bag 2D character. Use the existing drawings for playb
 
 ## Portfolio scope
 
-The light side is Aayush’s interactive portfolio. Keep the character, entrance, speed lines, sounds and playful interactions there. Keep the left side clear for now and retain the signature intro. Aayush rests on the right on wide screens. Keep the podium in place at its usual size. The basketball run starts at the left edge and uses the open ground in front of the podium. The jump shot brings him back onto it.
+The light side is Aayush’s interactive portfolio. Keep the character, entrance, speed lines, sounds and playful interactions there. Keep the left side clear for now and retain the signature intro. Aayush rests on the right on wide screens. Keep the podium in place at its usual size. The basketball run starts at the left edge and uses the open ground in front of the podium. After the spin, he teleports onto the podium with the ball and takes a three-pointer from there. Keep one character scale through the turns, guitar and basketball.
 
 Leave the dark résumé and existing theme switch unchanged. Visitors should be able to switch directly to the résumé without waiting for the character. If they switch mid-entrance, stop the light-side animation and audio, and keep its overlays and pointer handlers out of the dark view. The dark swatch in the standalone preview is for checking transparent edges only.
 
