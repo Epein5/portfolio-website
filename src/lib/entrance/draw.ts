@@ -52,15 +52,13 @@ export async function loadArt() {
 
 type Art = Awaited<ReturnType<typeof loadArt>>;
 
-export function layout(stage: HTMLElement, intro: HTMLElement) {
+export function layout(stage: HTMLElement) {
   const width = stage.clientWidth, height = stage.clientHeight;
   const stacked = getComputedStyle(stage).getPropertyValue("--stacked").trim() === "1";
   const anchor = width * (stacked ? .5 : .74);
   const baseline = height * (stacked ? .916 : .84);
-  const introBottom = intro.offsetTop + intro.offsetHeight;
-  const space = baseline - introBottom - 16;
   const scale = stacked
-    ? Math.min(width / 390, height * .435 / 430, Math.max(1, space) / 430)
+    ? Math.min(width / 390, height * .435 / 430)
     : Math.min(width / 744, height * .69 / 430, Math.max(1, baseline - 74) / 430);
   const floor = stacked ? baseline : Math.min(baseline, height / 2 + 215 * scale);
   // The original portrait is already transparent. Place its actual unscaled
@@ -73,52 +71,86 @@ export function layout(stage: HTMLElement, intro: HTMLElement) {
   const actorWidth = snap(887 * 430 / 1763 * scale);
   const actorX = snap(anchor - actorWidth * 431 / 887);
   const actorY = snap(floor - actorWidth * 1770 / 887);
-  // Leave room above the head for the contact row on stacked layouts.
-  const lift = Math.min(10, 7 * scale, Math.max(0, actorY - (stacked ? introBottom + 8 : 16)));
-  // Keep the contact links clear of the cable at the top of the float.
-  const linksBottom = intro.offsetTop + intro.offsetHeight / 2;
-  const introLift = stacked ? 0 : Math.min(
-    Math.max(0, intro.offsetTop - intro.offsetHeight / 2 - 12),
-    Math.max(0, linksBottom + lift + 18 - floor),
-  );
-  stage.style.setProperty("--intro-lift", introLift + "px");
+  const lift = Math.min(10, 7 * scale, Math.max(0, actorY - 16));
   stage.style.setProperty("--podium-x", anchor + "px");
   stage.style.setProperty("--podium-y", floor + "px");
   stage.style.setProperty("--podium-lift", -lift + "px");
   stage.style.setProperty("--actor-x", actorX + "px");
   stage.style.setProperty("--actor-y", actorY + "px");
   stage.style.setProperty("--actor-width", actorWidth + "px");
-  // At release the ball reaches 1,236 source pixels above the shoe line.
-  // Reserve the contact row on phones and the theme switch on wide screens.
   const clipScale = actorWidth / 887 * 1800 / 887;
-  const headroom = floor - lift - (stacked ? introBottom + 12 : 80);
-  // Half the space available for basketball, in pixels of the original art.
-  const leftEdge = stacked ? 0 : width * .495;
-  const room = Math.max(1, Math.min(width - anchor, anchor - leftEdge) - 12) / clipScale;
-  const shotScale = Math.min(1, Math.max(1, headroom) / (1240 * clipScale), room / 720);
-  return { width, height, anchor, floor, scale, actorX, actorY, actorWidth, clipScale, room, shotScale };
+  return { width, height, anchor, floor, scale, actorX, actorY, actorWidth, clipScale };
 }
 type Layout = ReturnType<typeof layout>;
 
-// The 48 fps drawings travel 800 source pixels across the deck. Open it
-// before the first dash and keep the camera still through both flickers.
-export function basketballView(scene: Layout, frame: number) {
-  const ease = (t: number) => clamp(t) ** 2 * (3 - 2 * clamp(t));
-  const wide = ease(Math.min(frame / 18, (190 - frame) / 44));
-  const cross = ease(Math.min((frame - 26) / 38, (190 - frame) / 44));
-  const shot = ease(Math.min((frame - 200) / 92, (398 - frame) / 70));
-  // Allow for the ball entering 959px left, the trails ending 856px
-  // right of the midpoint, and the release 1088px right of the stance.
-  const wideScale = Math.min(1, scene.room / 860);
-  const zoom = 1 + (wideScale - 1) * wide + (scene.shotScale - 1) * shot;
-  const pan = (wide - cross) * Math.max(0, 960 * wideScale - scene.room)
-    + shot * Math.min(0, scene.room - 1090 * scene.shotScale);
-  return {
-    zoom,
-    pan: pan * scene.clipScale,
-    offset: -400 * cross * scene.clipScale,
-    deck: 1 + 1.35 * cross,
-  };
+const ease = (t: number) => clamp(t) ** 2 * (3 - 2 * clamp(t));
+const mix = (from: number, to: number, t: number) => from + (to - from) * t;
+
+export type Placement = { center: number; baseline: number; zoom: number };
+export type BasketballView = Placement & { separate?: Placement & { cut: number } };
+
+// Only the saved basketball drawings move. The podium and its shadow stay
+// at the same size and position as during the guitar and idle turns.
+export function basketballView(scene: Layout, frame: number): BasketballView {
+  const { anchor, floor, width, height, actorWidth, clipScale } = scene;
+  const home = { center: anchor, baseline: floor, zoom: 1 };
+  if (frame < 49 || frame >= 432) return home;
+
+  // The court is in front of the platform. Allow for the high release and
+  // leave room on either side for the long crossover poses and ink trails.
+  const ground = floor + Math.min((height - floor) * .68, actorWidth * .45);
+  const court = Math.min(clipScale, Math.max(1, floor - 70) / 1240);
+  const run = Math.min(court, width / 2210);
+  // Leave room for the last streak to the right of the returning player.
+  const dribble = Math.min(court, width / 1820);
+  const spin = Math.min(court, width / 1250);
+  const catchX = width * .44;
+  if (frame < 140) {
+    // Pin source x=0 at screen left. Change depth during the speed lines
+    // so even a portrait screen shows the stride and a readable catch.
+    const dash = ease((frame - 72) / 4);
+    const center = mix(1060 * run - 2, catchX, dash);
+    const zoom = mix(run, dribble, dash) / clipScale;
+    const view: BasketballView = { center, baseline: ground, zoom };
+    // The export checks that both cuts are in transparent gutters. Keep
+    // the last wisp on the podium and bring the pass in from screen right.
+    if (frame <= 51) {
+      view.separate = { cut: 320, ...home };
+    } else if (frame >= 53 && frame <= 76) {
+      const right = width + 2 - (2400 - 1060) * dribble;
+      const ball = mix(right, catchX, clamp((frame - 55) / 22));
+      view.separate = { cut: 1360, center: ball, baseline: ground, zoom: dribble / clipScale };
+    }
+    return view;
+  }
+
+  // The second stance is already 800 source pixels farther right. Only
+  // change the horizontal registration during the two crossover flickers.
+  const left = width * .35;
+  if (frame < 370) {
+    const right = Math.min(width * .76 - 800 * dribble, width - 12 - 1260 * dribble);
+    const center = frame <= 205 ? mix(catchX, right, ease((frame - 140) / 2))
+      : mix(right, left, ease((frame - 205) / 2));
+    const scale = mix(dribble, spin, ease((frame - 206) / 12));
+    return { center, baseline: ground, zoom: scale / clipScale };
+  }
+
+  // Use the shot's actual airborne interval to return to the podium.
+  const flight = clamp((frame - 370) / 26);
+  const center = mix(left, anchor, flight);
+  const baseline = mix(ground, floor, flight);
+  const size = (t: number) => mix(spin, court, ease((t - 370) / 26))
+    + (clipScale - court) * ease((t - 374) / 52);
+  const zoom = size(frame) / clipScale;
+  const view: BasketballView = { center, baseline, zoom };
+  if (frame >= 384 && frame < 390) {
+    // On wide screens let the released ball exit at the edge instead of
+    // disappearing in mid-air when the final follow-through cel ends.
+    const lastBall = mix(left, anchor, 18 / 26) + 1030 * size(388);
+    const travel = Math.max(0, width - lastBall) * (frame - 382) / 6;
+    view.separate = { cut: 1420, center: center + travel, baseline, zoom };
+  }
+  return view;
 }
 
 function sprite(ctx: Ink, image: HTMLImageElement, rect: number[]) {
@@ -253,12 +285,12 @@ export function showPose(ctx: Ink, sheet: HTMLImageElement, tile: number) {
   cel(ctx, sheet, tile, 384);
 }
 
-export function drawArrival(ctx: Ink, art: Art, time: number, scene: Layout, recovery?: Recovery, deck = 1) {
+export function drawArrival(ctx: Ink, art: Art, time: number, scene: Layout, recovery?: Recovery) {
   const n = Math.floor(time);
   const { anchor, floor, scale } = scene;
   ctx.save();
   ctx.translate(anchor, floor);
-  ctx.scale(scale * deck, scale);
+  ctx.scale(scale, scale);
   platform(ctx, time);
   if (n >= LAND && n < LAND + 7) {
     ctx.save();

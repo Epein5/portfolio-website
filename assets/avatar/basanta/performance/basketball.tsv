@@ -1,401 +1,471 @@
-frame	seconds	action	original	drawing	center_x	phase	effects	file
-0	0.00000	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-1	0.02083	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-2	0.04167	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-3	0.06250	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-4	0.08333	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-5	0.10417	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-6	0.12500	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-7	0.14583	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-8	0.16667	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-9	0.18750	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-10	0.20833	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-11	0.22917	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-12	0.25000	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-13	0.27083	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-14	0.29167	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-15	0.31250	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-16	0.33333	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-17	0.35417	Ready	idle	idle	1060	drawing	-	cels/idle-1060.png
-18	0.37500	Incoming	J2	J2	1060	drawing	-	cels/J2-1060.png
-19	0.39583	Incoming	J2	J2	1060	drawing	-	cels/J2-1060.png
-20	0.41667	Incoming	J2	J2	1060	drawing	-	cels/J2-1060.png
-21	0.43750	Incoming	J2	J2	1060	drawing	-	cels/J2-1060.png
-22	0.45833	Incoming	J3	J3	1060	drawing	-	cels/J3-1060.png
-23	0.47917	Incoming	J3	J3	1060	drawing	-	cels/J3-1060.png
-24	0.50000	Incoming	J3	J3	1060	drawing	-	cels/J3-1060.png
-25	0.52083	Incoming	J3	J3	1060	drawing	-	cels/J3-1060.png
-26	0.54167	Incoming	J4	J4	1060	drawing	-	cels/J4-1060.png
-27	0.56250	Incoming	J4	J4	1060	drawing	-	cels/J4-1060.png
-28	0.58333	Incoming	J4	J4	1060	drawing	-	cels/J4-1060.png
-29	0.60417	Incoming	J4	J4	1060	drawing	-	cels/J4-1060.png
-30	0.62500	First bounce	A1	A1	1060	drawing	-	cels/A1-1060.png
-31	0.64583	First bounce	A1	A1	1060	drawing	-	cels/A1-1060.png
-32	0.66667	First bounce	A1	A1	1060	drawing	-	cels/A1-1060.png
-33	0.68750	First bounce	A1	A1	1060	drawing	-	cels/A1-1060.png
-34	0.70833	First bounce	A2	A2	1060	drawing	-	cels/A2-1060.png
-35	0.72917	First bounce	A2	A2	1060	drawing	-	cels/A2-1060.png
-36	0.75000	First bounce	A2	A2	1060	drawing	-	cels/A2-1060.png
-37	0.77083	First bounce	A2	A2	1060	drawing	-	cels/A2-1060.png
-38	0.79167	First bounce	A3	A3	1060	drawing	-	cels/A3-1060.png
-39	0.81250	First bounce	A3	A3	1060	drawing	-	cels/A3-1060.png
-40	0.83333	First bounce	A3	A3	1060	drawing	-	cels/A3-1060.png
-41	0.85417	First bounce	A3	A3	1060	drawing	-	cels/A3-1060.png
-42	0.87500	First bounce	A3	A3	1060	drawing	-	cels/A3-1060.png
-43	0.89583	First bounce	A3	A3	1060	drawing	-	cels/A3-1060.png
-44	0.91667	First bounce	A4	A4	1060	drawing	-	cels/A4-1060.png
-45	0.93750	First bounce	A4	A4	1060	drawing	-	cels/A4-1060.png
-46	0.95833	First bounce	A4	A4	1060	drawing	-	cels/A4-1060.png
-47	0.97917	First bounce	A4	A4	1060	drawing	-	cels/A4-1060.png
-48	1.00000	First bounce	A4	A4	1060	drawing	-	cels/A4-1060.png
-49	1.02083	First bounce	A4	A4	1060	drawing	-	cels/A4-1060.png
-50	1.04167	First bounce	A5	A5	1060	drawing	-	cels/A5-1060.png
-51	1.06250	First bounce	A5	P1	1060	drawing	-	cels/P1-1060.png
-52	1.08333	First bounce	A5	P2	1060	drawing	-	cels/P2-1060.png
-53	1.10417	First bounce	A5	P3	1060	drawing	-	cels/P3-1060.png
-54	1.12500	First bounce	A6	A6	1060	drawing	-	cels/A6-1060.png
-55	1.14583	First bounce	A6	A6	1060	drawing	-	cels/A6-1060.png
-56	1.16667	First bounce	A6	A6	1060	drawing	-	cels/A6-1060.png
-57	1.18750	First bounce	A6	A6	1060	drawing	-	cels/A6-1060.png
-58	1.20833	Through the legs	B1	B1	1060	drawing	-	cels/B1-1060.png
-59	1.22917	Through the legs	B1	B1	1060	drawing	-	cels/B1-1060.png
-60	1.25000	Through the legs	B1	B1	1060	drawing	-	cels/B1-1060.png
-61	1.27083	Through the legs	B1	B1	1060	drawing	-	cels/B1-1060.png
-62	1.29167	Through the legs	B2	B2	1060	drawing	-	cels/B2-1060.png
-63	1.31250	Through the legs	B2	B2	1060	drawing	-	cels/B2-1060.png
-64	1.33333	Through the legs	B2	L1	1060	drawing	hand	cels/motion-064.png
-65	1.35417	Through the legs	B2	L1	1060	drawing	hand	cels/motion-065.png
-66	1.37500	Through the legs	L1	P4	1060	drawing	hand	cels/motion-066.png
-67	1.39583	Through the legs	L1	P4	1060	drawing	body+hand	cels/motion-067.png
-68	1.41667	Through the legs	B3	B3	1060	drawing	body+hand+skid	cels/motion-068.png
-69	1.43750	Through the legs	B3	B3	1060	drawing	body+hand+skid	cels/motion-069.png
-70	1.45833	Through the legs	B4	B3	1060	depart	body+skid	cels/motion-070.png
-71	1.47917	Through the legs	B4	-	-	lines	body+skid	cels/motion-071.png
-72	1.50000	Through the legs	L3	P6	1860	arrive	body+skid	cels/motion-072.png
-73	1.52083	Through the legs	L3	P6	1860	drawing	body+hand+skid	cels/motion-073.png
-74	1.54167	Through the legs	B5	B5	1860	drawing	body+hand+skid	cels/motion-074.png
-75	1.56250	Through the legs	B5	B5	1860	drawing	body+hand+skid	cels/motion-075.png
-76	1.58333	Through the legs	B5	B5	1860	drawing	body+hand+skid	cels/motion-076.png
-77	1.60417	Through the legs	B5	B5	1860	drawing	body+hand+skid	cels/motion-077.png
-78	1.62500	Through the legs	B6	B6	1860	drawing	body+skid	cels/motion-078.png
-79	1.64583	Through the legs	B6	B6	1860	drawing	body+skid	cels/motion-079.png
-80	1.66667	Through the legs	B6	B6	1860	drawing	body+skid	cels/motion-080.png
-81	1.68750	Through the legs	B6	B6	1860	drawing	body+skid	cels/motion-081.png
-82	1.70833	Through the legs	C1	C1	1860	drawing	-	cels/C1-1860.png
-83	1.72917	Through the legs	C1	C1	1860	drawing	-	cels/C1-1860.png
-84	1.75000	Through the legs	C1	C1	1860	drawing	-	cels/C1-1860.png
-85	1.77083	Through the legs	C1	C1	1860	drawing	-	cels/C1-1860.png
-86	1.79167	Through the legs	C2	C2	1860	drawing	-	cels/C2-1860.png
-87	1.81250	Through the legs	C2	C2	1860	drawing	hand	cels/motion-087.png
-88	1.83333	Through the legs	C2	C2	1860	drawing	hand	cels/motion-088.png
-89	1.85417	Through the legs	C2	C2	1860	drawing	hand	cels/motion-089.png
-90	1.87500	Through the legs	L4	L4	1860	drawing	hand	cels/motion-090.png
-91	1.89583	Through the legs	L4	L4	1860	drawing	hand	cels/motion-091.png
-92	1.91667	Through the legs	L5	L5	1860	drawing	hand	cels/motion-092.png
-93	1.93750	Through the legs	L5	L5	1860	drawing	hand	cels/motion-093.png
-94	1.95833	Through the legs	C4	L5	1860	drawing	hand	cels/motion-094.png
-95	1.97917	Through the legs	C4	C4	1860	drawing	hand	cels/motion-095.png
-96	2.00000	Through the legs	L6	C4	1860	drawing	hand	cels/motion-096.png
-97	2.02083	Through the legs	L6	C4	1860	drawing	hand	cels/motion-097.png
-98	2.04167	Through the legs	C5	C5	1860	drawing	hand	cels/motion-098.png
-99	2.06250	Through the legs	C5	C5	1860	drawing	hand	cels/motion-099.png
-100	2.08333	Through the legs	C5	C5	1860	drawing	hand	cels/motion-100.png
-101	2.10417	Through the legs	C5	C5	1860	drawing	hand	cels/motion-101.png
-102	2.12500	Through the legs	C6	C6	1860	drawing	hand	cels/motion-102.png
-103	2.14583	Through the legs	C6	C6	1860	drawing	hand	cels/motion-103.png
-104	2.16667	Through the legs	C6	C6	1860	drawing	-	cels/C6-1860.png
-105	2.18750	Through the legs	C6	C6	1860	drawing	-	cels/C6-1860.png
-106	2.20833	Return	B2	B2	1860	drawing	-	cels/B2-1860.png
-107	2.22917	Return	B2	B2	1860	drawing	-	cels/B2-1860.png
-108	2.25000	Return	B2	L1	1860	drawing	hand	cels/motion-108.png
-109	2.27083	Return	B2	L1	1860	drawing	hand	cels/motion-109.png
-110	2.29167	Return	L1	P4	1860	drawing	hand	cels/motion-110.png
-111	2.31250	Return	L1	P4	1860	drawing	hand	cels/motion-111.png
-112	2.33333	Return	B3	B3	1860	drawing	hand	cels/motion-112.png
-113	2.35417	Return	B3	B3	1860	drawing	hand	cels/motion-113.png
-114	2.37500	Return	B4	B3	1860	drawing	hand	cels/motion-114.png
-115	2.39583	Return	B4	B4	1860	drawing	hand	cels/motion-115.png
-116	2.41667	Return	L3	P6	1860	drawing	hand	cels/motion-116.png
-117	2.43750	Return	L3	P6	1860	drawing	hand	cels/motion-117.png
-118	2.45833	Return	B5	B5	1860	drawing	hand	cels/motion-118.png
-119	2.47917	Return	B5	B5	1860	drawing	hand	cels/motion-119.png
-120	2.50000	Return	B6	B6	1860	drawing	hand	cels/motion-120.png
-121	2.52083	Return	B6	B6	1860	drawing	hand	cels/motion-121.png
-122	2.54167	Return	B6	B6	1860	drawing	-	cels/B6-1860.png
-123	2.56250	Return	B6	B6	1860	drawing	-	cels/B6-1860.png
-124	2.58333	Return	C1	C1	1860	drawing	-	cels/C1-1860.png
-125	2.60417	Return	C1	C1	1860	drawing	-	cels/C1-1860.png
-126	2.62500	Return	C2	C2	1860	drawing	-	cels/C2-1860.png
-127	2.64583	Return	C2	C2	1860	drawing	hand	cels/motion-127.png
-128	2.66667	Return	C2	C2	1860	drawing	hand	cels/motion-128.png
-129	2.68750	Return	C2	C2	1860	drawing	hand	cels/motion-129.png
-130	2.70833	Return	L4	L4	1860	drawing	hand	cels/motion-130.png
-131	2.72917	Return	L4	L4	1860	drawing	hand	cels/motion-131.png
-132	2.75000	Return	L5	L5	1860	drawing	body+hand	cels/motion-132.png
-133	2.77083	Return	L5	L5	1860	drawing	body+hand+skid	cels/motion-133.png
-134	2.79167	Return	C4	L5	1860	drawing	body+hand+skid	cels/motion-134.png
-135	2.81250	Return	C4	L5	1860	depart	body+skid	cels/motion-135.png
-136	2.83333	Return	L6	-	-	lines	body+skid	cels/motion-136.png
-137	2.85417	Return	L6	C5	1060	arrive	body+skid	cels/motion-137.png
-138	2.87500	Return	C5	C5	1060	drawing	body+hand+skid	cels/motion-138.png
-139	2.89583	Return	C5	C5	1060	drawing	body+hand+skid	cels/motion-139.png
-140	2.91667	Return	C6	C6	1060	drawing	body+hand+skid	cels/motion-140.png
-141	2.93750	Return	C6	C6	1060	drawing	body+hand+skid	cels/motion-141.png
-142	2.95833	Return	C6	C6	1060	drawing	body+hand+skid	cels/motion-142.png
-143	2.97917	Return	C6	C6	1060	drawing	body+hand+skid	cels/motion-143.png
-144	3.00000	Return	B1	B1	1060	drawing	body+skid	cels/motion-144.png
-145	3.02083	Return	B1	B1	1060	drawing	body+skid	cels/motion-145.png
-146	3.04167	Lift	D1	D1	1060	drawing	body+skid	cels/motion-146.png
-147	3.06250	Lift	D1	D1	1060	drawing	-	cels/D1-1060.png
-148	3.08333	Lift	D1	M1	1060	drawing	-	cels/M1-1060.png
-149	3.10417	Lift	D1	M2	1060	drawing	-	cels/M2-1060.png
-150	3.12500	Lift	D2	D2	1060	drawing	-	cels/D2-1060.png
-151	3.14583	Lift	D2	D2	1060	drawing	-	cels/D2-1060.png
-152	3.16667	Lift	D2	D2	1060	drawing	-	cels/D2-1060.png
-153	3.18750	Lift	D2	M3	1060	drawing	-	cels/M3-1060.png
-154	3.20833	Lift	D2	M3	1060	drawing	-	cels/M3-1060.png
-155	3.22917	Lift	D2	M3	1060	drawing	-	cels/M3-1060.png
-156	3.25000	Lift	D3	D3	1060	drawing	-	cels/D3-1060.png
-157	3.27083	Lift	D3	D3	1060	drawing	-	cels/D3-1060.png
-158	3.29167	Lift	D3	D3	1060	drawing	-	cels/D3-1060.png
-159	3.31250	Lift	D3	D3	1060	drawing	-	cels/D3-1060.png
-160	3.33333	Lift	D3	N1	1060	drawing	-	cels/N1-1060.png
-161	3.35417	Lift	D3	N1	1060	drawing	-	cels/N1-1060.png
-162	3.37500	Lift	D4	N2	1060	drawing	-	cels/N2-1060.png
-163	3.39583	Lift	D4	N2	1060	drawing	-	cels/N2-1060.png
-164	3.41667	Lift	D4	N3	1060	drawing	-	cels/N3-1060.png
-165	3.43750	Lift	D4	N3	1060	drawing	-	cels/N3-1060.png
-166	3.45833	Lift	D4	M5	1060	drawing	-	cels/M5-1060.png
-167	3.47917	Lift	D4	M5	1060	drawing	-	cels/M5-1060.png
-168	3.50000	Lift	D5	D5	1060	drawing	-	cels/D5-1060.png
-169	3.52083	Lift	D5	D5	1060	drawing	-	cels/D5-1060.png
-170	3.54167	Lift	D5	D5	1060	drawing	-	cels/D5-1060.png
-171	3.56250	Lift	D5	D5	1060	drawing	-	cels/D5-1060.png
-172	3.58333	Lift	D6	D6	1060	drawing	-	cels/D6-1060.png
-173	3.60417	Lift	D6	D6	1060	drawing	-	cels/D6-1060.png
-174	3.62500	Lift	D6	D6	1060	drawing	-	cels/D6-1060.png
-175	3.64583	Lift	D6	D6	1060	drawing	-	cels/D6-1060.png
-176	3.66667	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-177	3.68750	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-178	3.70833	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-179	3.72917	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-180	3.75000	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-181	3.77083	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-182	3.79167	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-183	3.81250	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-184	3.83333	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-185	3.85417	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-186	3.87500	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-187	3.89583	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-188	3.91667	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-189	3.93750	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-190	3.95833	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-191	3.97917	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-192	4.00000	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-193	4.02083	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-194	4.04167	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-195	4.06250	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-196	4.08333	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-197	4.10417	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-198	4.12500	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-199	4.14583	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-200	4.16667	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-201	4.18750	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-202	4.20833	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-203	4.22917	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-204	4.25000	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-205	4.27083	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-206	4.29167	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-207	4.31250	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-208	4.33333	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-209	4.35417	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-210	4.37500	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-211	4.39583	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-212	4.41667	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-213	4.43750	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-214	4.45833	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-215	4.47917	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-216	4.50000	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-217	4.52083	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-218	4.54167	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-219	4.56250	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-220	4.58333	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-221	4.60417	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-222	4.62500	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-223	4.64583	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-224	4.66667	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-225	4.68750	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-226	4.70833	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-227	4.72917	Fingertip spin	E1	E1	1060	drawing	-	cels/E1-1060.png
-228	4.75000	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-229	4.77083	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-230	4.79167	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-231	4.81250	Fingertip spin	E2	E2	1060	drawing	-	cels/E2-1060.png
-232	4.83333	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-233	4.85417	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-234	4.87500	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-235	4.89583	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-236	4.91667	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-237	4.93750	Fingertip spin	E3	E3	1060	drawing	-	cels/E3-1060.png
-238	4.95833	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-239	4.97917	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-240	5.00000	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-241	5.02083	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-242	5.04167	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-243	5.06250	Fingertip spin	E4	E4	1060	drawing	-	cels/E4-1060.png
-244	5.08333	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-245	5.10417	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-246	5.12500	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-247	5.14583	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-248	5.16667	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-249	5.18750	Fingertip spin	E5	E5	1060	drawing	-	cels/E5-1060.png
-250	5.20833	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-251	5.22917	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-252	5.25000	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-253	5.27083	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-254	5.29167	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-255	5.31250	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-256	5.33333	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-257	5.35417	Fingertip spin	E6	E6	1060	drawing	-	cels/E6-1060.png
-258	5.37500	Gather	H1	H1	1060	drawing	-	cels/H1-1060.png
-259	5.39583	Gather	H1	H1	1060	drawing	-	cels/H1-1060.png
-260	5.41667	Gather	H1	H1	1060	drawing	-	cels/H1-1060.png
-261	5.43750	Gather	H1	H1	1060	drawing	-	cels/H1-1060.png
-262	5.45833	Gather	H2	H2	1060	drawing	-	cels/H2-1060.png
-263	5.47917	Gather	H2	H2	1060	drawing	-	cels/H2-1060.png
-264	5.50000	Gather	H2	H2	1060	drawing	-	cels/H2-1060.png
-265	5.52083	Gather	H2	H2	1060	drawing	-	cels/H2-1060.png
-266	5.54167	Gather	H2	H2	1060	drawing	-	cels/H2-1060.png
-267	5.56250	Gather	H2	H2	1060	drawing	-	cels/H2-1060.png
-268	5.58333	Gather	H3	H3	1060	drawing	-	cels/H3-1060.png
-269	5.60417	Gather	H3	H3	1060	drawing	-	cels/H3-1060.png
-270	5.62500	Gather	H3	H3	1060	drawing	-	cels/H3-1060.png
-271	5.64583	Gather	H3	H3	1060	drawing	-	cels/H3-1060.png
-272	5.66667	Gather	H3	H3	1060	drawing	-	cels/H3-1060.png
-273	5.68750	Gather	H3	H3	1060	drawing	-	cels/H3-1060.png
-274	5.70833	Gather	H3	H3	1060	drawing	-	cels/H3-1060.png
-275	5.72917	Gather	H3	H3	1060	drawing	-	cels/H3-1060.png
-276	5.75000	Gather	H4	H4	1060	drawing	-	cels/H4-1060.png
-277	5.77083	Gather	H4	H4	1060	drawing	-	cels/H4-1060.png
-278	5.79167	Gather	H4	H4	1060	drawing	-	cels/H4-1060.png
-279	5.81250	Gather	H4	H4	1060	drawing	-	cels/H4-1060.png
-280	5.83333	Gather	H4	H4	1060	drawing	-	cels/H4-1060.png
-281	5.85417	Gather	H4	H4	1060	drawing	-	cels/H4-1060.png
-282	5.87500	Gather	H5	H5	1060	drawing	-	cels/H5-1060.png
-283	5.89583	Gather	H5	H5	1060	drawing	-	cels/H5-1060.png
-284	5.91667	Gather	H5	H5	1060	drawing	-	cels/H5-1060.png
-285	5.93750	Gather	H5	H5	1060	drawing	-	cels/H5-1060.png
-286	5.95833	Gather	H6	H6	1060	drawing	-	cels/H6-1060.png
-287	5.97917	Gather	H6	H6	1060	drawing	-	cels/H6-1060.png
-288	6.00000	Gather	H6	H6	1060	drawing	-	cels/H6-1060.png
-289	6.02083	Gather	H6	H6	1060	drawing	-	cels/H6-1060.png
-290	6.04167	Gather	F1	F1	1060	drawing	-	cels/F1-1060.png
-291	6.06250	Gather	F1	F1	1060	drawing	-	cels/F1-1060.png
-292	6.08333	Gather	F1	F1	1060	drawing	-	cels/F1-1060.png
-293	6.10417	Gather	F1	F1	1060	drawing	-	cels/F1-1060.png
-294	6.12500	Gather	F1	F1	1060	drawing	-	cels/F1-1060.png
-295	6.14583	Gather	F1	F1	1060	drawing	-	cels/F1-1060.png
-296	6.16667	Three-pointer	F2	F2	1060	drawing	-	cels/F2-1060.png
-297	6.18750	Three-pointer	F2	F2	1060	drawing	-	cels/F2-1060.png
-298	6.20833	Three-pointer	F2	F2	1060	drawing	-	cels/F2-1060.png
-299	6.22917	Three-pointer	F2	F2	1060	drawing	-	cels/F2-1060.png
-300	6.25000	Three-pointer	I1	I1	1060	drawing	-	cels/I1-1060.png
-301	6.27083	Three-pointer	I1	I1	1060	drawing	-	cels/I1-1060.png
-302	6.29167	Three-pointer	F3	F3	1060	drawing	-	cels/F3-1060.png
-303	6.31250	Three-pointer	F3	F3	1060	drawing	-	cels/F3-1060.png
-304	6.33333	Three-pointer	I2	I2	1060	drawing	-	cels/I2-1060.png
-305	6.35417	Three-pointer	I2	I2	1060	drawing	-	cels/I2-1060.png
-306	6.37500	Three-pointer	F4	F4	1060	drawing	-	cels/F4-1060.png
-307	6.39583	Three-pointer	F4	F4	1060	drawing	-	cels/F4-1060.png
-308	6.41667	Three-pointer	I3	I3	1060	drawing	-	cels/I3-1060.png
-309	6.43750	Three-pointer	I3	I3	1060	drawing	-	cels/I3-1060.png
-310	6.45833	Three-pointer	I4	I4	1060	drawing	-	cels/I4-1060.png
-311	6.47917	Three-pointer	I4	I4	1060	drawing	-	cels/I4-1060.png
-312	6.50000	Three-pointer	F5	F5	1060	drawing	-	cels/F5-1060.png
-313	6.52083	Three-pointer	F5	F5	1060	drawing	-	cels/F5-1060.png
-314	6.54167	Three-pointer	F6	F6	1060	drawing	-	cels/F6-1060.png
-315	6.56250	Three-pointer	F6	F6	1060	drawing	-	cels/F6-1060.png
-316	6.58333	Follow through	K2	K2	1060	drawing	-	cels/K2-1060.png
-317	6.60417	Follow through	K2	K2	1060	drawing	-	cels/K2-1060.png
-318	6.62500	Follow through	K3	K3	1060	drawing	-	cels/K3-1060.png
-319	6.64583	Follow through	K3	K3	1060	drawing	-	cels/K3-1060.png
-320	6.66667	Land	I6	I6	1060	drawing	-	cels/I6-1060.png
-321	6.68750	Land	I6	I6	1060	drawing	-	cels/I6-1060.png
-322	6.70833	Land	I6	I6	1060	drawing	-	cels/I6-1060.png
-323	6.72917	Land	I6	I6	1060	drawing	-	cels/I6-1060.png
-324	6.75000	Land	I6	I6	1060	drawing	-	cels/I6-1060.png
-325	6.77083	Land	I6	I6	1060	drawing	-	cels/I6-1060.png
-326	6.79167	Land	G2	G2	1060	drawing	-	cels/G2-1060.png
-327	6.81250	Land	G2	G2	1060	drawing	-	cels/G2-1060.png
-328	6.83333	Land	G2	G2	1060	drawing	-	cels/G2-1060.png
-329	6.85417	Land	G2	G2	1060	drawing	-	cels/G2-1060.png
-330	6.87500	Land	G2	G2	1060	drawing	-	cels/G2-1060.png
-331	6.89583	Land	G2	G2	1060	drawing	-	cels/G2-1060.png
-332	6.91667	Land	G3	G3	1060	drawing	-	cels/G3-1060.png
-333	6.93750	Land	G3	G3	1060	drawing	-	cels/G3-1060.png
-334	6.95833	Land	G3	G3	1060	drawing	-	cels/G3-1060.png
-335	6.97917	Land	G3	G3	1060	drawing	-	cels/G3-1060.png
-336	7.00000	Land	G3	G3	1060	drawing	-	cels/G3-1060.png
-337	7.02083	Land	G3	G3	1060	drawing	-	cels/G3-1060.png
-338	7.04167	Land	G4	G4	1060	drawing	-	cels/G4-1060.png
-339	7.06250	Land	G4	G4	1060	drawing	-	cels/G4-1060.png
-340	7.08333	Land	G4	G4	1060	drawing	-	cels/G4-1060.png
-341	7.10417	Land	G4	G4	1060	drawing	-	cels/G4-1060.png
-342	7.12500	Land	G4	G4	1060	drawing	-	cels/G4-1060.png
-343	7.14583	Land	G4	G4	1060	drawing	-	cels/G4-1060.png
-344	7.16667	Land	G4	G4	1060	drawing	-	cels/G4-1060.png
-345	7.18750	Land	G4	G4	1060	drawing	-	cels/G4-1060.png
-346	7.20833	Land	G5	G5	1060	drawing	-	cels/G5-1060.png
-347	7.22917	Land	G5	G5	1060	drawing	-	cels/G5-1060.png
-348	7.25000	Land	G5	G5	1060	drawing	-	cels/G5-1060.png
-349	7.27083	Land	G5	G5	1060	drawing	-	cels/G5-1060.png
-350	7.29167	Land	G5	G5	1060	drawing	-	cels/G5-1060.png
-351	7.31250	Land	G5	G5	1060	drawing	-	cels/G5-1060.png
-352	7.33333	Land	G5	G5	1060	drawing	-	cels/G5-1060.png
-353	7.35417	Land	G5	G5	1060	drawing	-	cels/G5-1060.png
-354	7.37500	Land	G5	G5	1060	drawing	-	cels/G5-1060.png
-355	7.39583	Land	G5	G5	1060	drawing	-	cels/G5-1060.png
-356	7.41667	Land	G6	G6	1060	drawing	-	cels/G6-1060.png
-357	7.43750	Land	G6	G6	1060	drawing	-	cels/G6-1060.png
-358	7.45833	Land	G6	G6	1060	drawing	-	cels/G6-1060.png
-359	7.47917	Land	G6	G6	1060	drawing	-	cels/G6-1060.png
-360	7.50000	Land	G6	G6	1060	drawing	-	cels/G6-1060.png
-361	7.52083	Land	G6	G6	1060	drawing	-	cels/G6-1060.png
-362	7.54167	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-363	7.56250	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-364	7.58333	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-365	7.60417	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-366	7.62500	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-367	7.64583	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-368	7.66667	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-369	7.68750	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-370	7.70833	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-371	7.72917	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-372	7.75000	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-373	7.77083	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-374	7.79167	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-375	7.81250	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-376	7.83333	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-377	7.85417	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-378	7.87500	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-379	7.89583	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-380	7.91667	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-381	7.93750	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-382	7.95833	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-383	7.97917	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-384	8.00000	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-385	8.02083	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-386	8.04167	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-387	8.06250	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-388	8.08333	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-389	8.10417	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-390	8.12500	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-391	8.14583	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-392	8.16667	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-393	8.18750	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-394	8.20833	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-395	8.22917	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-396	8.25000	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-397	8.27083	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-398	8.29167	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
-399	8.31250	Land	idle	idle	1060	drawing	-	cels/idle-1060.png
+frame	seconds	action	phase	effects	file
+0	0.00000	Edge-on seal	drawing	-	cels/S1.png
+1	0.02083	Edge-on seal	drawing	-	cels/S1.png
+2	0.04167	Edge-on seal	drawing	-	cels/S1.png
+3	0.06250	Edge-on seal	drawing	-	cels/S2.png
+4	0.08333	Edge-on seal	drawing	-	cels/S2.png
+5	0.10417	Edge-on seal	drawing	-	cels/S2.png
+6	0.12500	Edge-on seal	drawing	-	cels/S3.png
+7	0.14583	Edge-on seal	drawing	-	cels/S3.png
+8	0.16667	Edge-on seal	drawing	-	cels/S3.png
+9	0.18750	Edge-on seal	drawing	-	cels/S4.png
+10	0.20833	Edge-on seal	drawing	-	cels/S4.png
+11	0.22917	Edge-on seal	drawing	-	cels/S4.png
+12	0.25000	Edge-on seal	drawing	-	cels/S4.png
+13	0.27083	Edge-on seal	drawing	-	cels/S4.png
+14	0.29167	Edge-on seal	drawing	-	cels/S4.png
+15	0.31250	Edge-on seal	drawing	-	cels/S4.png
+16	0.33333	Edge-on seal	drawing	-	cels/S4.png
+17	0.35417	Edge-on seal	drawing	-	cels/S4.png
+18	0.37500	Edge-on seal	drawing	-	cels/S4.png
+19	0.39583	Edge-on seal	drawing	-	cels/S4.png
+20	0.41667	Edge-on seal	drawing	-	cels/S4.png
+21	0.43750	Edge-on seal	drawing	-	cels/S4.png
+22	0.45833	Edge-on seal	drawing	-	cels/S4.png
+23	0.47917	Edge-on seal	drawing	-	cels/S4.png
+24	0.50000	Edge-on seal	drawing	-	cels/S4.png
+25	0.52083	Edge-on seal	drawing	-	cels/S4.png
+26	0.54167	Edge-on seal	drawing	-	cels/S4.png
+27	0.56250	Smoke	drawing	smoke	cels/S4P1.png
+28	0.58333	Smoke	drawing	smoke	cels/S4P1.png
+29	0.60417	Smoke	drawing	smoke	cels/S4P2.png
+30	0.62500	Smoke	drawing	smoke	cels/S4P2.png
+31	0.64583	Smoke	drawing	smoke	cels/S4P2.png
+32	0.66667	Smoke	drawing	smoke	cels/P3.png
+33	0.68750	Smoke	drawing	smoke	cels/P3.png
+34	0.70833	Smoke	drawing	smoke	cels/P3.png
+35	0.72917	Smoke	drawing	smoke	cels/P3.png
+36	0.75000	Smoke	drawing	smoke	cels/P4.png
+37	0.77083	Smoke	drawing	smoke	cels/P4.png
+38	0.79167	Smoke	drawing	smoke	cels/P4.png
+39	0.81250	Smoke	drawing	smoke	cels/P4.png
+40	0.83333	Smoke	drawing	smoke	cels/P5.png
+41	0.85417	Smoke	drawing	smoke	cels/P5.png
+42	0.87500	Smoke	drawing	smoke	cels/P5.png
+43	0.89583	Smoke	drawing	smoke	cels/P5.png
+44	0.91667	Smoke	drawing	smoke	cels/P5.png
+45	0.93750	Smoke	drawing	smoke	cels/P6.png
+46	0.95833	Smoke	drawing	smoke	cels/P6.png
+47	0.97917	Smoke	drawing	smoke	cels/P6.png
+48	1.00000	Smoke	drawing	smoke	cels/P6.png
+49	1.02083	Approach	drawing	smoke	cels/sprint-49.png
+50	1.04167	Approach	drawing	smoke	cels/sprint-50.png
+51	1.06250	Approach	drawing	smoke+trail	cels/sprint-51.png
+52	1.08333	Approach	drawing	trail	cels/sprint-52.png
+53	1.10417	Approach	drawing	trail	cels/sprint-53.png
+54	1.12500	Approach	drawing	trail	cels/sprint-54.png
+55	1.14583	Approach	drawing	trail	cels/sprint-55.png
+56	1.16667	Approach	drawing	trail	cels/sprint-56.png
+57	1.18750	Approach	drawing	trail	cels/sprint-57.png
+58	1.20833	Approach	drawing	trail	cels/sprint-58.png
+59	1.22917	Approach	drawing	trail	cels/sprint-59.png
+60	1.25000	Approach	drawing	trail	cels/sprint-60.png
+61	1.27083	Approach	drawing	trail	cels/sprint-61.png
+62	1.29167	Approach	drawing	trail	cels/sprint-62.png
+63	1.31250	Approach	drawing	trail	cels/sprint-63.png
+64	1.33333	Approach	drawing	trail	cels/sprint-64.png
+65	1.35417	Approach	drawing	trail	cels/sprint-65.png
+66	1.37500	Approach	drawing	trail	cels/sprint-66.png
+67	1.39583	Approach	drawing	trail	cels/sprint-67.png
+68	1.41667	Approach	drawing	trail	cels/sprint-68.png
+69	1.43750	Approach	drawing	trail+skid	cels/sprint-69.png
+70	1.45833	Approach	drawing	trail+body+skid	cels/sprint-70.png
+71	1.47917	Approach	drawing	trail+body+skid	cels/sprint-71.png
+72	1.50000	Approach	drawing	trail+body+skid	cels/sprint-72.png
+73	1.52083	Speed lines	depart	body+skid	cels/sprint-73.png
+74	1.54167	Speed lines	lines	body+skid	cels/sprint-74.png
+75	1.56250	Speed lines	arrive	body+skid	cels/sprint-75.png
+76	1.58333	Reach	drawing	body+skid	cels/sprint-76.png
+77	1.60417	Reach	drawing	body+skid	cels/sprint-77.png
+78	1.62500	Reach	drawing	body+skid	cels/sprint-78.png
+79	1.64583	Catch	drawing	body+skid	cels/sprint-79.png
+80	1.66667	Catch	drawing	body+skid	cels/sprint-80.png
+81	1.68750	Catch	drawing	body+skid	cels/sprint-81.png
+82	1.70833	Catch	drawing	body+skid	cels/sprint-82.png
+83	1.72917	Catch	drawing	body+skid	cels/sprint-83.png
+84	1.75000	Catch	drawing	body+skid	cels/sprint-84.png
+85	1.77083	Catch	drawing	skid	cels/sprint-85.png
+86	1.79167	Catch	drawing	skid	cels/sprint-86.png
+87	1.81250	Catch	drawing	skid	cels/sprint-87.png
+88	1.83333	Catch	drawing	skid	cels/sprint-88.png
+89	1.85417	Catch	drawing	skid	cels/sprint-89.png
+90	1.87500	Catch	drawing	skid	cels/sprint-90.png
+91	1.89583	Catch	drawing	skid	cels/sprint-91.png
+92	1.91667	Turn to dribble	drawing	-	cels/set-C4.png
+93	1.93750	Turn to dribble	drawing	-	cels/set-C4.png
+94	1.95833	Turn to dribble	drawing	-	cels/set-C4.png
+95	1.97917	Turn to dribble	drawing	-	cels/set-C4.png
+96	2.00000	Turn to dribble	drawing	-	cels/set-M3.png
+97	2.02083	Turn to dribble	drawing	-	cels/set-M3.png
+98	2.04167	Turn to dribble	drawing	-	cels/set-M3.png
+99	2.06250	Turn to dribble	drawing	-	cels/set-C5.png
+100	2.08333	Turn to dribble	drawing	-	cels/set-C5.png
+101	2.10417	Turn to dribble	drawing	-	cels/set-C5.png
+102	2.12500	Turn to dribble	drawing	-	cels/set-C5.png
+103	2.14583	Turn to dribble	drawing	-	cels/set-C6.png
+104	2.16667	Turn to dribble	drawing	-	cels/set-C6.png
+105	2.18750	Turn to dribble	drawing	-	cels/set-C6.png
+106	2.20833	Turn to dribble	drawing	-	cels/set-C6.png
+107	2.22917	Turn to dribble	drawing	-	cels/set-C6.png
+108	2.25000	First bounce	drawing	-	../Basketball-Speed-02/cels/A3-1060.png
+109	2.27083	First bounce	drawing	-	../Basketball-Speed-02/cels/A3-1060.png
+110	2.29167	First bounce	drawing	-	../Basketball-Speed-02/cels/A3-1060.png
+111	2.31250	First bounce	drawing	-	../Basketball-Speed-02/cels/A3-1060.png
+112	2.33333	First bounce	drawing	-	../Basketball-Speed-02/cels/A3-1060.png
+113	2.35417	First bounce	drawing	-	../Basketball-Speed-02/cels/A3-1060.png
+114	2.37500	First bounce	drawing	-	../Basketball-Speed-02/cels/A4-1060.png
+115	2.39583	First bounce	drawing	-	../Basketball-Speed-02/cels/A4-1060.png
+116	2.41667	First bounce	drawing	-	../Basketball-Speed-02/cels/A4-1060.png
+117	2.43750	First bounce	drawing	-	../Basketball-Speed-02/cels/A4-1060.png
+118	2.45833	First bounce	drawing	-	../Basketball-Speed-02/cels/A4-1060.png
+119	2.47917	First bounce	drawing	-	../Basketball-Speed-02/cels/A4-1060.png
+120	2.50000	First bounce	drawing	-	../Basketball-Speed-02/cels/A5-1060.png
+121	2.52083	First bounce	drawing	-	../Basketball-Speed-02/cels/P1-1060.png
+122	2.54167	First bounce	drawing	-	../Basketball-Speed-02/cels/P2-1060.png
+123	2.56250	First bounce	drawing	-	../Basketball-Speed-02/cels/P3-1060.png
+124	2.58333	First bounce	drawing	-	../Basketball-Speed-02/cels/A6-1060.png
+125	2.60417	First bounce	drawing	-	../Basketball-Speed-02/cels/A6-1060.png
+126	2.62500	First bounce	drawing	-	../Basketball-Speed-02/cels/A6-1060.png
+127	2.64583	First bounce	drawing	-	../Basketball-Speed-02/cels/A6-1060.png
+128	2.66667	Through the legs	drawing	-	../Basketball-Speed-02/cels/B1-1060.png
+129	2.68750	Through the legs	drawing	-	../Basketball-Speed-02/cels/B1-1060.png
+130	2.70833	Through the legs	drawing	-	../Basketball-Speed-02/cels/B1-1060.png
+131	2.72917	Through the legs	drawing	-	../Basketball-Speed-02/cels/B1-1060.png
+132	2.75000	Through the legs	drawing	-	../Basketball-Speed-02/cels/B2-1060.png
+133	2.77083	Through the legs	drawing	-	../Basketball-Speed-02/cels/B2-1060.png
+134	2.79167	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-064.png
+135	2.81250	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-065.png
+136	2.83333	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-066.png
+137	2.85417	Through the legs	drawing	body+hand	../Basketball-Speed-02/cels/motion-067.png
+138	2.87500	Through the legs	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-068.png
+139	2.89583	Through the legs	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-069.png
+140	2.91667	Through the legs	depart	body+skid	../Basketball-Speed-02/cels/motion-070.png
+141	2.93750	Through the legs	lines	body+skid	../Basketball-Speed-02/cels/motion-071.png
+142	2.95833	Through the legs	arrive	body+skid	../Basketball-Speed-02/cels/motion-072.png
+143	2.97917	Through the legs	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-073.png
+144	3.00000	Through the legs	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-074.png
+145	3.02083	Through the legs	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-075.png
+146	3.04167	Through the legs	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-076.png
+147	3.06250	Through the legs	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-077.png
+148	3.08333	Through the legs	drawing	body+skid	../Basketball-Speed-02/cels/motion-078.png
+149	3.10417	Through the legs	drawing	body+skid	../Basketball-Speed-02/cels/motion-079.png
+150	3.12500	Through the legs	drawing	body+skid	../Basketball-Speed-02/cels/motion-080.png
+151	3.14583	Through the legs	drawing	body+skid	../Basketball-Speed-02/cels/motion-081.png
+152	3.16667	Through the legs	drawing	-	../Basketball-Speed-02/cels/C1-1860.png
+153	3.18750	Through the legs	drawing	-	../Basketball-Speed-02/cels/C1-1860.png
+154	3.20833	Through the legs	drawing	-	../Basketball-Speed-02/cels/C1-1860.png
+155	3.22917	Through the legs	drawing	-	../Basketball-Speed-02/cels/C1-1860.png
+156	3.25000	Through the legs	drawing	-	../Basketball-Speed-02/cels/C2-1860.png
+157	3.27083	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-087.png
+158	3.29167	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-088.png
+159	3.31250	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-089.png
+160	3.33333	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-090.png
+161	3.35417	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-091.png
+162	3.37500	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-092.png
+163	3.39583	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-093.png
+164	3.41667	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-094.png
+165	3.43750	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-095.png
+166	3.45833	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-096.png
+167	3.47917	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-097.png
+168	3.50000	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-098.png
+169	3.52083	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-099.png
+170	3.54167	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-100.png
+171	3.56250	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-101.png
+172	3.58333	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-102.png
+173	3.60417	Through the legs	drawing	hand	../Basketball-Speed-02/cels/motion-103.png
+174	3.62500	Through the legs	drawing	-	../Basketball-Speed-02/cels/C6-1860.png
+175	3.64583	Through the legs	drawing	-	../Basketball-Speed-02/cels/C6-1860.png
+176	3.66667	Return	drawing	-	../Basketball-Speed-02/cels/B2-1860.png
+177	3.68750	Return	drawing	-	../Basketball-Speed-02/cels/B2-1860.png
+178	3.70833	Return	drawing	hand	../Basketball-Speed-02/cels/motion-108.png
+179	3.72917	Return	drawing	hand	../Basketball-Speed-02/cels/motion-109.png
+180	3.75000	Return	drawing	hand	../Basketball-Speed-02/cels/motion-110.png
+181	3.77083	Return	drawing	hand	../Basketball-Speed-02/cels/motion-111.png
+182	3.79167	Return	drawing	hand	../Basketball-Speed-02/cels/motion-112.png
+183	3.81250	Return	drawing	hand	../Basketball-Speed-02/cels/motion-113.png
+184	3.83333	Return	drawing	hand	../Basketball-Speed-02/cels/motion-114.png
+185	3.85417	Return	drawing	hand	../Basketball-Speed-02/cels/motion-115.png
+186	3.87500	Return	drawing	hand	../Basketball-Speed-02/cels/motion-116.png
+187	3.89583	Return	drawing	hand	../Basketball-Speed-02/cels/motion-117.png
+188	3.91667	Return	drawing	hand	../Basketball-Speed-02/cels/motion-118.png
+189	3.93750	Return	drawing	hand	../Basketball-Speed-02/cels/motion-119.png
+190	3.95833	Return	drawing	hand	../Basketball-Speed-02/cels/motion-120.png
+191	3.97917	Return	drawing	hand	../Basketball-Speed-02/cels/motion-121.png
+192	4.00000	Return	drawing	-	../Basketball-Speed-02/cels/B6-1860.png
+193	4.02083	Return	drawing	-	../Basketball-Speed-02/cels/B6-1860.png
+194	4.04167	Return	drawing	-	../Basketball-Speed-02/cels/C1-1860.png
+195	4.06250	Return	drawing	-	../Basketball-Speed-02/cels/C1-1860.png
+196	4.08333	Return	drawing	-	../Basketball-Speed-02/cels/C2-1860.png
+197	4.10417	Return	drawing	hand	../Basketball-Speed-02/cels/motion-127.png
+198	4.12500	Return	drawing	hand	../Basketball-Speed-02/cels/motion-128.png
+199	4.14583	Return	drawing	hand	../Basketball-Speed-02/cels/motion-129.png
+200	4.16667	Return	drawing	hand	../Basketball-Speed-02/cels/motion-130.png
+201	4.18750	Return	drawing	hand	../Basketball-Speed-02/cels/motion-131.png
+202	4.20833	Return	drawing	body+hand	../Basketball-Speed-02/cels/motion-132.png
+203	4.22917	Return	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-133.png
+204	4.25000	Return	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-134.png
+205	4.27083	Return	depart	body+skid	../Basketball-Speed-02/cels/motion-135.png
+206	4.29167	Return	lines	body+skid	../Basketball-Speed-02/cels/motion-136.png
+207	4.31250	Return	arrive	body+skid	../Basketball-Speed-02/cels/motion-137.png
+208	4.33333	Return	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-138.png
+209	4.35417	Return	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-139.png
+210	4.37500	Return	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-140.png
+211	4.39583	Return	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-141.png
+212	4.41667	Return	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-142.png
+213	4.43750	Return	drawing	body+hand+skid	../Basketball-Speed-02/cels/motion-143.png
+214	4.45833	Return	drawing	body+skid	../Basketball-Speed-02/cels/motion-144.png
+215	4.47917	Return	drawing	body+skid	../Basketball-Speed-02/cels/motion-145.png
+216	4.50000	Lift	drawing	body+skid	../Basketball-Speed-02/cels/motion-146.png
+217	4.52083	Lift	drawing	-	../Basketball-Speed-02/cels/D1-1060.png
+218	4.54167	Lift	drawing	-	../Basketball-Speed-02/cels/M1-1060.png
+219	4.56250	Lift	drawing	-	../Basketball-Speed-02/cels/M2-1060.png
+220	4.58333	Lift	drawing	-	../Basketball-Speed-02/cels/D2-1060.png
+221	4.60417	Lift	drawing	-	../Basketball-Speed-02/cels/D2-1060.png
+222	4.62500	Lift	drawing	-	../Basketball-Speed-02/cels/D2-1060.png
+223	4.64583	Lift	drawing	-	../Basketball-Speed-02/cels/M3-1060.png
+224	4.66667	Lift	drawing	-	../Basketball-Speed-02/cels/M3-1060.png
+225	4.68750	Lift	drawing	-	../Basketball-Speed-02/cels/M3-1060.png
+226	4.70833	Lift	drawing	-	../Basketball-Speed-02/cels/D3-1060.png
+227	4.72917	Lift	drawing	-	../Basketball-Speed-02/cels/D3-1060.png
+228	4.75000	Lift	drawing	-	../Basketball-Speed-02/cels/D3-1060.png
+229	4.77083	Lift	drawing	-	../Basketball-Speed-02/cels/D3-1060.png
+230	4.79167	Lift	drawing	-	../Basketball-Speed-02/cels/N1-1060.png
+231	4.81250	Lift	drawing	-	../Basketball-Speed-02/cels/N1-1060.png
+232	4.83333	Lift	drawing	-	../Basketball-Speed-02/cels/N2-1060.png
+233	4.85417	Lift	drawing	-	../Basketball-Speed-02/cels/N2-1060.png
+234	4.87500	Lift	drawing	-	../Basketball-Speed-02/cels/N3-1060.png
+235	4.89583	Lift	drawing	-	../Basketball-Speed-02/cels/N3-1060.png
+236	4.91667	Lift	drawing	-	../Basketball-Speed-02/cels/M5-1060.png
+237	4.93750	Lift	drawing	-	../Basketball-Speed-02/cels/M5-1060.png
+238	4.95833	Lift	drawing	-	../Basketball-Speed-02/cels/D5-1060.png
+239	4.97917	Lift	drawing	-	../Basketball-Speed-02/cels/D5-1060.png
+240	5.00000	Lift	drawing	-	../Basketball-Speed-02/cels/D5-1060.png
+241	5.02083	Lift	drawing	-	../Basketball-Speed-02/cels/D5-1060.png
+242	5.04167	Lift	drawing	-	../Basketball-Speed-02/cels/D6-1060.png
+243	5.06250	Lift	drawing	-	../Basketball-Speed-02/cels/D6-1060.png
+244	5.08333	Lift	drawing	-	../Basketball-Speed-02/cels/D6-1060.png
+245	5.10417	Lift	drawing	-	../Basketball-Speed-02/cels/D6-1060.png
+246	5.12500	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+247	5.14583	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+248	5.16667	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+249	5.18750	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+250	5.20833	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+251	5.22917	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+252	5.25000	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+253	5.27083	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+254	5.29167	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+255	5.31250	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+256	5.33333	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+257	5.35417	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+258	5.37500	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+259	5.39583	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+260	5.41667	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+261	5.43750	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+262	5.45833	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+263	5.47917	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+264	5.50000	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+265	5.52083	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+266	5.54167	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+267	5.56250	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+268	5.58333	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+269	5.60417	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+270	5.62500	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+271	5.64583	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+272	5.66667	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+273	5.68750	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+274	5.70833	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+275	5.72917	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+276	5.75000	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+277	5.77083	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+278	5.79167	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+279	5.81250	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+280	5.83333	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+281	5.85417	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+282	5.87500	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+283	5.89583	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+284	5.91667	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+285	5.93750	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+286	5.95833	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+287	5.97917	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+288	6.00000	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+289	6.02083	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+290	6.04167	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+291	6.06250	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+292	6.08333	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+293	6.10417	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+294	6.12500	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+295	6.14583	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+296	6.16667	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+297	6.18750	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E1-1060.png
+298	6.20833	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+299	6.22917	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+300	6.25000	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+301	6.27083	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E2-1060.png
+302	6.29167	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+303	6.31250	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+304	6.33333	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+305	6.35417	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+306	6.37500	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+307	6.39583	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E3-1060.png
+308	6.41667	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+309	6.43750	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+310	6.45833	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+311	6.47917	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+312	6.50000	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+313	6.52083	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E4-1060.png
+314	6.54167	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+315	6.56250	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+316	6.58333	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+317	6.60417	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+318	6.62500	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+319	6.64583	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E5-1060.png
+320	6.66667	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+321	6.68750	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+322	6.70833	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+323	6.72917	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+324	6.75000	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+325	6.77083	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+326	6.79167	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+327	6.81250	Fingertip spin	drawing	-	../Basketball-Speed-02/cels/E6-1060.png
+328	6.83333	Gather	drawing	-	../Basketball-Speed-02/cels/H1-1060.png
+329	6.85417	Gather	drawing	-	../Basketball-Speed-02/cels/H1-1060.png
+330	6.87500	Gather	drawing	-	../Basketball-Speed-02/cels/H1-1060.png
+331	6.89583	Gather	drawing	-	../Basketball-Speed-02/cels/H1-1060.png
+332	6.91667	Gather	drawing	-	../Basketball-Speed-02/cels/H2-1060.png
+333	6.93750	Gather	drawing	-	../Basketball-Speed-02/cels/H2-1060.png
+334	6.95833	Gather	drawing	-	../Basketball-Speed-02/cels/H2-1060.png
+335	6.97917	Gather	drawing	-	../Basketball-Speed-02/cels/H2-1060.png
+336	7.00000	Gather	drawing	-	../Basketball-Speed-02/cels/H2-1060.png
+337	7.02083	Gather	drawing	-	../Basketball-Speed-02/cels/H2-1060.png
+338	7.04167	Gather	drawing	-	../Basketball-Speed-02/cels/H3-1060.png
+339	7.06250	Gather	drawing	-	../Basketball-Speed-02/cels/H3-1060.png
+340	7.08333	Gather	drawing	-	../Basketball-Speed-02/cels/H3-1060.png
+341	7.10417	Gather	drawing	-	../Basketball-Speed-02/cels/H3-1060.png
+342	7.12500	Gather	drawing	-	../Basketball-Speed-02/cels/H3-1060.png
+343	7.14583	Gather	drawing	-	../Basketball-Speed-02/cels/H3-1060.png
+344	7.16667	Gather	drawing	-	../Basketball-Speed-02/cels/H3-1060.png
+345	7.18750	Gather	drawing	-	../Basketball-Speed-02/cels/H3-1060.png
+346	7.20833	Gather	drawing	-	../Basketball-Speed-02/cels/H4-1060.png
+347	7.22917	Gather	drawing	-	../Basketball-Speed-02/cels/H4-1060.png
+348	7.25000	Gather	drawing	-	../Basketball-Speed-02/cels/H4-1060.png
+349	7.27083	Gather	drawing	-	../Basketball-Speed-02/cels/H4-1060.png
+350	7.29167	Gather	drawing	-	../Basketball-Speed-02/cels/H4-1060.png
+351	7.31250	Gather	drawing	-	../Basketball-Speed-02/cels/H4-1060.png
+352	7.33333	Gather	drawing	-	../Basketball-Speed-02/cels/H5-1060.png
+353	7.35417	Gather	drawing	-	../Basketball-Speed-02/cels/H5-1060.png
+354	7.37500	Gather	drawing	-	../Basketball-Speed-02/cels/H5-1060.png
+355	7.39583	Gather	drawing	-	../Basketball-Speed-02/cels/H5-1060.png
+356	7.41667	Gather	drawing	-	../Basketball-Speed-02/cels/H6-1060.png
+357	7.43750	Gather	drawing	-	../Basketball-Speed-02/cels/H6-1060.png
+358	7.45833	Gather	drawing	-	../Basketball-Speed-02/cels/H6-1060.png
+359	7.47917	Gather	drawing	-	../Basketball-Speed-02/cels/H6-1060.png
+360	7.50000	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
+361	7.52083	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
+362	7.54167	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
+363	7.56250	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
+364	7.58333	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
+365	7.60417	Gather	drawing	-	../Basketball-Speed-02/cels/F1-1060.png
+366	7.62500	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F2-1060.png
+367	7.64583	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F2-1060.png
+368	7.66667	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F2-1060.png
+369	7.68750	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F2-1060.png
+370	7.70833	Three-pointer	drawing	-	../Basketball-Speed-02/cels/I1-1060.png
+371	7.72917	Three-pointer	drawing	-	../Basketball-Speed-02/cels/I1-1060.png
+372	7.75000	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F3-1060.png
+373	7.77083	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F3-1060.png
+374	7.79167	Three-pointer	drawing	-	../Basketball-Speed-02/cels/I2-1060.png
+375	7.81250	Three-pointer	drawing	-	../Basketball-Speed-02/cels/I2-1060.png
+376	7.83333	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F4-1060.png
+377	7.85417	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F4-1060.png
+378	7.87500	Three-pointer	drawing	-	../Basketball-Speed-02/cels/I3-1060.png
+379	7.89583	Three-pointer	drawing	-	../Basketball-Speed-02/cels/I3-1060.png
+380	7.91667	Three-pointer	drawing	-	../Basketball-Speed-02/cels/I4-1060.png
+381	7.93750	Three-pointer	drawing	-	../Basketball-Speed-02/cels/I4-1060.png
+382	7.95833	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F5-1060.png
+383	7.97917	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F5-1060.png
+384	8.00000	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F6-1060.png
+385	8.02083	Three-pointer	drawing	-	../Basketball-Speed-02/cels/F6-1060.png
+386	8.04167	Follow through	drawing	-	../Basketball-Speed-02/cels/K2-1060.png
+387	8.06250	Follow through	drawing	-	../Basketball-Speed-02/cels/K2-1060.png
+388	8.08333	Follow through	drawing	-	../Basketball-Speed-02/cels/K3-1060.png
+389	8.10417	Follow through	drawing	-	../Basketball-Speed-02/cels/K3-1060.png
+390	8.12500	Land	drawing	-	../Basketball-Speed-02/cels/I6-1060.png
+391	8.14583	Land	drawing	-	../Basketball-Speed-02/cels/I6-1060.png
+392	8.16667	Land	drawing	-	../Basketball-Speed-02/cels/I6-1060.png
+393	8.18750	Land	drawing	-	../Basketball-Speed-02/cels/I6-1060.png
+394	8.20833	Land	drawing	-	../Basketball-Speed-02/cels/I6-1060.png
+395	8.22917	Land	drawing	-	../Basketball-Speed-02/cels/I6-1060.png
+396	8.25000	Land	drawing	-	../Basketball-Speed-02/cels/G2-1060.png
+397	8.27083	Land	drawing	-	../Basketball-Speed-02/cels/G2-1060.png
+398	8.29167	Land	drawing	-	../Basketball-Speed-02/cels/G2-1060.png
+399	8.31250	Land	drawing	-	../Basketball-Speed-02/cels/G2-1060.png
+400	8.33333	Land	drawing	-	../Basketball-Speed-02/cels/G2-1060.png
+401	8.35417	Land	drawing	-	../Basketball-Speed-02/cels/G2-1060.png
+402	8.37500	Land	drawing	-	../Basketball-Speed-02/cels/G3-1060.png
+403	8.39583	Land	drawing	-	../Basketball-Speed-02/cels/G3-1060.png
+404	8.41667	Land	drawing	-	../Basketball-Speed-02/cels/G3-1060.png
+405	8.43750	Land	drawing	-	../Basketball-Speed-02/cels/G3-1060.png
+406	8.45833	Land	drawing	-	../Basketball-Speed-02/cels/G3-1060.png
+407	8.47917	Land	drawing	-	../Basketball-Speed-02/cels/G3-1060.png
+408	8.50000	Land	drawing	-	../Basketball-Speed-02/cels/G4-1060.png
+409	8.52083	Land	drawing	-	../Basketball-Speed-02/cels/G4-1060.png
+410	8.54167	Land	drawing	-	../Basketball-Speed-02/cels/G4-1060.png
+411	8.56250	Land	drawing	-	../Basketball-Speed-02/cels/G4-1060.png
+412	8.58333	Land	drawing	-	../Basketball-Speed-02/cels/G4-1060.png
+413	8.60417	Land	drawing	-	../Basketball-Speed-02/cels/G4-1060.png
+414	8.62500	Land	drawing	-	../Basketball-Speed-02/cels/G4-1060.png
+415	8.64583	Land	drawing	-	../Basketball-Speed-02/cels/G4-1060.png
+416	8.66667	Land	drawing	-	../Basketball-Speed-02/cels/G5-1060.png
+417	8.68750	Land	drawing	-	../Basketball-Speed-02/cels/G5-1060.png
+418	8.70833	Land	drawing	-	../Basketball-Speed-02/cels/G5-1060.png
+419	8.72917	Land	drawing	-	../Basketball-Speed-02/cels/G5-1060.png
+420	8.75000	Land	drawing	-	../Basketball-Speed-02/cels/G5-1060.png
+421	8.77083	Land	drawing	-	../Basketball-Speed-02/cels/G5-1060.png
+422	8.79167	Land	drawing	-	../Basketball-Speed-02/cels/G5-1060.png
+423	8.81250	Land	drawing	-	../Basketball-Speed-02/cels/G5-1060.png
+424	8.83333	Land	drawing	-	../Basketball-Speed-02/cels/G5-1060.png
+425	8.85417	Land	drawing	-	../Basketball-Speed-02/cels/G5-1060.png
+426	8.87500	Land	drawing	-	../Basketball-Speed-02/cels/G6-1060.png
+427	8.89583	Land	drawing	-	../Basketball-Speed-02/cels/G6-1060.png
+428	8.91667	Land	drawing	-	../Basketball-Speed-02/cels/G6-1060.png
+429	8.93750	Land	drawing	-	../Basketball-Speed-02/cels/G6-1060.png
+430	8.95833	Land	drawing	-	../Basketball-Speed-02/cels/G6-1060.png
+431	8.97917	Land	drawing	-	../Basketball-Speed-02/cels/G6-1060.png
+432	9.00000	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+433	9.02083	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+434	9.04167	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+435	9.06250	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+436	9.08333	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+437	9.10417	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+438	9.12500	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+439	9.14583	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+440	9.16667	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+441	9.18750	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+442	9.20833	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+443	9.22917	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+444	9.25000	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+445	9.27083	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+446	9.29167	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+447	9.31250	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+448	9.33333	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+449	9.35417	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+450	9.37500	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+451	9.39583	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+452	9.41667	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+453	9.43750	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+454	9.45833	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+455	9.47917	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+456	9.50000	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+457	9.52083	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+458	9.54167	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+459	9.56250	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+460	9.58333	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+461	9.60417	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+462	9.62500	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+463	9.64583	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+464	9.66667	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+465	9.68750	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+466	9.70833	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+467	9.72917	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+468	9.75000	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png
+469	9.77083	Land	drawing	-	../Basketball-Speed-02/cels/idle-1060.png

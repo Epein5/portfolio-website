@@ -44,7 +44,7 @@ The [sync check](checks/sync.tsv) compares every marker against its nearest 24 f
 
 ## Light portfolio
 
-Take 06 is the earlier technique study. Keep its lesson references, frame numbers and private preview separate. The [current light-side performance](performance/WORKFLOW.md) pairs Guitar 08 with Basketball Speed 02. Use that guide for the web assets, timings and checks.
+Take 06 is the earlier technique study. Keep its lesson references, frame numbers and private preview separate. The [current light-side performance](performance/WORKFLOW.md) pairs Guitar 08 with Basketball Entrance 01 and the dribbling sequence from Basketball Speed 02. Use that guide for the web assets, timings and checks.
 
 ## Play or export the review film
 

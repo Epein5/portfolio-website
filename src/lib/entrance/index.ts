@@ -39,7 +39,6 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   let nap = 0;
   let lastInput = performance.now();
   let requested = firstVisit() && !reduced.matches;
-  const intro = stage.querySelector<HTMLElement>(".light-intro")!;
   let scene: ReturnType<typeof layout>;
   let frame = 0;
   let resolution: MediaQueryList;
@@ -52,22 +51,12 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   function draw(time: number) {
     pose = time;
     clear();
-    const view = playing?.name === "basketball" ? basketballView(scene, clipFrame) : null;
-    if (view) {
-      ctx.save();
-      ctx.translate(scene.anchor + view.pan, scene.floor);
-      ctx.scale(view.zoom, view.zoom);
-      ctx.translate(-scene.anchor, -scene.floor);
-      stage.style.setProperty("--shot-zoom", `${view.zoom * view.deck} ${view.zoom}`);
-      stage.style.setProperty("--shot-pan", `${view.pan}px`);
-    }
-    if (art && time) drawArrival(ctx, art, time, scene, recovery, view?.deck);
-    if (view) ctx.translate(view.offset, 0);
-    playing?.draw(ctx, scene);
-    if (view) ctx.restore();
+    const view = playing?.name === "basketball" ? basketballView(scene, clipFrame) : undefined;
+    if (art && time) drawArrival(ctx, art, time, scene, recovery);
+    playing?.draw(ctx, scene, view);
   }
   function resize() {
-    scene = layout(stage, intro);
+    scene = layout(stage);
     const { width, height } = scene;
     if (!width || !height) return;
     // Track display changes and browser zoom independently of CSS box size.
@@ -93,8 +82,6 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     audio.releaseGuitar();
     performanceRequest = undefined;
     playing = undefined;
-    stage.style.removeProperty("--shot-zoom");
-    stage.style.removeProperty("--shot-pan");
     idle?.stop();
     cancelAnimationFrame(frame);
     clearTimeout(nap);
@@ -144,8 +131,8 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   function perform(guitar: Clip, signal: AbortSignal) {
     if (!active || document.hidden || reduced.matches) return;
     performed = true;
-    // Load the follow-up during the song. Hold the shared front drawing
-    // across the cut, without restarting the turns or quiet timer.
+    // Preload during the song. The hand sign starts after the guitar exit
+    // without replaying the vortex or restarting the quiet timer.
     const basketball = loadClip("basketball", signal).catch(() => null);
     audio.play("guitar");
     playClip(guitar, () => {
@@ -167,10 +154,10 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
       const index = Math.floor(elapsed * clip.fps / 1000);
       if (index >= clip.length) return done();
       try {
-        const moved = clip.advance(index);
-        const reframed = clip.name === "basketball" && index !== clipFrame;
-        clipFrame = index;
-        if (moved || reframed) draw(LAST);
+        if (clip.advance(index)) {
+          clipFrame = index;
+          draw(LAST);
+        }
       } catch {
         return rest();
       }
@@ -339,7 +326,6 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
 
   const observer = new ResizeObserver(resize);
   observer.observe(stage);
-  observer.observe(intro);
   resize();
   const skip = () => { if (active) rest(); };
   const onVisibility = () => { if (document.hidden || stage.dataset.phase === "idle") skip(); };
