@@ -1,4 +1,4 @@
-const effectsList = ["kick", "footing", "wave", "sleep"] as const;
+const effectsList = ["kick", "footing", "greeting", "sleep"] as const;
 type Sound = typeof effectsList[number] | "guitar";
 
 export function effects() {
@@ -14,17 +14,21 @@ export function effects() {
     const buffer = buffers.get(pending.name);
     if (!buffer) return;
     const offset = Math.max(0, performance.now() - pending.start) / 1000;
+    const greeting = pending.name === "greeting";
     pending = undefined;
+    // The wave lasts two seconds. Never start halfway through a word
+    // or let the end of the wave cut off Aayush's name.
+    if (greeting && offset + buffer.duration > 2) return;
     if (offset >= buffer.duration) return;
     current = context.createBufferSource();
     current.buffer = buffer;
     current.connect(context.destination);
-    current.start(0, offset);
+    current.start(0, greeting ? 0 : offset);
   }
 
   function load(name: Sound) {
     if (files.has(name)) return;
-    const url = name === "guitar" ? "guitar.mp3" : name + ".wav?mix=2";
+    const url = name === "guitar" || name === "greeting" ? name + ".mp3" : name + ".wav?mix=2";
     const file = fetch("/avatar/02/" + url).then(res => res.arrayBuffer());
     files.set(name, file);
     // Missing audio must never block the artwork.

@@ -228,7 +228,7 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
       if (pose < UPRIGHT && n >= UPRIGHT) stage.dataset.phase = "stand";
       if (stage.dataset.phase !== "wave" && n >= WAVE) {
         stage.dataset.phase = "wave";
-        audio.play("wave");
+        audio.play("greeting", (n - WAVE) * FRAME);
       }
       try {
         const changed = clip.advance(index);

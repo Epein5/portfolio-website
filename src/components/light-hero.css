@@ -116,6 +116,25 @@
   display: flex;
   animation: light-confirm 1.1s ease both;
 }
+.light-greeting {
+  display: none;
+  position: absolute;
+  left: var(--podium-x);
+  bottom: calc(100% - var(--actor-y) + clamp(12px, 3vh, 28px));
+  translate: -50% 0;
+  rotate: -3deg;
+  width: max-content;
+  max-width: min(88%, 14em);
+  text-align: center;
+  text-wrap: balance;
+  color: #126d71;
+  font: 700 clamp(20px, 3vw, 32px)/1.15 "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  pointer-events: none;
+}
+.light-stage[data-phase="wave"] .light-greeting {
+  display: block;
+  animation: light-confirm 2s ease both;
+}
 @keyframes light-aim { from { scale: 0; opacity: 0; } }
 @keyframes light-clock { to { stroke-dashoffset: 1; } }
 @keyframes light-pulse {

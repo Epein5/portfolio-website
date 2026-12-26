@@ -35,6 +35,7 @@ export default function LightHero({ active, signature }: Props) {
           <span className="light-sleep">Z<small>z</small></span>
         </div>
       </div>
+      <span className="light-greeting" role="status">Hey, my name is Aayush.</span>
       <button type="button" className="light-kick" aria-label="Kick the A with sound">
         <span className="light-target">
           <svg viewBox="0 0 52 52" fill="none" aria-hidden>
