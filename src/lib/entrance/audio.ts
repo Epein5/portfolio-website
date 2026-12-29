@@ -1,4 +1,4 @@
-const effectsList = ["kick", "footing", "wave", "sleep"] as const;
+const effectsList = ["kick", "footing", "sleep"] as const;
 type Sound = typeof effectsList[number] | "guitar";
 
 export function effects() {
@@ -55,6 +55,7 @@ export function effects() {
       if (pending) load(pending.name);
       if (context.state !== "running") void context.resume().then(sync).catch(() => {});
       else sync();
+      return context;
     } catch { /* Web Audio unavailable */ }
   }
   function stop() {

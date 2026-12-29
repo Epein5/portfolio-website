@@ -1,0 +1,249 @@
+import type { Turn } from "../portfolio-voice";
+import type { BoardSelection } from "../../data/resume";
+import { listen, openMic } from "./microphone";
+import { playReply, voiceRequest, VoiceRequestError } from "./transport";
+import { printCaption } from "./caption";
+import { createVoiceActing } from "./acting";
+
+const labels = {
+  off: "Speak", pending: "Allow mic", blocked: "Retry mic",
+  listening: "Listening", thinking: "Thinking", speaking: "Speaking",
+};
+
+export function mountVoice(
+  stage: HTMLElement, unlock: () => AudioContext | undefined, resetActor: () => void,
+  showBoard: (selection: BoardSelection) => void,
+) {
+  const button = stage.querySelector<HTMLButtonElement>(".light-speak")!;
+  const label = button.querySelector<HTMLElement>("[data-voice-label]")!;
+  const caption = stage.querySelector<HTMLElement>(".voice-caption")!;
+  const notice = stage.querySelector<HTMLElement>(".voice-notice")!;
+  const waiting = stage.querySelector<HTMLElement>(".voice-wait")!;
+  const elapsed = waiting.querySelector<HTMLElement>("[data-voice-elapsed]")!;
+  const skip = waiting.querySelector("button")!;
+  const pointingPose = new Image();
+  const acting = createVoiceActing(stage);
+  let task: AbortController | undefined;
+  let wave: (() => void) | undefined;
+  let greetingWithSound = false;
+  let ready: Promise<void> | undefined;
+  let timer = 0;
+
+  function state(value: keyof typeof labels) {
+    stage.dataset.voice = value;
+    button.setAttribute("aria-checked", String(value !== "off" && value !== "blocked"));
+    label.textContent = labels[value];
+    delete stage.dataset.hearing;
+    if (value !== "pending" && value !== "blocked") delete stage.dataset.pointing;
+  }
+  function clearWords() {
+    notice.textContent = "";
+    printCaption(caption, "");
+  }
+  function stop() {
+    task?.abort();
+    acting.stop();
+    wave?.();
+    wave = task = undefined;
+    greetingWithSound = false;
+    clearTimeout(timer);
+    state("off");
+    clearWords();
+  }
+  function finish(issue = "") {
+    stop();
+    resetActor();
+    if (issue) {
+      notice.textContent = issue;
+      timer = window.setTimeout(stop, 9000);
+    }
+  }
+
+  // Skipping cancels only this synthesis. The mic session and Gemini's turn survive.
+  async function deliver(
+    input: "greeting" | "permission" | Blob,
+    context: AudioContext | undefined,
+    parent: AbortSignal,
+    history: Turn[] = [],
+    arrival?: Promise<void>,
+  ) {
+    const current = new AbortController();
+    const signal = AbortSignal.any([parent, current.signal]);
+    const question = typeof input !== "string";
+    let interval = 0;
+    let queued = false;
+    function cancel() { current.abort(); acting.stop(); }
+    function endWait() {
+      clearInterval(interval);
+      skip.removeEventListener("click", cancel);
+      signal.removeEventListener("abort", endWait);
+      waiting.hidden = true;
+    }
+    function show(turn: Turn) {
+      if (signal.aborted) return;
+      printCaption(caption, turn.reply, turn.emphasis);
+      if (question && turn.board) showBoard(turn.board);
+      if (!context || !queued) return;
+      if (question) label.textContent = "Loading voice";
+      const start = performance.now();
+      signal.addEventListener("abort", endWait, { once: true });
+      skip.addEventListener("click", cancel);
+      interval = window.setInterval(() => {
+        const seconds = Math.floor((performance.now() - start) / 1000);
+        if (seconds < 8) return;
+        elapsed.textContent = seconds + "s";
+        waiting.hidden = false;
+      }, 1000);
+    }
+
+    if (context) acting.prepare(question);
+    let result;
+    try {
+      result = await voiceRequest(input, signal, turn => {
+        if (question) {
+          history.push({ transcript: turn.transcript, reply: turn.reply });
+          if (history.length > 3) history.shift();
+        }
+        queued = true;
+        if (arrival) void arrival.then(() => show(turn));
+        else show(turn);
+      }, history, !context);
+    } catch (error) {
+      if (signal.aborted) return "skipped";
+      await arrival;
+      if (!signal.aborted) {
+        notice.textContent = error instanceof VoiceRequestError ? error.message : "Voice connection interrupted";
+      }
+      return "failed";
+    } finally {
+      queued = false;
+      if (!signal.aborted) endWait();
+    }
+    await arrival;
+    if (signal.aborted || !result || !context) return "silent";
+    // The caption can precede the voice by several seconds. Keep the lift
+    // with the comeback even on a slow synthesis or a caption-only reply.
+    const lead = question && result.turn.reaction === "flip" ? acting.react() : 0;
+    if (!result.mp3) {
+      notice.textContent = result.issue ?? "Fish Audio returned no audio";
+      return "failed";
+    }
+    if (question) state("speaking");
+    signal.addEventListener("abort", acting.stop, { once: true });
+    try {
+      await playReply(context, result.mp3, signal, acting.talk, lead);
+      return "spoken";
+    } catch {
+      if (!signal.aborted) notice.textContent = "Your browser couldn’t play the audio";
+      return "failed";
+    } finally {
+      signal.removeEventListener("abort", acting.stop);
+      if (!signal.aborted) acting.stop();
+    }
+  }
+
+  // Start generation during the kick. Spoken lines use the front pose after the wave.
+  function prepareGreeting(sound?: AudioContext) {
+    stop();
+    const { signal } = task = new AbortController();
+    greetingWithSound = !!sound;
+    const arrival = new Promise<void>(resolve => { wave = resolve; });
+    void deliver("greeting", sound, signal, [], arrival).then(outcome => {
+      if (signal.aborted) return;
+      timer = window.setTimeout(() => {
+        stop();
+        if (sound && stage.dataset.phase === "idle") resetActor();
+      }, outcome === "spoken" ? 700 : outcome === "failed" ? 6000 : 2600);
+    });
+  }
+
+  async function converse(context: AudioContext, stream: MediaStream, signal: AbortSignal) {
+    const track = stream.getAudioTracks()[0];
+    track.addEventListener("ended", () => finish("Microphone disconnected"), { signal });
+    ready ??= context.audioWorklet.addModule("/voice-capture.js").catch(error => {
+      ready = undefined;
+      throw error;
+    });
+    await ready;
+    signal.throwIfAborted();
+    const source = context.createMediaStreamSource(stream);
+    const history: Turn[] = [];
+    while (!signal.aborted) {
+      state("listening");
+      const audio = await listen(source, signal, () => {
+        clearTimeout(timer);
+        clearWords();
+        stage.dataset.hearing = "";
+      });
+      signal.throwIfAborted();
+      state("thinking");
+      const outcome = await deliver(audio, context, signal, history);
+      // Leave a short gap for the speaker tail before re-enabling the track.
+      if (outcome === "spoken") await new Promise(resolve => window.setTimeout(resolve, 250));
+      if (!signal.aborted) timer = window.setTimeout(clearWords, outcome === "failed" ? 9000 : 2500);
+    }
+  }
+
+  async function toggle() {
+    if (button.getAttribute("aria-checked") === "true") return finish();
+    stop();
+    state("pending");
+    resetActor();
+    const context = unlock();
+    if (!context?.audioWorklet || !navigator.mediaDevices?.getUserMedia) {
+      return finish("Microphone unavailable");
+    }
+
+    const { signal } = task = new AbortController();
+    const hint = new AbortController();
+    signal.addEventListener("abort", () => hint.abort(), { once: true });
+    pointingPose.src ||= "/avatar/02/point.webp";
+    let prompt: ReturnType<typeof deliver> | undefined;
+    function point() {
+      if (prompt || hint.signal.aborted) return;
+      notice.textContent = "Site settings · Microphone → Allow";
+      void pointingPose.decode().then(() => {
+        if (!hint.signal.aborted) stage.dataset.pointing = "";
+      }).catch(() => { /* Keep the front drawing if an image is unavailable. */ });
+      prompt = deliver("permission", context, hint.signal);
+    }
+    // An already granted permission normally resolves before the hint is needed.
+    timer = window.setTimeout(point, 700);
+    let stream;
+    try {
+      stream = await openMic(signal);
+    } catch (error) {
+      if (signal.aborted) return;
+      clearTimeout(timer);
+      if (error instanceof DOMException && ["NotAllowedError", "SecurityError"].includes(error.name)) {
+        state("blocked");
+        point();
+        await prompt;
+        if (!signal.aborted) timer = window.setTimeout(() => finish(), 20000);
+      } else finish("Microphone unavailable");
+      return;
+    }
+    clearTimeout(timer);
+    hint.abort();
+    delete stage.dataset.pointing;
+    clearWords();
+    try {
+      await converse(context, stream, signal);
+    } catch {
+      if (!signal.aborted) finish("Microphone interrupted");
+    }
+  }
+
+  button.addEventListener("click", toggle);
+  state("off");
+  return {
+    prepareGreeting,
+    greet(settled = false) { if (settled || !greetingWithSound) wave?.(); },
+    get busy() { return greetingWithSound || stage.dataset.voice !== "off"; },
+    stop,
+    dispose() {
+      stop();
+      button.removeEventListener("click", toggle);
+    },
+  };
+}

@@ -1,7 +1,13 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { Bangers } from "next/font/google";
+import { boardItems, type BoardSelection, type BoardTopic } from "@/data/resume";
+import AnswerBoard from "./AnswerBoard";
 import type { SignaturePlayer } from "./SignatureIntro";
 import { mountEntrance, type Entrance } from "@/lib/entrance";
 import "./light-hero.css";
+import "./voice-caption.css";
+
+const display = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-comic" });
 
 type Props = {
   active: boolean;
@@ -12,10 +18,18 @@ export default function LightHero({ active, signature }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const entrance = useRef<Entrance | null>(null);
+  const [board, setBoard] = useState<BoardSelection | null>(null);
 
   useEffect(() => {
-    const player = mountEntrance(stage.current!, canvas.current!, signature.current!);
+    const player = mountEntrance(stage.current!, canvas.current!, signature.current!, setBoard);
     entrance.current = player;
+    // Local art direction without opening the mic or making a provider request.
+    if (process.env.NODE_ENV === "development") {
+      const topic = new URLSearchParams(location.search).get("board");
+      if (topic && Object.hasOwn(boardItems, topic)) {
+        player.showBoard({ topic: topic as BoardTopic, focus: 0 });
+      }
+    }
     return () => {
       player.dispose();
       entrance.current = null;
@@ -32,9 +46,51 @@ export default function LightHero({ active, signature }: Props) {
         <canvas className="light-canvas" ref={canvas} width={0} height={0} />
         <div className="light-actor">
           <canvas className="light-pose" width={887} height={1774} />
+          <canvas className="voice-pose" width={887} height={1774} />
           <span className="light-sleep">Z<small>z</small></span>
         </div>
       </div>
+      <div className="light-content">
+        {board && <AnswerBoard key={board.topic} selection={board} close={() => {
+          entrance.current?.showBoard(null);
+          stage.current?.querySelector<HTMLButtonElement>(".light-speak")?.focus({ preventScroll: true });
+        }} />}
+        <div className={`voice-words ${display.variable}`}>
+          <div className="voice-wait" hidden>
+            <span>Waiting for Fish Audio · <span data-voice-elapsed /></span>
+            <button type="button">Skip audio</button>
+          </div>
+          <svg className="voice-arrow" viewBox="0 0 54 64" aria-hidden>
+            <path d="M49 59C12 57 6 36 12 8M3 19L12 6L20 20" />
+          </svg>
+          <span className="voice-notice" role="status" />
+          <span className="voice-print">
+            <svg className="voice-impact" viewBox="0 0 56 68" aria-hidden fill="currentColor">
+              <path d="M54 30 12 1 9 9ZM48 38 0 26 2 35ZM44 45 13 51 18 59Z" />
+              <path d="m39 10 3 9 9 3-9 2-3 9-2-9-9-2 9-3z" fill="#ffca36" />
+            </svg>
+            <span className="voice-caption" dir="auto" role="status" aria-atomic="true" />
+            <svg className="voice-impact" viewBox="0 0 56 68" aria-hidden fill="currentColor">
+              <path d="M2 31 43 0 47 9ZM9 39 55 22 54 32ZM8 46 46 51 42 60Z" />
+              <path d="m13 2 3 8 8 3-8 2-3 9-2-9-8-2 8-3z" fill="#bd50a8" />
+            </svg>
+          </span>
+        </div>
+      </div>
+      <button type="button" className="light-speak" role="switch" aria-label="Speak"
+        aria-checked="false" aria-describedby="voice-info" title="Speak with Aayush’s AI avatar">
+        <svg className="voice-mic" width="20" height="20" viewBox="0 0 24 24" aria-hidden>
+          <rect x="9" y="2.5" width="6" height="12" rx="3" />
+          <path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M9 21.5h6" />
+        </svg>
+        <span className="voice-bars" aria-hidden><i /><i /><i /><i /><i /></span>
+        <span data-voice-label aria-live="polite">Speak</span>
+        <span className="voice-track" aria-hidden />
+      </button>
+      <span className="sr-only" id="voice-info">
+        Talk to Aayush’s AI avatar. Gemini processes your speech. Fish Audio voices the replies.
+        Switch off or press Escape to end the conversation.
+      </span>
       <button type="button" className="light-kick" aria-label="Kick the A with sound">
         <span className="light-target">
           <svg viewBox="0 0 52 52" fill="none" aria-hidden>

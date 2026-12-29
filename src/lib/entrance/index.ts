@@ -1,5 +1,7 @@
 import { effects } from "./audio";
+import { mountVoice } from "../voice";
 import type { SignaturePlayer } from "@/components/SignatureIntro";
+import type { BoardSelection } from "@/data/resume";
 import {
   drawArrival, drawKick, drawPerformance, FRAME, LAND, LAST, layout, LEAD,
   loadArt, RUN, UPRIGHT, WAVE,
@@ -19,7 +21,10 @@ function firstVisit() {
   try { return sessionStorage.getItem(SEEN) !== "1"; } catch { return true; }
 }
 
-export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, signature: SignaturePlayer) {
+export function mountEntrance(
+  stage: HTMLElement, canvas: HTMLCanvasElement, signature: SignaturePlayer,
+  onBoard: (selection: BoardSelection | null) => void,
+) {
   const ctx = canvas.getContext("2d")!;
   const actor = stage.querySelector<HTMLCanvasElement>(".light-pose")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -30,7 +35,7 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   let arrival: Clip | undefined;
   let idle: ReturnType<typeof createIdle> | undefined;
   const seconds = stage.querySelector<HTMLElement>("[data-seconds]")!;
-  let kick: (() => void) | undefined;
+  let kick: ((sound?: AudioContext) => void) | undefined;
   let performed = false;
   let playing: Clip | undefined;
   let performanceRequest: AbortController | undefined;
@@ -44,6 +49,15 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   let resolution: MediaQueryList;
   let pose = 0;
   let target: DOMPoint;
+  let boardOpen = false;
+  function present(selection: BoardSelection | null) {
+    boardOpen = !!selection;
+    onBoard(selection);
+  }
+  const voice = mountVoice(stage, audio.unlock, () => {
+    if (playing) performed = false;
+    rest();
+  }, present);
 
   function clear() {
     ctx.clearRect(0, 0, scene.width, scene.height);
@@ -94,8 +108,9 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   }
   function wake() {
     delete stage.dataset.napping;
-    const animate = active && !reduced.matches && !document.hidden;
-    if (!animate || performed || !idle) {
+    const animate = active && !voice.busy && !reduced.matches && !document.hidden;
+    // Keep the left side available for browsing even after the mic is switched off.
+    if (!animate || performed || !idle || boardOpen) {
       idle?.start(animate);
       return;
     }
@@ -132,7 +147,8 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     });
   }
   function perform(guitar: Clip, signal: AbortSignal) {
-    if (!active || document.hidden || reduced.matches) return;
+    if (!active || voice.busy || document.hidden || reduced.matches) return;
+    voice.stop();
     performed = true;
     // Preload during the song. The hand sign starts after the guitar exit
     // without replaying the vortex or restarting the quiet timer.
@@ -177,10 +193,10 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     }
   }
   function gesture() {
-    if (!active) return;
-    audio.unlock();
+    if (!active || voice.busy) return;
+    const sound = audio.unlock();
     activity();
-    kick?.();
+    kick?.(sound);
   }
   function doze() {
     if (document.hidden || !active || reduced.matches) return;
@@ -204,7 +220,8 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     stage.dataset.arrived = "";
     draw(LAST);
     wake();
-    if (active && art && !reduced.matches && !document.hidden) {
+    voice.greet(true);
+    if (active && art && !voice.busy && !reduced.matches && !document.hidden) {
       lastInput = performance.now();
       if (performed) nap = window.setTimeout(doze, 35000);
     }
@@ -228,7 +245,8 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
       if (pose < UPRIGHT && n >= UPRIGHT) stage.dataset.phase = "stand";
       if (stage.dataset.phase !== "wave" && n >= WAVE) {
         stage.dataset.phase = "wave";
-        audio.play("wave");
+        audio.stop();
+        voice.greet();
       }
       try {
         const changed = clip.advance(index);
@@ -266,8 +284,9 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
     let launchAt = start + PROMPT_DELAY + COUNTDOWN;
     let count = COUNTDOWN / 1000;
     seconds.textContent = String(count);
-    kick = () => {
+    kick = sound => {
       kick = undefined;
+      voice.prepareGreeting(sound);
       stage.dataset.tapped = "";
       const now = performance.now();
       launchAt = Math.min(launchAt, Math.max(start + 360, now + 70));
@@ -291,6 +310,7 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
       if (now >= launchAt + LEAD) impactAt ??= now;
       const t = now - (impactAt ?? launchAt + LEAD);
       if (!entering) {
+        if (kick) voice.prepareGreeting();
         kick = undefined;
         entering = true;
         stage.dataset.phase = "kick";
@@ -328,20 +348,26 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
   const observer = new ResizeObserver(resize);
   observer.observe(stage);
   resize();
-  const skip = () => { if (active) rest(); };
+  const skip = () => {
+    if (!active) return;
+    voice.stop();
+    rest();
+  };
   const onVisibility = () => { if (document.hidden || stage.dataset.phase === "idle") skip(); };
   const onKey = (event: KeyboardEvent) => {
     if (!active) return;
     activity();
-    if (event.key === "Escape") skip();
-    else if (!event.repeat && event.target === document.body &&
+    if (event.key === "Escape") {
+      present(null);
+      skip();
+    } else if (!event.repeat && event.target === document.body &&
       (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
       gesture();
     }
   };
   const onClick = (event: MouseEvent) => {
-    if (event.target instanceof Element && event.target.closest("a,.light-skip")) return;
+    if (event.target instanceof Element && event.target.closest("a,.light-skip,.light-speak,.voice-wait,.answer-board")) return;
     gesture();
   };
   stage.addEventListener("click", onClick);
@@ -362,9 +388,15 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
 
   return {
     skip,
+    showBoard(selection: BoardSelection | null) {
+      present(selection);
+      if (!voice.busy) rest();
+    },
     setActive(value: boolean) {
       if (value === active) return;
       active = value;
+      if (!active) present(null);
+      voice.stop();
       rest();
     },
     dispose() {
@@ -373,6 +405,7 @@ export function mountEntrance(stage: HTMLElement, canvas: HTMLCanvasElement, sig
       window.removeEventListener("pointerdown", activity);
       window.removeEventListener("wheel", activity);
       disposed = true;
+      voice.dispose();
       stop();
       audio.close();
       observer.disconnect();

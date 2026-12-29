@@ -177,6 +177,10 @@
   visibility: hidden;
 }
 .light-pose { display: block; width: 100%; }
+.voice-pose { display: none; position: absolute; inset: 0; width: 100%; }
+.light-stage[data-acting="reaction"] .light-pose { visibility: hidden; }
+.light-stage[data-acting] .voice-pose { display: block; }
+.light-stage[data-pointing] .voice-pose { z-index: 1; }
 .light-stage:is([data-phase="idle"], [data-phase="fallback"]) .light-actor { visibility: visible; }
 .light-stage[data-phase="fallback"] .light-actor {
   background: url("/avatar/02/02-original.png") center / contain no-repeat;
@@ -199,7 +203,8 @@
   }
   .light-stage[data-arrived] .light-figure { animation: light-float var(--float-timing); }
   .light-stage[data-arrived]::before { animation: light-shadow-in .3s ease-out, light-shadow var(--float-timing); }
-  /* Pause the idle float so the court holds still under planted shoes. */
+  /* Keep the figure and podium still during speech and on the court. */
+  .light-stage[data-acting] .light-figure, .light-stage[data-acting]::before,
   .light-stage[data-phase="basketball"] .light-figure, .light-stage[data-phase="basketball"]::before,
   [inert] > .light-stage .light-figure, [inert] > .light-stage::before { animation-play-state: paused; }
   .light-stage[data-napping] .light-sleep {
@@ -232,3 +237,96 @@
 @media (max-aspect-ratio: 2/3), (max-width: 680px) and (orientation: portrait) {
   .light-stage { --stacked: 1; }
 }
+
+/* Keep the speech control fixed under the podium while the character moves. */
+.light-speak {
+  position: absolute;
+  top: min(var(--speak-y), calc(100% - 54px - env(safe-area-inset-bottom)));
+  left: var(--podium-x);
+  translate: -50% 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 14px 0 16px;
+  border-radius: 99px;
+  border: 1px solid #27354638;
+  background: #fffdf8;
+  box-shadow: 0 2px 3px #2c382f08, 0 5px 18px #374c4910;
+  color: #253346;
+  font: 550 15px/1 var(--font-geist-sans), sans-serif;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.light-stage:is([data-phase="wave"], [data-phase="idle"], [data-phase="fallback"],
+  [data-phase="guitar"], [data-phase="basketball"]) .light-speak { display: inline-flex; }
+.voice-track {
+  display: flex;
+  align-items: center;
+  margin-left: 7px;
+  width: 34px;
+  height: 20px;
+  padding: 3px;
+  background: #e1e5e4;
+  border-radius: 12px;
+}
+.voice-track::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #334356;
+}
+.light-speak:hover { border-color: #177d89; color: #106568; }
+.light-speak[aria-checked="true"] {
+  color: white;
+  border-color: #0b666b;
+  background: #106b6d;
+}
+.light-speak[aria-checked="true"] .voice-track { background: #ffffff40; }
+.light-speak[aria-checked="true"] .voice-track::after { transform: translateX(14px); background: white; }
+.voice-bars {
+  align-items: center;
+  justify-content: space-between;
+  display: none;
+  width: 20px;
+  height: 20px;
+}
+.voice-bars i { width: 2.5px; height: 5px; border-radius: 2px; background: currentColor; }
+.voice-bars i:nth-child(even) { height: 12px; animation-delay: -.26s; }
+.voice-bars i:nth-child(3) { height: 18px; animation-delay: -.12s; }
+.light-stage:is([data-voice="speaking"],[data-voice="thinking"],[data-hearing]) .voice-bars { display: flex; }
+.light-stage:is([data-voice="speaking"],[data-voice="thinking"],[data-hearing]) .voice-mic { display: none; }
+.light-stage[data-voice="thinking"] .voice-bars i { width: 4px; height: 4px; }
+.light-stage[data-voice="thinking"] .voice-bars i:nth-child(even) { display: none; }
+
+/* Align a single intact held drawing at the same shoe contact as the front pose. */
+.light-stage:is([data-pointing], [data-acting="reaction"]) .light-actor {
+  background: none;
+}
+.light-stage[data-pointing] .light-pose { visibility: hidden; }
+.light-stage[data-pointing] .light-actor::after {
+  content: "";
+  position: absolute;
+  width: 131%;
+  aspect-ratio: 971 / 1620;
+  left: -12.8%;
+  top: -4.7%;
+  background: url("/avatar/02/point.webp") center / contain no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .light-speak { transition: background .2s, border-color .2s, color .2s, scale .18s; }
+  .light-speak:hover { scale: 1.035; }
+  .light-speak:active { scale: .97; }
+  .voice-track, .voice-track::after { transition: transform .23s cubic-bezier(.2,.8,.4,1.25), background .2s; }
+  .voice-bars i { animation: voice-wave .44s ease-in-out infinite alternate; }
+  .voice-bars i:nth-child(4) { animation-delay: -.36s; }
+  .voice-bars i:last-child { animation-delay: -.2s; }
+  .light-stage[data-voice="thinking"] .voice-bars i { animation-name: voice-think; }
+  .light-speak { animation: light-hint .26s ease-out both; }
+}
+@keyframes voice-wave { to { transform: scaleY(.35); } }
+@keyframes voice-think { to { opacity: .45; transform: translateY(-3px); } }
