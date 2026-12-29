@@ -1,6 +1,5 @@
 import {
   DURATION,
-  IMPACT,
   RETURN_START,
   ease,
   footprint,
@@ -11,7 +10,7 @@ import {
 } from "./motion";
 import { createResumeReveal } from "./resume";
 import { createRoller } from "./roller";
-import { inkWear, textures } from "./textures";
+import { textures } from "./textures";
 
 function paintWall(
   ctx: CanvasRenderingContext2D,
@@ -89,11 +88,7 @@ export function animatePaint(
     !window.Path2D?.prototype.roundRect ||
     !incoming.animate ||
     !CSS.supports("clip-path", 'path("M0 0H1V1Z")')
-  ) {
-    const ink = sheet?.querySelector<HTMLCanvasElement>("#resume-name canvas");
-    if (ink) inkWear(ink);
-    return;
-  }
+  ) return;
 
   const materials = textures(toDark);
   const drawRoller = createRoller(ctx, toDark, materials.fleece);
@@ -131,15 +126,10 @@ export function animatePaint(
   }
   const draw = (elapsed: number) => {
     const time = rollerTime(elapsed, toDark);
-    const dt = elapsed - IMPACT;
-    const kick = resume && dt >= 0 && dt < 232 ? 3.1 * Math.cos(0.085 * dt) * Math.exp(-dt / 44) : 0;
     ctx.clearRect(0, 0, scene.width + 1, scene.height + 1);
     incoming.style.clipPath = paintWall(ctx, scene, time, toDark, materials);
-    ctx.save();
-    ctx.translate(-0.35 * kick, kick);
     drawRoller(scene, rollerPose(scene, time, toDark), time);
-    resume?.draw(scene, dt, kick);
-    ctx.restore();
+    resume?.draw(elapsed);
   };
   const start = performance.now();
   function tick(now: number) {

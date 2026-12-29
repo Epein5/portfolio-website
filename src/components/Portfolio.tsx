@@ -52,8 +52,7 @@ export default function Portfolio({ children }: { children: ReactNode }) {
         inert={!darkMode || painting}
         className={`absolute inset-0 flex flex-col bg-[#101725] pt-18 text-[#e4e8ed] scheme-dark lg:pt-0 ${darkMode || painting ? "" : "invisible"}`}
       >
-        {/* Center the overview without shifting the header when a section opens. */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-6 pt-5 pb-7 sm:px-10 sm:pt-[max(1.25rem,50dvh-20.5rem)] sm:pb-12 lg:pt-[max(4rem,50dvh-17rem)]">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 pt-5 pb-10 sm:px-10 sm:pb-16 lg:pt-16">
           {children}
         </div>
       </div>

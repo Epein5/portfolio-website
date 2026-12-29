@@ -1,7 +1,6 @@
 // The tool and the painted region use the same pass geometry and clock (milliseconds).
 export const DURATION = 2750;
 export const RETURN_START = 2320;
-export const IMPACT = 1880;
 
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 export const progress = (t: number, start: number, end: number) =>
@@ -62,7 +61,7 @@ function between(start: Pose, end: Pose, t: number): Pose {
   };
 }
 
-// Let the roller clear the name just ahead of impact, then ease back onto
+// Let the roller clear the name before it fades in, then ease back onto
 // the original clock before it finishes the lower left corner.
 export function rollerTime(time: number, toDark: boolean) {
   if (!toDark) return time;

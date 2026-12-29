@@ -6,8 +6,13 @@ export function ResumeLabel({ children }: { children: string }) {
     <>
       <span className="sr-only select-none">{children}</span>
       <span className="resume-label" aria-hidden>
-        {Array.from(children, (letter, i) => (
-          <span className="inline-block" key={i}>{letter}</span>
+        {children.split(" ").map((word, i) => (
+          <Fragment key={i}>
+            {i > 0 && " "}
+            <span className="inline-block">
+              {Array.from(word, (letter, j) => <span className="inline-block" key={j}>{letter}</span>)}
+            </span>
+          </Fragment>
         ))}
       </span>
     </>
