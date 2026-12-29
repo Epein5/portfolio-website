@@ -262,7 +262,7 @@
   touch-action: manipulation;
 }
 .light-stage:is([data-phase="wave"], [data-phase="idle"], [data-phase="fallback"],
-  [data-phase="guitar"], [data-phase="basketball"]) .light-speak { display: inline-flex; }
+  [data-phase="guitar"], [data-phase="basketball"]) .light-speak:not([hidden]) { display: inline-flex; }
 .voice-track {
   display: flex;
   align-items: center;

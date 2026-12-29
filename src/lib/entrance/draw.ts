@@ -39,8 +39,10 @@ export function layout(stage: HTMLElement) {
   const stacked = getComputedStyle(stage).getPropertyValue("--stacked").trim() === "1";
   const anchor = width * (stacked ? .5 : .74);
   const baseline = height * (stacked ? .916 : .84);
+  // On short phones, reserve room for the story and filmstrip above the avatar.
+  const portraitHeight = Math.max(112, Math.min(height * .33, height - 425));
   const podiumScale = stacked
-    ? Math.min(width / 390, height * .435 / 430)
+    ? Math.min(width / 390, portraitHeight / 430)
     : Math.min(width / 744, height * .69 / 430, Math.max(1, baseline - 74) / 430);
   // Leave a full touch target below the platform, including on short screens.
   const controlGap = 46 * podiumScale + 5;

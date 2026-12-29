@@ -15,6 +15,12 @@ export function mountVoice(
   showBoard: (selection: BoardSelection) => void,
 ) {
   const button = stage.querySelector<HTMLButtonElement>(".light-speak")!;
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const mode = stage.dataset.voiceMode;
+  if (mode === "off" || (mode === "local" && !local)) {
+    button.hidden = true;
+    return { busy: false, prepareGreeting() {}, greet() {}, stop() {}, dispose() {} };
+  }
   const label = button.querySelector<HTMLElement>("[data-voice-label]")!;
   const caption = stage.querySelector<HTMLElement>(".voice-caption")!;
   const notice = stage.querySelector<HTMLElement>(".voice-notice")!;

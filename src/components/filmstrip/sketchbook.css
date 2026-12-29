@@ -1,0 +1,153 @@
+/* Loose drawings and the enlarged print */
+.story-reel #ag-prints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.story-reel .ag-table {
+  position: absolute;
+  top: 16.9%;
+  left: 0;
+  right: 0;
+  height: 51.8%;
+  isolation: isolate;
+  pointer-events: auto;
+}
+.story-reel .ag-table .ag-loose {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 25.1%;
+  aspect-ratio: 1/1.03;
+  transform: translate(-50%, -50%) rotate(var(--r));
+  box-shadow:
+    0 0.15cqw 0.35cqw #37261745,
+    0 0.65cqw 1.6cqw -0.16cqw #3623103b;
+  z-index: var(--z);
+  border-radius: 1%;
+  background: linear-gradient(#fffef6c9, #fffef6c9), var(--grain);
+  cursor: zoom-in;
+  transition:
+    transform 0.27s cubic-bezier(0.2, 0.8, 0.3, 1.14),
+    box-shadow 0.22s;
+  touch-action: manipulation;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.story-reel .ag-loose:after {
+  content: "";
+  position: absolute;
+  inset: 4.1% 4.1% 6.9%;
+  background: var(--pic) center center/cover;
+  box-shadow: inset 0 0 0 0.5px #27130722;
+}
+.story-reel .ag-loose:nth-child(5),
+.story-reel .ag-loose:nth-child(6),
+.story-reel .ag-loose:nth-child(7) {
+  width: 27.5%;
+}
+.story-reel .ag-loose:is(:focus-visible, .ag-upfront) {
+  transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(0) scale(1.27);
+  z-index: 10;
+  box-shadow:
+    0 1cqw 2.2cqw -0.2cqw #301d1245,
+    0 2.2cqw 5cqw -2cqw #1e120d57;
+}
+.story-reel .ag-board.ag-spilled .ag-window {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.story-reel #ag-prints .ag-gather,
+.story-reel .ag-viewer .ag-gather {
+  position: absolute;
+  top: 11.8%;
+  right: 1%;
+  transform: translateY(-50%);
+  width: clamp(36px, 7.8cqw, 46px);
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #fffdf8bd;
+  box-shadow: inset 0 0 0 1px #453b2c42;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  font: 350 clamp(23px, 5.3cqw, 33px)/1 var(--bold);
+  color: #34322e;
+  cursor: zoom-out;
+}
+.story-reel .ag-board.ag-spilled .ag-table ~ .ag-gather:hover {
+  background: #fffdf8;
+  color: var(--oxide);
+}
+.story-reel .ag-viewer {
+  position: absolute;
+  z-index: 6;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  inset: 1% -4% 31.5%;
+  pointer-events: auto;
+}
+.story-reel .ag-viewer .ag-inspect {
+  position: relative;
+  cursor: zoom-out;
+  aspect-ratio: 1;
+  box-shadow: var(--stock);
+  background: #fffef9;
+  transform: rotate(-1.7deg);
+  border-radius: 1px;
+  width: min(66%, 65cqw);
+}
+.story-reel .ag-inspect span {
+  position: absolute;
+  inset: 3%;
+  background: var(--large) center center/contain no-repeat;
+}
+.story-reel .ag-viewer .ag-image-dir {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: clamp(44px, 8.5cqw, 58px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fffcf7;
+  box-shadow: 0 1px 3px #352e1c30;
+}
+.story-reel .ag-image-left {
+  left: 3.2%;
+  cursor: w-resize;
+}
+.story-reel .ag-image-right {
+  right: 3.2%;
+  cursor: e-resize;
+}
+.story-reel .ag-image-dir svg {
+  width: 57%;
+  height: auto;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.story-reel .ag-viewer .ag-gather {
+  top: 11.3%;
+  right: 3.4%;
+}
+.story-reel .ag-viewer button:hover {
+  color: var(--oxide);
+}
+.story-reel .ag-viewer [role="img"] {
+  pointer-events: none;
+}
+.story-reel .ag-board:has(.ag-viewer) :is(.ag-title, .ag-table) {
+  visibility: hidden;
+}
+.story-reel #ag-prints > .ag-gather {
+  right: calc(2.8cqw + 2 * clamp(44px, 7.15cqw, 47px));
+}

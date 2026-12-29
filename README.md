@@ -11,6 +11,16 @@ Open [the portfolio](http://localhost:3000). On the first visit, tap the glowing
 
 ## Illustrated light hero
 
+### Filmstrip
+
+After the signature, the [filmstrip](src/components/filmstrip/Filmstrip.tsx) opens on “Hello, world.” Select a chapter or drag the red thread to scrub through the full story. With focus on the strip, use the arrow keys, Home and End. On narrow screens, tap the selected frame again to advance through that chapter.
+
+Select the drawing stack to scatter seven original sketches. Select a sheet to enlarge it, then use the arrows to browse or Escape to return. On the guitar, pluck a string, drag across several or use keys 1–6. The strings use Web Audio locally.
+
+Voice replies can select matching scenes. Earlier jobs, awards, education and projects retain their detailed answer cards. The filmstrip works without voice credentials. The Speak switch is shown when voice is configured and available on the current host.
+
+### Greeting
+
 Gemini writes a brief introduction during the entrance and picks a word to emphasize. On a quiet start, the [comic caption](src/components/voice-caption.css) appears during the wave. Tapping the A enables audio. The spoken greeting waits until the avatar faces forward after the wave. A slow voice response can arrive later.
 
 ### Speak

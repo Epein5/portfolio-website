@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { Bangers } from "next/font/google";
 import { boardItems, type BoardSelection, type BoardTopic } from "@/data/resume";
 import AnswerBoard from "./AnswerBoard";
+import Filmstrip from "./filmstrip/Filmstrip";
+import { sceneFor } from "./filmstrip/scenes";
 import type { SignaturePlayer } from "./SignatureIntro";
 import { mountEntrance, type Entrance } from "@/lib/entrance";
 import "./light-hero.css";
@@ -11,14 +13,16 @@ const display = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-c
 
 type Props = {
   active: boolean;
+  voice: "enabled" | "local" | "off";
   signature: RefObject<SignaturePlayer | null>;
 };
 
-export default function LightHero({ active, signature }: Props) {
+export default function LightHero({ active, signature, voice }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const entrance = useRef<Entrance | null>(null);
   const [board, setBoard] = useState<BoardSelection | null>(null);
+  const scene = sceneFor(board);
 
   useEffect(() => {
     const player = mountEntrance(stage.current!, canvas.current!, signature.current!, setBoard);
@@ -41,7 +45,7 @@ export default function LightHero({ active, signature }: Props) {
   }, [active]);
 
   return (
-    <div ref={stage} className="light-stage">
+    <div ref={stage} className="light-stage" data-voice-mode={voice}>
       <div className="light-figure" aria-hidden>
         <canvas className="light-canvas" ref={canvas} width={0} height={0} />
         <div className="light-actor">
@@ -51,10 +55,14 @@ export default function LightHero({ active, signature }: Props) {
         </div>
       </div>
       <div className="light-content">
-        {board && <AnswerBoard key={board.topic} selection={board} close={() => {
-          entrance.current?.showBoard(null);
-          stage.current?.querySelector<HTMLButtonElement>(".light-speak")?.focus({ preventScroll: true });
-        }} />}
+        {scene ? (
+          <Filmstrip selection={board} start={scene} />
+        ) : board && (
+          <AnswerBoard key={board.topic} selection={board} close={() => {
+            entrance.current?.showBoard(null);
+            stage.current?.querySelector<HTMLButtonElement>(".light-speak")?.focus({ preventScroll: true });
+          }} />
+        )}
         <div className={`voice-words ${display.variable}`}>
           <div className="voice-wait" hidden>
             <span>Waiting for Fish Audio · <span data-voice-elapsed /></span>

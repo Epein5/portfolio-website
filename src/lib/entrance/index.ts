@@ -355,7 +355,7 @@ export function mountEntrance(
   };
   const onVisibility = () => { if (document.hidden || stage.dataset.phase === "idle") skip(); };
   const onKey = (event: KeyboardEvent) => {
-    if (!active) return;
+    if (!active || event.defaultPrevented) return;
     activity();
     if (event.key === "Escape") {
       present(null);
@@ -367,7 +367,7 @@ export function mountEntrance(
     }
   };
   const onClick = (event: MouseEvent) => {
-    if (event.target instanceof Element && event.target.closest("a,.light-skip,.light-speak,.voice-wait,.answer-board")) return;
+    if (event.target instanceof Element && event.target.closest("a,.light-skip,.light-speak,.voice-wait,.answer-board,.story-reel")) return;
     gesture();
   };
   stage.addEventListener("click", onClick);
