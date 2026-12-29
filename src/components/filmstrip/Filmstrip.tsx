@@ -193,7 +193,7 @@ export default function Filmstrip({
           {scenes.map(({ id }, i) => (
             <section
               key={id}
-              className={"ag-chapter ag-" + id + (id === "tool" ? " ag-kit" : "")}
+              className={"ag-chapter ag-" + id}
               aria-label={scenes[i].label}
               tabIndex={-1}
               inert={i !== active || !!insert}

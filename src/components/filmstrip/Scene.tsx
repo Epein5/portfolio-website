@@ -3,69 +3,10 @@ import { useState } from "react";
 import { experience, lessons, profiles, type BoardSelection } from "@/data/resume";
 import type { SceneId } from "./scenes";
 import GuitarStrings from "./GuitarStrings";
+import Toolkit from "./Toolkit";
 import { SignatureInk } from "../SignatureIntro";
 
 const [currentJob] = experience;
-const toolkit = [
-  {
-    name: "Code",
-    icon: "laptop",
-    mark: "</>",
-    text: "Python, SQL, FastAPI and Next.js. I use Claude Code and Codex for prototyping.",
-  },
-  {
-    name: "AI",
-    icon: "folder",
-    mark: "AI",
-    text: "LangChain, LangGraph, RAG, vector databases and custom MCP servers I built. YOLO and CLIP for vision.",
-  },
-  {
-    name: "Ship",
-    icon: "servers",
-    mark: "↑",
-    text: "Azure Container Apps and Vercel for deployment. Sentry and Axiom for monitoring.",
-  },
-];
-
-function Toolkit({ selection }: { selection: BoardSelection | null }) {
-  const [picked, setPicked] = useState<{ selection: BoardSelection | null; index: number }>();
-  const focus = selection?.topic === "skills" ? selection.focus : 0;
-  const active =
-    picked && picked.selection === selection ? picked.index : focus >= 4 ? 2 : focus >= 2 ? 1 : 0;
-  const tab = toolkit[active];
-  return (
-    <>
-      <div className="ag-piece" aria-hidden>
-        <div className="ag-paper">
-          <i className="ag-tape" />
-        </div>
-        <div className={"ag-illo ag-" + tab.icon} />
-        <span className="ag-key">{tab.mark}</span>
-      </div>
-      <div className="ag-copy">
-        <div className="ag-overline">My stack</div>
-        <h2>
-          What I <em>use.</em>
-        </h2>
-        <p className="ag-tech" aria-live="polite">
-          {tab.text}
-        </p>
-        <div className="ag-tech-tabs" aria-label="Toolkit categories" role="group">
-          {toolkit.map(({ name }, index) => (
-            <button
-              type="button"
-              key={name}
-              aria-pressed={active === index}
-              onClick={() => setPicked({ selection, index })}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-      </div>
-    </>
-  );
-}
 
 type Props = {
   id: SceneId;

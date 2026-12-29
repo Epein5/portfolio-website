@@ -2,8 +2,18 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { chapters, measureFilm, nextInChapter, scenes, sceneFor } from "../src/components/filmstrip/scenes.ts";
 import { floorThread } from "../src/components/filmstrip/thread.ts";
+import { fileForSkill } from "../src/data/toolkit.ts";
 import { boardItems } from "../src/data/resume.ts";
 import { paperLayout, stageScale } from "../src/lib/entrance/marks.ts";
+
+test("spoken skills open the right file and show a category-specific example", () => {
+  const pages = boardItems.skills.map(fileForSkill);
+  assert.deepEqual(pages.map(p => p.divider), ["Code", "Code", "AI", "AI", "Ship", "Data", "Ship"]);
+  assert.equal(new Set(pages.map(p => p.page.title)).size, pages.length);
+  assert.match(fileForSkill("NLP and retrieval").page.story, /retrieval/);
+  assert.match(fileForSkill("Computer vision").page.story, /CLIP/);
+  assert.match(fileForSkill("MLOps and monitoring").page.story, /Sentry/);
+});
 
 test("a large display scales the whole composition without enlarging the drawing past its native width", () => {
   for (const [w, h] of [[390, 844], [1440, 900], [1536, 1024], [3440, 980]]) {

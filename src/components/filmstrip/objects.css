@@ -1,11 +1,4 @@
 /* Objects and photos */
-.story-reel .ag-servers {
-  background-position: 100% 50%;
-  width: 93%;
-  left: 4%;
-  top: 1%;
-  transform: rotate(-4deg);
-}
 .story-reel .ag-parcel,
 .story-reel .ag-t-box {
   position: absolute;
@@ -68,12 +61,6 @@
   font: 700 4.7cqw/1 var(--type);
   border-bottom: 0.4cqw solid;
 }
-.story-reel .ag-laptop {
-  background-position: 0% 50%;
-  width: 98%;
-  left: 1%;
-  top: 3%;
-}
 .story-reel .ag-singapore .ag-print {
   transform: rotate(-4deg);
 }
@@ -107,39 +94,6 @@
 .story-reel .ag-boarding svg {
   width: 4cqw;
   height: 4cqw;
-}
-.story-reel .ag-kit .ag-folder {
-  width: 96%;
-  bottom: 2%;
-  left: 1%;
-}
-.story-reel .ag-tech-tabs {
-  display: flex;
-  gap: 1.6cqw;
-  align-items: center;
-  position: relative;
-  margin-top: 1.6cqw;
-}
-.story-reel .ag-tech-tabs button {
-  position: relative;
-  padding: 0 0.5cqw;
-  font: 600 clamp(13px, 2.65cqw, 18px)/1 var(--bold);
-  height: 36px;
-  min-width: 7.6cqw;
-  color: #656157;
-}
-.story-reel .ag-tech-tabs button[aria-pressed="true"] {
-  color: var(--oxide);
-}
-.story-reel .ag-tech-tabs button[aria-pressed="true"]:after {
-  content: "";
-  position: absolute;
-  bottom: 12%;
-  left: 5%;
-  width: 90%;
-  height: 2px;
-  background: var(--cord);
-  transform: rotate(-3deg);
 }
 .story-reel .ag-photo-hit {
   position: absolute;

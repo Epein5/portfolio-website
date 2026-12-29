@@ -109,9 +109,6 @@
   .story-reel .ag-rail .ag-tip {
     left: 19.8%;
   }
-  .story-reel .ag-tech-tabs button {
-    min-width: 40px;
-  }
 }
 @container agBoard (max-width:355px) {
   .story-reel .ag-rail {
@@ -151,10 +148,6 @@
 @media (pointer: coarse) {
   .story-reel .ag-counter .ag-dir {
     min-width: 44px;
-  }
-  .story-reel .ag-tech-tabs button {
-    min-width: 42px;
-    height: 44px;
   }
   .story-reel .ag-chapter-links button {
     min-height: 44px;
@@ -241,12 +234,6 @@
   .story-reel .ag-copy .ag-next {
     font-size: clamp(15px, 5cqw, 17px);
     min-height: 28px;
-  }
-  .story-reel .ag-kit .ag-tech-tabs {
-    margin-top: 0;
-  }
-  .story-reel .ag-kit .ag-tech-tabs button {
-    height: 32px;
   }
 }
 @container agBoard (max-width:449px) {
