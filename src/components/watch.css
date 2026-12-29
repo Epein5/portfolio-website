@@ -1,0 +1,107 @@
+/* Keep the target as large as his silhouette, even when the watch is a few pixels wide. */
+.light-watch {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  left: var(--speaker-x);
+  top: var(--actor-y);
+  width: max(46px, calc(var(--actor-width) * .76));
+  height: calc(var(--actor-width) * 1.84);
+  translate: -50% 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  border: none;
+}
+.light-stage[data-phase="idle"][data-voice="off"]:not([data-jump], [data-acting]):has(.story-reel) .light-watch {
+  display: block;
+}
+.light-watch svg {
+  position: absolute;
+  top: 55%;
+  left: 96%;
+  translate: -50% -50%;
+  width: clamp(12px, 2.5dvh, 22px);
+  color: #d3321d;
+  filter: drop-shadow(0 0 2px #fff3da);
+  opacity: 0;
+}
+.light-watch:focus-visible,
+.light-watch:hover {
+  & svg { opacity: 1; }
+}
+.light-stage .light-watch:focus-visible {
+  outline: 2px dashed #ad3326;
+  outline-offset: 4px;
+  border-radius: 48% 48% 4% 4%;
+}
+.watch-note:not([hidden]) {
+  --offset: calc(var(--actor-width) * .4 + 6px);
+  --limit: calc(98% - var(--speaker-x) - var(--offset));
+  position: absolute;
+  z-index: 2;
+  width: min(var(--limit), clamp(114px, 14vw, 170px));
+  left: calc(var(--speaker-x) + var(--offset));
+  top: calc(var(--actor-y) + var(--actor-width) * 1.035);
+  font: 700 clamp(16px, min(2vw, 3dvh), 26px)/1 var(--font-hand), cursive;
+  color: #322e28;
+  text-align: center;
+  translate: 0 -100%;
+  rotate: -5deg;
+  pointer-events: none;
+  padding: 0 0 1.14em;
+}
+.watch-note time {
+  display: block;
+  font-size: 1.42em;
+  letter-spacing: -.035em;
+  color: #b73221;
+}
+.watch-note svg {
+  color: #b73221;
+  position: absolute;
+  width: min(51%, 2.3em);
+  bottom: 0;
+  left: 0;
+}
+.light-stage[data-left] .watch-note {
+  width: min(145px, calc(var(--spread) * .195 - var(--offset)));
+  font-size: clamp(16px, 1.67vw, 23px);
+}
+.light-stage[data-stacked] .watch-note {
+  font-size: clamp(16px, 4.8vw, 23px);
+}
+.light-stage[data-far] .watch-note {
+  left: auto;
+  right: calc(100% - var(--speaker-x) + var(--offset));
+  width: min(41%, 174px);
+  rotate: 4deg;
+}
+.light-stage[data-far] .watch-note svg { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .light-watch:is(:focus-visible,:hover) svg,
+  [data-watch] .light-watch svg {
+    animation: watch-glint 1.15s ease-out both;
+  }
+  .watch-note:not([hidden]) {
+    animation: watch-ink .31s cubic-bezier(.25,.68,.34,1.28) both;
+  }
+  .watch-note svg path {
+    stroke-dasharray: 1;
+    animation: watch-stroke .38s .13s ease-out backwards;
+  }
+  [data-watch="hint"] .watch-note:not([hidden]) {
+    animation: watch-ink .32s ease-out backwards, watch-away .3s 2.25s ease-in forwards;
+  }
+}
+@keyframes watch-glint {
+  0%,100% { opacity: 0; transform: rotate(-35deg) scale(.15); }
+  24% { opacity: 1; transform: rotate(8deg) scale(1.22); }
+  58% { opacity: .92; transform: rotate(0) scale(.77); }
+}
+@keyframes watch-ink {
+  from { opacity: 0; transform: translateY(.5em) rotate(6deg); }
+}
+@keyframes watch-stroke { from { stroke-dashoffset: 1; } }
+@keyframes watch-away { to { opacity: 0; transform: translateY(-.23em); } }

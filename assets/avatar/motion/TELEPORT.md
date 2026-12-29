@@ -17,6 +17,10 @@ The 1139 × 783 image starts at (396, 512) on the 2400 × 1350 source sheet. Rel
 
 For chapter changes, expose the same speed lines at departure, halfway and arrival for 3, 3 and 4 ticks respectively. The filmstrip uses graphite with a red accent on this lines-only cel. The original file, the hand sign artwork and the basketball playback retain their original colors. A voice reply can use the short lines-only transfer to avoid interrupting the mouth drawings. Reduced motion keeps the avatar at the original anchor.
 
+For a glance toward the moving red pin, use the first 16 exposures after the front hold in `public/avatar/02/motion60/turn.bin`. At 60 Hz, ticks 297–312 face screen right and 1017–1032 face screen left. Hold the last exposure while the marker stays on that side. Trace the exposures back to front when the visitor releases the film or changes direction. Within 0.48 portrait widths of center the pose stays forward. The idle loop itself retains the full 1,440 ticks. No pose is mirrored or altered.
+
+The small glint beside the watch is a page annotation. Tapping the character holds the original front portrait while the Kathmandu time is visible. The idle player then resumes. This uses the same shoe registration as the full turn.
+
 Run from the repository root. Extraction copies the indexed bytes directly. The default check verifies the approved source digests and compares the files byte for byte.
 
 ```sh

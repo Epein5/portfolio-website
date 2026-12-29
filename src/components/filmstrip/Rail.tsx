@@ -85,8 +85,9 @@ function Thumbnail({ id }: { id: SceneId }) {
 type Props = {
   active: number;
   visit: (id: SceneId) => void;
+  activateFrame: (index: number) => void;
 };
-export default function Rail({ active, visit }: Props) {
+export default function Rail({ active, visit, activateFrame }: Props) {
   return (
     <>
       <nav className="ag-rail" aria-label="Browse the filmstrip">
@@ -102,7 +103,7 @@ export default function Rail({ active, visit }: Props) {
                 aria-controls="ag-showcase"
                 data-stop={chapters.includes(scene) ? "" : undefined}
                 onClick={(event) => {
-                  if (!event.detail) visit(scene.id);
+                  if (!event.detail) activateFrame(i);
                 }}
               >
                 <Thumbnail id={scene.id} />

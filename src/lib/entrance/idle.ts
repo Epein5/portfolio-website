@@ -7,6 +7,8 @@ export function createIdle(canvas: HTMLCanvasElement, front: HTMLImageElement) {
   let loading: Promise<Clip | null> | undefined;
   let request: AbortController | undefined;
   let generation = 0, timer = 0, frame = 0, facingFront = true;
+  let looking: number | undefined;
+  let gaze = 0;
 
   function preload() {
     if (!loading) {
@@ -18,12 +20,51 @@ export function createIdle(canvas: HTMLCanvasElement, front: HTMLImageElement) {
 
   function stop(release = false) {
     generation++;
+    looking = undefined;
+    gaze = 0;
     clearTimeout(timer);
     cancelAnimationFrame(frame);
     if (release) {
       request?.abort();
       loading = undefined;
     }
+  }
+
+  // While the cursor pulls the film, borrow only the first 16 exposures
+  // of a turn. Reverse those same drawings on release, with no mirroring.
+  function follow(direction?: -1 | 0 | 1) {
+    if (looking === direction) return;
+    const from = gaze;
+    stop();
+    looking = direction;
+    gaze = from;
+    const run = generation;
+    const target = (direction ?? 0) * 16;
+    void preload().then(turn => {
+      if (!turn || run !== generation) return;
+      const start = performance.now();
+      function tick(now: number) {
+        if (run !== generation) return;
+        const elapsed = Math.max(0, now - start);
+        const steps = Math.min(Math.abs(target - from), Math.floor(elapsed * FPS / 1000));
+        gaze = from + Math.sign(target - from) * steps;
+        const slot = (gaze >= 0 ? 296 : 1016) + Math.abs(gaze);
+        try {
+          const changed = turn!.advance(slot);
+          if (changed || !gaze) {
+            facingFront = !gaze;
+            showPose(ctx, front, gaze ? turn!.current() : undefined);
+          }
+        } catch {
+          facingFront = true;
+          showPose(ctx, front);
+          return;
+        }
+        if (gaze !== target) frame = requestAnimationFrame(tick);
+        else if (direction === undefined) play(turn!);
+      }
+      tick(start);
+    });
   }
 
   function play(turn: Clip, onCenter?: () => void) {
@@ -64,8 +105,14 @@ export function createIdle(canvas: HTMLCanvasElement, front: HTMLImageElement) {
   return {
     stop,
     preload,
+    follow,
+    face() {
+      stop();
+      facingFront = true;
+      showPose(ctx, front);
+    },
     start(animate: boolean, onCenter?: () => void) {
-      stop(!animate);
+      stop();
       facingFront = true;
       showPose(ctx, front);
       if (!animate) return;

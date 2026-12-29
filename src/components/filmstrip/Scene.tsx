@@ -3,6 +3,7 @@ import { useState } from "react";
 import { experience, profiles, type BoardSelection } from "@/data/resume";
 import type { SceneId } from "./scenes";
 import GuitarStrings from "./GuitarStrings";
+import { SignatureInk } from "../SignatureIntro";
 
 const [currentJob] = experience;
 const toolkit = [
@@ -418,8 +419,8 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
                   </text>
                 </g>
               </svg>
-              <svg className="ag-sig" viewBox="-10 -181 713 315">
-                <use href="#tj-sig" />
+              <svg className="ag-sig" viewBox="-10 -181 713 315" aria-hidden="true">
+                <SignatureInk letter />
               </svg>
               <div className="ag-illo ag-airplane"></div>
             </div>
@@ -432,7 +433,8 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
             {profiles.slice(0, 2).map(([site, url]) => (
               <p key={site}>
                 <a href={url} target="_blank" rel="noopener noreferrer">
-                  {site} · {site === "GitHub" ? "@Epein5" : "Aayush Gautam"} ↗
+                  {site}<span className="ag-handle"> · {site === "GitHub" ? "@Epein5" : "Aayush Gautam"}</span>
+                  <span aria-hidden="true"> ↗</span>
                 </a>
               </p>
             ))}

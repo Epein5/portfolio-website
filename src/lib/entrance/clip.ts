@@ -110,7 +110,9 @@ export async function loadClip(name: Name, signal: AbortSignal) {
   // replacement has decoded, including during a slow frame or a resize.
   function prepare(frame: number) {
     const next = new Set<number>();
-    for (let n = frame; n < Math.min(frame + 15, exposures.length); n++) next.add(drawing(n));
+    // Scrubbing may reverse a glance. Keep a short tail of the turn too.
+    const first = name === "turn" ? Math.max(0, frame - 15) : frame;
+    for (let n = first; n < Math.min(frame + 15, exposures.length); n++) next.add(drawing(n));
     for (const [id, image] of cache) {
       if (id === current || next.has(id)) continue;
       image?.close();

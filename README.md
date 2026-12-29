@@ -17,6 +17,8 @@ After the signature, the [filmstrip](src/components/filmstrip/Filmstrip.tsx) ope
 
 The thread draws out from the landing and bends under the shoes. On wide displays, the film stays put while Aayush changes sides with a [hand sign and teleport](assets/avatar/motion/TELEPORT.md). A drag commits the move on release. Phones keep the film above the character and place the subtitles beside him. Reduced motion keeps the character at his original mark.
 
+Pull the red pin to guide Aayush’s gaze. Tap the standing character, or focus **Check Aayush’s watch** and press Enter, to see the time in Kathmandu. The watch uses the browser’s clock with the `Asia/Kathmandu` time zone.
+
 Select the little browser to change the sky over Kathmandu. Its film frame and CSS swatch track the same color. The browser remembers the palette name under `portfolio:sky`. Run `npm run test:filmstrip` for the geometry, topic and navigation checks.
 
 Select the drawing stack to scatter seven original sketches. Select a sheet to enlarge it, then use the arrows to browse or Escape to return. On the guitar, pluck a string, drag across several or use keys 1–6. The strings use Web Audio locally.
@@ -50,6 +52,8 @@ Run `node .agents/skills/aayush-avatar/scripts/avatar.cjs verify` to check the a
 If left undisturbed through a full right and left turn, Aayush faces forward. Once the page stays quiet for 5.5 seconds, he summons the guitar, fits the capo and plays the Basanta instrumental while watching the fretboard. After the guitar disappears, Aayush makes the hand sign and vanishes in smoke. He sprints in from screen left, catches the pass from the right and plays on open ground. After the spin, he teleports back to his mark with the ball, takes a three-pointer and returns to his idle turns. Browsing the film takes priority over idle performances. A late tap joins the guitar audio in progress. Escape, changing themes or hiding the tab stops the sequence.
 
 Run `node assets/avatar/basanta/web.cjs --check` to verify both sets of drawings, their shared standing pose and the approved mix. The [performance guide](assets/avatar/basanta/performance/WORKFLOW.md) covers the current takes. The [Take 06 player](assets/avatar/basanta/WORKFLOW.md) remains a separate study of the guitar technique.
+
+The guitar artwork waits for a full idle turn and a quiet visitor. Basketball loads during the last 22 seconds of the guitar take. Browsing, keyboard focus on the strip, reduced motion and the browser’s data saver setting all take priority over automatic playback. The thread straightens into a court during the shot, and the film returns to its normal position afterward.
 
 ### Answer board
 

@@ -22,13 +22,51 @@ type Props = {
   onToggle: (button: HTMLButtonElement) => void;
 };
 
+export function SignatureInk({ letter = false }: { letter?: boolean }) {
+  const id = useId();
+  return (
+    <g transform={artwork.transform}>
+      {artwork.strokes.map(({ path, outline, formsTrack, start, duration, easing }, index) => {
+        const clipId = `${id}-ink-${index}`;
+        return (
+          <g key={index}>
+            {/* The outline gives the moving pen its changes in pressure. */}
+            {outline && (
+              <clipPath id={clipId}>
+                <path d={outline} />
+              </clipPath>
+            )}
+            <path
+              data-stroke
+              style={letter ? {
+                animationDelay: 300 + 1170 * start / length + "ms",
+                animationDuration: 1170 * duration / length + "ms",
+                animationTimingFunction: easing,
+              } : undefined}
+              data-morph-track={formsTrack || undefined}
+              d={path}
+              pathLength={1}
+              strokeDasharray="1 2"
+              clipPath={outline ? `url(#${clipId})` : undefined}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={outline ? 6 : 4}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 export default function SignatureIntro({ ref, darkMode, painting, onToggle }: Props) {
   const signatureRef = useRef<HTMLDivElement>(null);
   const switchRef = useRef<HTMLButtonElement>(null);
   const morphRef = useRef<SVGGElement>(null);
   const trackRef = useRef<SVGRectElement>(null);
   const thumbRef = useRef<SVGCircleElement>(null);
-  const id = useId();
 
   useImperativeHandle(ref, () => {
     const ink = signatureRef.current!;
@@ -101,34 +139,7 @@ export default function SignatureIntro({ ref, darkMode, painting, onToggle }: Pr
           role="img"
           aria-label="Aayush Gautam’s signature"
         >
-          <g transform={artwork.transform}>
-            {artwork.strokes.map(({ path, outline, formsTrack }, index) => {
-              const clipId = `${id}-ink-${index}`;
-              return (
-                <g key={index}>
-                  {/* The outline gives the moving pen its changes in pressure. */}
-                  {outline && (
-                    <clipPath id={clipId}>
-                      <path d={outline} />
-                    </clipPath>
-                  )}
-                  <path
-                    data-stroke
-                    data-morph-track={formsTrack || undefined}
-                    d={path}
-                    pathLength={1}
-                    strokeDasharray="1 2"
-                    clipPath={outline ? `url(#${clipId})` : undefined}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={outline ? 6 : 4}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </g>
-              );
-            })}
-          </g>
+          <SignatureInk />
         </svg>
       </div>
       <button

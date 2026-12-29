@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { Bangers } from "next/font/google";
+import { Bangers, Caveat } from "next/font/google";
 import { boardItems, type BoardSelection, type BoardTopic } from "@/data/resume";
 import AnswerBoard from "./AnswerBoard";
 import Filmstrip from "./filmstrip/Filmstrip";
@@ -8,8 +8,10 @@ import type { SignaturePlayer } from "./SignatureIntro";
 import { mountEntrance, type Entrance } from "@/lib/entrance";
 import "./light-hero.css";
 import "./voice-caption.css";
+import "./watch.css";
 
 const display = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-comic" });
+const hand = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-hand" });
 
 type Props = {
   active: boolean;
@@ -26,6 +28,7 @@ export default function LightHero({ active, signature, voice }: Props) {
   const cue = useCallback((index: number) => {
     entrance.current?.cue(scenes[index]);
   }, []);
+  const follow = useCallback((x: number) => entrance.current?.follow(x), []);
 
   useEffect(() => {
     const player = mountEntrance(stage.current!, canvas.current!, signature.current!, setBoard);
@@ -48,7 +51,7 @@ export default function LightHero({ active, signature, voice }: Props) {
   }, [active]);
 
   return (
-    <div ref={stage} className="light-stage" data-voice-mode={voice}>
+    <div ref={stage} className={`light-stage ${hand.variable}`} data-voice-mode={voice}>
       <div className="light-figure" aria-hidden>
         <canvas className="light-canvas" ref={canvas} width={0} height={0} />
         <canvas className="light-passage" width={0} height={0} />
@@ -60,7 +63,7 @@ export default function LightHero({ active, signature, voice }: Props) {
       </div>
       <div className="light-content">
         {scene ? (
-          <Filmstrip selection={board} start={scene} cue={cue} />
+          <Filmstrip selection={board} start={scene} cue={cue} follow={follow} />
         ) : board && (
           <AnswerBoard key={board.topic} selection={board} close={() => {
             entrance.current?.showBoard(null);
@@ -89,6 +92,21 @@ export default function LightHero({ active, signature, voice }: Props) {
           </span>
         </div>
       </div>
+      <button type="button" className="light-watch" aria-label="Check Aayush’s watch"
+        aria-expanded="false" aria-controls="watch-note">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0" />
+        </svg>
+      </button>
+      <span role="status" aria-atomic="true">
+        <span className="watch-note" id="watch-note" hidden>
+          <time /> in Kathmandu
+          <svg aria-hidden="true" viewBox="0 0 88 41" fill="none" stroke="currentColor"
+            strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+            <path pathLength="1" d="M85 3C60 7 68 30 53 27C39 24 57 9 57 22Q57 38 7 34M14 26L4 34L14 40" />
+          </svg>
+        </span>
+      </span>
       <button type="button" className="light-speak" role="switch" aria-label="Speak"
         aria-checked="false" aria-describedby="voice-info" title="Speak with Aayush’s AI avatar">
         <svg className="voice-mic" width="20" height="20" viewBox="0 0 24 24" aria-hidden>

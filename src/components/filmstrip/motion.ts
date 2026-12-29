@@ -52,7 +52,12 @@ function threadPath(width: number, height: number, marker: number, progress: num
 type Grip = { id: number; x: number; initial: number; delta: number; drag: boolean };
 type Jump = { from: number; to: number; fraction: number };
 
-export function mountStrip(root: HTMLElement, select: (index: number) => void, cue: (index: number) => void) {
+export function mountStrip(
+  root: HTMLElement,
+  select: (index: number) => void,
+  cue: (index: number) => void,
+  follow: (distance: number) => void,
+) {
   const rail = root.querySelector<HTMLElement>(".ag-rail")!;
   const page = root.querySelector<HTMLElement>(".ag-window")!;
   const stage = root.closest<HTMLElement>(".light-stage")!;
@@ -256,6 +261,7 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void, c
       unfolded = 1;
       tension = reduced.matches ? 0 : 1;
       draw(geometry.positionAt(localX(e) + grip.delta));
+      if (mark) follow(marker - mark.x);
     },
     { signal }
   );
@@ -266,11 +272,12 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void, c
     delete rail.dataset.held;
     const cancelled = e.type !== "pointerup";
     if (drag && !cancelled) draw(geometry.positionAt(localX(e) + delta));
-    let to = Math.round(drag || cancelled ? position : initial);
-    if (!drag && !cancelled && to === active && geometry.compact) {
-      to = nextInChapter(active);
-    }
-    move(to, !drag && !cancelled);
+    if (drag || cancelled) move(Math.round(position), false);
+    else activateFrame(Math.round(initial));
+  }
+  function activateFrame(index: number) {
+    if (grip) return;
+    move(index === active && geometry.compact ? nextInChapter(active) : index);
   }
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"] as const)
     rail.addEventListener(type, release, { signal });
@@ -284,6 +291,7 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void, c
       stop();
       unfolded = 1;
       draw(position + dx / Math.max(50, cell));
+      if (mark) follow(marker - mark.x);
       wheelTimer = window.setTimeout(() => move(position, false), 120);
     },
     { signal, passive: false }
@@ -314,6 +322,7 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void, c
   anchor.observe(stage, { attributes: true, attributeFilter: ["style", "data-phase"] });
   resize();
   return {
+    activateFrame,
     go: (index: number) => {
       if (!grip) move(index);
     },

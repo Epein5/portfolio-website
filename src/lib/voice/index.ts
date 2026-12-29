@@ -23,6 +23,7 @@ export function mountVoice(
   const welcome = startWelcome();
   const disabled = mode === "off" || (mode === "local" && !local);
   button.hidden = disabled;
+  stage.querySelector<HTMLElement>("#voice-info")!.hidden = disabled;
   const label = button.querySelector<HTMLElement>("[data-voice-label]")!;
   const caption = stage.querySelector<HTMLElement>(".voice-caption")!;
   const notice = stage.querySelector<HTMLElement>(".voice-notice")!;

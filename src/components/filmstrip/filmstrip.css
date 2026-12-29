@@ -460,7 +460,27 @@
   z-index: 1;
 }
 .story-reel .ag-contact .ag-copy h2 {
-  font-size: 7.9cqw;
+  font: 650 10.5cqw/.98 var(--font-geist-sans), var(--bold);
+  letter-spacing: -.065em;
+  margin-bottom: 3cqw;
+}
+.story-reel .ag-contact .ag-copy h2 em {
+  display: block;
+  font: italic 400 13.8cqw/.92 var(--book);
+  color: #bb3827;
+  letter-spacing: -.05em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-reel .ag-contact:not([inert]) .ag-sig [data-stroke] {
+    animation-name: sign-the-letter;
+    animation-timing-function: cubic-bezier(.3,.16,.64,.94);
+    animation-fill-mode: backwards;
+  }
+}
+@keyframes sign-the-letter {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  100% { stroke-dashoffset: 0; }
 }
 .story-reel .ag-contact p + p {
   margin-top: 1cqw;
@@ -588,6 +608,7 @@
   transform-origin: 50% 50%;
 }
 .story-reel .ag-contact a {
+  text-wrap: balance;
   text-decoration: underline;
   text-decoration-color: #baad99;
   text-underline-offset: 0.24em;
@@ -595,6 +616,17 @@
 .story-reel .ag-contact a:hover {
   color: var(--oxide);
   text-decoration-color: currentColor;
+}
+@container agBoard (max-width: 449px) {
+  .story-reel .ag-contact a {
+    display: inline-block;
+    padding: .45em .55em .45em 0;
+    min-height: 32px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .story-reel .ag-contact .ag-handle { display: none; }
+  .story-reel .ag-contact p + p { margin-top: 0; }
 }
 
 .story-reel .ag-title .ag-counter {

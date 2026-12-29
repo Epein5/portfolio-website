@@ -8,6 +8,7 @@ import {
 } from "./draw";
 import { createIdle } from "./idle";
 import { createTravel } from "./travel";
+import { mountWatch } from "./watch";
 import { sceneFor, type scenes } from "@/components/filmstrip/scenes";
 import { FPS, loadClip, type Clip } from "./clip";
 
@@ -41,7 +42,7 @@ export function mountEntrance(
   let performed = false;
   let playing: Clip | undefined;
   let performanceRequest: AbortController | undefined;
-  let warmup = 0;
+  let courtTimer = 0;
   let active = true, disposed = false;
   let nap = 0;
   let lastInput = performance.now();
@@ -49,6 +50,7 @@ export function mountEntrance(
   let scene: ReturnType<typeof layout>;
   const travel = createTravel(stage, () => scene, reduced);
   let browsing = false;
+  let watchHint = 0;
   let frame = 0;
   let resolution: MediaQueryList;
   let pose = 0;
@@ -63,6 +65,13 @@ export function mountEntrance(
     if (playing) performed = false;
     rest();
   }, present);
+  const watch = mountWatch(stage, () => {
+    if (voice.busy || stage.dataset.phase !== "idle") return false;
+    stop();
+    voice.dismissGreeting();
+    idle?.face();
+    return true;
+  }, rest);
 
   function clear() {
     ctx.clearRect(0, 0, scene.width, scene.height);
@@ -95,10 +104,12 @@ export function mountEntrance(
     resolution.addEventListener("change", resize);
   }
   function stop() {
+    clearTimeout(watchHint);
+    watch.hide();
     travel.cancel();
     kick = undefined;
     delete stage.dataset.tapped;
-    clearTimeout(warmup);
+    clearTimeout(courtTimer);
     entranceRequest?.abort();
     entranceRequest = undefined;
     strike = arrival = undefined;
@@ -106,7 +117,7 @@ export function mountEntrance(
     audio.releaseGuitar();
     performanceRequest = undefined;
     playing = undefined;
-    idle?.stop(disposed);
+    idle?.stop(disposed || document.hidden || !active || reduced.matches);
     cancelAnimationFrame(frame);
     clearTimeout(nap);
     delete stage.dataset.napping;
@@ -116,55 +127,54 @@ export function mountEntrance(
   function wake() {
     delete stage.dataset.napping;
     const animate = active && !voice.busy && !reduced.matches && !document.hidden;
-    // Keep the left side available for browsing even after the mic is switched off.
-    if (!animate || performed || !idle || boardOpen || browsing) {
+    const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!animate || performed || !idle || boardOpen || browsing || network?.saveData) {
       idle?.start(animate);
       return;
     }
 
-    // Leave a short visit free of any guitar downloads. Use the turns
-    // to fetch the drawings in time for the return to the front.
+    // Reserve the two large performance packs for a genuinely idle visit.
+    // Short visits and visitors reading with the keyboard stay on the turn.
     const request = performanceRequest = new AbortController();
-    let loading: Promise<Clip> | undefined;
-    function preload() {
-      if (!loading) {
-        audio.prepareGuitar();
-        loading = loadClip("guitar", request.signal);
-        void loading.catch(() => {}); // Handled at the end of the turn.
-      }
-      return loading;
-    }
-    warmup = window.setTimeout(preload, QUIET);
     idle.start(true, () => {
       clearTimeout(nap);
       const centered = performance.now();
-      void preload().then(clip => {
-        function checkQuiet() {
-          if (request.signal.aborted) return;
-          const remaining = QUIET - (performance.now() - Math.max(centered, lastInput));
-          if (remaining > 0) nap = window.setTimeout(checkQuiet, remaining);
-          else perform(clip, request.signal);
-        }
-        checkQuiet();
-      }, () => {
+      let guitar: Clip | undefined;
+      function checkQuiet() {
         if (request.signal.aborted) return;
-        performed = true;
-        rest();
-      });
+        const now = performance.now();
+        const remaining = QUIET - (now - Math.max(guitar ? centered : 0, lastInput));
+        if (remaining > 0 || stage.querySelector(".ag-board:focus-within")) {
+          nap = window.setTimeout(checkQuiet, Math.max(remaining, 500));
+          return;
+        }
+        if (guitar) return perform(guitar, request.signal);
+        audio.prepareGuitar();
+        void loadClip("guitar", request.signal).then(clip => {
+          guitar = clip;
+          checkQuiet();
+        }, () => {
+          if (request.signal.aborted) return;
+          performed = true;
+          rest();
+        });
+      }
+      checkQuiet();
     });
   }
   function perform(guitar: Clip, signal: AbortSignal) {
     if (!active || voice.busy || document.hidden || reduced.matches) return;
     voice.stop();
     performed = true;
-    // Preload during the song. The hand sign starts after the guitar exit
-    // without replaying the vortex or restarting the quiet timer.
-    const basketball = loadClip("basketball", signal).catch(() => null);
+    // Leave 22 seconds for the next take, with a fallback for a late timer.
+    let court: Promise<Clip | null> | undefined;
+    const preload = () => court ??= loadClip("basketball", signal).catch(() => null);
+    courtTimer = window.setTimeout(preload, guitar.length * 1000 / FPS - 22000);
     audio.play("guitar");
     playClip(guitar, () => {
       audio.stop();
       audio.releaseGuitar();
-      void basketball.then(next => {
+      void preload().then(next => {
         if (signal.aborted) return;
         if (!next) return rest();
         playClip(next, rest);
@@ -221,6 +231,7 @@ export function mountEntrance(
     nap = window.setTimeout(wake, 2800);
   }
   function rest() {
+    const landed = stage.dataset.phase === "wave";
     stop();
     requested = false;
     stage.dataset.phase = art ? "idle" : "fallback";
@@ -232,6 +243,11 @@ export function mountEntrance(
     wake();
     if (active && art && !voice.busy && !reduced.matches && !document.hidden) {
       lastInput = performance.now();
+      if (landed && !browsing) {
+        watchHint = window.setTimeout(() => {
+          if (!stage.querySelector(".voice-caption")?.textContent && !voice.busy) watch.hint();
+        }, 1900);
+      }
       if (performed) {
         audio.prepareSleep();
         nap = window.setTimeout(doze, 35000);
@@ -382,9 +398,13 @@ export function mountEntrance(
     }
   };
   const onClick = (event: MouseEvent) => {
-    if (event.target instanceof Element && event.target.closest("a,.light-skip,.light-speak,.voice-words,.answer-board,.story-reel")) return;
+    if (event.target instanceof Element && event.target.closest("a,.light-skip,.light-speak,.light-watch,.voice-words,.answer-board,.story-reel")) return;
     gesture();
   };
+  const onFocus = (event: FocusEvent) => {
+    if (playing && event.target instanceof Element && event.target.closest(".ag-board")) browse();
+  };
+  stage.addEventListener("focusin", onFocus);
   stage.addEventListener("click", onClick);
   window.addEventListener("pointermove", activity);
   window.addEventListener("pointerdown", activity);
@@ -401,15 +421,26 @@ export function mountEntrance(
     else rest();
   }, () => { if (!disposed) rest(); });
 
+  function browse() {
+    if (browsing && !stage.hasAttribute("data-watch")) return;
+    browsing = true;
+    voice.dismissGreeting();
+    if (playing || stage.dataset.phase === "idle" || stage.dataset.phase === "wave") rest();
+  }
+
   return {
     skip,
+    follow(distance: number) {
+      if (!active || reduced.matches || voice.busy || document.hidden) return;
+      browse();
+      if (stage.dataset.phase === "idle" && !stage.dataset.jump) {
+        idle?.follow(Math.abs(distance) < 0.48 * scene.actorWidth ? 0 : distance > 0 ? 1 : -1);
+      }
+    },
     cue(next: (typeof scenes)[number]) {
       if (!active) return;
-      if (!browsing) {
-        browsing = true;
-        voice.dismissGreeting();
-        if (playing || stage.dataset.phase === "idle" || stage.dataset.phase === "wave") rest();
-      }
+      browse();
+      idle?.follow();
       travel.move(next.chapter, !voice.busy);
     },
     showBoard(selection: BoardSelection | null) {
@@ -424,11 +455,13 @@ export function mountEntrance(
       rest();
     },
     dispose() {
+      stage.removeEventListener("focusin", onFocus);
       stage.removeEventListener("click", onClick);
       window.removeEventListener("pointermove", activity);
       window.removeEventListener("pointerdown", activity);
       window.removeEventListener("wheel", activity);
       disposed = true;
+      watch.dispose();
       voice.dispose();
       stop();
       audio.close();
