@@ -49,7 +49,8 @@ export function printCaption(target: HTMLElement, text: string, emphasis?: strin
   words.forEach(({ word, space }, i) => {
     // Inline-block words are neutral to the bidi algorithm. Isolate a whole
     // opposite-direction phrase so “I’m Aayush” stays together after Arabic.
-    const reverse = rtl.test(word) !== rightToLeft;
+    const opener = direction === "ltr" && rtl.test(word);
+    const reverse = !opener && rtl.test(word) !== rightToLeft;
     if (!reverse) run = undefined;
     if (space) (run ?? fragment).append(" ");
     if (reverse && !run) {
@@ -59,7 +60,13 @@ export function printCaption(target: HTMLElement, text: string, emphasis?: strin
     const part = document.createElement("span");
     if (i === accent) part.className = "voice-accent";
     if (/[^\p{sc=Latin}\p{M}\p{N}\p{P}\p{S}]/u.test(word)) part.dataset.script = "native";
-    part.textContent = word;
+    if (opener) {
+      // A comma in the surrounding English sentence goes after the
+      // salutation, outside the isolated right-to-left text.
+      const local = document.createElement("bdi");
+      local.textContent = word.replace(/\p{P}+$/u, "");
+      part.append(local, word.slice(local.textContent.length));
+    } else part.textContent = word;
     part.style.setProperty("--beat", Math.round(cues[i] * pace) + "ms");
     (run ?? fragment).append(part);
   });

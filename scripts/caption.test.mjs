@@ -12,7 +12,7 @@ class Element {
     this.style.setProperty = this.style.set;
   }
   closest() { return null; }
-  append(child) { this.children.push(child); }
+  append(...children) { this.children.push(...children); }
   replaceChildren(fragment) { this.children = fragment?.children ?? []; }
   get textContent() {
     return this.children.map(child => typeof child === "string" ? child : child.textContent).join("");
@@ -65,8 +65,10 @@ test("a localized opener stays first without fixing the direction of later speec
   const line = new Element("status");
   printCaption(line, "مرحبا, I’m Aayush.", "مرحبا", "ltr");
   assert.equal(line.dir, "ltr");
-  assert.equal(line.children[0].tag, "bdi");
-  assert.equal(line.children[0].children[0].className, "voice-accent");
+  assert.equal(line.children[0].className, "voice-accent");
+  assert.equal(line.children[0].children[0].tag, "bdi");
+  assert.equal(line.children[0].children[0].textContent, "مرحبا");
+  assert.equal(line.children[0].children[1], ",");
   assert.equal(line.children[2].textContent, "I’m");
   printCaption(line, "مرحبا بك", "مرحبا");
   assert.equal(line.dir, "auto");
