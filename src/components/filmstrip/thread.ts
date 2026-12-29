@@ -2,18 +2,22 @@
 // for every film frame on the critical path of every pointer event.
 export function measureThread(rail: HTMLElement) {
   const stage = rail.closest<HTMLElement>(".light-stage")!;
-  const { width, height, left, top } = rail.getBoundingClientRect();
+  const bounds = rail.getBoundingClientRect();
   const stageBounds = stage.getBoundingClientRect();
   const style = getComputedStyle(stage);
   const px = (name: string) => parseFloat(style.getPropertyValue(name));
-  const x = px("--speaker-x") + stageBounds.left - left;
-  const y = px("--floor") + stageBounds.top - top;
+  const zoom = px("--stage-scale") || 1;
+  const width = bounds.width / zoom;
+  const height = bounds.height / zoom;
+  const start = (stageBounds.left - bounds.left) / zoom;
+  const x = px("--speaker-x") + start;
+  const y = px("--floor") + (stageBounds.top - bounds.top) / zoom;
   const shoe = px("--actor-width") * 0.36;
   if (!width || !shoe || !Number.isFinite(x + y)) return;
   rail.style.setProperty("--strike", x + "px " + y + "px");
   return {
-    x, y, shoe, width, height,
-    edge: stageBounds.right - left, start: stageBounds.left - left,
+    x, y, shoe, width, height, zoom, start,
+    edge: (stageBounds.right - bounds.left) / zoom,
     stacked: stage.hasAttribute("data-stacked"), wide: stage.hasAttribute("data-wide"),
   };
 }

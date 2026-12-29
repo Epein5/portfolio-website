@@ -48,7 +48,7 @@ export function layout(stage: HTMLElement) {
   const portraitHeight = Math.max(112, Math.min(height * .33, height - 475));
   const fitScale = stacked
     ? Math.min(width / 390, portraitHeight / 430)
-    : Math.min(width / 744, height * .69 / 430, Math.max(1, baseline - 74) / 430);
+    : Math.min(width / 744, (wide ? paper.sheetHeight : height) * .69 / 430, Math.max(1, baseline - 74) / 430);
   // Leave a full touch target below the landing, including on short screens.
   const controlGap = stacked ? Math.min(28, 30 * fitScale + 5) : 46 * fitScale + 5;
   const floor = wide ? baseline : Math.min(stacked ? baseline : Math.min(baseline, height / 2 + 215 * fitScale),
@@ -70,6 +70,7 @@ export function layout(stage: HTMLElement) {
   const actorX = snap(anchor - actorWidth * 431 / 887);
   const actorY = snap(floor - actorWidth * 1770 / 887);
   stage.toggleAttribute("data-wide", wide);
+  stage.toggleAttribute("data-tall", height >= 1260);
   stage.toggleAttribute("data-stacked", stacked);
   if (wide) {
     stage.style.setProperty("--inset", paper.inset + "px");

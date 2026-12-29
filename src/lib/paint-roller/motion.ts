@@ -11,7 +11,7 @@ const swing = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
 
 export type Pose = { x: number; y: number; angle: number; lift: number; turn: number };
 
-export function layout(width: number, height: number, homeX: number, homeY: number) {
+export function layout(width: number, height: number, homeX: number, homeY: number, switchScale = 1) {
   // A wider roller on a phone keeps the handle readable throughout the stroke.
   const length = width * mix(0.535, 0.417, ease(width, 320, 720));
   const radius = Math.min(length * 0.103, height * 0.115);
@@ -40,7 +40,7 @@ export function layout(width: number, height: number, homeX: number, homeY: numb
     // Catch the wedge left at the bottom left by the third pass.
     pass(0.32 * length, 0.406 * length, 2120, RETURN_START, height + radius * 0.36, height * 0.6),
   ];
-  return { width, height, length, radius, passes, home, ready };
+  return { width, height, length, radius, passes, home, ready, switchScale };
 }
 
 export type Layout = ReturnType<typeof layout>;

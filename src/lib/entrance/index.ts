@@ -8,6 +8,7 @@ import {
 } from "./draw";
 import { createIdle } from "./idle";
 import { createTravel } from "./travel";
+import { stageScale } from "./marks";
 import { mountWatch } from "./watch";
 import { sceneFor, type scenes } from "@/components/filmstrip/scenes";
 import { FPS, loadClip, type Clip } from "./clip";
@@ -50,6 +51,8 @@ export function mountEntrance(
   let lastInput = performance.now();
   let requested = firstVisit() && !reduced.matches;
   let scene: ReturnType<typeof layout>;
+  const page = stage.closest("main")!;
+  let zoom = 1;
   const travel = createTravel(stage, () => scene, reduced);
   let browsing = false;
   let watchHint = 0;
@@ -86,19 +89,25 @@ export function mountEntrance(
     const cel = playing?.current();
     if (cel) drawPerformance(ctx, scene, playing?.name === "basketball", cel, travel.actorX);
   }
+  function contact() {
+    const point = signature.contact();
+    return new DOMPoint(point.x / zoom, point.y / zoom);
+  }
   function resize() {
+    zoom = stageScale(page.clientWidth, page.clientHeight);
+    page.style.setProperty("--stage-scale", String(zoom));
     scene = layout(stage);
     travel.fit();
     const { width, height } = scene;
     if (!width || !height) return;
     // Track display changes and browser zoom independently of CSS box size.
     // Bound only the transient effects surface on very large screens.
-    const ratio = Math.min(devicePixelRatio, Math.sqrt(14_000_000 / (width * height)));
+    const ratio = Math.min(devicePixelRatio * zoom, Math.sqrt(14_000_000 / (width * height)));
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     ctx.imageSmoothingQuality = "high";
-    target = signature.contact();
+    target = contact();
     stage.style.setProperty("--hit-x", target.x + "px");
     stage.style.setProperty("--hit-y", target.y + "px");
     draw(pose);
@@ -365,7 +374,7 @@ export function mountEntrance(
     delete stage.dataset.arrived;
     stage.dataset.phase = "signature";
     signature.write(WRITE);
-    target = signature.contact();
+    target = contact();
     const start = performance.now();
     let launchAt = start + PROMPT_DELAY + COUNTDOWN;
     let count = COUNTDOWN / 1000;
@@ -432,7 +441,7 @@ export function mountEntrance(
   }
 
   const observer = new ResizeObserver(resize);
-  observer.observe(stage);
+  observer.observe(page);
   resize();
   const skip = () => {
     if (!active) return;
@@ -535,6 +544,7 @@ export function mountEntrance(
       stop();
       audio.close();
       observer.disconnect();
+      page.style.removeProperty("--stage-scale");
       resolution?.removeEventListener("change", resize);
       reduced.removeEventListener("change", skip);
       document.removeEventListener("visibilitychange", onVisibility);

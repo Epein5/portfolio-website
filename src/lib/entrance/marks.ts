@@ -1,3 +1,10 @@
+// Above a desktop-sized canvas, enlarge the whole illustration together.
+// All authored distances and pointer math stay in the same page coordinates.
+export function stageScale(width: number, height: number) {
+  if (width < height * 1.08) return 1;
+  return Math.max(1, Math.min(2.5, width / 1536, height / 1000));
+}
+
 // A single measuring pass places the film, the shoes and the voice control.
 // Both sides use exactly the same drawing size, even at fractional zoom.
 export function paperLayout(width: number, height: number, stacked: boolean, mic: boolean) {

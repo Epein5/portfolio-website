@@ -3,7 +3,22 @@ import { test } from "node:test";
 import { chapters, measureFilm, nextInChapter, scenes, sceneFor } from "../src/components/filmstrip/scenes.ts";
 import { floorThread } from "../src/components/filmstrip/thread.ts";
 import { boardItems } from "../src/data/resume.ts";
-import { paperLayout } from "../src/lib/entrance/marks.ts";
+import { paperLayout, stageScale } from "../src/lib/entrance/marks.ts";
+
+test("a large display scales the whole composition without enlarging the drawing past its native width", () => {
+  for (const [w, h] of [[390, 844], [1440, 900], [1536, 1024], [3440, 980]]) {
+    assert.equal(stageScale(w, h), 1);
+  }
+  for (const [w, h] of [[1920, 1080], [2048, 1152], [2560, 1440], [3840, 2160], [7680, 4320]]) {
+    const zoom = stageScale(w, h);
+    const page = paperLayout(Math.round(w / zoom), Math.round(h / zoom), false, true);
+    assert.equal(page.wide, true);
+    assert.ok(zoom > 1 && zoom <= 2.5);
+    assert.ok(page.sheetHeight * .69 * 887 / 1763 * zoom < 887);
+    assert.ok(page.spread * zoom < w);
+    assert.ok(page.panel + page.inset < page.anchor);
+  }
+});
 
 test("on a narrow screen the selected cover cycles within its chapter", () => {
   for (const { chapter } of chapters) {

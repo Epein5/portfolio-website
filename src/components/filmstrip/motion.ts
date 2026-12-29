@@ -180,11 +180,10 @@ export function mountStrip(
     });
   }
   function resize() {
-    const bounds = rail.getBoundingClientRect();
-    width = bounds.width;
-    height = bounds.height;
-    leafWidth = page.offsetWidth || width;
     mark = measureThread(rail);
+    width = mark?.width ?? rail.offsetWidth;
+    height = mark?.height ?? rail.offsetHeight;
+    leafWidth = page.offsetWidth || width;
     geometry = measureFilm(width);
     tip.style.left = geometry.layouts[0].x + Math.min(75, width * 0.1) + "px";
     draw(position);
@@ -229,7 +228,7 @@ export function mountStrip(
     raf = requestAnimationFrame(tick);
   }
 
-  const localX = (e: PointerEvent) => e.clientX - rail.getBoundingClientRect().left;
+  const localX = (e: PointerEvent) => (e.clientX - rail.getBoundingClientRect().left) / (mark?.zoom ?? 1);
   rail.addEventListener(
     "pointerdown",
     (e) => {
@@ -285,7 +284,7 @@ export function mountStrip(
     "wheel",
     (e) => {
       if (grip || e.ctrlKey || Math.abs(e.deltaX) < Math.abs(e.deltaY) || !e.deltaX) return;
-      const dx = e.deltaX * (e.deltaMode === 1 ? 12 : 1);
+      const dx = e.deltaX * (e.deltaMode === 1 ? 12 : 1) / (mark?.zoom ?? 1);
       if ((position === 0 && dx < 0) || (position === last && dx > 0)) return;
       e.preventDefault();
       stop();

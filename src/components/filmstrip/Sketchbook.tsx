@@ -23,7 +23,7 @@ export default function Sketchbook({ fromLore, close }: { fromLore: boolean; clo
   const cards = () => Array.from(table.current!.querySelectorAll("button"));
 
   useLayoutEffect(() => {
-    const { width, height } = table.current!.getBoundingClientRect();
+    const { offsetWidth: width, offsetHeight: height } = table.current!;
     const entries = cards();
     if (fromLore) entries[5].focus({ preventScroll: true });
     if (reduced()) return;
@@ -67,8 +67,9 @@ export default function Sketchbook({ fromLore, close }: { fromLore: boolean; clo
     if (reduced()) return;
     const source = cards()[picked].getBoundingClientRect();
     const dest = view.current!.getBoundingClientRect();
-    const x = source.left + source.width / 2 - dest.left - dest.width / 2;
-    const y = source.top + source.height / 2 - dest.top - dest.height / 2;
+    const zoom = parseFloat(getComputedStyle(view.current!).getPropertyValue("--stage-scale")) || 1;
+    const x = (source.left + source.width / 2 - dest.left - dest.width / 2) / zoom;
+    const y = (source.top + source.height / 2 - dest.top - dest.height / 2) / zoom;
     const start =
       prior === null
         ? {

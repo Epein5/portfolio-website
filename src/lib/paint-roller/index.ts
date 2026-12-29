@@ -100,7 +100,8 @@ export function animatePaint(
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    return layout(width, height, origin.left + origin.width / 2 - left, origin.top + origin.height / 2 - top);
+    return layout(width, height, origin.left + origin.width / 2 - left, origin.top + origin.height / 2 - top,
+      origin.width / 64);
   };
   let scene = measure();
   const resume = sheet && createResumeReveal(ctx, sheet);

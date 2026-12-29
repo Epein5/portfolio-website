@@ -27,8 +27,10 @@ export function animateSignatureMorph(
   }
 
   const toOverlay = matrix.inverse();
-  const bounds = strokes[0].ownerSVGElement!.getBoundingClientRect();
-  const center = new DOMPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2).matrixTransform(toOverlay);
+  // Measure both the signature and its travel in switch viewBox units.
+  const ink = strokes[0].ownerSVGElement!.getBoundingClientRect();
+  const bounds = { width: ink.width * toOverlay.a, height: ink.height * toOverlay.d };
+  const center = new DOMPoint(ink.x + ink.width / 2, ink.y + ink.height / 2).matrixTransform(toOverlay);
   const gateX = track.x.baseVal.value;
   const knobX = thumb.cx.baseVal.value;
   const knobY = thumb.cy.baseVal.value;

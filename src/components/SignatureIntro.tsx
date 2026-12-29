@@ -4,7 +4,7 @@ import { getSignatureArtwork, type Signature } from "@/lib/signature";
 import { animateSignatureMorph } from "@/lib/signature-morph";
 
 const artwork = getSignatureArtwork(signature as Signature);
-const CORNER_INSET = "clamp(1rem, 3vw, 2rem)";
+const CORNER_INSET = "calc(clamp(1rem, 3vw, 2rem) * var(--stage-scale, 1))";
 const length = Math.max(...artwork.strokes.map((s) => s.start + s.duration));
 
 export type SignaturePlayer = {
@@ -132,7 +132,8 @@ export default function SignatureIntro({ ref, darkMode, painting, onToggle }: Pr
 
   return (
     <>
-      <div ref={signatureRef} className="invisible pointer-events-none relative z-0 w-4/5 max-w-[min(640px,90svh)] -translate-y-[7svh] translate-x-[6vw] md:translate-x-0">
+      <div ref={signatureRef} style={{ maxWidth: "min(calc(640px * var(--stage-scale, 1)), 90svh)" }}
+        className="invisible pointer-events-none relative z-0 w-4/5 -translate-y-[7svh] translate-x-[6vw] md:translate-x-0">
         <svg
           className="block h-auto max-h-[80svh] w-full"
           viewBox={artwork.viewBox}
@@ -151,11 +152,14 @@ export default function SignatureIntro({ ref, darkMode, painting, onToggle }: Pr
         aria-disabled={painting}
         data-theme={darkMode ? "dark" : "light"}
         onClick={(event) => onToggle(event.currentTarget)}
-        style={{ top: CORNER_INSET, right: CORNER_INSET }}
+        style={{
+          top: CORNER_INSET, right: CORNER_INSET,
+          width: "calc(64px * var(--stage-scale, 1))", height: "calc(44px * var(--stage-scale, 1))",
+        }}
         data-ready=""
         className="absolute z-20 grid h-11 w-16 cursor-pointer items-center rounded-full transition-colors duration-300 aria-disabled:pointer-events-none aria-disabled:opacity-0 data-[ready]:data-[theme=light]:text-[#777c80] data-[theme=dark]:text-[#bec8d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none"
       >
-        <svg aria-hidden="true" className="pointer-events-none block overflow-visible" width="64" height="44" viewBox="0 0 64 44">
+        <svg aria-hidden="true" className="pointer-events-none block size-full overflow-visible" viewBox="0 0 64 44">
           <rect
             ref={trackRef}
             x=".5" y="6.5" width="63" height="31" rx="15.5"

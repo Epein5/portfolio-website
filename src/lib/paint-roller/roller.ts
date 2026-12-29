@@ -83,7 +83,7 @@ export function createRoller(ctx: CanvasRenderingContext2D, toDark: boolean, fle
     ctx.restore();
   }
 
-  function sleeve(length: number, r: number, form: number, slide: number, phase: number, back: boolean) {
+  function sleeve(length: number, r: number, form: number, slide: number, phase: number, back: boolean, unit: number) {
     const x = length / 2;
     const baseDark = back ? toDark : !toDark;
     const base = baseDark ? [26, 36, 53] : [236, 232, 223];
@@ -127,13 +127,14 @@ export function createRoller(ctx: CanvasRenderingContext2D, toDark: boolean, fle
     ctx.save();
     ctx.globalAlpha = 1 - form;
     ctx.strokeStyle = baseDark ? "#f7f4ed44" : "#252c393e";
-    ctx.lineWidth = 1;
+    ctx.lineWidth = unit;
     ctx.stroke(edge);
     ctx.restore();
     // The switch thumb becomes the hub of the cylinder, on the same continuous path.
-    const cx = mix(-16, 16, slide) + (x - 31.5) * slide + (15.5 - r * 0.065) * ease(form, 0.1, 0.88);
-    const rx = mix(11, r * 0.245, form),
-      ry = mix(11, r * 0.885, form);
+    const cx = mix(-16, 16, slide) * unit + (x - 31.5 * unit) * slide
+      + (15.5 * unit - r * 0.065) * ease(form, 0.1, 0.88);
+    const rx = mix(11 * unit, r * 0.245, form),
+      ry = mix(11 * unit, r * 0.885, form);
     const hub = baseDark ? [190, 200, 212] : [119, 124, 128];
     ctx.save();
     if (baseDark && form < 0.7) {
@@ -322,14 +323,15 @@ export function createRoller(ctx: CanvasRenderingContext2D, toDark: boolean, fle
     grip(x, y, s, width, dist, depth);
   }
 
-  return function draw({ length, radius: fullRadius, home, height }: Layout, pose: Pose, t: number) {
+  return function draw({ length, radius: fullRadius, home, height, switchScale }: Layout, pose: Pose, t: number) {
     const back = t > RETURN_START;
     const form = ease(t, 115, 530) * (1 - ease(t, toDark ? 2305 : 2350, toDark ? 2625 : 2730));
     const fold = ease(t, 235, 505) * (1 - ease(t, toDark ? 2315 : 2355, toDark ? 2490 : 2600));
     const gripPart = ease(t, 315, 550) * (1 - ease(t, toDark ? 2280 : 2330, toDark ? 2445 : 2530));
     const slide = ease(t, 0, 186);
-    const size = mix(63, length, form) * (1 + 0.028 * sin(PI * ease(t, 335, 540)) + 0.028 * pose.lift * form);
-    const radius = mix(15.5, (fullRadius * size) / length, form);
+    const unit = mix(switchScale, 1, form);
+    const size = mix(63 * unit, length, form) * (1 + 0.028 * sin(PI * ease(t, 335, 540)) + 0.028 * pose.lift * form);
+    const radius = mix(15.5 * unit, (fullRadius * size) / length, form);
     const y = progress(pose.y / height, 0.045, 0.955);
     const pitch = mix(0.97, -0.94, mix(y, smooth(y), 0.16)) * min(1, height / size);
     ctx.save();
@@ -347,7 +349,7 @@ export function createRoller(ctx: CanvasRenderingContext2D, toDark: boolean, fle
       shadow(0, radius * 0.64, size * 0.56, radius * 0.83, form * (0.46 - 0.39 * pose.lift));
     }
     const phase = (pose.y - home.y) / fullRadius + form * 0.46 + pose.turn * 0.24;
-    const cx = sleeve(size, radius, form, slide, phase, back);
+    const cx = sleeve(size, radius, form, slide, phase, back, unit);
     rig(cx, size, fold, gripPart, pitch, pose.lift, pose.turn);
     ctx.restore();
   };

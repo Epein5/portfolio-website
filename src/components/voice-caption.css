@@ -148,12 +148,10 @@
 }
 /* On tall displays the centered page header reaches the actor's head.
    Use the margin above the header when the usual gap closes. */
-@media (min-height: 1260px) {
-  .light-stage[data-wide] .light-content .voice-words {
-    --edge: min(var(--actor-y) - var(--gap), var(--heading) - 34px);
-    bottom: calc(100% - var(--edge));
-    --room: calc(var(--edge) - 14px);
-  }
+.light-stage[data-wide][data-tall] .light-content .voice-words {
+  --edge: min(var(--actor-y) - var(--gap), var(--heading) - 34px);
+  bottom: calc(100% - var(--edge));
+  --room: calc(var(--edge) - 14px);
 }
 
 /* All words enter as a single DOM update. Motion only affects the visual print,
