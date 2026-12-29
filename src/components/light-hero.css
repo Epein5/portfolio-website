@@ -8,10 +8,11 @@
   isolation: isolate;
 }
 
-/* Move the canvas and the portrait as one piece above a fixed ground shadow. */
+/* The landing and the resting portrait share the same baseline. */
 .light-figure {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
 }
 .light-canvas {
@@ -19,18 +20,6 @@
   width: 100%;
   height: 100%;
 }
-.light-stage[data-arrived]:not([data-phase="fallback"])::before {
-  content: "";
-  position: absolute;
-  left: var(--podium-x);
-  top: var(--podium-y);
-  width: var(--shadow-width);
-  aspect-ratio: 8;
-  translate: -50% 64%;
-  background: radial-gradient(ellipse closest-side, #252c393a, #252c3920 48%, transparent);
-  pointer-events: none;
-}
-
 /* The prompt and the shoe use the same point on the handwritten A. */
 .light-kick {
   --drop: min(17.25vw, 19.5svh, 138px);
@@ -198,30 +187,12 @@
 }
 .light-stage :focus-visible { outline: 3px solid #116878; outline-offset: 4px; }
 @media (prefers-reduced-motion: no-preference) {
-  .light-stage[data-arrived]:not([data-phase="fallback"]) {
-    --float-timing: 5s ease-in-out 5s infinite alternate;
-  }
-  .light-stage[data-arrived] .light-figure { animation: light-float var(--float-timing); }
-  .light-stage[data-arrived]::before { animation: light-shadow-in .3s ease-out, light-shadow var(--float-timing); }
-  /* Keep the figure and podium still during speech and on the court. */
-  .light-stage[data-acting] .light-figure, .light-stage[data-acting]::before,
-  .light-stage[data-phase="basketball"] .light-figure, .light-stage[data-phase="basketball"]::before,
-  [inert] > .light-stage .light-figure, [inert] > .light-stage::before { animation-play-state: paused; }
   .light-stage[data-napping] .light-sleep {
     display: block;
     animation: light-nap 2.8s ease-out both;
   }
   .light-stage[data-phase="impact"] .light-canvas { animation: light-impact 80ms linear; }
   .light-stage[data-phase="landing"] { animation: light-impact 170ms linear; }
-}
-@keyframes light-float {
-  to { transform: translateY(var(--podium-lift)); }
-}
-@keyframes light-shadow-in {
-  from { opacity: 0; }
-}
-@keyframes light-shadow {
-  to { transform: scale(.93, .95); opacity: .76; }
 }
 @keyframes light-nap {
   0% { opacity: 0; transform: translateY(.3em); }
@@ -234,15 +205,16 @@
   68% { transform: translate(1px, 1px); }
 }
 
-@media (max-aspect-ratio: 2/3), (max-width: 680px) and (orientation: portrait) {
+@media (max-aspect-ratio: 4/5), (max-width: 680px) and (orientation: portrait) {
   .light-stage { --stacked: 1; }
 }
 
-/* Keep the speech control fixed under the podium while the character moves. */
+/* Keep the speech control below his shoes while the character moves. */
 .light-speak {
   position: absolute;
+  z-index: 2;
   top: min(var(--speak-y), calc(100% - 54px - env(safe-area-inset-bottom)));
-  left: var(--podium-x);
+  left: var(--speaker-x);
   translate: -50% 0;
   display: none;
   align-items: center;

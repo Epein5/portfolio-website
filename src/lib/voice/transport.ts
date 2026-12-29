@@ -1,4 +1,5 @@
 import type { Turn } from "../portfolio-voice";
+import type { Greeting } from "./greeting";
 
 export class VoiceRequestError extends Error {}
 
@@ -8,11 +9,16 @@ export async function voiceRequest(
   caption: (turn: Turn) => void,
   history: Turn[] = [],
   silent = false,
+  greeting?: Greeting,
 ) {
   const body = new FormData();
   if (typeof input === "string") {
     body.set("kind", input);
     if (silent) body.set("silent", "1");
+    if (input === "greeting" && greeting) {
+      body.set("language", greeting.language);
+      if (greeting.returning) body.set("returning", "1");
+    }
   } else {
     body.set("kind", "question");
     body.set("audio", input, "question.wav");

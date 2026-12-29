@@ -2,17 +2,22 @@ import "server-only";
 
 import * as resume from "@/data/resume";
 import { askPortfolio, speak, speechIssue, VoiceError, type VoiceInput, type Turn } from "@/lib/portfolio-voice";
+import { greetingFor, requestLanguage, type Greeting } from "@/lib/voice/greeting";
 
 const noStore = { "Cache-Control": "private, no-store" };
 const maxBytes = 1024 * 1024;
 
-async function parseTurn(request: Request): Promise<{ input: VoiceInput; history: Turn[]; silent?: boolean }> {
+async function parseTurn(request: Request): Promise<{ input: VoiceInput; history: Turn[]; silent?: boolean; greeting?: Greeting }> {
   const size = Number(request.headers.get("content-length"));
   if (!size || size > maxBytes) throw new VoiceError("Recording too long.", 413);
   const form = await request.formData();
   const kind = form.get("kind");
-  if (kind === "greeting" || kind === "permission") {
-    return { input: kind, history: [], silent: kind === "greeting" && form.has("silent") };
+  if (kind === "permission") return { input: kind, history: [] };
+  if (kind === "greeting") {
+    // A tap on the signature can race the background /api/welcome request.
+    const language = form.get("language");
+    const greeting = greetingFor(language === "en" ? requestLanguage(request.headers) : language, form.get("returning") === "1");
+    return { input: kind, history: [], silent: form.has("silent"), greeting };
   }
   const history = JSON.parse(String(form.get("history") ?? "[]"));
   if (!Array.isArray(history) || history.length > 3 || !history.every(turn =>
@@ -46,7 +51,7 @@ export async function POST(request: Request) {
   }
   let turn;
   try {
-    turn = await askPortfolio(parsed.input, resume, parsed.history, request.signal);
+    turn = await askPortfolio(parsed.input, resume, parsed.history, request.signal, parsed.greeting);
   } catch (error) {
     return new Response(null, { status: error instanceof VoiceError ? error.status : 502 });
   }

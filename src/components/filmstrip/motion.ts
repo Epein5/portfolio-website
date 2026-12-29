@@ -1,3 +1,4 @@
+import { measureThread, trail } from "./thread";
 import { chapterOf, chapters, measureFilm, nextInChapter, scenes } from "./scenes";
 
 const last = scenes.length - 1;
@@ -56,6 +57,8 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
   const labels = Array.from(root.querySelectorAll<HTMLElement>(".ag-chapter-links button"));
   const ring = rail.querySelector<HTMLElement>(".ag-scrub")!;
   const cord = rail.querySelector<SVGPathElement>("#ag-fibre")!;
+  const grab = rail.querySelector<SVGPathElement>(".ag-grab-line")!;
+  let mark: ReturnType<typeof measureThread>;
   const tip = rail.querySelector<HTMLElement>(".ag-tip")!;
   const layers = Array.from(root.querySelectorAll<HTMLElement>(".ag-chapter"), (node) => ({
     node,
@@ -113,7 +116,9 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
     );
     ring.style.width = cell + "px";
     ring.style.transform = "translate3d(" + (marker - cell / 2) + "px,0,0)";
-    cord.setAttribute("d", threadPath(width, height, marker, p, tension));
+    const thread = threadPath(width, height, marker, p, tension);
+    grab.setAttribute("d", thread);
+    cord.setAttribute("d", thread + trail(mark, tension));
     tip.style.opacity = String(grip ? 0 : Math.max(0, 1 - p * 5));
 
     layers.forEach(({ node, piece, copy }, i) => {
@@ -138,6 +143,7 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
     const bounds = rail.getBoundingClientRect();
     width = bounds.width;
     height = bounds.height;
+    mark = measureThread(rail);
     geometry = measureFilm(width);
     tip.style.left = geometry.layouts[0].x + width * 0.1 + "px";
     draw(position);
@@ -241,8 +247,18 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
     },
     { signal, passive: false }
   );
+  const stage = root.closest(".light-stage")!;
   const observer = new ResizeObserver(resize);
   observer.observe(rail);
+  // The entrance can re-register the shoes after the rail's ResizeObserver
+  // has run. Recheck on registration, even if the rail itself didn't resize.
+  const anchor = new MutationObserver(() => {
+    const thread = grab.getAttribute("d");
+    if (!thread) return; // The film is hidden during the signature.
+    mark = measureThread(rail);
+    cord.setAttribute("d", thread + trail(mark, tension));
+  });
+  anchor.observe(stage, { attributes: true, attributeFilter: ["style"] });
   resize();
   return {
     go: (index: number) => {
@@ -255,6 +271,7 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
       events.abort();
       stop();
       observer.disconnect();
+      anchor.disconnect();
     },
   };
 }

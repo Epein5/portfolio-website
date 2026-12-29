@@ -1,6 +1,7 @@
 // Server only. Input is one of two avatar events or a recording, never a TTS script.
 import { Buffer } from "node:buffer";
 import type * as Resume from "../data/resume";
+import type { Greeting } from "./voice/greeting";
 
 export type Turn = {
   transcript: string;
@@ -33,10 +34,13 @@ export function speechIssue(error: unknown) {
   return "Lost connection to Fish Audio";
 }
 
-function instructions(input: VoiceInput, resume: typeof Resume) {
+function instructions(input: VoiceInput, resume: typeof Resume, greeting?: Greeting) {
   const persona = "You are Aayush Gautam’s AI portfolio avatar. Talk in first person like you’re chatting with a friend. Stay laid-back, direct and a little dry. Use contractions, plain spoken words and natural pauses. Skip the sales pitch, hype, automatic compliments, forced jokes and exclamation marks. No markup, quotes, emojis or stage directions.";
   if (input === "greeting") {
-    return persona + " Give a low-key hello in English and introduce yourself as Aayush. Vary the phrasing. Seven words at most. Leave room for them to talk.";
+    const cue = greeting?.returning
+      ? "Welcome them back without claiming to remember who they are or anything they did."
+      : "Introduce yourself as Aayush.";
+    return `${persona} Start with ${greeting?.hello ?? "Hey"} and continue in English. ${cue} Never mention location. Vary the phrasing. Seven words at most, under 42 characters.`;
   }
   if (input === "permission") {
     return persona + " Microphone access is blocked and you are pointing up. In ten words or fewer, casually ask the visitor in English to allow the mic in the site controls above. Never claim it is on.";
@@ -63,6 +67,7 @@ function instructions(input: VoiceInput, resume: typeof Resume) {
 
 export async function askPortfolio(
   input: VoiceInput, resume: typeof Resume, history: Turn[] = [], signal?: AbortSignal,
+  greeting?: Greeting,
 ): Promise<Turn> {
   const key = process.env.GOOGLE_API_KEY?.trim();
   if (!key) throw new VoiceError("Voice is unavailable.", 503);
@@ -90,7 +95,7 @@ export async function askPortfolio(
     signal: AbortSignal.any([AbortSignal.timeout(25000), ...(signal ? [signal] : [])]),
     body: JSON.stringify({
       systemInstruction: { parts: [
-        { text: instructions(input, resume) },
+        { text: instructions(input, resume, greeting) },
         { text: "For the comic subtitle, copy the single most meaningful word verbatim from your reply into emphasis. Keep reply plain and speakable." },
       ] },
       contents: cue ? [{ role: "user", parts: [{ text: "Write the line for this moment." }] }] : [

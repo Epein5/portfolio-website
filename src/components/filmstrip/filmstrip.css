@@ -41,9 +41,17 @@
   .story-reel {
   visibility: visible;
 }
-.light-stage:not([data-arrived]) .story-reel,
-.light-stage:is([data-phase="landing"], [data-phase="stand"]) .story-reel {
+.light-stage:not([data-arrived]) .story-reel {
   display: none;
+}
+.light-stage:is([data-phase="landing"], [data-phase="stand"]) .ag-rail .ag-thread {
+  visibility: visible;
+}
+.light-stage:is([data-phase="landing"], [data-phase="stand"]) .story-reel :is(.ag-window, .ag-gate) {
+  display: none;
+}
+.light-stage:is([data-phase="landing"], [data-phase="stand"]) .ag-thread .ag-grab-line {
+  pointer-events: none;
 }
 .story-reel .ag-board {
   pointer-events: auto;

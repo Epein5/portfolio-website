@@ -4,6 +4,9 @@ import { listen, openMic } from "./microphone";
 import { playReply, voiceRequest, VoiceRequestError } from "./transport";
 import { printCaption } from "./caption";
 import { createVoiceActing } from "./acting";
+import { startWelcome } from "./greeting";
+
+type WelcomeResponse = Promise<Awaited<ReturnType<typeof voiceRequest>>>;
 
 const labels = {
   off: "Speak", pending: "Allow mic", blocked: "Retry mic",
@@ -17,10 +20,9 @@ export function mountVoice(
   const button = stage.querySelector<HTMLButtonElement>(".light-speak")!;
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   const mode = stage.dataset.voiceMode;
-  if (mode === "off" || (mode === "local" && !local)) {
-    button.hidden = true;
-    return { busy: false, prepareGreeting() {}, greet() {}, stop() {}, dispose() {} };
-  }
+  const welcome = startWelcome();
+  const disabled = mode === "off" || (mode === "local" && !local);
+  button.hidden = disabled;
   const label = button.querySelector<HTMLElement>("[data-voice-label]")!;
   const caption = stage.querySelector<HTMLElement>(".voice-caption")!;
   const notice = stage.querySelector<HTMLElement>(".voice-notice")!;
@@ -30,8 +32,8 @@ export function mountVoice(
   const pointingPose = new Image();
   const acting = createVoiceActing(stage);
   let task: AbortController | undefined;
-  let wave: (() => void) | undefined;
-  let greetingWithSound = false;
+  let intro: { sound?: AudioContext; response: WelcomeResponse; line?: Turn; speaking?: boolean } | undefined;
+  let greeted = false;
   let ready: Promise<void> | undefined;
   let timer = 0;
 
@@ -49,9 +51,7 @@ export function mountVoice(
   function stop() {
     task?.abort();
     acting.stop();
-    wave?.();
-    wave = task = undefined;
-    greetingWithSound = false;
+    intro = task = undefined;
     clearTimeout(timer);
     state("off");
     clearWords();
@@ -67,11 +67,10 @@ export function mountVoice(
 
   // Skipping cancels only this synthesis. The mic session and Gemini's turn survive.
   async function deliver(
-    input: "greeting" | "permission" | Blob,
+    input: "permission" | Blob,
     context: AudioContext | undefined,
     parent: AbortSignal,
     history: Turn[] = [],
-    arrival?: Promise<void>,
   ) {
     const current = new AbortController();
     const signal = AbortSignal.any([parent, current.signal]);
@@ -111,12 +110,10 @@ export function mountVoice(
           if (history.length > 3) history.shift();
         }
         queued = true;
-        if (arrival) void arrival.then(() => show(turn));
-        else show(turn);
+        show(turn);
       }, history, !context);
     } catch (error) {
       if (signal.aborted) return "skipped";
-      await arrival;
       if (!signal.aborted) {
         notice.textContent = error instanceof VoiceRequestError ? error.message : "Voice connection interrupted";
       }
@@ -125,7 +122,6 @@ export function mountVoice(
       queued = false;
       if (!signal.aborted) endWait();
     }
-    await arrival;
     if (signal.aborted || !result || !context) return "silent";
     // The caption can precede the voice by several seconds. Keep the lift
     // with the comeback even on a slow synthesis or a caption-only reply.
@@ -148,19 +144,76 @@ export function mountVoice(
     }
   }
 
-  // Start generation during the kick. Spoken lines use the front pose after the wave.
+  // Start the request during the kick. Text belongs to the wave. Sound can
+  // only use the talking drawings once the hand is down and he faces front.
   function prepareGreeting(sound?: AudioContext) {
+    if (disabled || greeted) return;
     stop();
     const { signal } = task = new AbortController();
-    greetingWithSound = !!sound;
-    const arrival = new Promise<void>(resolve => { wave = resolve; });
-    void deliver("greeting", sound, signal, [], arrival).then(outcome => {
+    if (sound) acting.prepare(false);
+    const response = welcome.ready.then(() => {
+      signal.throwIfAborted();
+      return voiceRequest("greeting", signal, turn => {
+        if (intro && !signal.aborted) intro.line = turn;
+      }, [], !sound, welcome.current);
+    }).catch(() => null);
+    intro = { sound, response };
+  }
+
+  async function speakWelcome(sound: AudioContext, response: WelcomeResponse, signal: AbortSignal) {
+    // A queued intro must never interrupt the visitor a minute into browsing.
+    // The caption remains readable even if there is no audio.
+    const done = () => {
       if (signal.aborted) return;
-      timer = window.setTimeout(() => {
+      stop();
+      if (stage.dataset.phase === "idle") resetActor();
+    };
+    timer = window.setTimeout(done, 3200);
+    const result = await response;
+    if (signal.aborted || !result?.mp3) return;
+    try {
+      await playReply(sound, result.mp3, signal, (audio, clip, start) => {
+        clearTimeout(timer);
+        acting.talk(audio, clip, start);
+      });
+      if (!signal.aborted) {
+        acting.stop();
+        timer = window.setTimeout(done, 700);
+      }
+    } catch {
+      done();
+    }
+  }
+
+  function greet(settled = false) {
+    if (document.hidden) return;
+    if (stage.dataset.voice !== "off") {
+      greeted = true; // The visitor already started a conversation.
+      return;
+    }
+    if (!greeted) {
+      // Direct arrivals (reload, reduced motion) and slow or disabled
+      // providers use a local hello. A late turn cannot replace it.
+      if (!intro?.line) {
         stop();
-        if (sound && stage.dataset.phase === "idle") resetActor();
-      }, outcome === "spoken" ? 700 : outcome === "failed" ? 6000 : 2600);
-    });
+        const { signal } = task = new AbortController();
+        void welcome.ready.then(() => {
+          if (signal.aborted) return;
+          greeted = true;
+          const { reply, emphasis } = welcome.current;
+          printCaption(caption, reply, emphasis);
+          timer = window.setTimeout(clearWords, 3400);
+        });
+        return;
+      }
+      greeted = true;
+      printCaption(caption, intro.line.reply, intro.line.emphasis);
+      if (!intro.sound) timer = window.setTimeout(stop, 3400);
+    }
+    if (settled && intro?.sound && task && !intro.speaking) {
+      intro.speaking = true;
+      void speakWelcome(intro.sound, intro.response, task.signal);
+    }
   }
 
   async function converse(context: AudioContext, stream: MediaStream, signal: AbortSignal) {
@@ -240,12 +293,12 @@ export function mountVoice(
     }
   }
 
-  button.addEventListener("click", toggle);
+  if (!disabled) button.addEventListener("click", toggle);
   state("off");
   return {
     prepareGreeting,
-    greet(settled = false) { if (settled || !greetingWithSound) wave?.(); },
-    get busy() { return greetingWithSound || stage.dataset.voice !== "off"; },
+    greet,
+    get busy() { return !!intro?.sound || stage.dataset.voice !== "off"; },
     stop,
     dispose() {
       stop();

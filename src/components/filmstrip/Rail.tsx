@@ -147,7 +147,7 @@ export default function Rail({ active, visit }: Props) {
               transform="translate(.2 .8)"
             />
           </g>
-          <use className="ag-grab-line" href="#ag-fibre" stroke="transparent" strokeWidth="25" />
+          <path className="ag-grab-line" stroke="transparent" strokeWidth="25" />
         </svg>
         <div className="ag-scrub" aria-hidden="true">
           <div className="ag-ring"></div>

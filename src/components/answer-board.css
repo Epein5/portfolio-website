@@ -249,7 +249,7 @@
 @keyframes board-mark { from { stroke-dashoffset: 1; } }
 
 /* Reserve the reply's actual height on phones and short landscape windows. */
-@media (max-aspect-ratio: 2/3), (max-width: 680px) and (orientation: portrait),
+@media (max-aspect-ratio: 4/5), (max-width: 680px) and (orientation: portrait),
   (max-height: 580px) and (orientation: landscape) {
   .light-content:has(.answer-board) {
     position: absolute;
@@ -283,7 +283,7 @@
   .light-content:has(.answer-board) .voice-caption { font-size: clamp(15px, 4.6cqw, 21px); }
   .light-content:has(.answer-board) .voice-caption[data-size="short"] { font-size: 7cqw; }
 }
-@media (max-aspect-ratio: 2/3), (max-width: 680px) and (orientation: portrait) {
+@media (max-aspect-ratio: 4/5), (max-width: 680px) and (orientation: portrait) {
   .light-content:has(.answer-board) {
     inset: max(16px, 3vw) 5% auto;
     width: auto;
@@ -380,7 +380,7 @@
     .board-tile[data-slot="0"]::after { height: 12px; top: -6px; }
   }
 }
-@media (max-aspect-ratio: 2/3), (max-width: 680px) and (orientation: portrait) {
+@media (max-aspect-ratio: 4/5), (max-width: 680px) and (orientation: portrait) {
   @container board (max-height: 209px) {
     .answer-board nav { right: 118px; }
     .answer-board h2 { font-size: min(4.9cqw, 17px); max-width: calc(100% - 108px); }

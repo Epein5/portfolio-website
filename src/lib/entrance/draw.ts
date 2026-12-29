@@ -1,6 +1,6 @@
 import type { Cel } from "./clip";
 import frames from "@/data/arrival.json";
-import { impact, kickArc, platform, speedLines } from "./ink";
+import { impact, kickArc, speedLines } from "./ink";
 
 export const FRAME = 1000 / 24;
 export const LEAD = 8 * FRAME;
@@ -41,12 +41,12 @@ export function layout(stage: HTMLElement) {
   const baseline = height * (stacked ? .916 : .84);
   // On short phones, reserve room for the story and filmstrip above the avatar.
   const portraitHeight = Math.max(112, Math.min(height * .33, height - 425));
-  const podiumScale = stacked
+  const fitScale = stacked
     ? Math.min(width / 390, portraitHeight / 430)
     : Math.min(width / 744, height * .69 / 430, Math.max(1, baseline - 74) / 430);
-  // Leave a full touch target below the platform, including on short screens.
-  const controlGap = 46 * podiumScale + 5;
-  const floor = Math.min(stacked ? baseline : Math.min(baseline, height / 2 + 215 * podiumScale),
+  // Leave a full touch target below the landing, including on short screens.
+  const controlGap = 46 * fitScale + 5;
+  const floor = Math.min(stacked ? baseline : Math.min(baseline, height / 2 + 215 * fitScale),
     height - controlGap - 68);
   // The original portrait is already transparent. Place its actual unscaled
   // 887:1774 image in the DOM with its shoes on the exact same baseline.
@@ -57,24 +57,21 @@ export function layout(stage: HTMLElement) {
   const snap = (px: number) => Math.round(px / grid) * grid;
   // Choose one character size for the whole visit, including the guitar,
   // the widest lunge and the top of the shot. Only a resize can change it.
-  const portrait = snap(887 * 430 / 1763 * podiumScale);
+  const portrait = snap(887 * 430 / 1763 * fitScale);
   const headroom = Math.max(1, floor - Math.min(82, height * .14) - 10);
   const fit = Math.min(Math.max(1, width - 22) / 1160, headroom / 1240);
   const actorWidth = Math.max(1, Math.min(portrait, snap(fit * 887 * 887 / 1800)));
   const scale = actorWidth * 1763 / (887 * 430);
   const actorX = snap(anchor - actorWidth * 431 / 887);
   const actorY = snap(floor - actorWidth * 1770 / 887);
-  const lift = Math.min(10, 7 * scale, Math.max(0, actorY - 16));
-  stage.style.setProperty("--shadow-width", 1.65 * portrait + "px");
-  stage.style.setProperty("--podium-x", anchor + "px");
-  stage.style.setProperty("--podium-y", floor + "px");
+  stage.style.setProperty("--speaker-x", anchor + "px");
+  stage.style.setProperty("--floor", floor + "px");
   stage.style.setProperty("--speak-y", floor + controlGap + "px");
-  stage.style.setProperty("--podium-lift", -lift + "px");
   stage.style.setProperty("--actor-x", actorX + "px");
   stage.style.setProperty("--actor-y", actorY + "px");
   stage.style.setProperty("--actor-width", actorWidth + "px");
   const clipScale = actorWidth / 887 * 1800 / 887;
-  return { width, height, anchor, floor, scale, podiumScale, actorX, actorY, actorWidth, clipScale };
+  return { width, height, anchor, floor, scale, actorX, actorY, actorWidth, clipScale };
 }
 type Layout = ReturnType<typeof layout>;
 
@@ -96,7 +93,7 @@ type BasketballView = Placement & { separate?: Placement & { cut: number } };
 function basketballView(scene: View, frame: number): BasketballView {
   const { anchor, floor, width, height, actorWidth, clipScale: unit } = scene;
   const home = { center: anchor, baseline: floor };
-  // The arrival silhouette is already on the podium. Keep the player
+  // The arrival silhouette is already on the baseline. Keep the player
   // registered there for the whole shot, including the follow-through.
   if (frame < 49 || frame >= 356) {
     if (frame >= 384 && frame < 390) {
@@ -136,7 +133,7 @@ function basketballView(scene: View, frame: number): BasketballView {
   // change the horizontal registration during the two crossover flickers.
   const left = Math.max(width * .35, 410 * unit + 8);
   // Only speed lines cross the gap. The intact drawings switch directly
-  // from the ground (354) to the podium (356), with no travelling pose.
+  // from the ground (354) to his mark (356), with no travelling pose.
   if (frame === 355) return { center: (left + anchor) / 2, baseline: (ground + floor) / 2 };
   const right = Math.min(width * .76 - 800 * unit, width - 10 - 1260 * unit);
   const center = frame <= 205 ? mix(catchX, right, ease((frame - 140) / 2))
@@ -310,11 +307,6 @@ export function showPose(ctx: Ink, front: HTMLImageElement, cel?: Cel) {
 export function drawArrival(ctx: Ink, art: Art, time: number, scene: Layout, cel?: Cel) {
   const n = Math.floor(time);
   const { anchor, floor, scale } = scene;
-  ctx.save();
-  ctx.translate(anchor, floor);
-  ctx.scale(scene.podiumScale, scene.podiumScale);
-  platform(ctx, time);
-  ctx.restore();
   if (time >= LAST) return;
   if (n >= LAND && n < LAND + 7) {
     ctx.save();

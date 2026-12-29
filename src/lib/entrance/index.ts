@@ -219,8 +219,8 @@ export function mountEntrance(
     stage.dataset.phase = art ? "idle" : "fallback";
     stage.dataset.arrived = "";
     draw(LAST);
+    if (active && !document.hidden) voice.greet(true);
     wake();
-    voice.greet(true);
     if (active && art && !voice.busy && !reduced.matches && !document.hidden) {
       lastInput = performance.now();
       if (performed) nap = window.setTimeout(doze, 35000);
@@ -353,7 +353,9 @@ export function mountEntrance(
     voice.stop();
     rest();
   };
-  const onVisibility = () => { if (document.hidden || stage.dataset.phase === "idle") skip(); };
+  const onVisibility = () => {
+    if (document.hidden || stage.dataset.phase === "idle" || stage.dataset.phase === "fallback") skip();
+  };
   const onKey = (event: KeyboardEvent) => {
     if (!active || event.defaultPrevented) return;
     activity();
@@ -367,7 +369,7 @@ export function mountEntrance(
     }
   };
   const onClick = (event: MouseEvent) => {
-    if (event.target instanceof Element && event.target.closest("a,.light-skip,.light-speak,.voice-wait,.answer-board,.story-reel")) return;
+    if (event.target instanceof Element && event.target.closest("a,.light-skip,.light-speak,.voice-words,.answer-board,.story-reel")) return;
     gesture();
   };
   stage.addEventListener("click", onClick);
