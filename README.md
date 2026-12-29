@@ -15,7 +15,7 @@ With the browser’s data saver enabled, the signature still writes itself into 
 
 ### Filmstrip
 
-After the signature, the [filmstrip](src/components/filmstrip/Filmstrip.tsx) opens on “Hello, world.” Select a chapter or drag the red thread to scrub through the full story. With focus on the strip, use the arrow keys, Home and End. On narrow screens, tap the selected frame again to advance through that chapter.
+After the signature, the [filmstrip](src/components/filmstrip/Filmstrip.tsx) opens on “Hello, world.” Select a chapter or drag the red thread to scrub through the full story. Tab enters the strip at the selected frame. Use the arrow keys, Home and End to move, then Tab to leave the strip. On narrow screens, tap the selected frame again to advance through that chapter. At high zoom, scroll down to the character and voice controls.
 
 The thread draws out from the landing and bends under the shoes. On wide displays, the film stays put while Aayush changes sides with a [hand sign and teleport](assets/avatar/motion/TELEPORT.md). A drag commits the move on release. Phones keep the film above the character and place the subtitles beside him. Reduced motion keeps the character at his original mark.
 

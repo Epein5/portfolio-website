@@ -92,12 +92,13 @@ export default function Rail({ active, visit, activateFrame }: Props) {
     <>
       <nav className="ag-rail" aria-label="Browse the filmstrip">
         <div className="ag-gate">
-          <div className="ag-film">
+          <div className="ag-film" role="toolbar" aria-label="Portfolio frames">
             {scenes.map((scene, i) => (
               <button
                 type="button"
                 key={scene.id}
                 className="ag-frame"
+                tabIndex={i === active ? 0 : -1}
                 aria-label={scene.label + " frame"}
                 aria-pressed={i === active}
                 aria-controls="ag-showcase"

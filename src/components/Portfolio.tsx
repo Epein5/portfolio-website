@@ -45,7 +45,7 @@ export default function Portfolio({ children, voice }: {
         ref={paper}
         aria-hidden={darkMode || painting}
         inert={darkMode || painting}
-        className={`absolute inset-0 ${darkMode || painting ? "bg-[#f7f4ed]" : ""} ${darkMode ? "" : "z-1"}`}
+        className={`light-paper absolute inset-0 ${darkMode || painting ? "bg-[#f7f4ed]" : ""} ${darkMode ? "" : "z-1"}`}
       >
         <div className="grid-fade invert" />
         <LightHero signature={signature} active={!darkMode} voice={voice} />

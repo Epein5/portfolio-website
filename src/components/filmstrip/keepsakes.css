@@ -34,7 +34,12 @@
   margin-right: 2%;
 }
 .story-reel .ag-browser-bar i:first-child { background: var(--cord); }
-.story-reel .ag-browser-bar i:last-of-type { margin-right: 14%; }
+.story-reel .ag-browser-bar span {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  white-space: nowrap;
+}
 .story-reel .ag-browser-bar svg { width: 9%; height: auto; margin-left: auto; }
 .story-reel .ag-mini-page {
   display: block;

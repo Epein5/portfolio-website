@@ -246,7 +246,7 @@
 .voice-words[data-above] { --fade-top: 17px; }
 .voice-words[data-below] { --fade-bottom: 17px; }
 .light-stage .voice-words:focus-visible { outline-offset: -3px; }
-@media (max-aspect-ratio: 4/5), (max-width: 680px) and (orientation: portrait) {
+@media (max-width: 539px), (max-aspect-ratio: 4/5), (max-width: 680px) and (orientation: portrait) {
   .light-content .voice-words {
     --room: calc(var(--floor) - var(--actor-y) - 18px);
     --clearance: calc(var(--actor-width) * .45 + 3%);
@@ -304,7 +304,7 @@
     .voice-caption[data-size="long"] { font-size: 13px; }
   }
 }
-@media (max-height: 580px) and (orientation: landscape) {
+@media (min-width: 540px) and (max-height: 580px) and (orientation: landscape) {
   .voice-words {
     --gap: 9px;
     --room: max(50px, calc(var(--actor-y) - var(--gap) - 10px));

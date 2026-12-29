@@ -181,6 +181,7 @@ export function mountStrip(
     });
   }
   function resize() {
+    const focused = document.activeElement;
     mark = measureThread(rail);
     width = mark?.width ?? rail.offsetWidth;
     height = mark?.height ?? rail.offsetHeight;
@@ -188,6 +189,11 @@ export function mountStrip(
     geometry = measureFilm(width);
     tip.style.left = geometry.layouts[0].x + Math.min(75, width * 0.1) + "px";
     draw(position);
+    // A narrow film folds away the frames around the selection. Keep
+    // keyboard navigation in the film if the focused frame just folded.
+    if (focused instanceof HTMLElement && frames.includes(focused) && focused.inert) {
+      frames[active].focus({ preventScroll: true });
+    }
   }
   function stop() {
     cancelAnimationFrame(raf);

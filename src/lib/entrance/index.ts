@@ -447,8 +447,11 @@ export function mountEntrance(
     frame = requestAnimationFrame(tick);
   }
 
+  // On high zoom the paper can be taller than the viewport. WebKit may
+  // apply its minimum height one layout pass after a window resize.
   const observer = new ResizeObserver(resize);
   observer.observe(page);
+  observer.observe(stage);
   resize();
   const skip = () => {
     if (!active) return;

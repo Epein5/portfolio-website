@@ -11,6 +11,20 @@
   isolation: isolate;
 }
 
+/* At high browser zoom there's no longer room to fit two columns and
+   the film in a single viewport. Keep the top of the signature in place. */
+.light-paper:has(.light-stage[data-arrived]) {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-padding-block: 57px 12px;
+}
+@media (max-width: 539px), (max-width: 680px) and (orientation: portrait) {
+  .light-stage { min-height: 568px; }
+}
+@media (min-width: 540px) and (max-height: 319px) {
+  .light-stage { min-height: 336px; }
+}
+
 /* The landing and the resting portrait share the same baseline. */
 .light-figure {
   position: absolute;
@@ -149,6 +163,16 @@
   .light-prompt small { margin-top: 5px; }
   .light-sound { display: none !important; }
 }
+@media (max-width: 439px) and (orientation: landscape) {
+  .light-kick { --length: 51px; }
+  .light-arrow path { vector-effect: non-scaling-stroke; stroke-width: 1.25px; }
+  .light-prompt > span { font-size: 20px; }
+}
+@media (max-height: 219px) {
+  .light-kick { --drop: 14svh; }
+  .light-skip { top: 6px; left: 16px; right: auto; }
+  .light-skip::after { content: none; }
+}
 
 .light-stage svg:not([fill]) {
   fill: none;
@@ -234,6 +258,15 @@
 }
 .light-stage:is([data-phase="wave"], [data-phase="idle"], [data-phase="fallback"],
   [data-phase="guitar"], [data-phase="basketball"]) .light-speak:not([hidden]) { display: inline-flex; }
+@media (min-aspect-ratio: 3/2) and (max-width: 779px) {
+  /* Leave room for the longer Listening and Loading voice labels. */
+  .light-stage:not([data-stacked]) .light-speak {
+    left: 78.5%;
+    gap: 6px;
+    padding-inline: 11px;
+    font-size: 14px;
+  }
+}
 .voice-track {
   display: flex;
   align-items: center;
@@ -273,6 +306,11 @@
 .light-stage:is([data-voice="speaking"],[data-voice="thinking"],[data-hearing]) .voice-mic { display: none; }
 .light-stage[data-voice="thinking"] .voice-bars i { width: 4px; height: 4px; }
 .light-stage[data-voice="thinking"] .voice-bars i:nth-child(even) { display: none; }
+.light-stage[data-wide][data-voice="thinking"] .light-speak {
+  padding-inline: 10px;
+  gap: 5px;
+  font-size: 14px;
+}
 
 /* Align a single intact held drawing at the same shoe contact as the front pose. */
 .light-stage:is([data-pointing], [data-acting="reaction"]) .light-actor {

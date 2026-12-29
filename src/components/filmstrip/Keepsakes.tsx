@@ -41,7 +41,7 @@ export function FirstPage() {
         onClick={changeSky}
         aria-label="Change the sky" aria-describedby="ag-sky-status">
         <span className="ag-browser-bar" aria-hidden="true">
-          <i /><i /><i />index.html
+          <i /><i /><i /><span>Aayush Gautam</span>
           <svg key={sky.name} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
             <path d="M20 10a8.2 8.2 0 1 0-1.7 8M20 4v6h-6" />
           </svg>
