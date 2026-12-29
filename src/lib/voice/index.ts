@@ -298,6 +298,13 @@ export function mountVoice(
   return {
     prepareGreeting,
     greet,
+    dismissGreeting() {
+      // A visitor who picked a chapter has moved past the introduction.
+      // Leave microphone hints, ongoing speech and conversation captions alone.
+      if (stage.dataset.voice !== "off" || intro?.sound || notice.textContent) return;
+      greeted = true;
+      stop();
+    },
     get busy() { return !!intro?.sound || stage.dataset.voice !== "off"; },
     stop,
     dispose() {

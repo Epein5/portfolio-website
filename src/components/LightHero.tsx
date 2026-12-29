@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { Bangers } from "next/font/google";
 import { boardItems, type BoardSelection, type BoardTopic } from "@/data/resume";
 import AnswerBoard from "./AnswerBoard";
 import Filmstrip from "./filmstrip/Filmstrip";
-import { sceneFor } from "./filmstrip/scenes";
+import { sceneFor, scenes } from "./filmstrip/scenes";
 import type { SignaturePlayer } from "./SignatureIntro";
 import { mountEntrance, type Entrance } from "@/lib/entrance";
 import "./light-hero.css";
@@ -23,6 +23,9 @@ export default function LightHero({ active, signature, voice }: Props) {
   const entrance = useRef<Entrance | null>(null);
   const [board, setBoard] = useState<BoardSelection | null>(null);
   const scene = sceneFor(board);
+  const cue = useCallback((index: number) => {
+    entrance.current?.cue(scenes[index]);
+  }, []);
 
   useEffect(() => {
     const player = mountEntrance(stage.current!, canvas.current!, signature.current!, setBoard);
@@ -48,6 +51,7 @@ export default function LightHero({ active, signature, voice }: Props) {
     <div ref={stage} className="light-stage" data-voice-mode={voice}>
       <div className="light-figure" aria-hidden>
         <canvas className="light-canvas" ref={canvas} width={0} height={0} />
+        <canvas className="light-passage" width={0} height={0} />
         <div className="light-actor">
           <canvas className="light-pose" width={887} height={1774} />
           <canvas className="voice-pose" width={887} height={1774} />
@@ -56,7 +60,7 @@ export default function LightHero({ active, signature, voice }: Props) {
       </div>
       <div className="light-content">
         {scene ? (
-          <Filmstrip selection={board} start={scene} />
+          <Filmstrip selection={board} start={scene} cue={cue} />
         ) : board && (
           <AnswerBoard key={board.topic} selection={board} close={() => {
             entrance.current?.showBoard(null);

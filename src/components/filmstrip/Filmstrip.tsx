@@ -25,9 +25,11 @@ const sans = DM_Sans({ subsets: ["latin"], weight: "400", variable: "--font-copy
 export default function Filmstrip({
   selection,
   start,
+  cue,
 }: {
   selection: BoardSelection | null;
   start: SceneId;
+  cue: (index: number) => void;
 }) {
   const board = useRef<HTMLElement>(null);
   const strip = useRef<ReturnType<typeof mountStrip> | null>(null);
@@ -40,13 +42,13 @@ export default function Filmstrip({
     const controller = mountStrip(board.current!, (i) => {
       setLoose(false);
       setActive(i);
-    });
+    }, cue);
     strip.current = controller;
     return () => {
       controller.dispose();
       strip.current = null;
     };
-  }, []);
+  }, [cue]);
   useLayoutEffect(() => {
     // Follow a new voice request even after manual browsing within that topic.
     if (selection) strip.current?.go(indexOf(start));

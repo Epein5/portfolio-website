@@ -1,4 +1,4 @@
-import { measureThread, trail } from "./thread";
+import { floorThread, measureThread, trail } from "./thread";
 import { chapterOf, chapters, measureFilm, nextInChapter, scenes } from "./scenes";
 
 const last = scenes.length - 1;
@@ -52,8 +52,10 @@ function threadPath(width: number, height: number, marker: number, progress: num
 type Grip = { id: number; x: number; initial: number; delta: number; drag: boolean };
 type Jump = { from: number; to: number; fraction: number };
 
-export function mountStrip(root: HTMLElement, select: (index: number) => void) {
+export function mountStrip(root: HTMLElement, select: (index: number) => void, cue: (index: number) => void) {
   const rail = root.querySelector<HTMLElement>(".ag-rail")!;
+  const page = root.querySelector<HTMLElement>(".ag-window")!;
+  const stage = root.closest<HTMLElement>(".light-stage")!;
   const frames = Array.from(rail.querySelectorAll<HTMLElement>(".ag-frame"));
   const labels = Array.from(root.querySelectorAll<HTMLElement>(".ag-chapter-links button"));
   const ring = rail.querySelector<HTMLElement>(".ag-scrub")!;
@@ -70,6 +72,7 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
   const events = new AbortController();
   const { signal } = events;
   let width = 0,
+    leafWidth = 0,
     height = 0,
     marker = 0,
     cell = 0;
@@ -80,12 +83,42 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
     wheelTimer = 0;
   let goal: number | undefined, grip: Grip | undefined;
   let unfolded = 0;
+  let bounce = 0, spring = 0;
   let geometry: ReturnType<typeof measureFilm>;
 
-  function draw(raw: number, jump?: Jump) {
+  function paintThread(progress: number) {
+    if (!width) return;
+    if (mark && stage.dataset.phase === "basketball") {
+      // Stretch out the curl for a level court. On phones the roll sits
+      // up above the shot and the same thread returns under the shoes.
+      const { start, edge, y, wide, stacked } = mark;
+      const line = ["M", start - 8, y, "L", edge + 8, y].join(" ");
+      const railPath = wide ? line : threadPath(width, height, marker, progress, tension);
+      if (wide) ring.style.setProperty("--thread-y", y + height * .029 + "px");
+      else ring.style.removeProperty("--thread-y");
+      grab.setAttribute("d", railPath);
+      cord.setAttribute("d", stacked ? railPath + " " + line : line);
+      return;
+    }
+    const foot = mark && spring ? { ...mark, y: mark.y - spring * 10 } : mark;
+    const pull = Math.max(tension, spring);
+    if (foot?.wide) {
+      const { path, knotY } = floorThread(foot, marker, pull);
+      ring.style.setProperty("--thread-y", knotY + height * .029 + "px");
+      grab.setAttribute("d", path);
+      cord.setAttribute("d", path);
+    } else {
+      ring.style.removeProperty("--thread-y");
+      const thread = threadPath(width, height, marker, progress, tension);
+      grab.setAttribute("d", thread);
+      cord.setAttribute("d", thread + trail(foot, pull));
+    }
+  }
+
+  function draw(raw: number, jump?: Jump, hold = false) {
     position = limit(raw);
     const next = jump ? (jump.fraction < 0.5 ? jump.from : jump.to) : Math.round(position);
-    if (active !== next) {
+    if (!hold && active !== next) {
       active = next;
       select(next);
     }
@@ -117,11 +150,12 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
     );
     ring.style.width = cell + "px";
     ring.style.transform = "translate3d(" + (marker - cell / 2) + "px,0,0)";
-    const thread = threadPath(width, height, marker, p, tension);
-    grab.setAttribute("d", thread);
-    cord.setAttribute("d", thread + trail(mark, tension));
+    paintThread(p);
     tip.style.opacity = String(grip ? 0 : Math.max(0, 1 - p * 5));
 
+    // Keep the outgoing page in place while the hand sign winds up. The
+    // film and its red cursor still respond immediately to navigation.
+    if (hold) return;
     layers.forEach(({ node, piece, copy }, i) => {
       let distance = i - p;
       // A chapter jump slides directly between two scenes, skipping intermediate pages.
@@ -132,8 +166,8 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
       const span = Math.abs(distance);
       node.style.visibility = span < 0.999 ? "visible" : "hidden";
       if (span >= 0.999) return;
-      const travel = distance * width * 1.025,
-        arc = Math.sin(span * Math.PI) * width;
+      const travel = distance * leafWidth,
+        arc = Math.sin(span * Math.PI) * leafWidth;
       piece.style.transform = `translate3d(${travel}px,calc(-50% - ${arc * 0.031}px),0) rotate(${distance * 5.1}deg)`;
       copy.style.transform = `translate3d(${travel - arc * 0.022}px,calc(-50% + ${arc * 0.024}px),0) rotate(${scenes[i].id === "hobby" ? -distance * 4 : 0}deg)`;
       piece.style.opacity = String(1 - span ** 2.35);
@@ -144,9 +178,10 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
     const bounds = rail.getBoundingClientRect();
     width = bounds.width;
     height = bounds.height;
+    leafWidth = page.offsetWidth || width;
     mark = measureThread(rail);
     geometry = measureFilm(width);
-    tip.style.left = geometry.layouts[0].x + width * 0.1 + "px";
+    tip.style.left = geometry.layouts[0].x + Math.min(75, width * 0.1) + "px";
     draw(position);
   }
   function stop() {
@@ -157,6 +192,10 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
   function move(index: number, tap = true) {
     stop();
     const to = (goal = Math.round(limit(index)));
+    // Scrubbing paints every intermediate scene. Only a committed destination
+    // cues the actor, after the pointer is released or the wheel has settled.
+    cue(to);
+    const crossing = mark?.wide && stage.dataset.jump === "sign";
     const from = active,
       start = position,
       delta = to - start;
@@ -173,12 +212,13 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
     }
     if (reduced.matches || (!delta && !force)) return finish();
     function tick(now: number) {
+      const hold = crossing && stage.dataset.jump === "sign";
       const t = limit((now - t0) / duration, 1);
-      if (t >= 1) return finish();
+      if (t >= 1 && !hold) return finish();
       const fraction = tap ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 3 * Math.cos(4.35 * t);
       tension = tap ? Math.sin(t * Math.PI) * 0.84 : force * (1 - t) ** 2;
       unfolded = initialSpread * (1 - t) ** 2;
-      draw(start + fraction * delta, jump ? { from, to, fraction } : undefined);
+      draw(start + fraction * delta, jump ? { from, to, fraction } : undefined, hold);
       raf = requestAnimationFrame(tick);
     }
     raf = requestAnimationFrame(tick);
@@ -248,18 +288,30 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
     },
     { signal, passive: false }
   );
-  const stage = root.closest(".light-stage")!;
   const observer = new ResizeObserver(resize);
   observer.observe(rail);
+  // The landing is about six frames after the mark changes. Keep the
+  // line taut until his shoes appear and let it settle under their weight.
+  function land() {
+    cancelAnimationFrame(bounce);
+    const start = performance.now();
+    function tick(now: number) {
+      const t = Math.max(0, now - start - 80) / 340;
+      spring = t >= 1 || reduced.matches ? 0 : Math.cos(t * 9) * (1 - t) ** 3;
+      paintThread(position);
+      if (t < 1 && !reduced.matches) bounce = requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
   // The entrance can re-register the shoes after the rail's ResizeObserver
   // has run. Recheck on registration, even if the rail itself didn't resize.
   const anchor = new MutationObserver(() => {
-    const thread = grab.getAttribute("d");
-    if (!thread) return; // The film is hidden during the signature.
+    const before = mark?.x;
     mark = measureThread(rail);
-    cord.setAttribute("d", thread + trail(mark, tension));
+    if (stage.dataset.jump === "flash" && before !== mark?.x && !reduced.matches) land();
+    else paintThread(position);
   });
-  anchor.observe(stage, { attributes: true, attributeFilter: ["style"] });
+  anchor.observe(stage, { attributes: true, attributeFilter: ["style", "data-phase"] });
   resize();
   return {
     go: (index: number) => {
@@ -271,6 +323,7 @@ export function mountStrip(root: HTMLElement, select: (index: number) => void) {
     dispose() {
       events.abort();
       stop();
+      cancelAnimationFrame(bounce);
       observer.disconnect();
       anchor.disconnect();
     },

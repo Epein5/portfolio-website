@@ -22,6 +22,7 @@ export const scenes = [
 ] as const;
 
 export type SceneId = (typeof scenes)[number]["id"];
+export type Chapter = (typeof scenes)[number]["chapter"];
 export const chapters = scenes.filter(({ chapter }, i) => chapter !== scenes[i - 1]?.chapter);
 export const indexOf = (id: SceneId) => scenes.findIndex((scene) => scene.id === id);
 export const chapterOf = (i: number) => chapters.findIndex((c) => c.chapter === scenes[i].chapter);
@@ -59,8 +60,12 @@ export function nextInChapter(index: number) {
 // interpolate the frames, chapter labels, knot and ring together while dragging.
 export function measureFilm(width: number) {
   const compact = width < 475;
+  // A long roll has room for every negative. Keeping its pitch constant
+  // lets someone tap or drag without any target slipping under the pointer.
+  const full = width >= 750;
   const layouts = scenes.map((scene, i) => {
     const weights = scenes.map((s, j) => {
+      if (full) return s.weight;
       if (s.chapter !== scene.chapter) return starts.includes(j) ? 1 : 0;
       if (compact) return i === j ? 1 : 0;
       return i === j ? 1.28 : 0.78;
@@ -81,5 +86,5 @@ export function measureFilm(width: number) {
     if (next < 0) return scenes.length - 1;
     return next - 1 + (x - stops[next - 1]) / (stops[next] - stops[next - 1]);
   }
-  return { layouts, compact, positionAt, stops, sizes };
+  return { layouts, compact, full, positionAt, stops, sizes };
 }

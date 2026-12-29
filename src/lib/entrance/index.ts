@@ -7,6 +7,8 @@ import {
   loadArt, RUN, UPRIGHT, WAVE,
 } from "./draw";
 import { createIdle } from "./idle";
+import { createTravel } from "./travel";
+import { sceneFor, type scenes } from "@/components/filmstrip/scenes";
 import { FPS, loadClip, type Clip } from "./clip";
 
 const SEEN = "aayush-kick-v3";
@@ -45,6 +47,8 @@ export function mountEntrance(
   let lastInput = performance.now();
   let requested = firstVisit() && !reduced.matches;
   let scene: ReturnType<typeof layout>;
+  const travel = createTravel(stage, () => scene, reduced);
+  let browsing = false;
   let frame = 0;
   let resolution: MediaQueryList;
   let pose = 0;
@@ -52,6 +56,7 @@ export function mountEntrance(
   let boardOpen = false;
   function present(selection: BoardSelection | null) {
     boardOpen = !!selection;
+    if (!sceneFor(selection)) travel.move("Lore", false);
     onBoard(selection);
   }
   const voice = mountVoice(stage, audio.unlock, () => {
@@ -71,6 +76,7 @@ export function mountEntrance(
   }
   function resize() {
     scene = layout(stage);
+    travel.fit();
     const { width, height } = scene;
     if (!width || !height) return;
     // Track display changes and browser zoom independently of CSS box size.
@@ -89,6 +95,7 @@ export function mountEntrance(
     resolution.addEventListener("change", resize);
   }
   function stop() {
+    travel.cancel();
     kick = undefined;
     delete stage.dataset.tapped;
     clearTimeout(warmup);
@@ -110,7 +117,7 @@ export function mountEntrance(
     delete stage.dataset.napping;
     const animate = active && !voice.busy && !reduced.matches && !document.hidden;
     // Keep the left side available for browsing even after the mic is switched off.
-    if (!animate || performed || !idle || boardOpen) {
+    if (!animate || performed || !idle || boardOpen || browsing) {
       idle?.start(animate);
       return;
     }
@@ -217,13 +224,18 @@ export function mountEntrance(
     stop();
     requested = false;
     stage.dataset.phase = art ? "idle" : "fallback";
+    travel.fit();
+    if (active && art && !document.hidden) travel.preload();
     stage.dataset.arrived = "";
     draw(LAST);
     if (active && !document.hidden) voice.greet(true);
     wake();
     if (active && art && !voice.busy && !reduced.matches && !document.hidden) {
       lastInput = performance.now();
-      if (performed) nap = window.setTimeout(doze, 35000);
+      if (performed) {
+        audio.prepareSleep();
+        nap = window.setTimeout(doze, 35000);
+      }
     }
   }
   function arrive(clip: Clip) {
@@ -245,6 +257,7 @@ export function mountEntrance(
       if (pose < UPRIGHT && n >= UPRIGHT) stage.dataset.phase = "stand";
       if (stage.dataset.phase !== "wave" && n >= WAVE) {
         stage.dataset.phase = "wave";
+        travel.preload();
         audio.stop();
         voice.greet();
       }
@@ -380,7 +393,7 @@ export function mountEntrance(
   document.addEventListener("visibilitychange", onVisibility);
   document.addEventListener("keydown", onKey);
 
-  void loadArt().then(images => {
+  void loadArt(requested).then(images => {
     if (disposed) return;
     art = images;
     idle = createIdle(actor, images.front);
@@ -390,6 +403,15 @@ export function mountEntrance(
 
   return {
     skip,
+    cue(next: (typeof scenes)[number]) {
+      if (!active) return;
+      if (!browsing) {
+        browsing = true;
+        voice.dismissGreeting();
+        if (playing || stage.dataset.phase === "idle" || stage.dataset.phase === "wave") rest();
+      }
+      travel.move(next.chapter, !voice.busy);
+    },
     showBoard(selection: BoardSelection | null) {
       present(selection);
       if (!voice.busy) rest();

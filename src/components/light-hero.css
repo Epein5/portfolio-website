@@ -1,6 +1,5 @@
 .light-stage {
   --accent: #177d89;
-  --stacked: 0;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -205,16 +204,12 @@
   68% { transform: translate(1px, 1px); }
 }
 
-@media (max-aspect-ratio: 4/5), (max-width: 680px) and (orientation: portrait) {
-  .light-stage { --stacked: 1; }
-}
-
-/* Keep the speech control below his shoes while the character moves. */
+/* Dock the mic beside the film or below the shoes on smaller screens. */
 .light-speak {
   position: absolute;
   z-index: 2;
   top: min(var(--speak-y), calc(100% - 54px - env(safe-area-inset-bottom)));
-  left: var(--speaker-x);
+  left: var(--speak-x);
   translate: -50% 0;
   display: none;
   align-items: center;
@@ -302,3 +297,30 @@
 }
 @keyframes voice-wave { to { transform: scaleY(.35); } }
 @keyframes voice-think { to { opacity: .45; transform: translateY(-3px); } }
+
+/* A separate exposure layer keeps the resting and talking drawings intact. */
+.light-passage {
+  position: absolute;
+  top: var(--actor-y);
+  left: calc(var(--actor-x) - var(--actor-width));
+  width: calc(3 * var(--actor-width));
+  height: calc(2 * var(--actor-width));
+  visibility: hidden;
+}
+.light-stage[data-jump] .light-passage { visibility: visible; }
+.light-stage[data-jump="flash"] .light-passage {
+  left: calc(var(--flash-x) - 1.5 * var(--actor-width));
+}
+.light-stage[data-jump] .light-actor { display: none; }
+.light-stage[data-wide] :is(.ag-window, .ag-table, .ag-viewer) {
+  transition: opacity .21s cubic-bezier(.15,.7,.25,1);
+}
+.light-stage[data-wide][data-jump="sign"] :is(.ag-window, .ag-table, .ag-viewer) {
+  transition: opacity .17s .25s ease-in;
+  opacity: 0;
+}
+.light-stage[data-wide][data-jump="flash"] :is(.ag-window, .ag-table, .ag-viewer) {
+  transition: none;
+  opacity: 0;
+}
+.light-stage[data-jump] .voice-words { visibility: hidden; }

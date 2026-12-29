@@ -1,5 +1,5 @@
-const effectsList = ["kick", "footing", "sleep"] as const;
-type Sound = typeof effectsList[number] | "guitar";
+const entranceSounds = ["kick", "footing"] as const;
+type Sound = typeof entranceSounds[number] | "guitar" | "sleep";
 
 export function effects() {
   const files = new Map<Sound, Promise<ArrayBuffer>>();
@@ -7,6 +7,7 @@ export function effects() {
   let context: AudioContext | undefined;
   let current: AudioBufferSourceNode | undefined;
   let pending: { name: Sound; start: number } | undefined;
+  let sleepScheduled = false;
   let closed = false;
 
   function sync() {
@@ -51,6 +52,7 @@ export function effects() {
         context = new AudioContext();
         context.onstatechange = sync;
         for (const [name, file] of files) decode(name, file, context);
+        if (sleepScheduled) load("sleep");
       }
       if (pending) load(pending.name);
       if (context.state !== "running") void context.resume().then(sync).catch(() => {});
@@ -64,7 +66,12 @@ export function effects() {
     current = undefined;
   }
   return {
-    prepare() { effectsList.forEach(load); },
+    prepare() { entranceSounds.forEach(load); },
+    prepareSleep() {
+      // A visitor may turn on sound during the countdown to the first nap.
+      sleepScheduled = true;
+      if (context) load("sleep");
+    },
     prepareGuitar() { if (context) load("guitar"); },
     releaseGuitar() {
       files.delete("guitar");
@@ -73,7 +80,7 @@ export function effects() {
     unlock,
     play(name: Sound, offset = 0) {
       stop();
-      if (name !== "guitar" || context) load(name);
+      if (context || name === "kick" || name === "footing") load(name);
       pending = { name, start: performance.now() - offset };
       sync();
     },

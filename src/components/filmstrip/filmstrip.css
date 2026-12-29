@@ -243,8 +243,14 @@
   box-shadow: var(--stock);
   transform: rotate(3.3deg);
 }
-.story-reel .ag-work h2 {
-  font-size: 8.05cqw;
+.story-reel .ag-work .ag-copy h2 {
+  font: 650 8.65cqw/1.02 var(--font-geist-sans), var(--bold);
+  letter-spacing: -.064em;
+}
+.story-reel .ag-work .ag-copy h2 em {
+  font: italic 400 12.4cqw/.9 var(--book);
+  color: #bb3827;
+  letter-spacing: -.048em;
 }
 .story-reel .ag-tool h2 {
   font-size: 7.5cqw;

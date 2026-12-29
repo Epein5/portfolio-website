@@ -111,7 +111,7 @@
   bottom: 100%;
   left: 50%;
   width: 2.55cqw;
-  height: 2.4cqw;
+  height: calc(0px - var(--thread-y, -2.4cqw));
   background: var(--cord);
   border-radius: 30% 30% 0 0;
   transform: translate(-50%, 1px);
@@ -119,7 +119,7 @@
 .story-reel .ag-knot {
   --b: clamp(19px, 4.1cqw, 28px);
   position: absolute;
-  top: -2.02cqw;
+  top: var(--thread-y, -2.02cqw);
   left: 50%;
   width: var(--b);
   height: var(--b);

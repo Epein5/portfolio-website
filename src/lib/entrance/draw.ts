@@ -1,6 +1,7 @@
 import type { Cel } from "./clip";
 import frames from "@/data/arrival.json";
 import { impact, kickArc, speedLines } from "./ink";
+import { paperLayout } from "./marks";
 
 export const FRAME = 1000 / 24;
 export const LEAD = 8 * FRAME;
@@ -24,21 +25,25 @@ async function file(name: string) {
   return image;
 }
 
-export async function loadArt() {
+export async function loadArt(entrance = true) {
+  if (!entrance) return { front: await file("turn/front") };
   const [kick, body, front] = await Promise.all([file("kick"), file("body"), file("turn/front")]);
   // Tint only previous cels on a separate surface. Never filter the leading figure.
   const buffer = document.createElement("canvas");
   buffer.width = buffer.height = 448;
-  return { kick, body, front, trail: buffer.getContext("2d")! };
+  return { kick, body, front, trail: buffer.getContext("2d") };
 }
 
 type Art = Awaited<ReturnType<typeof loadArt>>;
 
 export function layout(stage: HTMLElement) {
   const width = stage.clientWidth, height = stage.clientHeight;
-  const stacked = getComputedStyle(stage).getPropertyValue("--stacked").trim() === "1";
-  const anchor = width * (stacked ? .5 : .74);
-  const baseline = height * (stacked ? .916 : .84);
+  // WebKit can report the previous orientation's media styles in a resize
+  // callback. Measure both sides of the 4:5 breakpoint in the same pass.
+  const stacked = width * 5 <= height * 4 || (width <= 680 && width <= height);
+  const mic = !stage.querySelector<HTMLButtonElement>(".light-speak")!.hidden;
+  const paper = paperLayout(width, height, stacked, mic);
+  const { anchor, baseline, wide } = paper;
   // On short phones, reserve room for the story and filmstrip above the avatar.
   const portraitHeight = Math.max(112, Math.min(height * .33, height - 475));
   const fitScale = stacked
@@ -46,7 +51,7 @@ export function layout(stage: HTMLElement) {
     : Math.min(width / 744, height * .69 / 430, Math.max(1, baseline - 74) / 430);
   // Leave a full touch target below the landing, including on short screens.
   const controlGap = stacked ? Math.min(28, 30 * fitScale + 5) : 46 * fitScale + 5;
-  const floor = Math.min(stacked ? baseline : Math.min(baseline, height / 2 + 215 * fitScale),
+  const floor = wide ? baseline : Math.min(stacked ? baseline : Math.min(baseline, height / 2 + 215 * fitScale),
     height - controlGap - 68);
   // The original portrait is already transparent. Place its actual unscaled
   // 887:1774 image in the DOM with its shoes on the exact same baseline.
@@ -64,14 +69,27 @@ export function layout(stage: HTMLElement) {
   const scale = actorWidth * 1763 / (887 * 430);
   const actorX = snap(anchor - actorWidth * 431 / 887);
   const actorY = snap(floor - actorWidth * 1770 / 887);
+  stage.toggleAttribute("data-wide", wide);
+  stage.toggleAttribute("data-stacked", stacked);
+  if (wide) {
+    stage.style.setProperty("--inset", paper.inset + "px");
+    stage.style.setProperty("--spread", paper.spread + "px");
+    stage.style.setProperty("--sheet-top", paper.top + "px");
+    stage.style.setProperty("--sheet-height", paper.sheetHeight + "px");
+    stage.style.setProperty("--page-width", paper.panel + "px");
+    stage.style.setProperty("--rail-width", paper.railWidth + "px");
+    stage.style.setProperty("--rail-height", paper.railHeight + "px");
+    stage.style.setProperty("--rail-top", paper.railTop + "px");
+  }
   stage.style.setProperty("--speaker-x", anchor + "px");
+  stage.style.setProperty("--speak-x", paper.controlX + "px");
   stage.style.setProperty("--floor", floor + "px");
-  stage.style.setProperty("--speak-y", floor + controlGap + "px");
+  stage.style.setProperty("--speak-y", (wide ? paper.controlY : floor + controlGap) + "px");
   stage.style.setProperty("--actor-x", actorX + "px");
   stage.style.setProperty("--actor-y", actorY + "px");
   stage.style.setProperty("--actor-width", actorWidth + "px");
   const clipScale = actorWidth / 887 * 1800 / 887;
-  return { width, height, anchor, floor, scale, actorX, actorY, actorWidth, clipScale };
+  return { width, height, anchor, floor, scale, actorX, actorY, actorWidth, clipScale, paper, snap };
 }
 type Layout = ReturnType<typeof layout>;
 
@@ -104,7 +122,9 @@ function basketballView(scene: View, frame: number): BasketballView {
     return home;
   }
 
-  const ground = floor + Math.min((height - floor) * .68, actorWidth * .45);
+  // The packed estimates were staged below the old podium. Subtract that
+  // camera offset only from the reference. On paper the thread is the court.
+  const ground = scene === reference ? floor + Math.min((height - floor) * .68, actorWidth * .45) : floor;
   const catchX = Math.max(width * .44, 606 * unit + 8);
   if (frame < 140) {
     // Let the runner enter from screen left. Track the stride on narrow
@@ -159,6 +179,7 @@ const strike = [
 ] as const;
 
 export function drawKick(ctx: Ink, art: Art, target: DOMPoint, scene: Layout, ms: number, cel?: Cel) {
+  if (!art.kick) return;
   const f = ms / FRAME;
   const scale = Math.min((scene.height * .97 - target.y) / 425, target.x / 401, 1.65);
   const left = target.x / scale;
@@ -247,6 +268,7 @@ function flight(scene: View, time: number) {
 
 function streak(ctx: Ink, art: Art, scene: Layout, time: number) {
   const ghost = art.trail;
+  if (!ghost || !art.body) return;
   const palette = ["#03dac9", "#009eff", "#485cfa", "#7946e8"];
   const strength = clamp((26 - time) / 4);
   ctx.save();

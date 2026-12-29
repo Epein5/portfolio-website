@@ -92,7 +92,7 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
               </button>
             </h2>
             <p>
-              I started with HTML and CSS. I’d change one line, refresh the page, and see what I’d just made.
+              I started with HTML and CSS. I’d change one line and hit refresh to see what I made.
             </p>
             <button type="button" className="ag-next" onClick={() => visit("rewind")}>
               Open the story

@@ -13,11 +13,39 @@ export function measureThread(rail: HTMLElement) {
   rail.style.setProperty("--strike", x + "px " + y + "px");
   return {
     x, y, shoe, width, height,
-    edge: stageBounds.right - left, stacked: style.getPropertyValue("--stacked").trim() === "1",
+    edge: stageBounds.right - left, start: stageBounds.left - left,
+    stacked: stage.hasAttribute("data-stacked"), wide: stage.hasAttribute("data-wide"),
   };
 }
 
 type Mark = ReturnType<typeof measureThread>;
+
+// The roll is fixed. The bend follows the resting foot and slack moves
+// into a single curl on the opposite side of the page.
+export function floorThread(mark: NonNullable<Mark>, marker: number, tension: number) {
+  const { x, y, start, edge, height, shoe } = mark;
+  const nearLeft = x < (start + edge) / 2;
+  const direction = nearLeft ? -1 : 1;
+  const a = nearLeft ? edge + 8 : start - 8;
+  const b = nearLeft ? start - 8 : edge + 8;
+  const base = y - Math.min(17, height * .16) * (1 - .36 * tension);
+  const before = x - direction * shoe * 2.45;
+  const after = x + direction * shoe * 2.6;
+  const loop = (before + a) * .5;
+  const size = height * .43 * (1 - tension * .66);
+  const p = (u: number, v: number) => (loop + direction * u * size).toFixed(1) + " " + (base + v * size).toFixed(1);
+  const depth = Math.min(1, Math.max(0, (Math.abs(x - marker) / shoe - .7) / 1.85));
+  const knotY = y + depth * depth * (3 - depth * 2) * (base - y);
+  const path = [
+    "M", a, base - 12, "Q", (a + loop) / 2, base + size * .45, p(0, 0),
+    "C", p(1.03, -.38), p(.38, -1.34), p(-.16, -.86),
+    "C", p(-.88, -.18), p(.22, .31), before, base,
+    "C", x - direction * shoe * 1.65, base, x - direction * shoe * 1.45, y, x, y,
+    "S", x + direction * shoe * 1.85, base, after, base,
+    "Q", (after + b) / 2, base + size * .35, b, base - 8,
+  ].join(" ");
+  return { path, knotY };
+}
 
 // From the very same thread that carries the scrubber, take one turn
 // under the soles. The free end gives a little when someone pulls the knot.
@@ -29,15 +57,9 @@ export function trail(mark: Mark, tension: number) {
   const slack = 1 - tension * 0.54;
   const p = (a: number, b: number) => (x + a * s).toFixed(1) + " " + (y + b * s * slack).toFixed(1);
   if (stacked) {
-    // A phone folds the film over the figure. Let the thread leave the
-    // margin before it comes back in, clear of the chapters and captions.
-    return [
-      " Q", (edge + start) / 2, top - 4, edge + 10, top - 2,
-      "M", edge + 10, y - s * 0.46, "C", p(2.3, -0.18), p(1.8, -0.03), p(1, 0),
-      "Q", p(-0.2, 0.04), p(-1.35, 0.02),
-      "C", p(-2.05, 0.02), p(-2, -0.57), p(-1.73, -0.36),
-      "S", p(-1.95, 0.25), p(-2.32, 0.14),
-    ].join(" ");
+    // The same weighted line goes out through the margin and comes
+    // back beneath the film, clear of the chapter labels and captions.
+    return [" Q", (edge + start) / 2, top - 4, edge + 10, top - 2, floorThread(mark, x, tension).path].join(" ");
   }
   const reach = x - s - start;
   return [

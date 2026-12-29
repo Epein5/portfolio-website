@@ -29,7 +29,13 @@ function Thumbnail({ id }: { id: SceneId }) {
     case "work":
       return (
         <span className="ag-thumb ag-t-pass">
-          <svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><use href="#ag-once" /></svg>
+          <svg viewBox="0 0 120 90" fill="none" aria-hidden="true">
+            <rect x="9" y="12" width="102" height="78" rx="9" fill="#fff9ed" stroke="#282522" strokeWidth="3"/>
+            <path stroke="#282522" strokeWidth="6" strokeLinecap="round" d="M48 22h24m-2 23h26m-26 12h18"/>
+            <path d="M54 0h12v23H54z" fill="#ba3120" stroke="#282522" strokeWidth="2"/>
+            <use href="#ag-once" x="19" y="31" width="42" height="42"/>
+            <path d="M67 75q16-16 13-7t18-3" stroke="#b23724" strokeWidth="2" />
+          </svg>
         </span>
       );
     case "singapore":

@@ -1,7 +1,9 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { chapters, measureFilm, nextInChapter, scenes, sceneFor } from "../src/components/filmstrip/scenes.ts";
+import { floorThread } from "../src/components/filmstrip/thread.ts";
 import { boardItems } from "../src/data/resume.ts";
+import { paperLayout } from "../src/lib/entrance/marks.ts";
 
 test("on a narrow screen the selected cover cycles within its chapter", () => {
   for (const { chapter } of chapters) {
@@ -20,8 +22,9 @@ test("the same five chapters fit the strip at every stop", () => {
     chapters.map((c) => c.chapter),
     ["Lore", "Work", "Toolkit", "Hobbies", "Contact"]
   );
-  for (const width of [280, 370, 474, 475, 680, 720]) {
-    const { compact, layouts } = measureFilm(width);
+  for (const width of [280, 370, 474, 475, 680, 720, 749.99]) {
+    const { compact, full, layouts } = measureFilm(width);
+    assert.equal(full, false);
     for (const [i, { sizes }] of layouts.entries()) {
       assert.ok(Math.abs(sizes.reduce((a, b) => a + b, 0) - width) < 0.001);
       assert.ok(sizes[i] > 0);
@@ -34,14 +37,96 @@ test("the same five chapters fit the strip at every stop", () => {
   }
 });
 
+test("from 750px all twelve frames stay open and under the pointer at every stop", () => {
+  for (const width of [750, 750.5, 960, 1102, 1280]) {
+    const { compact, full, layouts, sizes, stops, positionAt } = measureFilm(width);
+    assert.ok(full && !compact);
+    assert.equal(layouts.length, 12);
+    assert.equal(sizes.length, 12);
+    assert.equal(stops.length, 12);
+    let left = 0;
+    for (const [i, layout] of layouts.entries()) {
+      assert.ok(sizes[i] >= 4); // Narrower frames would be made inert during a drag.
+      assert.deepEqual(layout.sizes, sizes);
+      const center = left + sizes[i] / 2;
+      assert.ok(Math.abs(layout.x - center) < 0.001);
+      assert.ok(Math.abs(stops[i] - center) < 0.001);
+      assert.ok(Math.abs(positionAt(center) - i) < 0.001);
+      left += sizes[i];
+    }
+    assert.ok(Math.abs(left - width) < 0.001);
+  }
+});
+
 test("dragging the thread in either direction can reach every frame, including hidden ones", () => {
-  for (const width of [302, 670]) {
+  for (const width of [302, 670, 750, 1280]) {
     const { positionAt, stops } = measureFilm(width);
     assert.equal(positionAt(-1), 0);
     assert.equal(positionAt(width + 1), scenes.length - 1);
     for (const [i, x] of stops.entries()) {
       assert.equal(positionAt(x), i);
       if (i > 0) assert.ok(Math.abs(positionAt((stops[i - 1] + x) / 2) - (i - 0.5)) < 0.001);
+    }
+  }
+});
+
+test("the wide sheet requires landscape room in both dimensions and an unstacked stage", () => {
+  for (const [width, height, stacked, wide] of [
+    [859, 530, false, false], [860, 529, false, false], [860, 530, false, true],
+    [1079, 1000, false, false], [1080, 1000, false, true], [1080, 1000, true, false],
+    [390, 844, true, false],
+  ]) {
+    const page = paperLayout(width, height, stacked, false);
+    assert.equal(page.wide, wide);
+    if (!wide) {
+      assert.equal(page.anchor, width * (stacked ? 0.5 : 0.74));
+      assert.equal(page.baseline, height * (stacked ? 0.916 : 0.84));
+    }
+  }
+});
+
+test("the microphone takes space from the rail without moving the sheet or the shoes", () => {
+  for (const [width, height] of [[860, 530], [1280, 800], [1600, 1000], [2013, 1200]]) {
+    const quiet = paperLayout(width, height, false, false);
+    const mic = paperLayout(width, height, false, true);
+    assert.ok(quiet.wide && mic.wide);
+    assert.equal(quiet.railWidth, quiet.spread);
+    assert.ok(mic.railWidth < quiet.railWidth);
+    for (const key of ["top", "inset", "spread", "panel", "railTop", "railHeight", "baseline", "anchor"]) {
+      assert.equal(mic[key], quiet[key]);
+    }
+    assert.ok(mic.anchor > mic.inset + mic.panel && mic.anchor < mic.inset + mic.spread);
+    assert.ok(mic.railTop + mic.railHeight <= mic.sheetHeight);
+    assert.equal(mic.baseline, mic.top + mic.railTop - 12);
+    assert.ok(mic.controlX > mic.inset + mic.railWidth && mic.controlX < mic.inset + mic.spread);
+    assert.equal(mic.controlY + 46 / 2, mic.top + mic.railTop + mic.railHeight / 2);
+  }
+});
+
+test("the thread spans the page and meets the soles on either side, slack or pulled", () => {
+  const width = 1440;
+  for (const mic of [false, true]) {
+    const page = paperLayout(width, 900, false, mic);
+    const y = page.baseline - page.top - page.railTop;
+    for (const anchor of [page.anchor, width - page.anchor]) {
+      const x = anchor - page.inset;
+      const mark = {
+        x, y, shoe: 72.5, start: -page.inset, edge: width - page.inset,
+        width: page.railWidth, height: page.railHeight, stacked: false, wide: true,
+      };
+      for (const tension of [0, 0.5, 1]) {
+        for (const marker of [0, x, mark.width]) {
+          const { path, knotY } = floorThread(mark, marker, tension);
+          assert.ok(Number.isFinite(knotY));
+          if (marker === x) assert.equal(knotY, y);
+          // Inspect segment endpoints without specifying the control points or the number of curls.
+          const segments = path.split(/(?=[MCLQST])/).map(s => s.slice(1).trim().split(/[ ,]+/).map(Number));
+          assert.ok(segments.flat().every(Number.isFinite));
+          const ends = [segments[0].at(-2), segments.at(-1).at(-2)];
+          assert.ok(Math.min(...ends) <= mark.start && Math.max(...ends) >= mark.edge);
+          assert.ok(segments.some(p => Math.hypot(p.at(-2) - x, p.at(-1) - y) < 0.1));
+        }
+      }
     }
   }
 });

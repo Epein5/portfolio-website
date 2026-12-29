@@ -11,7 +11,7 @@
       [data-phase="basketball"]
     )
     .story-reel :is(.ag-title, .ag-window, .ag-gate, .ag-scrub, .ag-chapter-links, .ag-tip) {
-    animation: reel-arrive 0.53s cubic-bezier(0.17, 0.78, 0.29, 1) both;
+    animation: reel-arrive 0.53s cubic-bezier(0.17, 0.78, 0.29, 1) backwards;
   }
   .story-reel h1 {
     animation: reel-heading 0.16s ease-out;
@@ -58,7 +58,7 @@
     top: calc(var(--room) / 2);
     translate: -50% -50%;
     width: min(89%, max(345px, var(--room) * .91), var(--room), 590px);
-    height: min(var(--room), max(365px, 112vw), 670px);
+    height: min(var(--room), max(380px, 123vw), 670px);
   }
   .story-reel .ag-title {
     top: 10%;
@@ -125,9 +125,6 @@
   }
   .story-reel .ag-copy h2 {
     font-size: 7.91cqw;
-  }
-  .story-reel .ag-work h2 {
-    font-size: 7.4cqw;
   }
   .story-reel .ag-chapter-links button {
     font-size: 12px;
@@ -302,5 +299,110 @@
 @media (max-height: 610px) and (orientation: portrait), (max-height: 370px) {
   .story-reel .ag-title { top: 8.5%; }
   .story-reel .ag-title .ag-dir { height: 34px; width: 34px; }
+  .story-reel .ag-window { inset-block: 14.5% 29%; }
+}
+@media (max-height: 350px) and (orientation: landscape) {
+  .story-reel .ag-window { inset-block: 13.5% 27%; }
+  .story-reel .ag-board .ag-rail { top: calc(100% - 82px); height: 44px; }
+  .story-reel .ag-board .ag-chapter-links { top: calc(100% - 38px); }
+  .story-reel .ag-chapter-links button { min-height: 36px; }
   .story-reel .ag-lore .ag-copy p { font-size: 11.5px; line-height: 1.25; }
+}
+
+@media (max-height: 785px) and (orientation: portrait) {
+  .story-reel .ag-window { inset-block: 14.5% 28.75%; }
+  .story-reel .ag-board .ag-copy p { line-height: 1.23; }
+  .story-reel .ag-lore .ag-copy h2 { margin: 1.5cqw 0; }
+}
+
+/* During the basketball sequence, leave room for the catch. A
+   chapter click immediately brings the paper back, even during the run. */
+.light-stage[data-phase="basketball"] :is(.ag-window, .ag-tip) {
+  opacity: 0;
+  pointer-events: none;
+}
+.light-stage[data-phase="basketball"] .ag-window {
+  visibility: hidden;
+  transition: opacity .28s, visibility 0s .28s;
+}
+.light-stage[data-phase="basketball"] .ag-window .ag-chapter {
+  visibility: inherit !important;
+}
+.light-stage[data-phase="basketball"] .ag-window * { pointer-events: none; }
+.light-stage[data-phase="basketball"] .ag-tip { visibility: hidden; }
+.light-stage[data-phase="basketball"][data-stacked] .ag-rail {
+  top: 29%;
+}
+.light-stage[data-phase="basketball"][data-stacked] .ag-chapter-links {
+  top: calc(29% + clamp(51px, 13.8cqw, 88px) + 1cqw);
+}
+.light-stage[data-phase="basketball"]:not([data-wide], [data-stacked]) .ag-rail :is(.ag-scrub, .ag-gate, .ag-grab-line) {
+  display: none;
+}
+
+/* On phones use the extra height above the roll for readable type. */
+@media (max-aspect-ratio: 4/5), (max-width: 680px) and (orientation: portrait) {
+  .story-reel .ag-board .ag-copy p {
+    font-size: clamp(14px, min(4.4cqw, var(--room) * .034), 17px);
+    line-height: 1.32;
+  }
+  .story-reel .ag-copy .ag-overline {
+    font-size: clamp(10.5px, 3.35cqw, 13px);
+    letter-spacing: .02em;
+  }
+  .story-reel .ag-work .ag-pass-location {
+    font-size: 2.84cqw;
+    letter-spacing: 0;
+  }
+  .story-reel .ag-chapter-links button {
+    font-size: clamp(12px, 3.85cqw, 15px);
+  }
+  @container agBoard (max-width: 345px) {
+    .story-reel .ag-lore .ag-piece { left: 1%; width: 39.5%; }
+    .story-reel .ag-lore .ag-copy { left: 46%; width: 53%; }
+    .story-reel .ag-lore h2 { margin: 1.4cqw 0; font-size: 9.9cqw; }
+    .story-reel .ag-lore h2 em { font-size: 11.9cqw; }
+    .story-reel .ag-board .ag-copy p { line-height: 1.24; }
+    .story-reel .ag-source { font-size: 1.05em; }
+  }
+}
+
+/* The scene gets a moving page on a fixed, full-width strip. */
+.light-stage[data-wide] .ag-board {
+  top: var(--sheet-top);
+  left: var(--inset);
+  translate: none;
+  width: var(--page-width);
+  height: var(--sheet-height);
+}
+.light-stage[data-wide] .ag-title {
+  top: clamp(47px, 8.6%, 74px);
+  left: 0;
+  width: calc(var(--spread) - 92px);
+}
+.light-stage[data-wide] .ag-rail {
+  left: 0;
+  width: var(--rail-width);
+  height: var(--rail-height);
+  top: var(--rail-top);
+}
+.light-stage[data-wide] .ag-chapter-links {
+  left: 0;
+  width: var(--rail-width);
+  top: calc(var(--rail-top) + var(--rail-height) + 6px);
+}
+.light-stage[data-wide] .ag-window {
+  inset-block: 14.5% 29%;
+}
+.light-stage[data-wide][data-left] :is(.ag-window, .ag-table, .ag-viewer) {
+  transform: translateX(calc(var(--spread) - var(--page-width)));
+}
+.light-stage[data-wide] .ag-rail .ag-tip {
+  bottom: calc(100% + var(--rail-height) * .57);
+  font-size: clamp(18px, 3.25cqw, 24px);
+}
+.light-stage[data-wide] #ag-prints > .ag-gather {
+  left: calc(var(--spread) - 242px);
+  top: clamp(47px, 8.6%, 74px);
+  right: auto;
 }

@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useState, useSyncExternalStore, type CSSProperties } from "react";
 import { experience } from "@/data/resume";
 import "./keepsakes.css";
 
@@ -9,15 +9,36 @@ const skies = [
   { name: "Morning", color: "#9dd3d0", sun: "#ee593a", clouds: "#fffcf1" },
 ];
 
+const skyKey = "portfolio:sky";
+function savedSky() {
+  try {
+    const name = localStorage.getItem(skyKey);
+    return skies.findIndex(sky => sky.name === name);
+  } catch {
+    return -1;
+  }
+}
+function subscribe(change: () => void) {
+  window.addEventListener("storage", change);
+  return () => window.removeEventListener("storage", change);
+}
+
 // The value in the line below is the actual CSS background of this little page.
 export function FirstPage() {
-  const [index, setIndex] = useState(0);
+  const saved = useSyncExternalStore(subscribe, savedSky, () => -1);
+  const [chosen, setChosen] = useState<number>();
+  const index = chosen ?? Math.max(0, saved);
   const sky = skies[index];
   const inks = { "--sun": sky.sun, "--cloud": sky.clouds } as CSSProperties;
+  function changeSky() {
+    const next = (index + 1) % skies.length;
+    setChosen(next);
+    try { localStorage.setItem(skyKey, skies[next].name); } catch { /* Still works for this visit. */ }
+  }
   return (
     <div className="ag-piece">
       <button type="button" className="ag-browser"
-        onClick={() => setIndex(i => (i + 1) % skies.length)}
+        onClick={changeSky}
         aria-label="Change the sky" aria-describedby="ag-sky-status">
         <span className="ag-browser-bar" aria-hidden="true">
           <i /><i /><i />index.html
@@ -39,7 +60,7 @@ export function FirstPage() {
         <span className="ag-source">
           background: <b key={index}><i style={{ background: sky.color }} />{sky.color}</b>;
         </span>
-        <span className="ag-edit-note">change the sky
+        <span className="ag-edit-note" data-learned={chosen !== undefined || saved >= 0}>change the sky
           <svg viewBox="0 0 46 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
             <path d="M3 25Q33 29 39 4m-9 5 10-6 2 11" />
           </svg>

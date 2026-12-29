@@ -15,19 +15,25 @@ Open [the portfolio](http://localhost:3000). On the first visit, tap the glowing
 
 After the signature, the [filmstrip](src/components/filmstrip/Filmstrip.tsx) opens on “Hello, world.” Select a chapter or drag the red thread to scrub through the full story. With focus on the strip, use the arrow keys, Home and End. On narrow screens, tap the selected frame again to advance through that chapter.
 
+The thread draws out from the landing and bends under the shoes. On wide displays, the film stays put while Aayush changes sides with a [hand sign and teleport](assets/avatar/motion/TELEPORT.md). A drag commits the move on release. Phones keep the film above the character and place the subtitles beside him. Reduced motion keeps the character at his original mark.
+
+Select the little browser to change the sky over Kathmandu. Its film frame and CSS swatch track the same color. The browser remembers the palette name under `portfolio:sky`. Run `npm run test:filmstrip` for the geometry, topic and navigation checks.
+
 Select the drawing stack to scatter seven original sketches. Select a sheet to enlarge it, then use the arrows to browse or Escape to return. On the guitar, pluck a string, drag across several or use keys 1–6. The strings use Web Audio locally.
 
 Voice replies can select matching scenes. Earlier jobs, awards, education and projects retain their detailed answer cards. The filmstrip works without voice credentials. The Speak switch is shown when voice is configured and available on the current host.
 
 ### Greeting
 
-Gemini writes a brief introduction during the entrance and picks a word to emphasize. On a quiet start, the [comic caption](src/components/voice-caption.css) appears during the wave. Tapping the A enables audio. The spoken greeting waits until the avatar faces forward after the wave. A slow voice response can arrive later.
+The [greeting](src/lib/voice/greeting.ts) uses the browser language and, for an English fallback, a coarse country hint from Vercel. The welcome route returns a language code. The browser stores a `portfolio:visited` flag for “welcome back.” This requires no account or database. If storage is unavailable, the first-visit greeting still works.
+
+With voice configured, Gemini writes a brief introduction during the entrance and picks a word to emphasize. The [comic caption](src/components/voice-caption.css) appears during the wave. Tapping the A enables audio. The spoken greeting waits until the avatar faces forward and expires if audio has not started within 3.2 seconds of settling. Skipped intros, slow responses and unconfigured sites use a local caption.
 
 ### Speak
 
 Configure `GOOGLE_API_KEY`, `FISH_API_KEY` and `FISH_VOICE_ID` in the server’s untracked `.env.local` and restart Next.js. The homepage uses the same-origin [voice route](src/app/api/voice/route.ts) on localhost. Outside loopback the route requires `PORTFOLIO_VOICE_ENABLED=1`. Keep provider credentials server-side. Check project quotas and add appropriate traffic limits before opening the endpoint to the public.
 
-The **Speak** switch under the podium requests microphone access and pauses the idle performance. When permission is pending or blocked, Aayush [points up](assets/avatar/motion/voice-point.md) and Gemini writes the hint. Select **Retry mic** after changing site permissions. The camera stays off.
+The **Speak** switch requests microphone access and pauses the idle performance. When permission is pending or blocked, Aayush [points up](assets/avatar/motion/voice-point.md) and Gemini writes the hint. Select **Retry mic** after changing site permissions. The camera stays off.
 
 The [audio processor](public/voice-capture.js) detects pauses locally and sends one utterance at a time, up to 20 seconds. Gemini transcribes the audio and answers from the portfolio. Captions arrive first. Only the plain reply goes to Fish Audio with the configured voice.
 
@@ -41,7 +47,7 @@ Use [the avatar skill](.agents/skills/aayush-avatar/SKILL.md) for Aayush 02. The
 
 Run `node .agents/skills/aayush-avatar/scripts/avatar.cjs verify` to check the approved turn and its exposure list.
 
-After a full right and left turn, Aayush faces forward. Once the page stays quiet for 5.5 seconds, he summons the guitar, fits the capo and plays the Basanta instrumental while watching the fretboard. After the guitar disappears, Aayush makes the hand sign and vanishes in smoke. He sprints in from screen left, catches the pass from the right and plays on open ground. After the spin, he teleports onto the podium with the ball, takes a three-pointer and returns to his idle turns. The left side stays clear of placeholder text and links. A late tap joins the guitar audio in progress. Escape, changing themes or hiding the tab stops the sequence.
+If left undisturbed through a full right and left turn, Aayush faces forward. Once the page stays quiet for 5.5 seconds, he summons the guitar, fits the capo and plays the Basanta instrumental while watching the fretboard. After the guitar disappears, Aayush makes the hand sign and vanishes in smoke. He sprints in from screen left, catches the pass from the right and plays on open ground. After the spin, he teleports back to his mark with the ball, takes a three-pointer and returns to his idle turns. Browsing the film takes priority over idle performances. A late tap joins the guitar audio in progress. Escape, changing themes or hiding the tab stops the sequence.
 
 Run `node assets/avatar/basanta/web.cjs --check` to verify both sets of drawings, their shared standing pose and the approved mix. The [performance guide](assets/avatar/basanta/performance/WORKFLOW.md) covers the current takes. The [Take 06 player](assets/avatar/basanta/WORKFLOW.md) remains a separate study of the guitar technique.
 
