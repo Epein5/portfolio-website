@@ -193,6 +193,11 @@
   opacity: 1;
   transform: none;
 }
+.resume-trigger:focus-visible { outline: none; }
+.resume-trigger:focus-visible .resume-icon::before {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .resume-icon path:first-child { transform-origin: center; }
 .resume-sheet button[aria-expanded="true"] .resume-icon svg { transform: rotate(90deg); }
 .resume-sheet button[aria-expanded="true"] .resume-icon path:first-child { transform: scaleX(0); }
@@ -208,7 +213,6 @@
   visibility: hidden;
 }
 .resume-entries { font-size: .89rem; line-height: 1.63; color: #b9c6d9; }
-.resume-section .resume-entries { margin-left: var(--rail); }
 .resume-entries > * { opacity: 0; transform: translateY(-7px); }
 .resume-entries h3 { margin-bottom: .15rem; font-size: .95rem; }
 .resume-sheet [data-open="true"] { --fold: 460ms cubic-bezier(.32,.16,.2,1); }
@@ -232,9 +236,7 @@
   background: #101725;
 }
 .resume-position:first-child::after { background: #d3e3f5; box-shadow: 0 0 10px #b6d9ff80; }
-.experiment-question { margin: .2rem 0; color: #dce7f5; }
 .resume-footer {
-  justify-content: space-between;
   flex-wrap: wrap;
   gap: .5rem 1rem;
   border-top: 1px solid var(--line);
@@ -242,30 +244,17 @@
   color: var(--muted);
   font-size: .8rem;
 }
+.resume-footer .resume-copy { margin-left: auto; }
 
 /* A single button owns the whole project row, except its two direct links. */
 .resume-work { padding-bottom: .6rem; }
 .resume-work > h2 { padding-top: .5rem; }
 .work-list { min-width: 0; margin-top: -.6rem; }
 .work-list > div + div .work-item { border-top: 1px solid #bacfee16; }
-.work-summary, .project-trigger { display: flex; align-items: center; }
-.work-summary { position: relative; justify-content: space-between; gap: .75rem; padding: .9rem 2.6rem .9rem 0; }
-.project-trigger { gap: .9rem; text-align: left; }
+.work-summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .9rem 2.6rem .9rem 0; }
+.project-trigger { display: block; text-align: left; }
 .project-trigger::after { content: ""; position: absolute; inset: 0; }
 .project-trigger .resume-icon { position: absolute; right: 0; top: calc(50% - 10px); }
-.project-symbol {
-  flex: 0 0 2.375rem;
-  height: 2.375rem;
-  display: grid;
-  place-items: center;
-  color: #adcfff;
-  border: 1px solid color-mix(in srgb,currentColor 17%,transparent);
-  border-radius: .65rem;
-  background: color-mix(in srgb,currentColor 8%,transparent);
-}
-#flightbuddy .project-symbol, #research .project-symbol { color: #bdb4fc; }
-#liver .project-symbol { color: #91dac9; }
-#fashion .project-symbol, #youtube .project-symbol { color: #e3bbaa; }
 .project-caption { display: grid; }
 .project-caption > span { font-weight: 400; margin-top: .08rem; }
 .project-trigger:hover strong { color: var(--accent); }
@@ -369,7 +358,7 @@
 .resume-sheet [data-match="no"]:not(:hover,:focus-within) { opacity: .74; }
 .resume-section[data-match="yes"] .resume-preview,
 .resume-entries > [data-match="yes"] h3,
-.work-item[data-match="yes"] :is(strong, .project-symbol) { color: var(--accent); }
+.work-item[data-match="yes"] strong { color: var(--accent); }
 .resume-entries > [data-match="yes"], .work-item[data-match="yes"] {
   background: linear-gradient(90deg,#92cbff12,transparent);
   border-left: 2px solid var(--accent);
@@ -382,6 +371,7 @@
     transition: opacity .18s, transform .25s var(--ease), visibility .18s;
   }
   .resume-trigger::before { transition: transform .42s var(--ease); }
+  .resume-trigger { transition: padding-bottom var(--fold); }
   .resume-icon svg { transition: transform .38s var(--ease); }
   .resume-icon path:first-child { transition: transform .28s var(--ease); }
   .resume-preview { transition: grid-template-rows var(--fold), opacity .17s .11s, transform .29s var(--ease); }
@@ -395,7 +385,7 @@
   [data-open="true"] > .resume-panel .resume-entries > :nth-child(2) { transition-delay: 85ms; }
   [data-open="true"] > .resume-panel .resume-entries > :nth-child(3) { transition-delay: 125ms; }
   [data-open="true"] > .resume-panel .resume-entries > :nth-child(n+4) { transition-delay: 165ms; }
-  .resume-sheet[data-jumping="true"] :is(.resume-panel, .resume-preview, .resume-entries > *) { transition: none; }
+  .resume-sheet[data-jumping="true"] :is(.resume-trigger, .resume-panel, .resume-preview, .resume-entries > *) { transition: none; }
   .work-item[data-open="true"] .project-flow li + li::before {
     animation: resume-connect .42s .24s var(--ease) backwards;
   }
@@ -410,9 +400,18 @@
 @media (width < 49rem) {
   .resume-sheet { --rail: 8.2rem; }
   .project-actions { gap: .7rem; }
-  .project-trigger { gap: .65rem; }
-  .project-symbol { flex-basis: 2rem; height: 2rem; }
   .skill-group { grid-template-columns: 1fr; }
+}
+@media (width >= 43rem) {
+  /* Replace the preview in place, keeping the heading and toggle clickable. */
+  .resume-section { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .resume-section > h2, .resume-section > .resume-panel { grid-area: 1 / 1; align-self: start; }
+  .resume-section > .resume-panel {
+    position: relative;
+    margin: 1rem 2.6rem 0 calc(var(--rail) - 2rem);
+  }
+  /* Allow room inside the clipping panel for the experience timeline. */
+  .resume-section .resume-entries { padding-left: 2rem; }
 }
 @media (width < 43rem) {
   .resume-sheet { --rail: 0rem; }
@@ -433,6 +432,7 @@
   .resume-contacts { gap: .16rem 1rem; }
   .resume-row, .resume-trigger { grid-template-columns: 1fr; padding-block: .9rem; }
   .resume-trigger { grid-template-columns: 1fr 1.5rem; }
+  .resume-trigger[aria-expanded="true"] { padding-bottom: .4rem; }
   .resume-trigger .resume-icon { grid-column: 2; grid-row: 1; justify-self: end; }
   .resume-preview { grid-column: 1 / -1; grid-row: 2; }
   .resume-preview > span::before { display: block; content: ""; height: .2rem; }
@@ -445,9 +445,8 @@
 }
 @media (width < 35rem) {
   .work-summary { display: grid; gap: .25rem; padding: .85rem 1.9rem .55rem 0; }
-  .project-trigger { align-items: flex-start; }
   .project-trigger .resume-icon { top: 1.1rem; }
-  .project-actions { padding-left: 2.65rem; gap: 1.15rem; }
+  .project-actions { gap: 1.15rem; }
   .project-overview { grid-template-columns: 1fr; }
   .project-overview a { grid-row: 1; }
   .project-flow { gap: 1rem; font-size: .74rem; }

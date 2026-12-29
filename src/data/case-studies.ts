@@ -98,20 +98,3 @@ const notes: Record<string, CaseStudy> = {
 };
 
 export const studies = projects.map(({ repo, video }) => ({ repo, video, ...notes[repo] }));
-
-export const experiments = [
-  {
-    id: "univoice",
-    name: "UniVoice",
-    question: "Can a voice assistant answer campus admissions questions?",
-    detail: "I fine-tuned Whisper for speech recognition and used retrieval over university documents to ground the answers. I measured transcription errors and speech quality separately.",
-    skills: ["Python", "FastAPI", "LangChain", "RAG", "Vector databases"],
-  },
-  {
-    id: "voice-interface",
-    name: "Voice portfolio",
-    question: "What should happen while a voice reply is loading?",
-    detail: "I’m testing a version of this portfolio that shows a caption and pulls up relevant work while the audio is still being generated.",
-    skills: ["TypeScript", "Next.js"],
-  },
-];

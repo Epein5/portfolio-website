@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { flushSync } from "react-dom";
 import { awards, education, profiles, skills } from "@/data/resume";
-import { experiments, roles, studies } from "@/data/case-studies";
+import { roles, studies } from "@/data/case-studies";
 import { CopyButton, email, ExternalLink } from "./ResumeLinks";
 import ResumeProject from "./ResumeProject";
 import Section from "./ResumeSection";
@@ -15,8 +15,7 @@ const featured = 3;
 const currentRole = roles[0];
 const evidence = [
   ...roles.map(({ id, company, skills }) => ({ id, name: company, skills, section: "experience" })),
-  ...studies.map(({ id, name, skills }, i) => ({ id, name, skills, section: i >= featured ? "all" : "selected" })),
-  ...experiments.map(({ id, name, skills }) => ({ id, name, skills, section: "experiments" })),
+  ...studies.map(({ id, name, skills }, i) => ({ id, name, skills, section: i >= featured ? "all" : "projects" })),
 ];
 const linkedSkills = new Set(evidence.flatMap((item) => item.skills.map((name) => name.toLowerCase())));
 
@@ -101,7 +100,7 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
                   : currentRole.company}
               </strong>
             </p>
-            <p>Building a voice-interactive portfolio and exploring how AI agents work together.</p>
+            <p>Full-stack development and AI orchestration</p>
           </div>
         </section>
 
@@ -125,7 +124,7 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
         </Section>
 
         <section className="resume-row resume-work">
-          <h2><ResumeLabel>Selected work</ResumeLabel></h2>
+          <h2><ResumeLabel>Projects</ResumeLabel></h2>
           <div className="work-list">
             {studies.map((study, i) => (
               <div key={study.id} className="resume-reveal" hidden={i >= featured && !all.open}>
@@ -133,7 +132,7 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
               </div>
             ))}
             <button type="button" className="resume-more resume-reveal" onClick={all.onToggle} aria-expanded={all.open}>
-              {all.open ? "Show selected projects" : `View all ${studies.length} projects`}
+              {all.open ? "Show fewer projects" : `View all ${studies.length} projects`}
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="m4 6 4 4 4-4" />
               </svg>
@@ -141,17 +140,6 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
             </button>
           </div>
         </section>
-
-        <Section title="Research & experiments" preview="UniVoice and conversational interfaces"
-          {...disclosure("experiments")} match={matchingNames("experiments")}>
-          {experiments.map(({ id, name, question, detail }) => (
-            <section key={id} id={id} tabIndex={-1} data-match={highlight(id)}>
-              <h3>{name}</h3>
-              <p className="experiment-question">{question}</p>
-              <p>{detail}</p>
-            </section>
-          ))}
-        </Section>
 
         <Section title="Skills" preview="Python, FastAPI, Next.js, LangGraph, Vercel" {...disclosure("skills")}>
           <div className="skill-browser">
@@ -213,9 +201,11 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
         </section>
       </div>
       <footer className="resume-footer">
-        <Link href={standalone ? "/" : "/resume"} prefetch={false}>
-          {standalone ? "Interactive portfolio" : "Open standalone résumé"} <span aria-hidden>↗</span>
-        </Link>
+        {!standalone && (
+          <Link href="/resume" prefetch={false}>
+            Open standalone résumé <span aria-hidden>↗</span>
+          </Link>
+        )}
         <CopyButton link />
       </footer>
     </article>
