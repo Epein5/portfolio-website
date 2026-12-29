@@ -3,6 +3,7 @@ import { useState } from "react";
 import { experience, lessons, profiles, type BoardSelection } from "@/data/resume";
 import type { SceneId } from "./scenes";
 import GuitarStrings from "./GuitarStrings";
+import Postcard from "./Postcard";
 import Toolkit from "./Toolkit";
 import { SignatureInk } from "../SignatureIntro";
 import { email } from "../ResumeLinks";
@@ -200,43 +201,7 @@ export default function Scene({ id, visit, inspect, open, spread, selection }: P
         </>
       );
     case "singapore":
-      return (
-        <>
-          <div className="ag-piece">
-            <div className="ag-cardback"></div>
-            <figure className="ag-print">
-              <div className="ag-trip-view">
-                <svg
-                  viewBox="0 0 240 196"
-                  preserveAspectRatio="xMidYMid slice"
-                  role="img"
-                  aria-label="Illustrated postcard of Singapore’s waterfront"
-                >
-                  <use href="#ag-sin" />
-                </svg>
-              </div>
-              <i className="ag-tape"></i>
-              <figcaption>Singapore</figcaption>
-            </figure>
-            <span className="ag-boarding" aria-hidden="true">
-              SIN{" "}
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M2 13v-2l8-1 5-8h2l-2 8 6 1q3 1 0 2l-6 1 2 8h-2l-5-8-8-1M3 12 1 7h2l3 5-3 5H1Z" />
-              </svg>
-            </span>
-          </div>
-          <div className="ag-copy">
-            <div className="ag-overline">Travel journal</div>
-            <h2>
-              <em>Singapore.</em>
-            </h2>
-            <p>I went to Singapore for work.</p>
-            <button className="ag-next" type="button" onClick={() => visit("tool")}>
-              My toolkit
-            </button>
-          </div>
-        </>
-      );
+      return <Postcard next={() => visit("tool")} />;
     case "tool":
       return (
         <>

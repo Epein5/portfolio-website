@@ -1,9 +1,4 @@
-// A quiet margin note, independent of voice, location and the visitor's time zone.
-function kathmanduTime(now: Date) {
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kathmandu", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-  }).format(now);
-}
+import { kathmandu } from "./cityTime";
 
 export function mountWatch(stage: HTMLElement, pause: () => boolean, resume: () => void) {
   const button = stage.querySelector<HTMLButtonElement>(".light-watch")!;
@@ -15,7 +10,7 @@ export function mountWatch(stage: HTMLElement, pause: () => boolean, resume: () 
   function update() {
     const now = new Date();
     time.dateTime = now.toISOString();
-    time.textContent = kathmanduTime(now);
+    time.textContent = kathmandu.format(now);
     clearTimeout(minute);
     minute = window.setTimeout(update, 60020 - (now.getTime() % 60000));
   }

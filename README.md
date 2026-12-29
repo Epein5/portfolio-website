@@ -27,7 +27,9 @@ On the notebook page, select any handwritten line or follow the arrow through Py
 
 In Toolkit, use the four tabs on the folder to browse examples. A spoken question opens the matching tab and can show a more specific example, such as document search under AI or monitoring under Ship.
 
-On the Oncefound page, select the pass for previous roles. The Singapore link still opens the travel journal. A stack opens over the film and keeps the frame underneath. Select a pass or use the arrows to browse. Close it with the × or Escape to return to the same button and lesson.
+On the Oncefound page, select the pass for previous roles. The Singapore link opens a postcard from the work trip. A stack opens over the film and keeps the frame underneath. Select a pass or use the arrows to browse. Close it with the × or Escape to return to the same button and lesson.
+
+The Singapore postcard and its film frame follow the local hour. Turn the card over to compare the clocks in Singapore and Kathmandu. Both use the same instant from the device clock, with no location request.
 
 In Contact, the signed letter opens an email draft. The Résumé link opens the standalone web version.
 

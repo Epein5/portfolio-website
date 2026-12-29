@@ -5,6 +5,27 @@ import { floorThread } from "../src/components/filmstrip/thread.ts";
 import { fileForSkill } from "../src/data/toolkit.ts";
 import { boardItems } from "../src/data/resume.ts";
 import { paperLayout, stageScale } from "../src/lib/entrance/marks.ts";
+import { kathmandu, postcardTime } from "../src/lib/entrance/cityTime.ts";
+
+test("the travel postcard follows Singapore hours and shares the watch's Kathmandu time", () => {
+  for (const [instant, sky, local, home] of [
+    ["2026-12-29T15:59Z", "night", "23:59", "21:44"],
+    ["2026-12-29T16:00Z", "night", "00:00", "21:45"],
+    ["2026-12-29T18:15Z", "night", "02:15", "00:00"],
+    ["2026-12-29T22:00Z", "morning", "06:00", "03:45"],
+    ["2026-12-30T00:00Z", "day", "08:00", "05:45"],
+    ["2026-12-30T10:00Z", "evening", "18:00", "15:45"],
+    ["2026-12-30T12:00Z", "night", "20:00", "17:45"],
+  ]) {
+    const now = new Date(instant);
+    const card = postcardTime(now);
+    assert.equal(card.light, sky);
+    assert.equal(card.away.text, local);
+    assert.equal(card.home.text, home);
+    assert.equal(card.home.text, kathmandu.format(now));
+    assert.equal(card.ahead, 135);
+  }
+});
 
 test("spoken skills open the right file and show a category-specific example", () => {
   const pages = boardItems.skills.map(fileForSkill);

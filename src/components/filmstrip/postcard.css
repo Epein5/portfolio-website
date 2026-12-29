@@ -1,0 +1,121 @@
+.story-reel .ag-singapore .ag-piece {
+  top: 46%;
+  width: 41%;
+  left: 3.1%;
+}
+.story-reel .ag-postcard {
+  position: absolute;
+  inset: 0;
+  perspective: 145cqw;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.story-reel .ag-trip-paper {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateZ(-4deg);
+}
+.story-reel .ag-postcard[aria-pressed="true"] .ag-trip-paper {
+  transform: rotateZ(-2deg) rotateY(-180deg);
+}
+.story-reel .ag-trip-paper .ag-print {
+  backface-visibility: hidden;
+  transform: rotateY(0);
+}
+.story-reel .ag-trip-paper .ag-trip-back {
+  padding: 0;
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(#fff9ebc9, #fff9ebc9) padding-box, var(--grain) padding-box,
+    repeating-linear-gradient(125deg, #c34530 0 2cqw, #fef4dd 2cqw 3.5cqw,
+      #21445d 3.5cqw 5.5cqw, #fef4dd 5.5cqw 7cqw) border-box;
+  border: .9cqw solid transparent;
+}
+.story-reel .ag-postmark {
+  width: 100%;
+  height: 100%;
+  font: 700 38px/1 var(--hand);
+}
+.story-reel .ag-postmark .ag-post-town {
+  font: 700 14px/1 var(--type);
+  letter-spacing: .04em;
+}
+.story-reel .ag-postmark .ag-hours {
+  font: 700 30px/1 var(--type);
+  letter-spacing: -.055em;
+}
+.story-reel .ag-postmark [text-anchor] .ag-hours { font-size: 26px; }
+.story-reel .ag-postcard .ag-again {
+  position: absolute;
+  width: 100%;
+  top: 97%;
+  rotate: -3deg;
+}
+.story-reel .ag-trip-sign {
+  display: flex;
+  height: 20%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5%;
+  font: 650 4.7cqw/1 var(--hand);
+}
+.story-reel .ag-singapore .ag-copy h2 em {
+  color: var(--oxide);
+  font-size: 1.28em;
+  letter-spacing: -.046em;
+}
+.story-reel .ag-singapore .ag-copy time {
+  font-weight: 650;
+  font-family: var(--font-geist-sans), var(--bold);
+  font-variant-numeric: tabular-nums;
+}
+.story-reel .ag-trip-view {
+  display: block;
+  height: 80%;
+  position: relative;
+}
+.story-reel .ag-trip-view svg,
+.story-reel .ag-t-sg svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.story-reel .ag-boarding {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1.15cqw;
+  bottom: 23%;
+  right: 1.5%;
+  font: 700 3.88cqw/1 var(--type);
+  background: #fff6dd;
+  color: #ac351c;
+  padding: 1.5cqw 1.3cqw;
+  box-shadow: var(--stock);
+  transform: rotate(10deg);
+  border-block: 0.43cqw solid #be3c29;
+}
+.story-reel .ag-boarding svg {
+  width: 4cqw;
+  height: 4cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-reel .ag-trip-paper {
+    transition: transform .61s cubic-bezier(.32,.04,.18,1), translate .25s;
+  }
+  .story-reel .ag-postcard[aria-pressed="true"] .ag-frank {
+    animation: ag-post-ink .23s .32s both;
+  }
+  @keyframes ag-post-ink {
+    from { opacity: 0; scale: 1.19; }
+    45% { opacity: 1; scale: .96; }
+    to { opacity: 1; scale: 1; }
+  }
+  .story-reel .ag-postcard:focus-visible .ag-trip-paper { translate: 0 -.8cqw; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .story-reel .ag-postcard:hover .ag-trip-paper { translate: 0 -.8cqw; }
+}
