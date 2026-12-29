@@ -89,6 +89,7 @@ export function mountStrip(
   let goal: number | undefined, grip: Grip | undefined;
   let unfolded = 0;
   let bounce = 0, spring = 0;
+  let settle = 0, floorSlack = 1;
   let geometry: ReturnType<typeof measureFilm>;
 
   function paintThread(progress: number) {
@@ -116,7 +117,7 @@ export function mountStrip(
       ring.style.removeProperty("--thread-y");
       const thread = threadPath(width, height, marker, progress, tension);
       grab.setAttribute("d", thread);
-      cord.setAttribute("d", thread + trail(foot, pull));
+      cord.setAttribute("d", thread + trail(foot, pull, floorSlack));
     }
   }
 
@@ -319,6 +320,27 @@ export function mountStrip(
     else paintThread(position);
   });
   anchor.observe(stage, { attributes: true, attributeFilter: ["style", "data-phase"] });
+  // A long answer can reach the shoes on small phones. Pull the curl
+  // flat as the words arrive, then let it open up again on dismissal.
+  const words = stage.querySelector<HTMLElement>(".voice-words")!;
+  const letters = new ResizeObserver(() => {
+    if (!mark?.stacked) return;
+    const room = mark.y + (rail.getBoundingClientRect().top - words.getBoundingClientRect().bottom) / mark.zoom;
+    const next = room < 19 ? 0 : Math.min(1, (room - 10) / (height * .65));
+    cancelAnimationFrame(settle);
+    const from = floorSlack;
+    if (from === next) return;
+    const start = performance.now();
+    function tick(now: number) {
+      const elapsed = Math.max(0, now - start);
+      const t = reduced.matches ? 1 : Math.min(1, elapsed / (next > from ? 350 : 170));
+      floorSlack = next + (from - next) * (1 - t) ** 3;
+      if (mark?.stacked) paintThread(position);
+      if (t < 1) settle = requestAnimationFrame(tick);
+    }
+    tick(start);
+  });
+  letters.observe(words);
   resize();
   return {
     activateFrame,
@@ -332,6 +354,8 @@ export function mountStrip(
       events.abort();
       stop();
       cancelAnimationFrame(bounce);
+      cancelAnimationFrame(settle);
+      letters.disconnect();
       observer.disconnect();
       anchor.disconnect();
     },

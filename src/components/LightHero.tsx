@@ -63,7 +63,7 @@ export default function LightHero({ active, signature, voice }: Props) {
       <div className="light-content">
         <Filmstrip selection={board} start={scene} cue={cue} follow={follow}
           close={() => entrance.current?.showBoard(null)} />
-        <div className={`voice-words ${display.variable}`}>
+        <div className={`voice-words ${display.variable}`} role="group" aria-label="Aayush’s captions">
           <div className="voice-wait" hidden>
             <span>Waiting for Fish Audio · <span data-voice-elapsed /></span>
             <button type="button">Skip audio</button>
@@ -77,12 +77,13 @@ export default function LightHero({ active, signature, voice }: Props) {
               <path d="M54 30 12 1 9 9ZM48 38 0 26 2 35ZM44 45 13 51 18 59Z" />
               <path d="m39 10 3 9 9 3-9 2-3 9-2-9-9-2 9-3z" fill="#ffca36" />
             </svg>
-            <span className="voice-caption" dir="auto" role="status" aria-atomic="true" />
+            <span className="voice-caption" dir="auto" aria-hidden />
             <svg className="voice-impact" viewBox="0 0 56 68" aria-hidden fill="currentColor">
               <path d="M2 31 43 0 47 9ZM9 39 55 22 54 32ZM8 46 46 51 42 60Z" />
               <path d="m13 2 3 8 8 3-8 2-3 9-2-9-8-2 8-3z" fill="#bd50a8" />
             </svg>
           </span>
+          <span className="voice-transcript sr-only" dir="auto" role="status" aria-atomic="true" />
         </div>
       </div>
       <button type="button" className="light-watch" aria-label="Check Aayush’s watch"

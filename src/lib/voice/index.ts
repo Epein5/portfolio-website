@@ -2,7 +2,7 @@ import type { Turn } from "../portfolio-voice";
 import type { BoardSelection } from "../../data/resume";
 import { listen, openMic } from "./microphone";
 import { playReply, voiceRequest, VoiceRequestError } from "./transport";
-import { printCaption } from "./caption";
+import { cueReader, printCaption } from "./caption";
 import { createVoiceActing } from "./acting";
 import { rememberWelcome, startWelcome } from "./greeting";
 
@@ -26,6 +26,8 @@ export function mountVoice(
   stage.querySelector<HTMLElement>("#voice-info")!.hidden = disabled;
   const label = button.querySelector<HTMLElement>("[data-voice-label]")!;
   const caption = stage.querySelector<HTMLElement>(".voice-caption")!;
+  const transcript = stage.querySelector<HTMLElement>(".voice-transcript")!;
+  const preview = stage.querySelector<HTMLElement>(".voice-words")!;
   const notice = stage.querySelector<HTMLElement>(".voice-notice")!;
   const waiting = stage.querySelector<HTMLElement>(".voice-wait")!;
   const elapsed = waiting.querySelector<HTMLElement>("[data-voice-elapsed]")!;
@@ -37,6 +39,31 @@ export function mountVoice(
   let greeted = false;
   let ready: Promise<void> | undefined;
   let timer = 0;
+  let lingering = false;
+
+  // Before sound arrives (or if it never does), keep the full text
+  // readable with a keyboard and fade just the edges that have more ink.
+  function scrollEdges() {
+    const range = preview.scrollHeight - preview.clientHeight;
+    const scrollable = range > 1 && getComputedStyle(preview).overflowY === "auto";
+    preview.toggleAttribute("data-above", scrollable && preview.scrollTop > 1);
+    preview.toggleAttribute("data-below", scrollable && preview.scrollTop < range - 1);
+    if (scrollable) preview.tabIndex = 0;
+    else preview.removeAttribute("tabindex");
+  }
+  const edges = new ResizeObserver(scrollEdges);
+  edges.observe(preview);
+  edges.observe(caption);
+  function reading() {
+    scrollEdges();
+    if (!lingering) return;
+    clearTimeout(timer);
+    delete caption.dataset.leaving;
+    if (!preview.matches(":focus-within")) fadeWords(4500);
+  }
+  preview.addEventListener("scroll", reading, { passive: true });
+  preview.addEventListener("focusin", reading);
+  preview.addEventListener("focusout", reading);
 
   function state(value: keyof typeof labels) {
     stage.dataset.voice = value;
@@ -46,8 +73,17 @@ export function mountVoice(
     if (value !== "pending" && value !== "blocked") delete stage.dataset.pointing;
   }
   function clearWords() {
+    lingering = false;
     notice.textContent = "";
+    transcript.textContent = "";
     printCaption(caption, "");
+  }
+  function fadeWords(after: number, done = clearWords) {
+    // Only timed dismissals fade. Escape or a new turn clears immediately.
+    timer = window.setTimeout(() => {
+      caption.dataset.leaving = "";
+      timer = window.setTimeout(done, 140);
+    }, after - 140);
   }
   function stop() {
     task?.abort();
@@ -87,6 +123,8 @@ export function mountVoice(
     }
     function show(turn: Turn) {
       if (signal.aborted) return;
+      transcript.dir = "auto";
+      transcript.textContent = turn.reply;
       printCaption(caption, turn.reply, turn.emphasis);
       if (question && turn.board) showBoard(turn.board);
       if (!context || !queued) return;
@@ -134,7 +172,12 @@ export function mountVoice(
     if (question) state("speaking");
     signal.addEventListener("abort", acting.stop, { once: true });
     try {
-      await playReply(context, result.mp3, signal, acting.talk, lead);
+      const { reply, emphasis = "" } = result.turn;
+      const compact = stage.hasAttribute("data-stacked") || stage.clientHeight < 530;
+      const reader = question ? cueReader(caption, reply, emphasis, compact ? 36 : 58) : undefined;
+      await playReply(context, result.mp3, signal, (audio, clip, start) => {
+        acting.talk(audio, clip, start, reader);
+      }, lead);
       return "spoken";
     } catch {
       if (!signal.aborted) notice.textContent = "Your browser couldn’t play the audio";
@@ -179,7 +222,7 @@ export function mountVoice(
       });
       if (!signal.aborted) {
         acting.stop();
-        timer = window.setTimeout(done, 700);
+        fadeWords(700, done);
       }
     } catch {
       done();
@@ -189,7 +232,9 @@ export function mountVoice(
   function showWelcome({ reply, emphasis }: Pick<Turn, "reply" | "emphasis">) {
     // Only the opening word is localized. Keep the English sentence in
     // order even if the first word uses a right-to-left script.
-    printCaption(caption, reply, emphasis, "ltr");
+    transcript.dir = "ltr";
+    transcript.textContent = reply;
+    printCaption(caption, reply, emphasis, "welcome");
     greeted = true;
     // WebKit can reject the entrance request just before pagehide. Give the
     // greeting a paint before recording it, including on the fallback path.
@@ -214,12 +259,12 @@ export function mountVoice(
         void welcome.ready.then(() => {
           if (signal.aborted) return;
           showWelcome(welcome.current);
-          timer = window.setTimeout(clearWords, 3400);
+          fadeWords(3400);
         });
         return;
       }
       showWelcome(intro.line);
-      if (!intro.sound) timer = window.setTimeout(stop, 3400);
+      if (!intro.sound) fadeWords(3400, stop);
     }
     if (settled && intro?.sound && task && !intro.speaking) {
       intro.speaking = true;
@@ -250,7 +295,12 @@ export function mountVoice(
       const outcome = await deliver(audio, context, signal, history);
       // Leave a short gap for the speaker tail before re-enabling the track.
       if (outcome === "spoken") await new Promise(resolve => window.setTimeout(resolve, 250));
-      if (!signal.aborted) timer = window.setTimeout(clearWords, outcome === "failed" ? 9000 : 2500);
+      if (!signal.aborted) {
+        lingering = true;
+        if (!preview.matches(":focus-within")) {
+          fadeWords(outcome === "failed" ? 9000 : preview.scrollTop ? 4500 : 2500);
+        }
+      }
     }
   }
 
@@ -320,6 +370,10 @@ export function mountVoice(
     stop,
     dispose() {
       stop();
+      edges.disconnect();
+      preview.removeEventListener("scroll", reading);
+      preview.removeEventListener("focusin", reading);
+      preview.removeEventListener("focusout", reading);
       button.removeEventListener("click", toggle);
     },
   };

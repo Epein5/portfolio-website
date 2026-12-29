@@ -173,3 +173,16 @@ test("voice topics go to matching scenes and retain detailed boards for other an
   assert.equal(find("contact", "LinkedIn"), "contact");
   assert.equal(find("education", boardItems.education[0]), null);
 });
+
+test("a phone caption can pull the curl flat without lifting the line off the shoes", () => {
+  for (const x of [93, 160, 227]) {
+    const mark = {
+      x, y: 153, shoe: 24, start: -12, edge: 308,
+      width: 299, height: 43, stacked: true, wide: false,
+    };
+    const { path, knotY } = floorThread(mark, x, 0, 0);
+    const numbers = path.match(/-?[0-9.]+/g).map(Number);
+    assert.ok(numbers.every((n, i) => !(i % 2) || n === mark.y));
+    assert.equal(knotY, mark.y);
+  }
+});

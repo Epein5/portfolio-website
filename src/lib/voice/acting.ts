@@ -157,9 +157,13 @@ export function createVoiceActing(stage: HTMLElement) {
       // for audio output latency and the quiet lead-in of the clip.
       return reduced.matches ? 0 : (lift.length - 2) / fps;
     },
-    talk(context: AudioContext, buffer: AudioBuffer, start: number) {
+    talk(
+      context: AudioContext, buffer: AudioBuffer, start: number,
+      reader?: (track: readonly number[], fps: number) => ((tick: number) => void) | undefined,
+    ) {
       if (reduced.matches) return;
       const track = mouthTrack(buffer.getChannelData(0), buffer.sampleRate);
+      const cue = reader?.(track, fps);
       const elapsed = Math.floor((performance.now() - raisedAt) * fps / 1000);
       if (elapsed < release) {
         // Bring the arm down on a quiet beat in the first part of the retort.
@@ -169,8 +173,9 @@ export function createVoiceActing(stage: HTMLElement) {
         release = elapsed + lead + Math.min(gap < 0 ? 30 : gap, Math.max(0, track.length - lower.length));
       }
       mouth = () => {
-        const clock = playbackTime(context);
-        return track[Math.floor((clock - start) * fps)] ?? 0;
+        const tick = Math.floor((playbackTime(context) - start) * fps);
+        cue?.(tick);
+        return track[tick] ?? 0;
       };
       cancelAnimationFrame(frame);
       tick();

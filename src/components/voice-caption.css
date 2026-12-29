@@ -94,7 +94,8 @@
   text-shadow: .026em .032em #fff9ec, .054em .068em var(--ink);
 }
 /* Two tapered ink strokes under the word, drawn out from the reading edge. */
-.voice-caption[data-size="short"] .voice-accent::after {
+.voice-caption:is([data-size="short"], [data-size="medium"]) .voice-accent::after,
+.light-stage[data-acting="speech"] .voice-caption[data-size="short"] .voice-accent::before {
   content: "";
   position: absolute;
   inset: auto -4% -.075em;
@@ -103,7 +104,12 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M0 9Q76 -3 170 2L200 6Q93 4 4 14ZM32 15Q101 6 165 9L151 12Q93 11 32 15Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
   transform-origin: left;
 }
+.voice-caption[data-size="medium"] .voice-accent::after {
+  height: .13em;
+  bottom: .01em;
+}
 .voice-caption:dir(rtl) .voice-accent::after { transform-origin: right; }
+.voice-accent::before { opacity: 0; }
 .voice-caption [data-script] {
   font-family: system-ui, sans-serif;
   font-size: .82em;
@@ -146,6 +152,9 @@
   letter-spacing: .026em;
   word-spacing: .025em;
 }
+.voice-caption[data-size="short"][data-extended] {
+  font-size: clamp(20px, min(7.9cqw, 4dvh, var(--room) / 3), 35px);
+}
 /* On tall displays the centered page header reaches the actor's head.
    Use the margin above the header when the usual gap closes. */
 .light-stage[data-wide][data-tall] .light-content .voice-words {
@@ -171,6 +180,24 @@
   .voice-print:has(.voice-caption:dir(ltr)) .voice-impact:last-child,
   .voice-print:has(.voice-caption:dir(rtl)) .voice-impact:first-child { animation-delay: .29s; }
   .voice-arrow { animation: light-hint .26s ease-out backwards; }
+  /* Only the ink moves. The live region stays intact from the wave
+     through the first mouth drawing, even when the audio arrives late. */
+  .light-stage[data-acting="speech"] .voice-caption .voice-accent::before {
+    animation: voice-echo .38s ease-out;
+  }
+  .voice-caption[data-leaving] { animation: voice-lift .14s ease-in forwards; }
+  .light-stage[data-jump] .voice-words :is(.voice-impact, .voice-caption span),
+  .light-stage[data-jump] .voice-words .voice-accent::before,
+  .light-stage[data-jump] .voice-words .voice-accent::after {
+    animation-play-state: paused;
+  }
+}
+@keyframes voice-echo {
+  0% { scale: .18 .6; opacity: .25; }
+  48% { scale: 1.07 1.4; opacity: 1; }
+}
+@keyframes voice-lift {
+  to { opacity: 0; translate: 0 -.19em; }
 }
 @keyframes voice-set {
   0% { opacity: 0; transform: translateY(.34em) scale(.91,.6) skew(-10deg); }
@@ -212,9 +239,16 @@
   pointer-events: auto;
   padding: .25rem .45rem;
 }
+.voice-words:is([data-above], [data-below]) {
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top, 0px),
+    #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+}
+.voice-words[data-above] { --fade-top: 17px; }
+.voice-words[data-below] { --fade-bottom: 17px; }
+.light-stage .voice-words:focus-visible { outline-offset: -3px; }
 @media (max-aspect-ratio: 4/5), (max-width: 680px) and (orientation: portrait) {
   .light-content .voice-words {
-    --room: calc(var(--floor) - var(--actor-y) - 12px);
+    --room: calc(var(--floor) - var(--actor-y) - 18px);
     --clearance: calc(var(--actor-width) * .45 + 3%);
     left: 3%;
     top: calc(var(--actor-y) + 8px);
@@ -244,6 +278,9 @@
     }
   }
   .voice-caption[data-size="short"] { font-size: clamp(17px, 19cqw, 32px); }
+  .voice-caption[data-size="short"][data-extended] {
+    font-size: clamp(16px, min(16cqw, var(--room) / 5.4), 26px);
+  }
   .voice-caption[data-size="medium"] { font-size: clamp(16px, 14cqw, 22px); }
   .voice-caption[data-size="long"] { font-size: 14px; }
   /* Let a long answer flow around the portrait. Scroll the outer container
@@ -251,16 +288,20 @@
   .light-stage:not([data-near], [data-far]) .light-content .voice-words:has([data-size="long"]):not(
     :has(.voice-notice:not(:empty), .voice-wait:not([hidden]))
   ) {
-    width: 94%;
-    padding-inline: 0;
-    .voice-caption {
-      column-count: 2;
-      column-gap: calc(var(--actor-width) + 10px);
+    @media (min-height: 741px) {
+      width: 94%;
+      padding-inline: 0;
+      .voice-caption {
+        column-count: 2;
+        column-gap: calc(var(--actor-width) + 10px);
+      }
     }
   }
   @media (max-height: 670px) {
     .voice-print:has([data-size="short"]) .voice-impact:last-child { display: none; }
     .voice-caption[data-size="short"] { font-size: clamp(17px, 17cqw, 22px); }
+    .voice-caption[data-size="medium"] { font-size: clamp(16px, 14cqw, 18px); }
+    .voice-caption[data-size="long"] { font-size: 13px; }
   }
 }
 @media (max-height: 580px) and (orientation: landscape) {
@@ -272,6 +313,7 @@
     left: min(var(--speaker-x), calc(100% - var(--measure) / 2 - 92px));
   }
   .voice-caption[data-size="short"] { font-size: clamp(16px, 7.5cqw, 24px); }
+  .voice-caption[data-size="short"][data-extended] { font-size: clamp(14px, 7.1cqw, 21px); }
   .voice-caption[data-size="medium"] { font-size: 16px; }
   .voice-caption[data-size="long"] { font-size: 14px; }
 }

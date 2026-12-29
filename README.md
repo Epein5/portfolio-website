@@ -47,6 +47,8 @@ The **Speak** switch requests microphone access and pauses the idle performance.
 
 The [audio processor](public/voice-capture.js) detects pauses locally and sends one utterance at a time, up to 20 seconds. Gemini transcribes the audio and answers from the portfolio. Captions arrive first. Only the plain reply goes to Fish Audio with the configured voice.
 
+The screen reader gets the whole reply once. Long spoken answers appear in short phrases on the page. Since there are no word timestamps, the player estimates the breaks from the text and adjusts them to pauses in the mouth animation. Silent replies, reduced motion and readers already scrolling the preview keep the full text. The red thread pulls flat under the character when the last line needs room.
+
 Gemini can swear naturally and improvise a dry comeback. A direct personal insult can trigger a brief middle-finger gesture. The server checks the model's classification and its supporting quote against the current transcript. The [voice animation](assets/avatar/motion/voice-acting.md) follows the decoded Fish Audio clip with four mouth poses. Both decisions use the existing requests. Reduced motion keeps the captions still and shows the reaction as a single pose.
 
 Set `FISH_TTS_MODEL=s3-pro` in `.env.local` to use paid, low-latency speech for replies, spoken greetings and microphone hints. This spends Fish Audio API credit. Omit the setting or use `s3-pro-free` for free development. The server rejects other model names and never retries with another voice. Synthesis times out after 30 seconds on the paid model or three minutes on the free model.
