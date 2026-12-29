@@ -153,8 +153,13 @@ export function mountVoice(
       }, history, !context);
     } catch (error) {
       if (signal.aborted) return "skipped";
-      if (!signal.aborted) {
-        notice.textContent = error instanceof VoiceRequestError ? error.message : "Voice connection interrupted";
+      // A permission cue is optional. Keep the local settings hint intact.
+      // End capture on a failed request so new noise can't retry it. If we
+      // already printed an answer, the visitor can keep talking without TTS.
+      if (question) {
+        const issue = error instanceof VoiceRequestError ? error.message : "Voice connection interrupted";
+        if (queued) notice.textContent = issue;
+        else finish(issue);
       }
       return "failed";
     } finally {
@@ -166,7 +171,7 @@ export function mountVoice(
     // with the comeback even on a slow synthesis or a caption-only reply.
     const lead = question && result.turn.reaction === "flip" ? acting.react() : 0;
     if (!result.mp3) {
-      notice.textContent = result.issue ?? "Fish Audio returned no audio";
+      if (question) notice.textContent = result.issue ?? "Fish Audio returned no audio";
       return "failed";
     }
     if (question) state("speaking");
@@ -180,7 +185,7 @@ export function mountVoice(
       }, lead);
       return "spoken";
     } catch {
-      if (!signal.aborted) notice.textContent = "Your browser couldn’t play the audio";
+      if (question && !signal.aborted) notice.textContent = "Your browser couldn’t play the audio";
       return "failed";
     } finally {
       signal.removeEventListener("abort", acting.stop);

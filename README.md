@@ -59,6 +59,8 @@ Set `FISH_TTS_MODEL=s3-pro` in `.env.local` to use paid, low-latency speech for 
 
 The microphone stays muted during processing and playback, then resumes automatically. After eight seconds, **Skip audio** cancels the wait for this reply and lets you continue the conversation. The browser keeps up to three previous turns in memory for follow-ups. Switch off, press Escape, hide the tab or switch themes to release the microphone and end the session.
 
+Escape releases the microphone even when it also closes a drawing. If a question fails before a reply arrives, capture ends. Choose **Speak** to try again. You can keep talking if the mic picked up only silence or if the reply arrived as text without audio. If the microphone is blocked, the settings hint stays available even when the voice service is offline.
+
 Use [the avatar skill](.agents/skills/aayush-avatar/SKILL.md) for Aayush 02. The light hero uses the saved drawings in `public/avatar/02`. Its entrance, landing, one-time greeting and idle turns are in [src/lib/entrance](src/lib/entrance). The light player samples the [reviewed 60 fps sequence](assets/avatar/motion/WORKFLOW.md) from the kick through basketball. Run `node assets/avatar/motion/pack.mjs --check` to validate the frame packs. The dark résumé remains accessible from the theme switch.
 
 Run `node .agents/skills/aayush-avatar/scripts/avatar.cjs verify` to check the approved turn and its exposure list.

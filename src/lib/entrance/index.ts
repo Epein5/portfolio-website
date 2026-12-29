@@ -463,6 +463,11 @@ export function mountEntrance(
     saveData = !!connection?.saveData;
     if (active && (saveData || stage.dataset.phase === "idle")) rest();
   };
+  // The sketchbook handles Escape locally to gather a print and restore
+  // focus. End capture first, even when that key never bubbles back here.
+  const releaseMic = (event: KeyboardEvent) => {
+    if (active && event.key === "Escape" && voice.busy) voice.stop();
+  };
   const onKey = (event: KeyboardEvent) => {
     if (!active || event.defaultPrevented) return;
     activity();
@@ -496,6 +501,7 @@ export function mountEntrance(
   reduced.addEventListener("change", skip);
   connection?.addEventListener?.("change", onConnection);
   document.addEventListener("visibilitychange", onVisibility);
+  document.addEventListener("keydown", releaseMic, true);
   document.addEventListener("keydown", onKey);
 
   void loadArt(requested && !saveData).then(images => {
@@ -562,6 +568,7 @@ export function mountEntrance(
       reduced.removeEventListener("change", skip);
       connection?.removeEventListener?.("change", onConnection);
       document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("keydown", releaseMic, true);
       document.removeEventListener("keydown", onKey);
     },
   };

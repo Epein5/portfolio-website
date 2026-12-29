@@ -3,7 +3,7 @@ import { test } from "node:test";
 import * as resume from "../src/data/resume.ts";
 import { askPortfolio, speak, speechIssue, VoiceError } from "../src/lib/portfolio-voice.ts";
 import { openMic, listen, wav } from "../src/lib/voice/microphone.ts";
-import { playReply, voiceRequest } from "../src/lib/voice/transport.ts";
+import { playReply, voiceRequest, VoiceRequestError } from "../src/lib/voice/transport.ts";
 import { mouthTrack, paintVoicePose, playbackTime, reactionFrame } from "../src/lib/voice/acting.ts";
 
 // No live credentials, microphone, or network in these tests.
@@ -263,6 +263,21 @@ test("a split caption and its board arrive together before the audio", async t =
   const resultData = await result;
   assert.equal(resultData.mp3, "audio");
   assert.equal(resultData.turn.reply, text.reply);
+});
+
+test("only silence can resume listening without a reply from Gemini", async t => {
+  let status = 422;
+  const fetches = t.mock.method(globalThis, "fetch", async () => new Response(null, { status }));
+  const ask = () => voiceRequest(new Blob(), new AbortController().signal, assert.fail);
+  assert.equal(await ask(), null);
+  for (status of [403, 429, 503]) {
+    await assert.rejects(ask(), error => {
+      assert.ok(error instanceof VoiceRequestError);
+      assert.match(error.message, status === 429 ? /rate limit/ : /Gemini/);
+      return true;
+    });
+  }
+  assert.equal(fetches.mock.callCount(), 4);
 });
 
 test("a provider error after a caption retains the reply and identifies the cause", async t => {
