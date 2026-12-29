@@ -57,7 +57,7 @@ The guitar artwork waits for a full idle turn and a quiet visitor. Basketball lo
 
 ### Answer board
 
-Gemini picks a [portfolio item](src/data/resume.ts) in the same response as the caption. The [board](src/components/AnswerBoard.tsx) slides in when the caption arrives. Choose a smaller tile to bring it forward. The board stays open when the mic is off. Close it to resume idle performances or press Escape to close it and end the conversation.
+Gemini picks a [portfolio item](src/data/resume.ts) in the same response as the caption. When the answer goes beyond the roll, a [stack of illustrated prints](src/components/AnswerBoard.tsx) opens in the current frame. Tap the print or use the arrow keys to browse the stack. Close the stack to return to your spot, or drag the film to move on. The prints stay open when you turn the mic off. Escape closes them and ends the conversation.
 
 During development, visit [hobbies](http://localhost:3000/?board=hobbies) or [work](http://localhost:3000/?board=work) to preview the layout without using the microphone or either provider. The same query accepts `projects`, `skills`, `lore`, `education`, `awards` and `contact`. The [illustration notes](assets/board/illustrations.md) include the source prompt.
 

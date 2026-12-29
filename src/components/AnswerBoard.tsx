@@ -1,22 +1,19 @@
-import { useState } from "react";
 import {
-  awards, boardItems, education, experience, profiles, projects, skills,
+  awards, boardItems, education, experience, profiles, projects,
   type BoardSelection, type BoardTopic,
 } from "@/data/resume";
 import "./answer-board.css";
-import Hobbies from "./Hobbies";
 
-type Drawing = "sketch" | "laptop" | "robot" | "server" | "books" | "folder" | "plane";
+type Drawing = "sketch" | "laptop" | "robot" | "server" | "books" | "folder" | "plane" | "scan";
 type Tile = {
   art: Drawing;
-  shortName?: string;
   subtitle?: string;
   detail?: string;
   description?: string;
   links?: [string, string][];
 };
 
-const headings: Record<BoardTopic, string> = {
+export const headings: Record<BoardTopic, string> = {
   hobbies: "Off the clock", work: "What I do", projects: "Things I’ve built", skills: "My toolkit",
   lore: "The Lore", education: "Where I studied", awards: "Highlights", contact: "Find me online",
 };
@@ -30,14 +27,14 @@ const workHighlights: Record<string, Tile> = {
 };
 const projectHighlights: Record<string, Tile> = {
   "Nawap1/FlashNotes": { art: "folder", detail: "Turn PDFs and slides into quizzes and summaries." },
-  "Epein5/FlightBuddy_AgenticRAG": { art: "plane", shortName: "FlightBuddy", detail: "Search for flights in plain English." },
-  "Epein5/Liver-Tumor-Segmentation-with-LLM-Response": { art: "robot", shortName: "CT scan analysis", detail: "Identify liver tumors in CT scans." },
-  "Epein5/MultiModal-Fashion-Search": { art: "sketch", shortName: "Fashion search", detail: "Find clothes with a photo or description." },
-  "Epein5/Deep-Research-Agentic-AI": { art: "books", shortName: "Deep research", detail: "One agent searches the web. A second writes up the findings." },
-  "Nawap1/Video_Summarizer": { art: "laptop", shortName: "YouTube summaries", detail: "Transcribe videos with Whisper and summarize them." },
+  "Epein5/FlightBuddy_AgenticRAG": { art: "plane", detail: "Search for flights in plain English." },
+  "Epein5/Liver-Tumor-Segmentation-with-LLM-Response": { art: "scan", detail: "Identify liver tumors in CT scans." },
+  "Epein5/MultiModal-Fashion-Search": { art: "sketch", detail: "Find clothes with a photo or description." },
+  "Epein5/Deep-Research-Agentic-AI": { art: "books", detail: "One agent searches the web. A second writes up the findings." },
+  "Nawap1/Video_Summarizer": { art: "laptop", detail: "Transcribe videos with Whisper and summarize them." },
 };
 
-function tileFor(topic: Exclude<BoardTopic, "hobbies">, index: number): Tile {
+function tileFor(topic: Exclude<BoardTopic, "hobbies" | "lore" | "skills">, index: number): Tile {
   switch (topic) {
     case "work": {
       const { company, role, dates } = experience[index];
@@ -49,14 +46,6 @@ function tileFor(topic: Exclude<BoardTopic, "hobbies">, index: number): Tile {
         ...projectHighlights[repo] ?? { art: "folder" },
         links: [["GitHub", `https://github.com/${repo}`], ["Demo", `https://www.youtube.com/watch?v=${video}`]],
       };
-    }
-    case "skills": {
-      const art: Drawing[] = ["laptop", "robot", "books", "sketch", "plane", "server", "folder"];
-      return { art: art[index], detail: skills[index][1] };
-    }
-    case "lore": {
-      const art: Drawing[] = ["laptop", "books", "plane", "robot", "server"];
-      return { art: art[index], subtitle: ["Where I started", "After HTML & CSS", "During my bachelor’s", "Models and inference", "APIs and deployment"][index] };
     }
     case "education": {
       const { title, dates } = education[index];
@@ -72,83 +61,74 @@ function tileFor(topic: Exclude<BoardTopic, "hobbies">, index: number): Tile {
   }
 }
 
-function Arrow({ back = false }: { back?: boolean }) {
+type Props = { selection: BoardSelection; focus: number; next: () => void };
+
+// A pair of loose acetate sheets with an illustrated segmentation mask.
+function Scan() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden>
-      <path d={back ? "M20 12H4m7-7-7 7 7 7" : "M4 12h16m-7-7 7 7-7 7"} />
+    <svg viewBox="0 0 144 135" fill="none" aria-hidden="true" stroke="#302a27" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round">
+      <g transform="rotate(10 75 63)">
+        <rect x="28" y="13" width="99" height="104" rx="3" fill="#f2e5c4" />
+        <path fill="#7f9da5" d="M35 20h85v90H35z" />
+      </g>
+      <g transform="rotate(-7 66 70)">
+        <rect x="14" y="12" width="102" height="109" rx="3" fill="#3b535d" />
+        <path fill="#172e3a" d="M21 20h88v83H21z" />
+        <path stroke="#e3d7ba" d="M24 112h23m14 0h5m35 0h4" />
+        <path fill="#92b1b3" stroke="#caded8" d="M28 61c1-18 14-27 36-27 23 0 38 12 38 28S85 90 66 90c-22 0-39-10-38-29Z" />
+        <path fill="#e6633b" stroke="#973625" d="M33 58c2-14 21-23 42-16-3 15-13 15-20 22s-12 14-17 9q-6-5-5-15Z" />
+        <path fill="#fce3a9" stroke="#c83e28" d="M42 52q2-7 11-4l3 5q-4 8-12 6Z" />
+        <path fill="#516c74" strokeWidth="2.2" d="M78 59q10-11 18 0 3 8-6 14-8 5-12-4Zm-7 10q9 7 2 14H60q-6-10 0-14Z" />
+        <path stroke="#fff5d9" strokeWidth="2" d="M38 49v-5h5m11 0h5v5m0 9v5h-5m-11 0h-5v-5" />
+      </g>
     </svg>
   );
 }
 
-type Props = { selection: BoardSelection; close: () => void };
-
-export default function AnswerBoard({ selection, close }: Props) {
+export default function AnswerBoard({ selection, focus, next }: Props) {
   const { topic } = selection;
+  // These topics always open a full scene on the roll.
+  if (topic === "hobbies" || topic === "lore" || topic === "skills") return null;
   const items = boardItems[topic];
-  // A new answer takes precedence over manual browsing, even within the same topic.
-  const [picked, setPicked] = useState({ selection, focus: selection.focus });
-  const focus = picked.selection === selection ? picked.focus : selection.focus;
-  const sketchbook = topic === "hobbies" && items[focus] === "Sketching";
-  const heading = sketchbook ? "Sketchbook" : headings[topic];
-  function pick(index: number) {
-    setPicked({ selection, focus: (index + items.length) % items.length });
-  }
-
+  const title = items[focus];
+  const upcoming = (focus + 1) % items.length;
+  const { art, subtitle, detail, description, links } = tileFor(topic, focus);
+  const dated = topic === "education" || topic === "work";
+  const label = dated ? detail : topic === "awards" ? subtitle : topic === "projects" ? "Project" : "Profile";
+  const words = title.split(" ");
+  const accent = words.length > 1 ? words.pop() : "";
   return (
-    <section className="answer-board" data-topic={topic} aria-label={heading}>
-      <header>
-        {sketchbook && <button type="button" className="board-close hobby-back" onClick={() => pick(0)}
-          aria-label="Back to hobbies"><Arrow back /></button>}
-        <h2>
-          {heading}
-          <svg className="board-stroke" viewBox="0 0 180 18" preserveAspectRatio="none" aria-hidden fill="none">
-            <path d="M4 14Q69 1 176 6Q111 6 49 14" pathLength="1" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </h2>
-        <button type="button" className="board-close" onClick={close} aria-label="Close board">
-          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden><path d="m6 6 12 12M18 6 6 18" /></svg>
-        </button>
-      </header>
-      {topic === "hobbies" ? (
-        <Hobbies sketchbook={sketchbook} openSketchbook={() => pick(1)} />
-      ) : <div className="board-tiles">
-        {Array.from({ length: Math.min(3, items.length) }, (_, slot) => {
-          const index = (focus + slot) % items.length;
-          const title = items[index];
-          const { art, shortName, subtitle, detail, description, links } = tileFor(topic, index);
-          return (
-            <article key={title} className="board-tile" data-slot={slot} data-art={art}>
-              <div className="board-drawing" aria-hidden><i /></div>
-              <div className="board-copy">
-                <h3>{slot === 0 ? title : shortName ?? title}</h3>
-                {slot === 0 && <>
-                  {subtitle && <p>{subtitle}</p>}
-                  {detail && <p className="board-detail">{detail}</p>}
-                  {description && <p className="board-description">{description}</p>}
-                  {links && <div className="board-links">
-                    {links.map(([name, href]) => (
-                      <a key={href} href={href} target="_blank" rel="noopener noreferrer">{name} <Arrow /></a>
-                    ))}
-                  </div>}
-                </>}
-              </div>
-              {slot !== 0 && (
-                <button className="board-pick" type="button" onClick={() => pick(index)} aria-label={`Feature ${title}`}>
-                  <Arrow />
-                </button>
-              )}
-            </article>
-          );
-        })}
-      </div>}
-      <span className="sr-only" role="status">{headings[topic]} · {items[focus]}</span>
-      {items.length > 3 && (
-        <nav aria-label={`Browse ${headings[topic]}`}>
-          <button type="button" onClick={() => pick(focus - 1)} aria-label="Previous tile"><Arrow back /></button>
-          <span>{focus + 1} / {items.length}</span>
-          <button type="button" onClick={() => pick(focus + 1)} aria-label="Next tile"><Arrow /></button>
-        </nav>
-      )}
-    </section>
+    <article className="ag-answer" aria-label={headings[topic]} data-topic={topic}>
+      <div className="ag-insert">
+        <div className="ag-piece">
+          <button className="ag-leaves" type="button" onClick={next} aria-label={`Next page, ${items[upcoming]}`}>
+            <span className="ag-paper-back" />
+            <span className="ag-print" key={title}>
+              <i className="ag-tape" />
+              <span className="ag-illustration" data-art={art}>{art === "scan" ? <Scan /> : <i />}</span>
+              <span className="ag-again" aria-hidden="true">
+                next page
+                <svg width="31" height="15" viewBox="0 0 38 18" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round">
+                  <path d="M2 12Q16 6 35 8M24 2l12 6-10 8" />
+                </svg>
+              </span>
+            </span>
+          </button>
+        </div>
+        <div className="ag-copy" key={title}>
+          <div className="ag-overline">{label}</div>
+          <h2 data-length={title.length > 22 ? "long" : title.length > 12 ? "mid" : "short"}>
+            {words.join(" ")}{accent && <> <em>{accent}</em></>}
+          </h2>
+          {dated && subtitle && <p>{subtitle}</p>}
+          {(description || (!dated && detail)) && <p>{description || detail}</p>}
+          {links && <div className="ag-references">
+            {links.map(([name, href]) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden>↗</span></a>
+            ))}
+          </div>}
+        </div>
+      </div>
+    </article>
   );
 }

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { Bangers, Caveat } from "next/font/google";
 import { boardItems, type BoardSelection, type BoardTopic } from "@/data/resume";
-import AnswerBoard from "./AnswerBoard";
 import Filmstrip from "./filmstrip/Filmstrip";
 import { sceneFor, scenes } from "./filmstrip/scenes";
 import type { SignaturePlayer } from "./SignatureIntro";
@@ -62,14 +61,8 @@ export default function LightHero({ active, signature, voice }: Props) {
         </div>
       </div>
       <div className="light-content">
-        {scene ? (
-          <Filmstrip selection={board} start={scene} cue={cue} follow={follow} />
-        ) : board && (
-          <AnswerBoard key={board.topic} selection={board} close={() => {
-            entrance.current?.showBoard(null);
-            stage.current?.querySelector<HTMLButtonElement>(".light-speak")?.focus({ preventScroll: true });
-          }} />
-        )}
+        <Filmstrip selection={board} start={scene} cue={cue} follow={follow}
+          close={() => entrance.current?.showBoard(null)} />
         <div className={`voice-words ${display.variable}`}>
           <div className="voice-wait" hidden>
             <span>Waiting for Fish Audio · <span data-voice-elapsed /></span>

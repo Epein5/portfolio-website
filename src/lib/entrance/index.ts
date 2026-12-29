@@ -56,9 +56,10 @@ export function mountEntrance(
   let pose = 0;
   let target: DOMPoint;
   let boardOpen = false;
+  let detailOpen = false;
   function present(selection: BoardSelection | null) {
     boardOpen = !!selection;
-    if (!sceneFor(selection)) travel.move("Lore", false);
+    detailOpen = !sceneFor(selection);
     onBoard(selection);
   }
   const voice = mountVoice(stage, audio.unlock, () => {
@@ -398,7 +399,7 @@ export function mountEntrance(
     }
   };
   const onClick = (event: MouseEvent) => {
-    if (event.target instanceof Element && event.target.closest("a,.light-skip,.light-speak,.light-watch,.voice-words,.answer-board,.story-reel")) return;
+    if (event.target instanceof Element && event.target.closest("a,.light-skip,.light-speak,.light-watch,.voice-words,.story-reel")) return;
     gesture();
   };
   const onFocus = (event: FocusEvent) => {
@@ -422,6 +423,7 @@ export function mountEntrance(
   }, () => { if (!disposed) rest(); });
 
   function browse() {
+    if (detailOpen) present(null);
     if (browsing && !stage.hasAttribute("data-watch")) return;
     browsing = true;
     voice.dismissGreeting();
@@ -431,7 +433,9 @@ export function mountEntrance(
   return {
     skip,
     follow(distance: number) {
-      if (!active || reduced.matches || voice.busy || document.hidden) return;
+      if (!active) return;
+      if (detailOpen) present(null);
+      if (reduced.matches || voice.busy || document.hidden) return;
       browse();
       if (stage.dataset.phase === "idle" && !stage.dataset.jump) {
         idle?.follow(Math.abs(distance) < 0.48 * scene.actorWidth ? 0 : distance > 0 ? 1 : -1);

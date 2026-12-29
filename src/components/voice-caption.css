@@ -133,15 +133,15 @@
 .voice-impact:last-child { left: calc(100% + 2cqw); transform-origin: left; }
 
 /* Leave the quieter, underlined line on the page after the initial burst. */
-.light-content:has(.story-reel) .voice-impact { opacity: 0; }
-.light-stage[data-wide] .light-content:has(.story-reel) .voice-words {
+.light-content .voice-impact { opacity: 0; }
+.light-stage[data-wide] .light-content .voice-words {
   --gap: clamp(14px, 2.4dvh, 26px);
   --heading: calc(var(--sheet-top) + clamp(47px, var(--sheet-height) * .086, 74px));
   --room: max(50px, calc(var(--actor-y) - var(--gap) - var(--heading) - 28px));
   left: var(--speaker-x);
   width: min(calc(var(--spread) * .38), 440px);
 }
-:where(.light-content:has(.story-reel)) .voice-caption[data-size="short"] {
+:where(.light-content) .voice-caption[data-size="short"] {
   font-size: clamp(23px, min(9.3cqw, 4.85dvh, var(--room) / 3), 41px);
   letter-spacing: .026em;
   word-spacing: .025em;
@@ -149,7 +149,7 @@
 /* On tall displays the centered page header reaches the actor's head.
    Use the margin above the header when the usual gap closes. */
 @media (min-height: 1260px) {
-  .light-stage[data-wide] .light-content:has(.story-reel) .voice-words {
+  .light-stage[data-wide] .light-content .voice-words {
     --edge: min(var(--actor-y) - var(--gap), var(--heading) - 34px);
     bottom: calc(100% - var(--edge));
     --room: calc(var(--edge) - 14px);
@@ -166,7 +166,7 @@
   }
   .voice-caption[data-size="long"] span:not(.voice-accent) { animation-name: voice-read; }
   .voice-impact { animation: voice-hit .42s .08s cubic-bezier(.15,.68,.23,1) backwards; }
-  .light-content:has(.story-reel) .voice-impact {
+  .light-content .voice-impact {
     animation-name: voice-burst;
     animation-duration: .94s;
   }
@@ -204,7 +204,7 @@
 
 /* Keep long answers, permission tips and the skip button in the same safe
    space. Unconstrained greetings let the ink travel outside the line box. */
-.light-content:not(:has(.answer-board)) .voice-words:has(
+.light-content .voice-words:has(
   [data-size="medium"], [data-size="long"], .voice-notice:not(:empty), .voice-wait:not([hidden])
 ) {
   max-height: var(--room);
@@ -215,7 +215,7 @@
   padding: .25rem .45rem;
 }
 @media (max-aspect-ratio: 4/5), (max-width: 680px) and (orientation: portrait) {
-  .light-content:not(:has(.answer-board)) .voice-words {
+  .light-content .voice-words {
     --room: calc(var(--floor) - var(--actor-y) - 12px);
     --clearance: calc(var(--actor-width) * .45 + 3%);
     left: 3%;
@@ -225,7 +225,7 @@
     width: calc(var(--speaker-x) - var(--clearance));
   }
   /* A jump changes the speaker anchor and text side in the same frame. */
-  .light-stage[data-near] .light-content:has(.story-reel) .voice-words {
+  .light-stage[data-near] .light-content .voice-words {
     left: auto;
     right: 3%;
     width: calc(100% - var(--speaker-x) - var(--clearance));
@@ -237,9 +237,9 @@
     left: calc(100% + 4px);
     width: clamp(12px, 14cqw, 22px);
   }
-  .light-stage[data-near] .light-content:has(.story-reel) .voice-impact:last-child { display: none; }
+  .light-stage[data-near] .light-content .voice-impact:last-child { display: none; }
   @media (min-height: 671px) {
-    .light-stage[data-near] .light-content:has(.story-reel) .voice-print:has([data-size="short"]) .voice-impact:first-child {
+    .light-stage[data-near] .light-content .voice-print:has([data-size="short"]) .voice-impact:first-child {
       display: block;
       right: calc(100% + 4px);
       width: clamp(12px, 14cqw, 22px);
@@ -250,7 +250,7 @@
   .voice-caption[data-size="long"] { font-size: 14px; }
   /* Let a long answer flow around the portrait. Scroll the outer container
      vertically on very short screens so a third column can never spill out. */
-  .light-stage:not([data-near], [data-far]) .light-content:not(:has(.answer-board)) .voice-words:has([data-size="long"]):not(
+  .light-stage:not([data-near], [data-far]) .light-content .voice-words:has([data-size="long"]):not(
     :has(.voice-notice:not(:empty), .voice-wait:not([hidden]))
   ) {
     width: 94%;
