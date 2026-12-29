@@ -35,7 +35,7 @@ function position(page: Page, chapter: Chapter, reduced: boolean) {
   return anchor;
 }
 
-export function createTravel(stage: HTMLElement, scene: () => Page, reduced: MediaQueryList) {
+export function createTravel(stage: HTMLElement, scene: () => Page, still: () => boolean) {
   const overlay = stage.querySelector<HTMLCanvasElement>(".light-passage")!;
   const ctx = overlay.getContext("2d")!;
   let drawings: HTMLImageElement[] | undefined;
@@ -46,7 +46,7 @@ export function createTravel(stage: HTMLElement, scene: () => Page, reduced: Med
   let frame = 0;
 
   function preload() {
-    if (loading || reduced.matches) return;
+    if (loading || still()) return;
     loading = true;
     void artwork().then(images => { drawings = images; }, () => { /* A clean cut is still usable. */ });
   }
@@ -67,14 +67,14 @@ export function createTravel(stage: HTMLElement, scene: () => Page, reduced: Med
   }
   function fit() {
     cancel();
-    place(position(scene(), chapter, reduced.matches));
+    place(position(scene(), chapter, still()));
   }
   function move(next: Chapter, signing: boolean) {
     chapter = next;
     const page = scene();
-    const to = position(page, chapter, reduced.matches);
+    const to = position(page, chapter, still());
     const art = drawings;
-    if (!art || reduced.matches || document.hidden || stage.dataset.phase !== "idle") {
+    if (!art || still() || document.hidden || stage.dataset.phase !== "idle") {
       fit();
       return;
     }

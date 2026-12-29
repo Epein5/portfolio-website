@@ -19,6 +19,8 @@ For chapter changes, expose the same speed lines at departure, halfway and arriv
 
 For a glance toward the moving red pin, use the first 16 exposures after the front hold in `public/avatar/02/motion60/turn.bin`. At 60 Hz, ticks 297–312 face screen right and 1017–1032 face screen left. Hold the last exposure while the marker stays on that side. Trace the exposures back to front when the visitor releases the film or changes direction. Within 0.48 portrait widths of center the pose stays forward. The idle loop itself retains the full 1,440 ticks. No pose is mirrored or altered.
 
+On the first idle turn the player draws the front portrait immediately, then waits 2.8 seconds before requesting the turn pack. Pulling the pin can request it sooner. The first moving drawing remains at slot 297. A late download extends only the opening hold. With data saver enabled the portrait stays on its original mark and no turn or hand sign is fetched.
+
 The small glint beside the watch is a page annotation. Tapping the character holds the original front portrait while the Kathmandu time is visible. The idle player then resumes. This uses the same shoe registration as the full turn.
 
 The HEX sleeve replays the approved guitar take from the first of its 4,280 exposures at 60 Hz, with the existing guitar.mp3. It uses the same motion60/guitar.bin and guitar.bin as idle playback. The standing mark and the performance read the same snapped left edge, even on a resize. In Hobbies the mark reserves 0.91 portrait widths to the right for the neck, including the widest drawing at 0.8992. The take ends on its own without starting the basketball sequence. No source images, timing or audio changed.

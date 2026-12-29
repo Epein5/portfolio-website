@@ -32,6 +32,11 @@ export function mountEntrance(
   const ctx = canvas.getContext("2d")!;
   const actor = stage.querySelector<HTMLCanvasElement>(".light-pose")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const connection = (navigator as Navigator & {
+    connection?: EventTarget & { saveData?: boolean };
+  }).connection;
+  let saveData = !!connection?.saveData;
+  const still = () => reduced.matches || saveData;
   const audio = effects();
   const record = stage.querySelector<HTMLButtonElement>(".ag-listen")!;
   const recordLabel = record.querySelector<HTMLElement>("[data-record-label]")!;
@@ -47,13 +52,13 @@ export function mountEntrance(
   let performanceRequest: AbortController | undefined;
   let courtTimer = 0;
   let active = true, disposed = false;
-  let nap = 0;
+  let inkTimer = 0, nap = 0;
   let lastInput = performance.now();
   let requested = firstVisit() && !reduced.matches;
   let scene: ReturnType<typeof layout>;
   const page = stage.closest("main")!;
   let zoom = 1;
-  const travel = createTravel(stage, () => scene, reduced);
+  const travel = createTravel(stage, () => scene, still);
   let browsing = false;
   let watchHint = 0;
   let frame = 0;
@@ -130,21 +135,18 @@ export function mountEntrance(
     audio.releaseGuitar();
     performanceRequest = undefined;
     playing = undefined;
-    idle?.stop(disposed || document.hidden || !active || reduced.matches);
+    idle?.stop(disposed || document.hidden || !active || still());
     cancelAnimationFrame(frame);
+    clearTimeout(inkTimer);
     clearTimeout(nap);
     delete stage.dataset.napping;
     signature.finish();
     audio.stop();
   }
-  function saveData() {
-    const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    return network?.saveData;
-  }
   function wake() {
     delete stage.dataset.napping;
-    const animate = active && !voice.busy && !reduced.matches && !document.hidden;
-    if (!animate || performed || !idle || boardOpen || browsing || saveData()) {
+    const animate = active && !voice.busy && !still() && !document.hidden;
+    if (!animate || performed || !idle || boardOpen || browsing) {
       idle?.start(animate);
       return;
     }
@@ -216,7 +218,7 @@ export function mountEntrance(
       if (!audio.unlock()) return fail();
       const [, guitar] = await Promise.all([
         audio.prepareGuitar(signal).then(ready => { if (!ready) throw new Error("Audio unavailable"); }),
-        reduced.matches || saveData() ? null : loadClip("guitar", signal).catch(() => null),
+        still() ? null : loadClip("guitar", signal).catch(() => null),
       ]);
       if (signal.aborted) return;
       clearTimeout(timeout);
@@ -229,7 +231,7 @@ export function mountEntrance(
     }
   }
   function perform(guitar: Clip, signal: AbortSignal) {
-    if (!active || voice.busy || document.hidden || reduced.matches) return;
+    if (!active || voice.busy || document.hidden || still()) return;
     voice.stop();
     performed = true;
     // Leave 22 seconds for the next take, with a fallback for a late timer.
@@ -282,7 +284,7 @@ export function mountEntrance(
     kick?.(sound);
   }
   function doze() {
-    if (document.hidden || !active || reduced.matches) return;
+    if (document.hidden || !active || still()) return;
     const remaining = 35000 - (performance.now() - lastInput);
     if (remaining > 0) {
       nap = window.setTimeout(doze, remaining);
@@ -298,6 +300,7 @@ export function mountEntrance(
   }
   function rest() {
     const landed = stage.dataset.phase === "wave";
+    const ink = stage.dataset.phase === "ink";
     stop();
     requested = false;
     stage.dataset.phase = art ? "idle" : "fallback";
@@ -309,20 +312,18 @@ export function mountEntrance(
     wake();
     if (active && art && !voice.busy && !reduced.matches && !document.hidden) {
       lastInput = performance.now();
-      if (landed && !browsing) {
+      if ((landed || ink) && !browsing) {
         watchHint = window.setTimeout(() => {
           if (!stage.querySelector(".voice-caption")?.textContent && !voice.busy) watch.hint();
-        }, 1900);
+        }, ink ? 3900 : 1900);
       }
-      if (performed) {
+      if (performed && !saveData) {
         audio.prepareSleep();
         nap = window.setTimeout(doze, 35000);
       }
     }
   }
   function arrive(clip: Clip) {
-    // Give the entrance artwork priority over the later turn pack.
-    if (!reduced.matches) void idle?.preload();
     const start = performance.now();
     stage.dataset.phase = "run";
     delete stage.dataset.tapped;
@@ -358,6 +359,16 @@ export function mountEntrance(
     requested = true;
     if (!art) return;
     stop();
+    try { sessionStorage.setItem(SEEN, "1"); } catch { /* Storage unavailable */ }
+    draw(0);
+    delete stage.dataset.arrived;
+    signature.write(WRITE);
+    if (saveData || !art.kick) {
+      // Keep the handwriting and morph. Both are already in the page.
+      stage.dataset.phase = "ink";
+      inkTimer = window.setTimeout(() => signature.launch(rest), WRITE + 80);
+      return;
+    }
     // Download only the entrance here. The native kick still works on
     // an early tap before the extra drawings have reached the browser.
     const request = entranceRequest = new AbortController();
@@ -370,10 +381,7 @@ export function mountEntrance(
       if (!request.signal.aborted) rest();
     });
     audio.prepare();
-    draw(0);
-    delete stage.dataset.arrived;
     stage.dataset.phase = "signature";
-    signature.write(WRITE);
     target = contact();
     const start = performance.now();
     let launchAt = start + PROMPT_DELAY + COUNTDOWN;
@@ -437,7 +445,6 @@ export function mountEntrance(
       frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
-    try { sessionStorage.setItem(SEEN, "1"); } catch { /* Storage unavailable */ }
   }
 
   const observer = new ResizeObserver(resize);
@@ -450,6 +457,11 @@ export function mountEntrance(
   };
   const onVisibility = () => {
     if (document.hidden || stage.dataset.phase === "idle" || stage.dataset.phase === "fallback") skip();
+  };
+  const onConnection = () => {
+    if (saveData === !!connection?.saveData) return;
+    saveData = !!connection?.saveData;
+    if (active && (saveData || stage.dataset.phase === "idle")) rest();
   };
   const onKey = (event: KeyboardEvent) => {
     if (!active || event.defaultPrevented) return;
@@ -482,10 +494,11 @@ export function mountEntrance(
   window.addEventListener("pointerdown", activity);
   window.addEventListener("wheel", activity, { passive: true });
   reduced.addEventListener("change", skip);
+  connection?.addEventListener?.("change", onConnection);
   document.addEventListener("visibilitychange", onVisibility);
   document.addEventListener("keydown", onKey);
 
-  void loadArt(requested).then(images => {
+  void loadArt(requested && !saveData).then(images => {
     if (disposed) return;
     art = images;
     idle = createIdle(actor, images.front);
@@ -507,7 +520,7 @@ export function mountEntrance(
     follow(distance: number) {
       if (!active) return;
       if (detailOpen) present(null);
-      if (reduced.matches || voice.busy || document.hidden) return;
+      if (still() || voice.busy || document.hidden) return;
       browse();
       if (stage.dataset.phase === "idle" && !stage.dataset.jump) {
         idle?.follow(Math.abs(distance) < 0.48 * scene.actorWidth ? 0 : distance > 0 ? 1 : -1);
@@ -547,6 +560,7 @@ export function mountEntrance(
       page.style.removeProperty("--stage-scale");
       resolution?.removeEventListener("change", resize);
       reduced.removeEventListener("change", skip);
+      connection?.removeEventListener?.("change", onConnection);
       document.removeEventListener("visibilitychange", onVisibility);
       document.removeEventListener("keydown", onKey);
     },

@@ -9,6 +9,8 @@ npm run dev
 
 Open [the portfolio](http://localhost:3000). On the first visit, tap the glowing A for a kick with sound. After three seconds the kick starts quietly on its own. Skip or Escape goes straight to the hero. The theme switch works throughout. Repeat visits in the same tab and reduced motion skip the entrance. Use [the intro link](http://localhost:3000/?intro=1) to test the opening again.
 
+With the browser’s data saver enabled, the signature still writes itself into the switch. The page then opens with the original front portrait and a local greeting. Browsing and dragging the film request no character animation packs. Reduced motion also skips the handwriting.
+
 ## Illustrated light hero
 
 ### Filmstrip

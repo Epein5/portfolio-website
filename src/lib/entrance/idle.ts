@@ -33,7 +33,7 @@ export function createIdle(canvas: HTMLCanvasElement, front: HTMLImageElement) {
   // While the cursor pulls the film, borrow only the first 16 exposures
   // of a turn. Reverse those same drawings on release, with no mirroring.
   function follow(direction?: -1 | 0 | 1) {
-    if (looking === direction) return;
+    if (looking === direction || (!loading && direction === 0)) return;
     const from = gaze;
     stop();
     looking = direction;
@@ -67,8 +67,12 @@ export function createIdle(canvas: HTMLCanvasElement, front: HTMLImageElement) {
     });
   }
 
-  function play(turn: Clip, onCenter?: () => void) {
-    const start = performance.now();
+  function play(turn: Clip, onCenter?: () => void, epoch = performance.now()) {
+    const now = performance.now();
+    // Charge download time to the opening still, leaving enough lead for
+    // the decoder. A slow connection can prolong the hold, never skip a turn.
+    const lead = Math.max(0, turn.holdEnd(0) - 18) * 1000 / FPS;
+    const start = Math.max(epoch, now - lead);
     function schedule() {
       frame = requestAnimationFrame(tick);
     }
@@ -99,12 +103,11 @@ export function createIdle(canvas: HTMLCanvasElement, front: HTMLImageElement) {
       if (hold > 400) timer = window.setTimeout(schedule, hold - 300);
       else schedule();
     }
-    tick(start);
+    tick(now);
   }
 
   return {
     stop,
-    preload,
     follow,
     face() {
       stop();
@@ -117,11 +120,18 @@ export function createIdle(canvas: HTMLCanvasElement, front: HTMLImageElement) {
       showPose(ctx, front);
       if (!animate) return;
       const run = generation;
-      void preload().then(turn => {
-        if (run !== generation) return;
-        if (turn) play(turn, onCenter);
-        else onCenter?.();
-      });
+      const epoch = performance.now();
+      const begin = () => {
+        void preload().then(turn => {
+          if (run !== generation) return;
+          if (turn) play(turn, onCenter, epoch);
+          else onCenter?.();
+        });
+      };
+      // The first 297 slots are the front portrait already on screen.
+      // Defer a cold download, but let a drag request it immediately.
+      if (loading) begin();
+      else timer = window.setTimeout(begin, 2800);
     },
     sleep() {
       if (!facingFront) return false;
