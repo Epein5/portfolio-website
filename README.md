@@ -35,6 +35,8 @@ In Contact, the signed letter opens an email draft. The Résumé link opens the 
 
 Select the drawing stack to scatter seven original sketches. Select a sheet to enlarge it, then use the arrows to browse or Escape to return. On the guitar, pluck a string, drag across several or use keys 1–6. The strings use Web Audio locally.
 
+Tap the yellow 80 kg note to try the red thread as a scale. The goal is the only weight shown. At high zoom or during a phone conversation, the reply appears beside the note.
+
 On the black HEX page, press Play on the record sleeve to start Aayush’s performance. The sleeve also cancels loading or stops playback. This plays just the guitar take, at the character’s current position. Plucking a string, switching chapters, changing themes or pressing Escape stops it. Starting the record turns Speak off and releases the microphone. Starting Speak stops the record. On reduced motion or Save-Data, pressing Play requests just the local audio.
 
 Voice replies can select matching scenes. Voice and taps use the same passes for earlier jobs, education and awards. Projects are available through voice and the résumé. The filmstrip works without voice credentials. The Speak switch is shown when voice is configured and available on the current host.

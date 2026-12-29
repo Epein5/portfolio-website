@@ -24,15 +24,28 @@ export function measureThread(rail: HTMLElement) {
 
 type Mark = ReturnType<typeof measureThread>;
 
+// Pull the line taut first. The intact drawing and the thread share the
+// same displacement, stopping short of the pencil mark eight pixels below.
+export const scaleBottom = 390;
+export const scaleDuration = 1020;
+export function scaleDip(ms: number) {
+  if (ms < 0 || ms >= scaleDuration) return 0;
+  if (ms < 180) return 3 * (Math.cos(Math.PI * ms / 180) - 1);
+  if (ms < scaleBottom) return -6 + 5.25 * (1 - Math.cos(Math.PI * (ms - 180) / (scaleBottom - 180)));
+  const time = Math.max(0, ms - scaleBottom - 80) / (scaleDuration - scaleBottom - 80);
+  return 4.5 * Math.cos(10 * time) * (1 - time) ** 3;
+}
+
 // The roll is fixed. The bend follows the resting foot and slack moves
 // into a single curl on the opposite side of the page.
-export function floorThread(mark: NonNullable<Mark>, marker: number, tension: number, slack = 1) {
-  const { x, y, start, edge, height, shoe } = mark;
+export function floorThread(mark: NonNullable<Mark>, marker: number, tension: number, slack = 1, dip = 0) {
+  const { x, start, edge, height, shoe } = mark;
+  const y = mark.y + dip;
   const nearLeft = x < (start + edge) / 2;
   const direction = nearLeft ? -1 : 1;
   const a = nearLeft ? edge + 8 : start - 8;
   const b = nearLeft ? start - 8 : edge + 8;
-  const base = y - Math.min(17, height * .16) * (1 - .36 * tension) * slack;
+  const base = mark.y - Math.min(17, height * .16) * (1 - .36 * tension) * slack;
   const before = x - direction * shoe * 2.45;
   const after = x + direction * shoe * 2.6;
   const loop = (before + a) * .5;
@@ -53,9 +66,10 @@ export function floorThread(mark: NonNullable<Mark>, marker: number, tension: nu
 
 // From the very same thread that carries the scrubber, take one turn
 // under the soles. The free end gives a little when someone pulls the knot.
-export function trail(mark: Mark, tension: number, floorSlack = 1) {
+export function trail(mark: Mark, tension: number, floorSlack = 1, dip = 0) {
   if (!mark) return "";
-  const { x, y, shoe: s, edge, width, height, stacked } = mark;
+  const { x, shoe: s, edge, width, height, stacked } = mark;
+  const y = mark.y + dip;
   const start = width * 1.031;
   const top = -width * (0.0202 + 0.009 * (1 - 0.53 * tension)) - 0.029 * height;
   const slack = 1 - tension * 0.54;
@@ -63,7 +77,7 @@ export function trail(mark: Mark, tension: number, floorSlack = 1) {
   if (stacked) {
     // The same weighted line goes out through the margin and comes
     // back beneath the film, clear of the chapter labels and captions.
-    return [" Q", (edge + start) / 2, top - 4, edge + 10, top - 2, floorThread(mark, x, tension, floorSlack).path].join(" ");
+    return [" Q", (edge + start) / 2, top - 4, edge + 10, top - 2, floorThread(mark, x, tension, floorSlack, dip).path].join(" ");
   }
   const reach = x - s - start;
   return [

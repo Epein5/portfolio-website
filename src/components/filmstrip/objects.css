@@ -399,6 +399,20 @@
 @keyframes turn-note {
   from { translate: 0 .22em; opacity: .35; }
 }
+.story-reel .ag-bulk .ag-piece { top: 46%; }
+.story-reel .ag-weigh { position: absolute; inset: 0; }
+.story-reel .ag-bulk .ag-again {
+  position: absolute;
+  width: 100%;
+  top: 94%;
+  color: var(--ink);
+  rotate: -4deg;
+}
+.story-reel .ag-weigh .ag-again svg { color: var(--oxide); }
+.story-reel .ag-bulk .ag-weigh-result {
+  pointer-events: none;
+  clip-path: inset(50%);
+}
 .story-reel .ag-goal-note {
   position: absolute;
   inset: 7%;
@@ -427,7 +441,99 @@
   left: 8%;
 }
 .story-reel .ag-bulk .ag-copy h2 {
-  font-size: 8.33cqw;
+  font: 650 9.6cqw/.96 var(--font-geist-sans), var(--bold);
+  letter-spacing: -.054em;
+}
+.story-reel .ag-bulk .ag-copy h2 em {
+  display: block;
+  font: italic 400 12.5cqw/.93 var(--book);
+  color: var(--oxide);
+}
+
+/* A pencil tick is fixed to the page, just shy of the roll. */
+.story-reel .ag-goal-mark {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  left: var(--speaker-x);
+  top: calc(var(--floor) + 8px);
+  width: max(58px, var(--actor-width) * 1.06);
+  translate: -50%;
+  color: #49423d;
+  font: 700 clamp(19px, calc(13px + var(--actor-width) * .075), 28px)/1 var(--hand);
+}
+.story-reel .ag-goal-mark::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -2%;
+  width: 41%;
+  height: 6px;
+  border-left: 1.5px solid;
+  border-bottom: 1.5px dashed;
+  rotate: -2deg;
+}
+.light-stage:not([data-stacked],[data-wide]) .ag-goal-mark::before {
+  left: auto;
+  right: 6%;
+  scale: -1 1;
+}
+.light-stage[data-wide] .ag-goal-mark {
+  /* The longer guitar pose moves the left shoe closer to the page edge. */
+  font-size: clamp(16px, (var(--speaker-x) - var(--actor-width) * .53 - 10px) / 4.95, 27px);
+}
+.story-reel .ag-board[data-weigh]:has(.ag-bulk:not([inert])) + .ag-goal-mark { display: block; }
+.story-reel .ag-goal-ink {
+  visibility: hidden;
+  position: absolute;
+  bottom: .25em;
+  right: 100%;
+  width: 1.8em;
+}
+.story-reel .ag-goal-ink span {
+  position: absolute;
+  top: -.73em;
+  right: 98%;
+  white-space: nowrap;
+  rotate: -7deg;
+}
+.story-reel .ag-board[data-weigh="read"] + .ag-goal-mark .ag-goal-ink { visibility: visible; }
+.light-stage:not([data-stacked],[data-wide]) .ag-goal-ink {
+  left: 91%;
+  right: auto;
+  width: 1.6em;
+  font-size: 18px;
+}
+.light-stage:not([data-stacked],[data-wide]) .ag-goal-ink svg {
+  scale: -1 1.96;
+  transform-origin: bottom;
+}
+.light-stage:not([data-stacked],[data-wide]) .ag-goal-ink span {
+  right: auto;
+  left: 100%;
+  top: -2.55em;
+  rotate: 5deg;
+}
+/* Put the result on the note when speech or zoom leaves no room by his shoes. */
+.light-stage[data-stacked]:has(.voice-caption:not(:empty), .voice-notice:not(:empty), .watch-note:not([hidden])) {
+  .story-reel .ag-goal-mark { display: none; }
+  .ag-board[data-weigh="read"] .ag-weigh .ag-again { visibility: hidden; }
+  .ag-board[data-weigh="read"] .ag-weigh-result { clip-path: none; }
+}
+@media (max-height: 567px) {
+  .light-stage[data-stacked] {
+    .story-reel .ag-goal-mark { display: none; }
+    .ag-board[data-weigh="read"] .ag-weigh .ag-again { visibility: hidden; }
+    .ag-board[data-weigh="read"] .ag-weigh-result { clip-path: none; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-reel .ag-goal-note { transition: transform .19s; }
+  .story-reel .ag-weigh:is(:hover,:focus-visible) .ag-goal-note { transform: rotate(-3deg) translateY(-2%); }
+  .story-reel .ag-board[data-weigh="step"] .ag-weigh .ag-goal-note { transform: rotate(-6deg) translateY(4%); }
+  .story-reel .ag-board[data-weigh="read"] + .ag-goal-mark .ag-goal-ink {
+    animation: turn-note .2s ease-out backwards;
+  }
 }
 .story-reel .ag-instrument .ag-string-tip {
   display: block;

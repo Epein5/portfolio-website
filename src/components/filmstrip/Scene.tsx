@@ -297,22 +297,31 @@ export default function Scene({ id, visit, inspect, open, spread, selection }: P
     case "bulk":
       return (
         <>
-          <div className="ag-piece" aria-hidden="true">
-            <div className="ag-goal-note">
-              <i className="ag-tape"></i>
-              <span>
-                80 <em>kg</em>
+          <div className="ag-piece">
+            <button type="button" className="ag-weigh" aria-label="Weigh in against the 80 kg goal">
+              <span className="ag-goal-note" aria-hidden="true">
+                <i className="ag-tape"></i>
+                <span>
+                  80 <em>kg</em>
+                </span>
+                <svg viewBox="0 0 160 56" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 10Q79 -2 149 10Q95 6 49 15" stroke="#bb3828" strokeWidth="3" />
+                  <path
+                    d="M68 24h30c-4 9-9 12-15 12s-11-4-15-12m-2 0h34m-24-6q-5-4-1-8m10 7q-4-4 0-7m-7 27h10"
+                    transform="translate(0 11)"
+                    stroke="#393327"
+                    strokeWidth="2.1"
+                  />
+                </svg>
               </span>
-              <svg viewBox="0 0 160 56" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9 10Q79 -2 149 10Q95 6 49 15" stroke="#bb3828" strokeWidth="3" />
-                <path
-                  d="M68 24h30c-4 9-9 12-15 12s-11-4-15-12m-2 0h34m-24-6q-5-4-1-8m10 7q-4-4 0-7m-7 27h10"
-                  transform="translate(0 11)"
-                  stroke="#393327"
-                  strokeWidth="2.1"
-                />
-              </svg>
-            </div>
+              <span className="ag-again" aria-hidden="true">
+                weigh in
+                <svg viewBox="0 0 48 28" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                  <path d="M4 5q15 24 29 12l10-10M32 7l11-1-1 11" />
+                </svg>
+              </span>
+            </button>
+            <span className="ag-weigh-result ag-again" role="status" />
           </div>
           <div className="ag-copy">
             <div className="ag-overline">The goal</div>

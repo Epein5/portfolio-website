@@ -1,4 +1,4 @@
-import { floorThread, measureThread, trail } from "./thread";
+import { floorThread, measureThread, scaleBottom, scaleDip, scaleDuration, trail } from "./thread";
 import { chapterOf, chapters, measureFilm, nextInChapter, scenes } from "./scenes";
 
 const last = scenes.length - 1;
@@ -91,6 +91,44 @@ export function mountStrip(
   let bounce = 0, spring = 0;
   let settle = 0, floorSlack = 1;
   let geometry: ReturnType<typeof measureFilm>;
+  const actor = stage.querySelector<HTMLElement>(".light-actor")!;
+  const note = root.querySelector<HTMLButtonElement>(".ag-weigh")!;
+  const result = root.querySelector<HTMLElement>(".ag-weigh-result")!;
+  let weighFrame = 0, erase = 0, dip = 0;
+
+  function endWeight() {
+    clearTimeout(erase);
+    cancelAnimationFrame(weighFrame);
+    delete root.dataset.weigh;
+    result.textContent = "";
+    if (!dip) return;
+    actor.style.removeProperty("translate");
+    dip = 0;
+    paintThread(position);
+  }
+
+  function weigh() {
+    endWeight();
+    const start = performance.now();
+    root.dataset.weigh = "step";
+    function tick(now: number) {
+      if (document.hidden || scenes[active].id !== "bulk" || note.closest("[hidden], [inert]")) return endWeight();
+      const still = reduced.matches || stage.dataset.phase !== "idle" || stage.hasAttribute("data-jump");
+      const elapsed = still ? scaleDuration : now - start;
+      dip = scaleDip(elapsed);
+      actor.style.translate = dip ? `0 ${dip}px` : "";
+      paintThread(position);
+      if (elapsed >= scaleBottom && root.dataset.weigh === "step") {
+        root.dataset.weigh = "read";
+        result.textContent = "not yet.";
+        erase = window.setTimeout(endWeight, 3800);
+      }
+      if (elapsed < scaleDuration) weighFrame = requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
+  note.addEventListener("click", weigh, { signal });
+  document.addEventListener("visibilitychange", endWeight, { signal });
 
   function paintThread(progress: number) {
     if (!width) return;
@@ -109,7 +147,7 @@ export function mountStrip(
     const foot = mark && spring ? { ...mark, y: mark.y - spring * 10 } : mark;
     const pull = Math.max(tension, spring);
     if (foot?.wide) {
-      const { path, knotY } = floorThread(foot, marker, pull);
+      const { path, knotY } = floorThread(foot, marker, pull, 1, dip);
       ring.style.setProperty("--thread-y", knotY + height * .029 + "px");
       grab.setAttribute("d", path);
       cord.setAttribute("d", path);
@@ -117,7 +155,7 @@ export function mountStrip(
       ring.style.removeProperty("--thread-y");
       const thread = threadPath(width, height, marker, progress, tension);
       grab.setAttribute("d", thread);
-      cord.setAttribute("d", thread + trail(foot, pull, floorSlack));
+      cord.setAttribute("d", thread + trail(foot, pull, floorSlack, dip));
     }
   }
 
@@ -125,6 +163,7 @@ export function mountStrip(
     position = limit(raw);
     const next = jump ? (jump.fraction < 0.5 ? jump.from : jump.to) : Math.round(position);
     if (!hold && active !== next) {
+      if (scenes[active].id === "bulk") endWeight();
       active = next;
       select(next);
     }
@@ -220,6 +259,7 @@ export function mountStrip(
       tension = 0;
       unfolded = 0;
       draw(to);
+      if (scenes[to].id === "bulk" && !reduced.matches && !stage.hasAttribute("data-jump")) weigh();
     }
     if (reduced.matches || (!delta && !force)) return finish();
     function tick(now: number) {
@@ -358,6 +398,7 @@ export function mountStrip(
     },
     dispose() {
       events.abort();
+      endWeight();
       stop();
       cancelAnimationFrame(bounce);
       cancelAnimationFrame(settle);

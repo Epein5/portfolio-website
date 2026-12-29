@@ -31,3 +31,16 @@ Run from the repository root. Extraction copies the indexed bytes directly. The 
 node assets/avatar/motion/teleport.mjs --extract
 node assets/avatar/motion/teleport.mjs --check
 ```
+
+## 80 kg note
+
+The goal frame reuses the currently displayed whole drawing from the approved
+turn or standing hold. No new cel, cut or change of scale is involved. At rest
+the pencil tick sits 8 CSS pixels below the shoe line. A tap on the note, or
+arrival at this frame after the jump, can tension the thread under both shoes.
+
+The thread and actor layer share one vertical offset. It reaches −6 px at
+180 ms and +4.5 px at 390 ms. After an 80 ms hold, the line springs back to
+its original registration by 1020 ms. The fixed film and pencil tick stay
+put. Leaving the frame clears the offset. Reduced motion shows the written
+result on request without the movement. This cue has no soundtrack.

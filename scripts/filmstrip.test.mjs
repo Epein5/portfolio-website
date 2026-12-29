@@ -1,7 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { chapters, measureFilm, nextInChapter, scenes, sceneFor, stepInStack } from "../src/components/filmstrip/scenes.ts";
-import { floorThread } from "../src/components/filmstrip/thread.ts";
+import { floorThread, scaleBottom, scaleDip, scaleDuration, trail } from "../src/components/filmstrip/thread.ts";
 import { fileForSkill } from "../src/data/toolkit.ts";
 import { boardItems } from "../src/data/resume.ts";
 import { paperLayout, stageScale } from "../src/lib/entrance/marks.ts";
@@ -174,6 +174,25 @@ test("the thread spans the page and meets the soles on either side, slack or pul
         }
       }
     }
+  }
+});
+
+test("the 80 kg note moves the line under the shoes without moving the rail or reaching the goal", () => {
+  const mark = { x: 192, y: -12, start: -72, edge: 1250, width: 1010, height: 78, shoe: 53, wide: true, stacked: false };
+  const resting = floorThread(mark, 888, 0);
+  const samples = Array.from({ length: scaleDuration + 1 }, (_, ms) => scaleDip(ms));
+  assert.equal(samples[0], 0);
+  assert.equal(samples.at(-1), 0);
+  assert.ok(Math.min(...samples) < 0);
+  assert.equal(Math.max(...samples), scaleDip(scaleBottom));
+  assert.ok(scaleDip(scaleBottom) > 0 && scaleDip(scaleBottom) < 8);
+  for (const ms of [0, 180, 300, scaleBottom, 570, scaleDuration]) {
+    const dip = samples[ms];
+    const { path, knotY } = floorThread(mark, 888, 0, 1, dip);
+    assert.equal(knotY, resting.knotY);
+    assert.ok(path.includes(` ${mark.x} ${mark.y + dip} S`));
+    const phone = { ...mark, stacked: true, wide: false, y: 200 };
+    assert.ok(trail(phone, 0, 1, dip).includes(` ${mark.x} ${phone.y + dip} S`));
   }
 });
 

@@ -233,6 +233,14 @@ export default function Filmstrip({
             : loose ? "Seven drawings. Select one to enlarge it." : heading + " · " + scene.label}
         </span>
       </section>
+      <div className="ag-goal-mark" aria-hidden="true">
+        <div className="ag-goal-ink">
+          <span>not yet.</span>
+          <svg viewBox="0 0 50 45" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 3Q36 1 44 38M32 32l13 9 2-14" />
+          </svg>
+        </div>
+      </div>
     </div>
   );
 }
