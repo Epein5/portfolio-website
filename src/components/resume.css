@@ -454,8 +454,9 @@
   .project-flow li + li::before { left: -.95rem; width: .7rem; }
   .project-flow li + li::after { left: -.54rem; }
 }
-@media (width < 22rem) {
-  .resume-quick-links { grid-row: 3; }
+@media (width < 23rem) {
+  /* With the PDF on its own row, give email and profiles two local rows. */
+  .resume-quick-links { grid-row: 3; grid-template-rows: auto auto; }
   .resume-pdf { grid-column: 1 / -1; margin-top: .9rem; }
 }
 @media (pointer: coarse) {
