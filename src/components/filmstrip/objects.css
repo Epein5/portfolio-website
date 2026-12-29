@@ -210,6 +210,59 @@
   top: 4%;
   left: 18%;
 }
+.story-reel .ag-listen {
+  position: absolute;
+  inset: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.story-reel .ag-record-tag {
+  position: absolute;
+  right: 5%;
+  bottom: 2%;
+  display: inline-flex;
+  align-items: center;
+  gap: .32em;
+  padding: .21em .71em .27em .56em;
+  border-radius: .07em;
+  color: var(--oxide);
+  background: var(--grain), #fffaea;
+  background-blend-mode: multiply;
+  box-shadow: 0 .06em .13em #46251147, 0 .25em .55em #46251122;
+  font: 700 clamp(18px, 5.4cqw, 34px)/1 var(--hand);
+  rotate: -4deg;
+}
+.story-reel .ag-record-tag svg {
+  width: .61em;
+  height: .61em;
+}
+.story-reel .ag-listen:not([data-playing]) rect,
+.story-reel .ag-listen[data-playing] path { display: none; }
+.story-reel .ag-listen[data-playing] .ag-record-tag {
+  background-color: var(--oxide);
+  color: #fff9e7;
+}
+.story-reel .ag-listen[data-playing="load"] .ag-record-tag {
+  background-color: #373531;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-reel .ag-vinyl,
+  .story-reel .ag-record-tag {
+    transition: translate .38s cubic-bezier(.14,.68,.18,1.15);
+  }
+  .story-reel .ag-piece:has(.ag-listen:is(:hover, :focus-visible, [data-playing])) .ag-vinyl {
+    translate: 7% 0;
+  }
+  .story-reel .ag-listen:is(:hover, :focus-visible) .ag-record-tag { translate: 0 -.12em; }
+  .story-reel .ag-piece:has(.ag-listen[data-playing="on"]) .ag-vinyl::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: repeating-conic-gradient(transparent 0deg, #fff2d949 20deg, transparent 42deg 180deg);
+    animation: spin-record 1.8s linear infinite;
+  }
+}
+@keyframes spin-record { to { rotate: 1turn; } }
 .story-reel .ag-copy .ag-strings {
   width: 95%;
   height: clamp(44px, 12.5cqw, 81px);

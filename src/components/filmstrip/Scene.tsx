@@ -322,9 +322,9 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
     case "instrument":
       return (
         <>
-          <div className="ag-piece" role="img" aria-label="Aayush’s black HEX electric guitar">
+          <div className="ag-piece">
             <div className="ag-vinyl"></div>
-            <div className="ag-sleeve">
+            <div className="ag-sleeve" role="img" aria-label="Aayush’s black HEX electric guitar">
               <i></i>
               <i></i>
               <i></i>
@@ -332,6 +332,15 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
               <div className="ag-hero-hex"></div>
             </div>
             <i className="ag-tape"></i>
+            <button type="button" className="ag-listen" aria-label="Play Aayush’s guitar performance">
+              <span className="ag-record-tag">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2 18 10 4 18Z" />
+                  <rect x="3" y="3" width="14" height="14" rx="2" />
+                </svg>
+                <span data-record-label>Play</span>
+              </span>
+            </button>
           </div>
           <div className="ag-copy">
             <div className="ag-overline">Electric guitar</div>

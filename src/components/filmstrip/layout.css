@@ -315,6 +315,9 @@
   .story-reel .ag-lore .ag-copy h2 { margin: 1.5cqw 0; }
 }
 
+/* The summoning ink extends below the shoes. Keep it behind the film. */
+.light-stage[data-phase="guitar"] .light-figure { z-index: 0; }
+
 /* During the basketball sequence, leave room for the catch. A
    chapter click immediately brings the paper back, even during the run. */
 .light-stage[data-phase="basketball"] :is(.ag-window, .ag-tip) {

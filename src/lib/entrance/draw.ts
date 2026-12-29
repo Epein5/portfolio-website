@@ -356,7 +356,7 @@ export function drawArrival(ctx: Ink, art: Art, time: number, scene: Layout, cel
     scene.actorY + (cel.y - reference.actorY) * unit, cel.image.width * unit, cel.image.height * unit);
 }
 
-export function drawPerformance(ctx: Ink, scene: Layout, basketball: boolean, cel: Cel) {
+export function drawPerformance(ctx: Ink, scene: Layout, basketball: boolean, cel: Cel, actorX = scene.actorX) {
   const { image, x, y, native, pose } = cel;
   const width = scene.actorWidth;
   const scale = native ? scene.clipScale : width / reference.actorWidth;
@@ -364,8 +364,8 @@ export function drawPerformance(ctx: Ink, scene: Layout, basketball: boolean, ce
   const ref = basketball && !native ? basketballView(reference, pose) : undefined;
   // The native sources are registered on a sheet. The estimates already
   // include the reference camera, which must be subtracted exactly once.
-  const left = native ? scene.actorX + 431 * width / 887 + (x - (basketball ? 1060 : 1200)) * scale
-    : scene.actorX + (x - reference.actorX) * scale;
+  const left = native ? actorX + 431 * width / 887 + (x - (basketball ? 1060 : 1200)) * scale
+    : actorX + (x - reference.actorX) * scale;
   const top = native ? scene.actorY - 20 * width / 887 + (y - (basketball ? 408 : 50)) * scale
     : scene.actorY + (y - reference.actorY) * scale;
   if (view) {

@@ -21,10 +21,17 @@ async function artwork() {
 }
 
 function position(page: Page, chapter: Chapter, reduced: boolean) {
-  const { width, anchor, paper } = page;
+  const { width, anchor, actorWidth, paper } = page;
   if (reduced) return anchor;
+  // The widest approved guitar drawing reaches .90 portrait widths to
+  // the right of his shoes. Leave room before he even picks it up.
+  if (chapter === "Hobbies") {
+    const neck = .91 * actorWidth;
+    if (paper.stacked) return Math.min(Math.round(width * phone.Hobbies), Math.floor(width - neck - 6));
+    if (paper.wide) return Math.min(width - anchor, Math.floor(paper.inset + paper.spread - paper.panel - neck - 8));
+  }
   if (paper.stacked) return Math.round(width * phone[chapter]);
-  if (paper.wide && (chapter === "Work" || chapter === "Hobbies")) return width - anchor;
+  if (paper.wide && chapter === "Work") return width - anchor;
   return anchor;
 }
 
@@ -35,6 +42,7 @@ export function createTravel(stage: HTMLElement, scene: () => Page, reduced: Med
   let loading = false;
   let chapter: Chapter = "Lore";
   let current = 0;
+  let actorX = 0;
   let frame = 0;
 
   function preload() {
@@ -49,7 +57,8 @@ export function createTravel(stage: HTMLElement, scene: () => Page, reduced: Med
     stage.toggleAttribute("data-near", paper.stacked && x < width * .4);
     stage.toggleAttribute("data-far", paper.stacked && x > width * .6);
     stage.style.setProperty("--speaker-x", x + "px");
-    stage.style.setProperty("--actor-x", snap(x - actorWidth * 431 / 887) + "px");
+    actorX = snap(x - actorWidth * 431 / 887);
+    stage.style.setProperty("--actor-x", actorX + "px");
   }
   function cancel() {
     cancelAnimationFrame(frame);
@@ -124,5 +133,5 @@ export function createTravel(stage: HTMLElement, scene: () => Page, reduced: Med
     }
     update(started);
   }
-  return { preload, fit, move, cancel };
+  return { preload, fit, move, cancel, get actorX() { return actorX; } };
 }

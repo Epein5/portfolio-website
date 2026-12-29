@@ -32,6 +32,8 @@ export function mountEntrance(
   const actor = stage.querySelector<HTMLCanvasElement>(".light-pose")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const audio = effects();
+  const record = stage.querySelector<HTMLButtonElement>(".ag-listen")!;
+  const recordLabel = record.querySelector<HTMLElement>("[data-record-label]")!;
   let art: Awaited<ReturnType<typeof loadArt>> | undefined;
   let entranceRequest: AbortController | undefined;
   let strike: Clip | undefined;
@@ -82,7 +84,7 @@ export function mountEntrance(
     clear();
     if (art && time) drawArrival(ctx, art, time, scene, arrival?.current());
     const cel = playing?.current();
-    if (cel) drawPerformance(ctx, scene, playing?.name === "basketball", cel);
+    if (cel) drawPerformance(ctx, scene, playing?.name === "basketball", cel, travel.actorX);
   }
   function resize() {
     scene = layout(stage);
@@ -105,6 +107,7 @@ export function mountEntrance(
     resolution.addEventListener("change", resize);
   }
   function stop() {
+    if (record.dataset.playing) recordState("off");
     clearTimeout(watchHint);
     watch.hide();
     travel.cancel();
@@ -125,11 +128,14 @@ export function mountEntrance(
     signature.finish();
     audio.stop();
   }
+  function saveData() {
+    const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    return network?.saveData;
+  }
   function wake() {
     delete stage.dataset.napping;
     const animate = active && !voice.busy && !reduced.matches && !document.hidden;
-    const network = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (!animate || performed || !idle || boardOpen || browsing || network?.saveData) {
+    if (!animate || performed || !idle || boardOpen || browsing || saveData()) {
       idle?.start(animate);
       return;
     }
@@ -150,7 +156,7 @@ export function mountEntrance(
           return;
         }
         if (guitar) return perform(guitar, request.signal);
-        audio.prepareGuitar();
+        void audio.prepareGuitar(request.signal);
         void loadClip("guitar", request.signal).then(clip => {
           guitar = clip;
           checkQuiet();
@@ -162,6 +168,56 @@ export function mountEntrance(
       }
       checkQuiet();
     });
+  }
+  function recordState(value: "off" | "load" | "on" | "error") {
+    const [label, description] = {
+      off: ["Play", "Play Aayush’s guitar performance"],
+      load: ["Cancel", "Cancel loading the guitar performance"],
+      on: ["Stop", "Stop the guitar performance"],
+      error: ["Retry", "Retry the guitar performance"],
+    }[value];
+    if (value === "on" || value === "load") record.dataset.playing = value;
+    else delete record.dataset.playing;
+    recordLabel.textContent = label;
+    record.setAttribute("aria-label", description);
+  }
+
+  // Only a tap on the sleeve asks for this take. Never chain into the
+  // basketball scene, or let the microphone listen to the performance.
+  async function toggleRecord() {
+    if (!active || document.hidden) return;
+    if (record.dataset.playing) return rest();
+    voice.stop();
+    voice.dismissGreeting();
+    stop();
+    browsing = true;
+    idle?.face();
+    travel.fit();
+    recordState("load");
+    const request = performanceRequest = new AbortController();
+    const { signal } = request;
+    const fail = () => {
+      if (signal.aborted) return;
+      rest();
+      recordState("error");
+    };
+    const timeout = window.setTimeout(fail, 30000);
+    signal.addEventListener("abort", () => clearTimeout(timeout), { once: true });
+    try {
+      if (!audio.unlock()) return fail();
+      const [, guitar] = await Promise.all([
+        audio.prepareGuitar(signal).then(ready => { if (!ready) throw new Error("Audio unavailable"); }),
+        reduced.matches || saveData() ? null : loadClip("guitar", signal).catch(() => null),
+      ]);
+      if (signal.aborted) return;
+      clearTimeout(timeout);
+      recordState("on");
+      if (!guitar) return audio.play("guitar", 0, rest);
+      audio.play("guitar");
+      playClip(guitar, rest);
+    } catch {
+      fail();
+    }
   }
   function perform(guitar: Clip, signal: AbortSignal) {
     if (!active || voice.busy || document.hidden || reduced.matches) return;
@@ -403,8 +459,14 @@ export function mountEntrance(
     gesture();
   };
   const onFocus = (event: FocusEvent) => {
-    if (playing && event.target instanceof Element && event.target.closest(".ag-board")) browse();
+    if (record.dataset.playing || !playing) return;
+    if (event.target instanceof Element && event.target.closest(".ag-board")) browse();
   };
+  const onPluck = () => {
+    if (record.dataset.playing) rest();
+  };
+  stage.addEventListener("guitar-pluck", onPluck);
+  record.addEventListener("click", toggleRecord);
   stage.addEventListener("focusin", onFocus);
   stage.addEventListener("click", onClick);
   window.addEventListener("pointermove", activity);
@@ -424,6 +486,7 @@ export function mountEntrance(
 
   function browse() {
     if (detailOpen) present(null);
+    if (record.dataset.playing) rest();
     if (browsing && !stage.hasAttribute("data-watch")) return;
     browsing = true;
     voice.dismissGreeting();
@@ -459,6 +522,8 @@ export function mountEntrance(
       rest();
     },
     dispose() {
+      stage.removeEventListener("guitar-pluck", onPluck);
+      record.removeEventListener("click", toggleRecord);
       stage.removeEventListener("focusin", onFocus);
       stage.removeEventListener("click", onClick);
       window.removeEventListener("pointermove", activity);

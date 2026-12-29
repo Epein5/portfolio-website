@@ -63,6 +63,7 @@ export default function GuitarStrings() {
     }
     function strike(i: number, x: number, direction: number, audible: boolean) {
       if (audible) {
+        button.dispatchEvent(new Event("guitar-pluck", { bubbles: true }));
         try {
           context ??= new AudioContext();
           if (context.state === "suspended") void context.resume().catch(() => {});
