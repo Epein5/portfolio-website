@@ -91,6 +91,8 @@ export function paintVoicePose(
     ctx.rotate(.09);
   } else if (raised) ctx.translate(190.5, 108.5);
   else ctx.translate(193, 106);
+  // Reduce the open and rounded vowels around the lip center, keeping their width.
+  if (cell === 2 || cell === 3) ctx.scale(1, .75);
   ctx.beginPath();
   ctx.moveTo(-15, 1);
   ctx.quadraticCurveTo(0, -11, 15, 1);
