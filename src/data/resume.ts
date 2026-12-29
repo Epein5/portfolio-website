@@ -97,10 +97,20 @@ export const education = [
   },
 ];
 
+// Dates and project summaries from the awards section of public/Resume.pdf.
 export const awards = [
-  ["KEC Hackathon", "Winner"],
-  ["KUAIC Datathon ’24", "Winner"],
-  ["Khalisisi “Bin There, Hacked That”", "First runner-up"],
+  {
+    event: "KEC Hackathon", place: "Winner", date: "Feb 2024",
+    story: "I built a web and mobile app for reporting fires and potholes.",
+  },
+  {
+    event: "KUAIC Datathon ’24", place: "Winner", date: "Jan 2024",
+    story: "I looked at women’s work and land ownership in Nepal’s census.",
+  },
+  {
+    event: "Khalisisi “Bin There, Hacked That”", place: "First runner-up", date: "Jun 2025",
+    story: "I designed a waste management system to cut emissions.",
+  },
 ];
 
 export const profiles = [
@@ -137,7 +147,7 @@ export const boardItems = {
   skills: skills.map(([area]) => area),
   lore: ["HTML & CSS", ...lessons.map(lesson => lesson.name), "DevOps"],
   education: education.map(study => study.institution),
-  awards: awards.map(([event]) => event),
+  awards: awards.map(({ event }) => event),
   contact: profiles.map(([profile]) => profile),
 };
 

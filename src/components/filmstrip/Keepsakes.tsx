@@ -73,23 +73,33 @@ export function FirstPage() {
   );
 }
 
-export function WorkCard({ visit }: { visit: () => void }) {
+type PassProps = { kind: "current" | "work" | "education"; title: string; footer: string };
+
+export function Pass({ kind, title, footer }: PassProps) {
+  return (
+    <span className="ag-pass" data-pass={kind} aria-hidden>
+      <span className="ag-pass-clip" />
+      <span className="ag-pass-company">
+        {kind === "current" && <svg viewBox="0 0 96 96" fill="none"><use href="#ag-once" /></svg>}
+        {title}
+      </span>
+      <span className="ag-pass-photo" />
+      <span className="ag-pass-name">Aayush<br />Gautam</span>
+      <svg className="ag-pass-autograph" viewBox="0 0 220 100" fill="none"><use href="#tj-sig" /></svg>
+      <span className="ag-pass-location">{footer}</span>
+    </span>
+  );
+}
+
+export function WorkCard({ inspect }: { inspect: (button: HTMLButtonElement) => void }) {
   const [job] = experience;
   return (
     <div className="ag-piece">
       <span className="sr-only">{job.description}</span>
-      <div className="ag-pass" aria-hidden>
-        <span className="ag-pass-clip" />
-        <span className="ag-pass-company">
-          <svg viewBox="0 0 96 96" fill="none"><use href="#ag-once" /></svg>
-          {job.company}
-        </span>
-        <span className="ag-pass-photo" />
-        <span className="ag-pass-name">Aayush<br />Gautam</span>
-        <svg className="ag-pass-autograph" viewBox="0 0 220 100" fill="none"><use href="#tj-sig" /></svg>
-        <span className="ag-pass-location">Full-time · On-site</span>
-      </div>
-      <button type="button" className="ag-photo-hit" aria-label="Open Singapore" onClick={visit} />
+      <Pass kind="current" title={job.company} footer="Full-time · On-site" />
+      <button type="button" className="ag-history" onClick={e => inspect(e.currentTarget)}>
+        <span>Previous roles</span>
+      </button>
     </div>
   );
 }

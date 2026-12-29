@@ -218,3 +218,87 @@
   .story-reel .ag-browser { font-size: 2.52cqw; }
   .story-reel .ag-edit-note { font-size: clamp(13px, 4.35cqw, 18px); }
 }
+
+/* Paper tabs are tucked behind the same ruled page as the lessons. */
+.story-reel .ag-learning .ag-piece,
+.story-reel .ag-work .ag-piece {
+  top: 46%;
+}
+.story-reel .ag-copybook { z-index: 1; }
+.story-reel .ag-bookmarks {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 3%;
+  inset: 88% 2% auto 6%;
+  height: 29%;
+  rotate: -6deg;
+}
+.story-reel .ag-bookmarks button {
+  align-self: stretch;
+  border-radius: 3% 3% 8% 5%;
+  padding-top: 12%;
+  background: var(--grain), #a9c8c5;
+  background-blend-mode: multiply;
+  color: #223237;
+  box-shadow: .2cqw .36cqw .45cqw #3a261d33;
+  font: 700 clamp(15px, 3.8cqw, 24px)/1 var(--hand);
+  transform: rotate(2deg);
+  -webkit-tap-highlight-color: transparent;
+}
+.story-reel .ag-bookmarks button:last-child {
+  background-color: #ffcf68;
+  color: #352711;
+  transform: rotate(-2deg);
+}
+.story-reel .ag-bookmarks button:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .12em;
+}
+
+/* The drawing and handwritten invitation are a single hit target. */
+.story-reel .ag-history,
+.story-reel .ag-contact .ag-write {
+  position: absolute;
+  inset: 0 -1% -20% 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.story-reel .ag-contact .ag-write { bottom: -13%; padding-right: 12%; }
+.story-reel :is(.ag-history, .ag-write) span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqw;
+  height: 16%;
+  font: 700 clamp(16px, 4cqw, 26px)/1 var(--hand);
+  rotate: -3deg;
+}
+.story-reel :is(.ag-history, .ag-write) span::after {
+  content: "";
+  width: 4.6cqw;
+  height: 4.2cqw;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 32 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 22Q27 22 25 3M17 10L25 3 30 12' fill='none' stroke='%23ac2e1f' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  rotate: -5deg;
+}
+.story-reel :is(.ag-history, .ag-write):is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: .12em;
+  color: var(--oxide);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-reel :is(.ag-bookmarks button, .ag-pass, .ag-letter, .ag-envelope, .ag-letter .ag-airplane) {
+    transition: translate .28s cubic-bezier(.15,.7,.24,1.45), rotate .32s ease;
+  }
+  .story-reel .ag-bookmarks button:is(:hover, :focus-visible) { translate: 0 9%; }
+  .story-reel .ag-piece:has(.ag-history:is(:hover, :focus-visible)) .ag-pass { rotate: 4deg; translate: 0 -2%; }
+  .story-reel .ag-piece:has(.ag-write:is(:hover, :focus-visible)) .ag-letter { translate: 0 -6%; }
+  .story-reel .ag-piece:has(.ag-write:is(:hover, :focus-visible)) .ag-envelope { rotate: 4deg; }
+  .story-reel .ag-piece:has(.ag-write:is(:hover, :focus-visible)) .ag-airplane { translate: 7% -12%; rotate: 6deg; }
+}

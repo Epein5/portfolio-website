@@ -62,7 +62,7 @@ export default function LightHero({ active, signature, voice }: Props) {
       </div>
       <div className="light-content">
         <Filmstrip selection={board} start={scene} cue={cue} follow={follow}
-          close={() => entrance.current?.showBoard(null)} />
+          show={selection => entrance.current?.showBoard(selection)} />
         <div className={`voice-words ${display.variable}`} role="group" aria-label="Aayush’s captions">
           <div className="voice-wait" hidden>
             <span>Waiting for Fish Audio · <span data-voice-elapsed /></span>

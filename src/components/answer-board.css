@@ -146,3 +146,139 @@
 @keyframes write-detail {
   from { translate: 0 .55em; opacity: .25; }
 }
+
+/* A pass lifts off the stack. The original ID stays in the Work frame. */
+.story-reel .ag-leaves:has(.ag-badge) .ag-paper-back {
+  inset: 7% 4% 9%;
+  border-radius: 2cqw;
+  border: .23cqw solid #524b42;
+  background: var(--grain), #f0d5ab;
+  background-blend-mode: multiply;
+}
+.story-reel .ag-badge {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.story-reel .ag-badge .ag-pass {
+  text-align: left;
+  background-color: #ecf4ef;
+}
+.story-reel .ag-pass[data-pass="education"] { background-color: #e7eef7; }
+.story-reel .ag-pass[data-pass="education"] .ag-pass-clip { background-color: #367678; }
+.story-reel .ag-badge .ag-pass-company {
+  top: 13%;
+  height: 19%;
+  font-size: 3.9cqw;
+}
+.story-reel .ag-pass[data-pass="education"] .ag-pass-company {
+  font-size: 3.15cqw;
+  color: #203a57;
+}
+.story-reel .ag-badge .ag-pass-name { font-size: 3.48cqw; }
+.story-reel .ag-badge .ag-pass-location { font-size: 1.97cqw; }
+.story-reel .ag-badge .ag-again {
+  position: absolute;
+  inset: 102% 0 auto;
+  height: 16%;
+  transform: rotate(-2deg);
+}
+
+/* A perforated event badge with the result stamped across it. */
+.story-reel .ag-event {
+  position: absolute;
+  inset: 2% 2% 4%;
+  rotate: -6deg;
+  border: max(1px,.3cqw) solid;
+  border-radius: 1.6cqw;
+  background: var(--grain), linear-gradient(#fbcd62 0 49%, #fff5df 49%);
+  background-blend-mode: multiply;
+  box-shadow: .4cqw .51cqw var(--ink), var(--stock);
+  color: #212329;
+}
+.story-reel .ag-event:before {
+  content: "";
+  position: absolute;
+  top: 5%;
+  left: 39%;
+  width: 22%;
+  height: 5.2%;
+  background: var(--ink);
+  border-radius: 1cqw;
+}
+.story-reel .ag-event .ag-pass-clip { left: 43%; background-color: #3f687a; }
+.story-reel .ag-org,
+.story-reel .ag-event-name,
+.story-reel .ag-entrant {
+  position: absolute;
+  inset-inline: 3%;
+  line-height: 1;
+}
+.story-reel .ag-org {
+  top: 13%;
+  font: 820 5.36cqw/.96 var(--font-geist-sans), sans-serif;
+  letter-spacing: -.062em;
+}
+.story-reel .ag-event-name {
+  top: 31%;
+  text-wrap: balance;
+  font: 700 2.78cqw/.97 var(--font-geist-sans), sans-serif;
+  letter-spacing: -.045em;
+}
+.story-reel .ag-entrant {
+  display: grid;
+  place-items: center;
+  inset: auto 0 0;
+  height: 20%;
+  font: 700 3.65cqw/1 var(--hand);
+  border-top: .24cqw dashed #464037;
+}
+.story-reel .ag-imprint {
+  position: absolute;
+  inset: 51% 13% 23%;
+  display: grid;
+  place-items: center;
+  rotate: -7deg;
+  font: 950 5.45cqw/1 var(--type);
+  color: #b7311e;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  border: .45cqw solid;
+  border-radius: .42cqw;
+  outline: .2cqw solid;
+  outline-offset: -.99cqw;
+  mix-blend-mode: multiply;
+  opacity: .91;
+}
+.story-reel .ag-event[data-winner="false"] {
+  background: var(--grain), linear-gradient(#cdd9dd 0 49%, #fff5df 49%);
+  background-blend-mode: multiply;
+}
+.story-reel .ag-event[data-winner="false"] .ag-imprint {
+  font-size: 3.08cqw;
+  text-wrap: balance;
+  padding: 0 8%;
+}
+.story-reel .ag-answer[data-topic="awards"] .ag-overline {
+  flex-wrap: wrap;
+  row-gap: 0;
+  white-space: nowrap;
+}
+.story-reel .ag-answer[data-topic="awards"] .ag-overline span { color: #615347; }
+.story-reel .ag-answer[data-topic="awards"] .ag-insert .ag-copy h2 em {
+  display: block;
+  margin-top: .055em;
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-reel .ag-badge {
+    animation: turn-print .35s cubic-bezier(.14,.7,.3,1.12) backwards;
+    transition: scale .25s ease-out;
+  }
+  .story-reel .ag-leaves:hover .ag-badge { scale: 1.025; }
+  .story-reel .ag-imprint { animation: ag-print-result .3s .23s cubic-bezier(.2,.75,.2,1.3) backwards; }
+}
+@keyframes ag-print-result {
+  from { opacity: 0; scale: 1.5; }
+  55% { opacity: 1; scale: .96; }
+}

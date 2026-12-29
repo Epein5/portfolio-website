@@ -23,15 +23,19 @@ Pull the red pin to guide Aayush’s gaze. Tap the standing character, or focus 
 
 Select the little browser to change the sky over Kathmandu. Its film frame and CSS swatch track the same color. The browser remembers the palette name under `portfolio:sky`. Run `npm run test:filmstrip` for the geometry, topic and navigation checks.
 
-On the notebook page, select any handwritten line or follow the arrow through Python, Flutter, AI and ML, and backend work. Spoken answers circle the same lines. The last arrow opens Deployment. The film arrows always move one frame at a time.
+On the notebook page, select any handwritten line or follow the arrow through Python, Flutter, AI and ML, and backend work. Spoken answers circle the same lines. The last arrow opens Deployment. The tabs tucked under the notebook open Studies and Awards. The film arrows always move one frame at a time.
 
 In Toolkit, use the four tabs on the folder to browse examples. A spoken question opens the matching tab and can show a more specific example, such as document search under AI or monitoring under Ship.
+
+On the Oncefound page, select the pass for previous roles. The Singapore link still opens the travel journal. A stack opens over the film and keeps the frame underneath. Select a pass or use the arrows to browse. Close it with the × or Escape to return to the same button and lesson.
+
+In Contact, the signed letter opens an email draft. The Résumé link opens the standalone web version.
 
 Select the drawing stack to scatter seven original sketches. Select a sheet to enlarge it, then use the arrows to browse or Escape to return. On the guitar, pluck a string, drag across several or use keys 1–6. The strings use Web Audio locally.
 
 On the black HEX page, press Play on the record sleeve to start Aayush’s performance. The sleeve also cancels loading or stops playback. This plays just the guitar take, at the character’s current position. Plucking a string, switching chapters, changing themes or pressing Escape stops it. Starting the record turns Speak off and releases the microphone. Starting Speak stops the record. On reduced motion or Save-Data, pressing Play requests just the local audio.
 
-Voice replies can select matching scenes. Earlier jobs, awards, education and projects retain their detailed answer cards. The filmstrip works without voice credentials. The Speak switch is shown when voice is configured and available on the current host.
+Voice replies can select matching scenes. Voice and taps use the same passes for earlier jobs, education and awards. Projects are available through voice and the résumé. The filmstrip works without voice credentials. The Speak switch is shown when voice is configured and available on the current host.
 
 ### Greeting
 

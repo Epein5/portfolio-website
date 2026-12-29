@@ -7,7 +7,7 @@ import Scene from "./Scene";
 import Rail from "./Rail";
 import Sketchbook from "./Sketchbook";
 import { mountStrip } from "./motion";
-import { scenes, indexOf, type SceneId } from "./scenes";
+import { scenes, indexOf, stepInStack, type SceneId } from "./scenes";
 import "./filmstrip.css";
 import "./objects.css";
 import "./rail.css";
@@ -27,17 +27,18 @@ export default function Filmstrip({
   start,
   cue,
   follow,
-  close,
+  show,
 }: {
   selection: BoardSelection | null;
   start: SceneId | null;
   cue: (index: number) => void;
   follow: (x: number) => void;
-  close: () => void;
+  show: (selection: BoardSelection | null) => void;
 }) {
   const board = useRef<HTMLElement>(null);
   const strip = useRef<ReturnType<typeof mountStrip> | null>(null);
-  const refocus = useRef<string | null>(null);
+  const refocus = useRef<string | HTMLElement | null>(null);
+  const source = useRef<{ page: BoardSelection; button: HTMLButtonElement } | null>(null);
   const [active, setActive] = useState(0);
   const [loose, setLoose] = useState(false);
   const [picked, setPicked] = useState<{ selection: BoardSelection; focus: number }>();
@@ -73,8 +74,10 @@ export default function Filmstrip({
   useLayoutEffect(() => {
     const target = refocus.current;
     refocus.current = null;
-    if (target) board.current?.querySelector<HTMLElement>(target)?.focus({ preventScroll: true });
-  }, [active, focus]);
+    const control = typeof target === "string" ? board.current?.querySelector<HTMLElement>(target) : target;
+    control?.focus({ preventScroll: true });
+    if (insert !== source.current?.page) source.current = null;
+  }, [active, focus, insert]);
   useLayoutEffect(() => {
     // Follow a new voice request even after manual browsing within that topic.
     if (selection && start) strip.current?.go(indexOf(start));
@@ -88,14 +91,25 @@ export default function Filmstrip({
     // The old print takes its links with it. Keep the next key on the stack.
     if (document.activeElement?.closest(".ag-references")) refocus.current = ".ag-leaves";
     const length = boardItems[insert.topic].length;
-    setPicked({ selection: insert, focus: (focus + delta + length) % length });
+    setPicked({ selection: insert, focus: stepInStack(insert.topic, length, focus, delta) });
   }
   function focusFrame() {
     board.current?.querySelector<HTMLElement>('.ag-frame[aria-pressed="true"]')?.focus({ preventScroll: true });
   }
+  function inspect(topic: "work" | "education" | "awards", button: HTMLButtonElement) {
+    // The front of the pass already tells the current job's story.
+    const page = { topic, focus: topic === "work" ? 1 : 0 };
+    source.current = { page, button };
+    refocus.current = ".ag-leaves";
+    show(page);
+  }
+  function restoreFocus() {
+    if (source.current?.page === insert) refocus.current = source.current.button;
+    else focusFrame();
+  }
   function dismiss() {
-    close();
-    focusFrame();
+    restoreFocus();
+    show(null);
   }
   function gather() {
     if (loose) {
@@ -117,14 +131,15 @@ export default function Filmstrip({
         step(1);
         break;
       case "Home":
-        visit("lore");
-        break;
       case "End":
-        visit("contact");
+        // The print disappears before the trip across the film has finished.
+        // Keep the next key on the film, even when already at that end.
+        if (insert) focusFrame();
+        visit(e.key === "Home" ? "lore" : "contact");
         break;
       case "Escape":
         if (insert) {
-          focusFrame();
+          restoreFocus();
           // Let the entrance end the conversation and close the print together.
           return;
         }
@@ -202,6 +217,7 @@ export default function Filmstrip({
               <Scene
                 id={id}
                 visit={visit}
+                inspect={inspect}
                 open={() => setLoose(true)}
                 spread={spread}
                 selection={selection}

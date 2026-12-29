@@ -5,24 +5,31 @@ import type { SceneId } from "./scenes";
 import GuitarStrings from "./GuitarStrings";
 import Toolkit from "./Toolkit";
 import { SignatureInk } from "../SignatureIntro";
+import { email } from "../ResumeLinks";
 
 const [currentJob] = experience;
 
 type Props = {
   id: SceneId;
   visit: (id: SceneId) => void;
+  inspect: (topic: "work" | "education" | "awards", button: HTMLButtonElement) => void;
   open: () => void;
   spread: boolean;
   selection: BoardSelection | null;
 };
 
-function Notebook({ selection, visit }: Pick<Props, "selection" | "visit">) {
+function Notebook({ selection, visit, inspect }: Pick<Props, "selection" | "visit" | "inspect">) {
   const [picked, setPicked] = useState<{ selection: BoardSelection | null; index: number }>();
   const spoken = selection?.topic === "lore" ? selection.focus - 1 : -1;
   const current = picked && picked.selection === selection ? picked.index : spoken;
   const index = lessons[current] ? current : 0;
   const lesson = lessons[index];
   const next = lessons[index + 1];
+  function bookmark(topic: "education" | "awards", button: HTMLButtonElement) {
+    // Keep the circled lesson even if it was chosen by the last spoken reply.
+    setPicked({ selection: null, index });
+    inspect(topic, button);
+  }
 
   return (
     <>
@@ -46,6 +53,10 @@ function Notebook({ selection, visit }: Pick<Props, "selection" | "visit">) {
             <path d="M153 35q14-4 20 7t-8 18m-1-9-1 10 10-2M157 78q28 0 17 18t-13 6m1-7-5 8 10 3M151 119q28-4 30 10t-14 17m-2-7-1 8 12 1" />
           </svg>
         </div>
+        <div className="ag-bookmarks">
+          <button type="button" onClick={e => bookmark("education", e.currentTarget)}>Studies</button>
+          <button type="button" onClick={e => bookmark("awards", e.currentTarget)}>Awards</button>
+        </div>
       </div>
       <div className="ag-copy">
         <div id="ag-lesson" aria-live="polite" aria-atomic="true">
@@ -68,7 +79,7 @@ function Notebook({ selection, visit }: Pick<Props, "selection" | "visit">) {
   );
 }
 
-export default function Scene({ id, visit, open, spread, selection }: Props) {
+export default function Scene({ id, visit, inspect, open, spread, selection }: Props) {
   switch (id) {
     case "lore":
       return (
@@ -138,7 +149,7 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
         </>
       );
     case "learning":
-      return <Notebook selection={selection} visit={visit} />;
+      return <Notebook selection={selection} visit={visit} inspect={inspect} />;
     case "devops":
       return (
         <>
@@ -173,7 +184,7 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
     case "work":
       return (
         <>
-          <WorkCard visit={() => visit("singapore")} />
+          <WorkCard inspect={button => inspect("work", button)} />
           <div className="ag-copy">
             <div className="ag-overline">{currentJob.dates}</div>
             <h2>
@@ -353,9 +364,9 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
     case "contact":
       return (
         <>
-          <div className="ag-piece" aria-hidden="true">
+          <div className="ag-piece">
             <div className="ag-envelope"></div>
-            <div className="ag-letter">
+            <div className="ag-letter" aria-hidden>
               <svg className="post" viewBox="0 0 171 105" aria-hidden="true">
                 <defs>
                   <path id="tj-city" d="M15 51a36 36 0 1 1 72 0" />
@@ -392,6 +403,9 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
               </svg>
               <div className="ag-illo ag-airplane"></div>
             </div>
+            <a className="ag-write" href={`mailto:${email}`} aria-label={`Email Aayush at ${email}`}>
+              <span>Email me</span>
+            </a>
           </div>
           <div className="ag-copy">
             <div className="ag-overline">Kathmandu, Nepal</div>
@@ -406,6 +420,7 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
                 </a>
               </p>
             ))}
+            <p><a href="/resume" target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden>↗</span></a></p>
           </div>
         </>
       );

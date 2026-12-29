@@ -1,31 +1,33 @@
+import type { ReactElement } from "react";
 import {
   awards, boardItems, education, experience, profiles, projects,
   type BoardSelection, type BoardTopic,
 } from "@/data/resume";
+import { Pass } from "./filmstrip/Keepsakes";
+import { stepInStack } from "./filmstrip/scenes";
 import "./answer-board.css";
 
 type Drawing = "sketch" | "laptop" | "robot" | "server" | "books" | "folder" | "plane" | "scan";
-type Tile = {
-  art: Drawing;
+type Tile = ({ art: Drawing; badge?: never } | { badge: ReactElement; art?: never }) & {
   subtitle?: string;
   detail?: string;
   description?: string;
+  when?: string;
   links?: [string, string][];
 };
 
 export const headings: Record<BoardTopic, string> = {
-  hobbies: "Off the clock", work: "What I do", projects: "Things I’ve built", skills: "My toolkit",
-  lore: "The Lore", education: "Where I studied", awards: "Highlights", contact: "Find me online",
+  hobbies: "Off the clock", work: "Previous roles", projects: "Things I’ve built", skills: "My toolkit",
+  lore: "The Lore", education: "Studies", awards: "Awards", contact: "Find me online",
 };
 
 // Key the short captions by company and repo so reordering the résumé is safe.
-const workHighlights: Record<string, Tile> = {
-  Oncefound: { art: "laptop", description: "Next.js and orchestration" },
-  "Perceive Now": { art: "robot", description: "Patent research agents and Azure ML pipelines" },
-  Tecnvirons: { art: "server", description: "Voice and WhatsApp booking agents" },
-  "Self-employed": { art: "folder", description: "Document search, CT imaging and Python APIs" },
+const workHighlights: Record<string, string> = {
+  "Perceive Now": "I built patent research agents and Azure ML pipelines.",
+  Tecnvirons: "I built a booking agent for voice calls and WhatsApp.",
+  "Self-employed": "I worked on document search, CT scans and Python APIs.",
 };
-const projectHighlights: Record<string, Tile> = {
+const projectHighlights: Record<string, { art: Drawing; detail: string }> = {
   "Nawap1/FlashNotes": { art: "folder", detail: "Turn PDFs and slides into quizzes and summaries." },
   "Epein5/FlightBuddy_AgenticRAG": { art: "plane", detail: "Search for flights in plain English." },
   "Epein5/Liver-Tumor-Segmentation-with-LLM-Response": { art: "scan", detail: "Identify liver tumors in CT scans." },
@@ -38,7 +40,10 @@ function tileFor(topic: Exclude<BoardTopic, "hobbies" | "lore" | "skills">, inde
   switch (topic) {
     case "work": {
       const { company, role, dates } = experience[index];
-      return { ...workHighlights[company] ?? { art: "laptop" }, subtitle: role, detail: dates };
+      return {
+        badge: <Pass kind="work" title={company} footer={dates} />,
+        description: workHighlights[company], subtitle: role, detail: dates,
+      };
     }
     case "projects": {
       const { repo, video } = projects[index];
@@ -48,11 +53,19 @@ function tileFor(topic: Exclude<BoardTopic, "hobbies" | "lore" | "skills">, inde
       };
     }
     case "education": {
-      const { title, dates } = education[index];
-      return { art: index === 0 ? "books" : "robot", subtitle: title, detail: dates };
+      const { title, dates, institution } = education[index];
+      return {
+        badge: <Pass kind="education" title={institution} footer={dates} />,
+        subtitle: title, detail: dates,
+      };
     }
-    case "awards":
-      return { art: index === 0 ? "laptop" : index === 1 ? "server" : "robot", subtitle: awards[index][1] };
+    case "awards": {
+      const { event, place, date, story } = awards[index];
+      return {
+        badge: <EventBadge title={event} result={place} />,
+        subtitle: place, when: date, description: story,
+      };
+    }
     case "contact": {
       const [name, url] = profiles[index];
       const art: Drawing[] = ["laptop", "plane", "books", "robot"];
@@ -62,6 +75,19 @@ function tileFor(topic: Exclude<BoardTopic, "hobbies" | "lore" | "skills">, inde
 }
 
 type Props = { selection: BoardSelection; focus: number; next: () => void };
+
+function EventBadge({ title, result }: { title: string; result: string }) {
+  const [organizer, ...name] = title.split(" ");
+  return (
+    <span className="ag-event" data-winner={result === "Winner"} aria-hidden>
+      <span className="ag-pass-clip" />
+      <span className="ag-org">{organizer}</span>
+      <span className="ag-event-name">{name.join(" ")}</span>
+      <span className="ag-imprint">{result}</span>
+      <span className="ag-entrant">Aayush Gautam</span>
+    </span>
+  );
+}
 
 // A pair of loose acetate sheets with an illustrated segmentation mask.
 function Scan() {
@@ -91,21 +117,24 @@ export default function AnswerBoard({ selection, focus, next }: Props) {
   if (topic === "hobbies" || topic === "lore" || topic === "skills") return null;
   const items = boardItems[topic];
   const title = items[focus];
-  const upcoming = (focus + 1) % items.length;
-  const { art, subtitle, detail, description, links } = tileFor(topic, focus);
+  const upcoming = stepInStack(topic, items.length, focus, 1);
+  const { art, badge, subtitle, detail, description, when, links } = tileFor(topic, focus);
   const dated = topic === "education" || topic === "work";
   const label = dated ? detail : topic === "awards" ? subtitle : topic === "projects" ? "Project" : "Profile";
-  const words = title.split(" ");
-  const accent = words.length > 1 ? words.pop() : "";
+  const split = topic === "awards" ? title.indexOf(" ") : title.lastIndexOf(" ");
+  const name = split < 0 ? title : title.slice(0, split);
+  const accent = split < 0 ? "" : title.slice(split + 1);
   return (
     <article className="ag-answer" aria-label={headings[topic]} data-topic={topic}>
       <div className="ag-insert">
         <div className="ag-piece">
           <button className="ag-leaves" type="button" onClick={next} aria-label={`Next page, ${items[upcoming]}`}>
             <span className="ag-paper-back" />
-            <span className="ag-print" key={title}>
-              <i className="ag-tape" />
-              <span className="ag-illustration" data-art={art}>{art === "scan" ? <Scan /> : <i />}</span>
+            <span className={badge ? "ag-badge" : "ag-print"} key={title}>
+              {badge ?? <>
+                <i className="ag-tape" />
+                <span className="ag-illustration" data-art={art}>{art === "scan" ? <Scan /> : <i />}</span>
+              </>}
               <span className="ag-again" aria-hidden="true">
                 next page
                 <svg width="31" height="15" viewBox="0 0 38 18" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round">
@@ -116,9 +145,9 @@ export default function AnswerBoard({ selection, focus, next }: Props) {
           </button>
         </div>
         <div className="ag-copy" key={title}>
-          <div className="ag-overline">{label}</div>
+          <div className="ag-overline">{label}{when && <span>{when}</span>}</div>
           <h2 data-length={title.length > 22 ? "long" : title.length > 12 ? "mid" : "short"}>
-            {words.join(" ")}{accent && <> <em>{accent}</em></>}
+            {name}{accent && <> <em>{accent}</em></>}
           </h2>
           {dated && subtitle && <p>{subtitle}</p>}
           {(description || (!dated && detail)) && <p>{description || detail}</p>}

@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { chapters, measureFilm, nextInChapter, scenes, sceneFor } from "../src/components/filmstrip/scenes.ts";
+import { chapters, measureFilm, nextInChapter, scenes, sceneFor, stepInStack } from "../src/components/filmstrip/scenes.ts";
 import { floorThread } from "../src/components/filmstrip/thread.ts";
 import { fileForSkill } from "../src/data/toolkit.ts";
 import { boardItems } from "../src/data/resume.ts";
@@ -153,6 +153,23 @@ test("the thread spans the page and meets the soles on either side, slack or pul
         }
       }
     }
+  }
+});
+
+test("tap and voice open the same stacks and keep Oncefound out of previous roles", () => {
+  for (const topic of ["work", "education", "awards"]) {
+    const count = boardItems[topic].length;
+    const first = topic === "work" ? 1 : 0;
+    const sequence = [];
+    let focus = first;
+    do {
+      assert.equal(sceneFor({ topic, focus }), null);
+      sequence.push(focus);
+      const next = stepInStack(topic, count, focus, 1);
+      assert.equal(stepInStack(topic, count, next, -1), focus);
+      focus = next;
+    } while (focus !== first && sequence.length <= count);
+    assert.deepEqual(sequence, Array.from({ length: count - first }, (_, i) => i + first));
   }
 });
 

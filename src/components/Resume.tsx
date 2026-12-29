@@ -187,7 +187,7 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
         </Section>
         <Section title="Awards" preview="KEC, KUAIC and Khalisisi" {...disclosure("awards")}>
           <ul className="space-y-2">
-            {awards.map(([event, place]) => (
+            {awards.map(({ event, place }) => (
               <li key={event}><strong>{event}</strong> · {place}</li>
             ))}
           </ul>

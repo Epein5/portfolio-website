@@ -558,21 +558,22 @@
 .story-reel .ag-rewind .ag-piece {
   transform-origin: 50% 50%;
 }
-.story-reel .ag-contact a {
+.story-reel .ag-contact .ag-copy a {
+  display: inline-block;
+  min-height: 32px;
+  padding-block: max(0px, (32px - 1lh) / 2);
   text-wrap: balance;
   text-decoration: underline;
   text-decoration-color: #baad99;
   text-underline-offset: 0.24em;
 }
-.story-reel .ag-contact a:hover {
+.story-reel .ag-contact .ag-copy a:hover {
   color: var(--oxide);
   text-decoration-color: currentColor;
 }
 @container agBoard (max-width: 449px) {
-  .story-reel .ag-contact a {
-    display: inline-block;
+  .story-reel .ag-contact .ag-copy a {
     padding: .45em .55em .45em 0;
-    min-height: 32px;
     font-weight: 600;
     color: var(--ink);
   }

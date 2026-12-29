@@ -1,4 +1,4 @@
-import type { BoardSelection } from "@/data/resume";
+import type { BoardSelection, BoardTopic } from "@/data/resume";
 
 export const scenes = [
   { id: "lore", label: "Hello, world", heading: "The Lore", chapter: "Lore", weight: 1.33 },
@@ -46,6 +46,13 @@ export function sceneFor(selection: BoardSelection | null): SceneId | null {
     default:
       return null;
   }
+}
+
+// Oncefound lives on the film. Only earlier jobs go in the stack of passes.
+export function stepInStack(topic: BoardTopic, total: number, focus: number, delta: number) {
+  const first = topic === "work" ? 1 : 0;
+  const count = total - first;
+  return count > 0 ? first + (focus - first + delta + count) % count : 0;
 }
 
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
