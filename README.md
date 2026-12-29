@@ -11,7 +11,21 @@ Open [the portfolio](http://localhost:3000). On the first visit, tap the glowing
 
 ## Illustrated light hero
 
-During the wave, Aayush says “Hey, my name is Aayush.” The [1.7-second voice clip](public/avatar/02/greeting.mp3) was generated once with Aayush’s Fish Audio voice. A caption accompanies the wave even on a quiet start. The homepage plays the saved audio locally without microphone access or API calls.
+Gemini writes a brief introduction during the entrance and picks a word to emphasize. On a quiet start, the [comic caption](src/components/voice-caption.css) appears during the wave. Tapping the A enables audio. The spoken greeting waits until the avatar faces forward after the wave. A slow voice response can arrive later.
+
+### Speak
+
+Configure `GOOGLE_API_KEY`, `FISH_API_KEY` and `FISH_VOICE_ID` in the server’s untracked `.env.local` and restart Next.js. The homepage uses the same-origin [voice route](src/app/api/voice/route.ts) on localhost. Outside loopback the route requires `PORTFOLIO_VOICE_ENABLED=1`. Keep provider credentials server-side. Check project quotas and add appropriate traffic limits before opening the endpoint to the public.
+
+The **Speak** switch under the podium requests microphone access and pauses the idle performance. When permission is pending or blocked, Aayush [points up](assets/avatar/motion/voice-point.md) and Gemini writes the hint. Select **Retry mic** after changing site permissions. The camera stays off.
+
+The [audio processor](public/voice-capture.js) detects pauses locally and sends one utterance at a time, up to 20 seconds. Gemini transcribes the audio and answers from the portfolio. Captions arrive first. Only the plain reply goes to Fish Audio with the configured voice.
+
+Gemini can swear naturally and improvise a dry comeback. A direct personal insult can trigger a brief middle-finger gesture. The server checks the model's classification and its supporting quote against the current transcript. The [voice animation](assets/avatar/motion/voice-acting.md) follows the decoded Fish Audio clip with four mouth poses. Both decisions use the existing requests. Reduced motion keeps the captions still and shows the reaction as a single pose.
+
+Set `FISH_TTS_MODEL=s3-pro` in `.env.local` to use paid, low-latency speech for replies, spoken greetings and microphone hints. This spends Fish Audio API credit. Omit the setting or use `s3-pro-free` for free development. The server rejects other model names and never retries with another voice. Synthesis times out after 30 seconds on the paid model or three minutes on the free model.
+
+The microphone stays muted during processing and playback, then resumes automatically. After eight seconds, **Skip audio** cancels the wait for this reply and lets you continue the conversation. The browser keeps up to three previous turns in memory for follow-ups. Switch off, press Escape, hide the tab or switch themes to release the microphone and end the session.
 
 Use [the avatar skill](.agents/skills/aayush-avatar/SKILL.md) for Aayush 02. The light hero uses the saved drawings in `public/avatar/02`. Its entrance, landing, one-time greeting and idle turns are in [src/lib/entrance](src/lib/entrance). The light player samples the [reviewed 60 fps sequence](assets/avatar/motion/WORKFLOW.md) from the kick through basketball. Run `node assets/avatar/motion/pack.mjs --check` to validate the frame packs. The dark résumé remains accessible from the theme switch.
 
@@ -20,6 +34,12 @@ Run `node .agents/skills/aayush-avatar/scripts/avatar.cjs verify` to check the a
 After a full right and left turn, Aayush faces forward. Once the page stays quiet for 5.5 seconds, he summons the guitar, fits the capo and plays the Basanta instrumental while watching the fretboard. After the guitar disappears, Aayush makes the hand sign and vanishes in smoke. He sprints in from screen left, catches the pass from the right and plays on open ground. After the spin, he teleports onto the podium with the ball, takes a three-pointer and returns to his idle turns. The left side stays clear of placeholder text and links. A late tap joins the guitar audio in progress. Escape, changing themes or hiding the tab stops the sequence.
 
 Run `node assets/avatar/basanta/web.cjs --check` to verify both sets of drawings, their shared standing pose and the approved mix. The [performance guide](assets/avatar/basanta/performance/WORKFLOW.md) covers the current takes. The [Take 06 player](assets/avatar/basanta/WORKFLOW.md) remains a separate study of the guitar technique.
+
+### Answer board
+
+Gemini picks a [portfolio item](src/data/resume.ts) in the same response as the caption. The [board](src/components/AnswerBoard.tsx) slides in when the caption arrives. Choose a smaller tile to bring it forward. The board stays open when the mic is off. Close it to resume idle performances or press Escape to close it and end the conversation.
+
+During development, visit [hobbies](http://localhost:3000/?board=hobbies) or [work](http://localhost:3000/?board=work) to preview the layout without using the microphone or either provider. The same query accepts `projects`, `skills`, `lore`, `education`, `awards` and `contact`. The [illustration notes](assets/board/illustrations.md) include the source prompt.
 
 ## Avatar assets from the previous homepage
 
@@ -47,6 +67,7 @@ The export was prepared as **avatar-run**, **GLB**, **4k**, with **Export Curren
 
 ```bash
 npm run lint
+npm run test:voice
 npm run avatar:check
 npx tsc --noEmit
 npm run build

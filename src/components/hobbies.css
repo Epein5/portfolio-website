@@ -1,0 +1,166 @@
+.hobby-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4.8cqw;
+  margin: 0 1cqw;
+}
+.answer-board .hobby-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  justify-items: center;
+  align-items: stretch;
+  padding: 3.5cqw 1.6cqw 5cqw;
+  border: 1.5px solid var(--ink);
+  border-radius: clamp(10px, 3cqw, 18px);
+  box-shadow: 2px 3px 0 var(--ink), 2px 9px 13px #4e392514;
+  isolation: isolate;
+  touch-action: manipulation;
+  color: var(--ink);
+}
+.hobby-guitar { rotate: -1.4deg; background: #ffe5a2; }
+.hobby-sketch { rotate: 1.6deg; background: #c8e1df; }
+.hobby-card strong {
+  margin-top: 1.6cqw;
+  font-weight: 720;
+  font-size: clamp(19px, 6.1cqw, 38px);
+  letter-spacing: -.05em;
+  line-height: 1.1;
+}
+.hobby-meta {
+  margin-top: 1.4cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #343640;
+  font: 520 clamp(12px, 3cqw, 17px)/1.3 var(--font-geist-sans), sans-serif;
+  letter-spacing: -.015em;
+}
+.hobby-art {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  container-type: size;
+  pointer-events: none;
+}
+.hobby-art img, .hobby-art svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  max-width: none;
+}
+.hobby-guitar .hobby-art {
+  overflow: hidden;
+  mix-blend-mode: darken;
+}
+.hobby-guitar img {
+  width: min(145cqw, 105cqh);
+  rotate: 26deg;
+  left: 54%;
+}
+.hobby-guitar .hobby-art svg { width: min(91cqw, 71cqh); }
+.hobby-sketch img {
+  width: min(72cqw, 78cqh);
+  aspect-ratio: 1;
+  border: min(3.5cqw, 3.5cqh) solid #fffdf5;
+  box-shadow: 0 0 0 1px #29242a35, 1px 3px 6px #453d3240;
+  rotate: -5deg;
+}
+.hobby-sketch img:first-child { rotate: -16deg; translate: -56% -53%; }
+.hobby-sketch img:nth-child(2) { rotate: 11deg; translate: -41% -56%; }
+.hobby-sketch img:last-child { translate: -51% -45%; }
+.hobby-back { flex: none; margin-right: 2.3cqw; }
+.hobby-back + h2 { margin-right: auto; }
+.sketchbook {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 3.5cqw;
+}
+.sketch-page {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y pinch-zoom;
+}
+.sketch-print {
+  position: relative;
+  display: block;
+  padding: min(3cqh, 3cqw);
+  padding-bottom: 0;
+  border: 1px solid #36343970;
+  background: #fffdf6;
+  box-shadow: 1px 2px 0 #25243170, 2px 6px 10px #49331621;
+  rotate: -1.2deg;
+  color: var(--ink);
+}
+.sketch-print img { width: min(90cqw, 85cqh); }
+.sketch-print span {
+  height: 11cqh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: clamp(12px, 4.2cqh, 16px);
+  font-weight: 540;
+}
+.sketch-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font: 500 13px/1 var(--font-geist-mono), monospace;
+}
+.sketch-controls > span { min-width: 7ch; text-align: center; }
+@container board (max-height: 330px) {
+  .answer-board .hobby-card { padding-block: 2.5cqw; }
+  .hobby-card strong { font-size: clamp(16px, 5.5cqw, 24px); }
+  .sketchbook { gap: 10px; }
+}
+@container board (max-height: 240px) {
+  .hobby-card .hobby-meta { display: none; }
+  .answer-board .hobby-card { padding-block: 6px; }
+  .hobby-card strong { margin-top: 0; font-size: clamp(13px, 5cqw, 18px); }
+  .sketchbook { position: relative; grid-template-rows: 1fr; }
+  .sketch-controls {
+    position: absolute;
+    inset: 0 2%;
+    pointer-events: none;
+    justify-content: space-between;
+  }
+  .sketch-controls > span { position: absolute; right: -2%; bottom: 3px; font-size: 11px; }
+  .sketch-controls button { pointer-events: auto; }
+  .sketch-print img { width: min(61cqw, 87cqh); }
+  .sketch-print span { display: none; }
+  .sketch-print { padding-bottom: min(3cqh, 3cqw); }
+  .sketch-print::after, .hobby-guitar::after { display: none; }
+}
+@container board (max-height: 145px) {
+  .answer-board .hobby-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr;
+    gap: 4px;
+    padding: 5px;
+  }
+  .hobby-card strong { align-self: center; font-size: 12px; }
+  .sketch-controls > span { bottom: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hobby-card {
+    animation: board-land .42s .055s cubic-bezier(.22,.78,.26,1.12) backwards;
+    transition: rotate .23s, translate .23s, box-shadow .23s;
+  }
+  .hobby-sketch { animation-delay: .12s; }
+  .hobby-card:is(:hover, :focus-visible) {
+    rotate: 0deg;
+    translate: 0 -4px;
+    box-shadow: 2px 5px 0 var(--ink), 3px 12px 15px #4635211a;
+  }
+  .hobby-guitar img, .hobby-sketch img { transition: rotate .24s; }
+  .hobby-guitar:is(:hover, :focus-visible) img { rotate: 31deg; }
+  .hobby-sketch:is(:hover, :focus-visible) img:first-child { rotate: -22deg; }
+  .hobby-sketch:is(:hover, :focus-visible) img:nth-child(2) { rotate: 18deg; }
+  .sketchbook { animation: board-land .32s ease-out backwards; }
+}

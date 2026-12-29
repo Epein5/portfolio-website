@@ -109,3 +109,18 @@ export const profiles = [
   ["Kaggle", "https://www.kaggle.com/emperorpein"],
   ["Discord", "https://discord.com/users/epein"],
 ];
+
+// The avatar can point at these public items. Links and details stay in the portfolio.
+export const boardItems = {
+  hobbies: ["Guitar", "Sketching"],
+  work: experience.map(job => job.company),
+  projects: projects.map(project => project.title),
+  skills: skills.map(([area]) => area),
+  lore: ["HTML & CSS", "Python", "Flutter", "AI & ML", "Backend & DevOps"],
+  education: education.map(study => study.institution),
+  awards: awards.map(([event]) => event),
+  contact: profiles.map(([profile]) => profile),
+};
+
+export type BoardTopic = keyof typeof boardItems;
+export type BoardSelection = { topic: BoardTopic; focus: number };

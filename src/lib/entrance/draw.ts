@@ -42,7 +42,10 @@ export function layout(stage: HTMLElement) {
   const podiumScale = stacked
     ? Math.min(width / 390, height * .435 / 430)
     : Math.min(width / 744, height * .69 / 430, Math.max(1, baseline - 74) / 430);
-  const floor = stacked ? baseline : Math.min(baseline, height / 2 + 215 * podiumScale);
+  // Leave a full touch target below the platform, including on short screens.
+  const controlGap = 46 * podiumScale + 5;
+  const floor = Math.min(stacked ? baseline : Math.min(baseline, height / 2 + 215 * podiumScale),
+    height - controlGap - 68);
   // The original portrait is already transparent. Place its actual unscaled
   // 887:1774 image in the DOM with its shoes on the exact same baseline.
   // Snap both CSS pixels and backing pixels at fractional display scales.
@@ -63,6 +66,7 @@ export function layout(stage: HTMLElement) {
   stage.style.setProperty("--shadow-width", 1.65 * portrait + "px");
   stage.style.setProperty("--podium-x", anchor + "px");
   stage.style.setProperty("--podium-y", floor + "px");
+  stage.style.setProperty("--speak-y", floor + controlGap + "px");
   stage.style.setProperty("--podium-lift", -lift + "px");
   stage.style.setProperty("--actor-x", actorX + "px");
   stage.style.setProperty("--actor-y", actorY + "px");
