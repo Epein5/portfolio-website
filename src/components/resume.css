@@ -19,7 +19,10 @@
 .resume-sheet strong, .resume-sheet h3 { color: var(--paper); font-weight: 550; }
 .resume-sheet :is(a, button):hover { color: white; }
 .resume-sheet a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.resume-sheet [tabindex="-1"] { scroll-margin-block-start: clamp(.5rem, 50dvh - 8rem, 5.5rem); }
+.resume-sheet [tabindex="-1"] {
+  scroll-margin-block-start: 5.5rem;
+  scroll-margin-block-start: clamp(.5rem, 50dvh - 8rem, 5.5rem);
+}
 .resume-sheet :is(.project-trigger, .resume-more) { scroll-margin-block: .5rem; }
 
 .resume-intro {
@@ -386,10 +389,15 @@
   [data-open="true"] > .resume-panel .resume-entries > :nth-child(2) { transition-delay: 85ms; }
   [data-open="true"] > .resume-panel .resume-entries > :nth-child(3) { transition-delay: 125ms; }
   [data-open="true"] > .resume-panel .resume-entries > :nth-child(n+4) { transition-delay: 165ms; }
-  /* Finish unfolding before the browser scrolls a newly focused link
-     into view, even when Tab follows Enter immediately. */
-  :is(.resume-sheet[data-jumping="true"], .resume-sheet [data-open="true"]:has(> .resume-panel :focus-visible))
-    :is(.resume-trigger, .resume-panel, .resume-preview, .resume-entries > *) { transition: none; }
+  /* Tab can move directly into a new panel or past a text-only section.
+     Finish unfolding before the browser scrolls the new focus into view. */
+  :is(
+    .resume-sheet[data-jumping="true"],
+    .resume-sheet [data-open="true"]:has(> .resume-panel :focus-visible),
+    .resume-sheet .resume-section[data-open="true"]:has(~ * :focus-visible)
+  ) :is(.resume-trigger, .resume-panel, .resume-preview, .resume-entries > *) {
+    transition: none;
+  }
   .work-item[data-open="true"] .project-flow li + li::before {
     animation: resume-connect .42s .24s var(--ease) backwards;
   }
