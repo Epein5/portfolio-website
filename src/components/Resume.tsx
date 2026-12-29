@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { awards, education, profiles, skills } from "@/data/resume";
 import { roles, studies } from "@/data/case-studies";
@@ -46,6 +46,8 @@ function Intro() {
 export default function Resume({ standalone = false }: { standalone?: boolean }) {
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [skill, setSkill] = useState("");
+  const selectedSkill = useRef<HTMLButtonElement>(null);
+  const firstExtra = useRef<HTMLDivElement>(null);
   const [jumping, setJumping] = useState(false);
   const related = skill ? evidence.filter((item) => item.skills.some((name) => name.toLowerCase() === skill.toLowerCase())) : [];
   const matches = (id: string) => related.some((item) => item.id === id);
@@ -66,6 +68,11 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
     };
   }
 
+  function clearSkill(restoreFocus: boolean) {
+    if (restoreFocus) selectedSkill.current?.focus();
+    setSkill("");
+  }
+
   function jumpTo({ id, section }: (typeof evidence)[number]) {
     // Open both the list and the target before measuring its scroll position.
     flushSync(() => {
@@ -84,9 +91,20 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
   const all = disclosure("all");
   const moreMatches = matchingNames("all");
 
+  function toggleProjects(button: HTMLButtonElement) {
+    // The extra projects precede the button. Tab would otherwise skip them.
+    flushSync(all.onToggle);
+    const first = firstExtra.current?.querySelector("button");
+    const target = all.open ? button : first ?? button;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "nearest" });
+  }
+
   return (
     <article className="resume-sheet" aria-labelledby="resume-name" data-jumping={jumping}
-      onKeyDown={(event) => { if (event.key === "Escape") setSkill(""); }}>
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && skill) clearSkill(!!document.activeElement?.closest(".skill-results"));
+      }}>
       <Intro />
       <div className="resume-rows">
         <section className="resume-row">
@@ -127,11 +145,12 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
           <h2><ResumeLabel>Projects</ResumeLabel></h2>
           <div className="work-list">
             {studies.map((study, i) => (
-              <div key={study.id} className="resume-reveal" hidden={i >= featured && !all.open}>
+              <div key={study.id} ref={i === featured ? firstExtra : null}
+                className="resume-reveal" hidden={i >= featured && !all.open}>
                 <ResumeProject study={study} match={highlight(study.id)} {...disclosure(study.id)} />
               </div>
             ))}
-            <button type="button" className="resume-more resume-reveal" onClick={all.onToggle} aria-expanded={all.open}>
+            <button type="button" className="resume-more resume-reveal" onClick={e => toggleProjects(e.currentTarget)} aria-expanded={all.open}>
               {all.open ? "Show fewer projects" : `View all ${studies.length} projects`}
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="m4 6 4 4 4-4" />
@@ -152,7 +171,8 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
                     <dt>{category}</dt>
                     <dd>
                       {items.map((tool) => linkedSkills.has(tool.toLowerCase()) ? (
-                        <button key={tool} type="button" aria-pressed={skill === tool} onClick={() => setSkill(skill === tool ? "" : tool)}>
+                        <button key={tool} type="button" ref={skill === tool ? selectedSkill : null}
+                          aria-pressed={skill === tool} onClick={() => setSkill(skill === tool ? "" : tool)}>
                           {tool}
                         </button>
                       ) : <span key={tool}>{tool}</span>)}
@@ -160,7 +180,7 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
                     {items.includes(skill) && (
                       <dd className="skill-results">
                         <span role="status">{related.length} {related.length === 1 ? "match" : "matches"} for {skill}</span>
-                        <button type="button" onClick={() => setSkill("")}>Clear ×</button>
+                        <button type="button" onClick={() => clearSkill(true)}>Clear ×</button>
                         <div>
                           {related.map((item) => (
                             <button key={item.id} type="button" aria-label={`Show ${item.name}`} onClick={() => jumpTo(item)}>
