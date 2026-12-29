@@ -8,6 +8,8 @@ The built-in image generation tool created four transparent sheets of four compl
 
 The four columns of each speech row are rest, narrow, open and rounded. Every cell is 384 × 887 with the shoes aligned near y 881. The watch stays on Aayush’s left wrist. His right hand makes the gesture on screen left. Draw just one complete figure at a time.
 
+Voice Acting 02 keeps the original standing or pointing drawing visible during speech. On a held gesture, the base always comes from reaction cell 0. Only the small area under the moustache repaints from the speaking drawings. At rest that area clears back to the original drawing. The podium pauses its idle float while the avatar speaks. The hand uses the same drawings and timings as before, with no interpolation.
+
 | File | Row | Source drawings in display order, numbered from 1 |
 | --- | --- | --- |
 | speech.webp | 1 | dialogue 1–4 |

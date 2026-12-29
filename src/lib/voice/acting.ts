@@ -55,12 +55,50 @@ export function playbackTime(context: AudioContext) {
     ? output : Math.max(0, now - latency);
 }
 
-// The lift and release are short runs of full drawings. Only the hold and
-// the ordinary front view switch between the four speaking cels.
+// The lift and release use complete drawings. Cells 0–3 share one hold.
 export function reactionFrame(tick: number, release: number, mouth: number): number | undefined {
   if (tick < lift.length) return lift[tick];
   if (tick < release) return mouth;
   return lower[tick - release];
+}
+
+// The resting figure stays on the original canvas. Register the full talking
+// drawings under the moustache and limit the repaint to the lips. Otherwise
+// differences between cels make the hair, shirt and hands jump every syllable.
+export function paintVoicePose(
+  ctx: CanvasRenderingContext2D, sheet: HTMLImageElement, cell: number,
+  pose: "front" | "point" | "reaction",
+) {
+  const raised = pose === "reaction";
+  const width = sheet.naturalWidth / columns;
+  const height = sheet.naturalHeight / (raised ? 3 : 1);
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  if (raised) {
+    // Hold exactly the same drawing while speaking with the hand raised.
+    const body = cell < columns ? 0 : cell;
+    ctx.drawImage(sheet, body % columns * width, Math.floor(body / columns) * height,
+      width, height, 41, -20, 780, 1800);
+  }
+  if (cell === 0 || cell >= columns) return;
+
+  ctx.save();
+  // Coordinates in the original 384 × 887 drawings, registered as in showPose.
+  ctx.translate(41, -20);
+  ctx.scale(780 / width, 1800 / height);
+  if (pose === "point") {
+    // The microphone hint looks up with a slight tilt.
+    ctx.translate(191.5, 104.5);
+    ctx.rotate(.09);
+  } else if (raised) ctx.translate(190.5, 108.5);
+  else ctx.translate(193, 106);
+  ctx.beginPath();
+  ctx.moveTo(-15, 1);
+  ctx.quadraticCurveTo(0, -11, 15, 1);
+  ctx.bezierCurveTo(12, 13, -12, 13, -15, 1);
+  ctx.clip();
+  ctx.drawImage(sheet, cell * width, 0, width, height,
+    -190.5, raised ? -108.5 : -106, width, height);
+  ctx.restore();
 }
 
 export function createVoiceActing(stage: HTMLElement) {
@@ -97,12 +135,7 @@ export function createVoiceActing(stage: HTMLElement) {
     const sheet = flip ? reaction : speech;
     const cell = flip ? gesture : shape;
     if (sheet.naturalWidth && (lastSheet !== sheet || lastCell !== cell)) {
-      const width = sheet.naturalWidth / columns;
-      const height = sheet.naturalHeight / (flip ? 3 : 1);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      // Identical registration to the original front portrait in showPose.
-      ctx.drawImage(sheet, cell % columns * width, Math.floor(cell / columns) * height,
-        width, height, 41, -20, 780, 1800);
+      paintVoicePose(ctx, sheet, cell, flip ? "reaction" : stage.hasAttribute("data-pointing") ? "point" : "front");
       stage.dataset.acting = flip ? "reaction" : "speech";
       lastSheet = sheet;
       lastCell = cell;

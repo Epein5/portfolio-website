@@ -178,9 +178,9 @@
 }
 .light-pose { display: block; width: 100%; }
 .voice-pose { display: none; position: absolute; inset: 0; width: 100%; }
-.light-stage[data-acting] .light-pose { visibility: hidden; }
+.light-stage[data-acting="reaction"] .light-pose { visibility: hidden; }
 .light-stage[data-acting] .voice-pose { display: block; }
-.light-stage[data-acting] .light-actor::after { display: none; }
+.light-stage[data-pointing] .voice-pose { z-index: 1; }
 .light-stage:is([data-phase="idle"], [data-phase="fallback"]) .light-actor { visibility: visible; }
 .light-stage[data-phase="fallback"] .light-actor {
   background: url("/avatar/02/02-original.png") center / contain no-repeat;
@@ -203,7 +203,8 @@
   }
   .light-stage[data-arrived] .light-figure { animation: light-float var(--float-timing); }
   .light-stage[data-arrived]::before { animation: light-shadow-in .3s ease-out, light-shadow var(--float-timing); }
-  /* Pause the idle float so the court holds still under planted shoes. */
+  /* Keep the figure and podium still during speech and on the court. */
+  .light-stage[data-acting] .light-figure, .light-stage[data-acting]::before,
   .light-stage[data-phase="basketball"] .light-figure, .light-stage[data-phase="basketball"]::before,
   [inert] > .light-stage .light-figure, [inert] > .light-stage::before { animation-play-state: paused; }
   .light-stage[data-napping] .light-sleep {
@@ -303,7 +304,7 @@
 .light-stage[data-voice="thinking"] .voice-bars i:nth-child(even) { display: none; }
 
 /* Align a single intact held drawing at the same shoe contact as the front pose. */
-.light-stage:is([data-pointing], [data-acting]) .light-actor {
+.light-stage:is([data-pointing], [data-acting="reaction"]) .light-actor {
   background: none;
 }
 .light-stage[data-pointing] .light-pose { visibility: hidden; }

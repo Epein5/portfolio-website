@@ -4,7 +4,7 @@ import * as resume from "../src/data/resume.ts";
 import { askPortfolio, speak, speechIssue, VoiceError } from "../src/lib/portfolio-voice.ts";
 import { openMic, listen, wav } from "../src/lib/voice/microphone.ts";
 import { playReply, voiceRequest } from "../src/lib/voice/transport.ts";
-import { mouthTrack, playbackTime, reactionFrame } from "../src/lib/voice/acting.ts";
+import { mouthTrack, paintVoicePose, playbackTime, reactionFrame } from "../src/lib/voice/acting.ts";
 
 // No live credentials, microphone, or network in these tests.
 process.env.GOOGLE_API_KEY = "test-google";
@@ -149,6 +149,29 @@ test("the gesture lifts once, speaks in the held pose, lowers and finishes", () 
   assert.equal(reactionFrame(24, 24, 0), 9);
   assert.equal(reactionFrame(29, 24, 1), 11);
   assert.equal(reactionFrame(30, 24, 1), undefined);
+});
+
+test("speech only repaints the lips and keeps the same raised hand through all mouth shapes", () => {
+  for (const pose of ["front", "point", "reaction"]) {
+    const raised = pose === "reaction";
+    const sheet = { naturalWidth: 1536, naturalHeight: raised ? 2661 : 887 };
+    for (let shape = 0; shape < 4; shape++) {
+      const bodies = [], lips = [];
+      let clipped = false;
+      const ctx = {
+        canvas: { width: 887, height: 1774 },
+        clearRect() {}, save() {}, translate() {}, scale() {}, rotate() {},
+        beginPath() {}, moveTo() {}, quadraticCurveTo() {}, bezierCurveTo() {},
+        clip() { clipped = true; },
+        restore() { clipped = false; },
+        drawImage(_, x, y) { (clipped ? lips : bodies).push([x, y]); },
+      };
+      paintVoicePose(ctx, sheet, shape, pose);
+      assert.deepEqual(bodies, raised ? [[0, 0]] : []);
+      assert.deepEqual(lips, shape ? [[shape * 384, 0]] : []);
+      assert.equal(clipped, false);
+    }
+  }
 });
 
 test("a stressed vowel stays legible for two frames and never extends into silence", () => {
