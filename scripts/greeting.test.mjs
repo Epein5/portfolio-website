@@ -22,10 +22,38 @@ test("one device-local flag distinguishes a new page from a Strict Mode remount"
   assert.equal(visit.current.reply, "Namaste, I’m Aayush.");
   assert.equal(firstPage.startWelcome(), visit);
   assert.equal(visit.current.returning, false);
+  assert.equal(storage.size, 0);
+  const reload = await import("../src/lib/voice/greeting.ts?reloaded");
+  assert.equal(reload.startWelcome().current.returning, false);
+  reload.rememberWelcome();
+  assert.equal(reload.startWelcome().current.returning, false);
   const nextPage = await import("../src/lib/voice/greeting.ts?next");
   assert.equal(nextPage.startWelcome().current.reply, "Namaste, welcome back.");
   assert.deepEqual([...storage], [["portfolio:visited", "1"]]);
   assert.equal(request.mock.callCount(), 0);
+});
+
+test("a default English browser can fall back to a second language when the country is ambiguous", async t => {
+  const languages = ["en-CA", "en", "fr-CA"];
+  browser(t, languages);
+  let hint = "en";
+  const request = t.mock.method(globalThis, "fetch", async () => Response.json({ language: hint }));
+  async function hello(key) {
+    const { startWelcome } = await import(`../src/lib/voice/greeting.ts?lang-${key}`);
+    const visit = startWelcome();
+    await visit.ready;
+    return visit.current.hello;
+  }
+  assert.equal(await hello("unknown"), "Bonjour");
+  hint = "bogus";
+  assert.equal(await hello("invalid"), "Bonjour");
+  hint = "ne";
+  assert.equal(await hello("nepal"), "Namaste");
+  languages.splice(0, languages.length, "es-AR", "en-GB");
+  assert.equal(await hello("preferred"), "Hola");
+  languages.splice(0, languages.length, "en-JP");
+  assert.equal(await hello("english-region"), "こんにちは");
+  assert.equal(request.mock.callCount(), 3);
 });
 
 test("a country hint can arrive during the signature without delaying the local caption", async t => {
@@ -48,11 +76,12 @@ test("blocked storage and a disconnected browser still get the first greeting", 
   browser(t, ["en-GB"]);
   Object.defineProperty(window, "localStorage", { get() { throw Error("Blocked"); } });
   t.mock.method(globalThis, "fetch", async () => { throw Error("Offline"); });
-  const { startWelcome } = await import("../src/lib/voice/greeting.ts?offline");
+  const { startWelcome, rememberWelcome } = await import("../src/lib/voice/greeting.ts?offline");
   const visit = startWelcome();
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(visit.current.returning, false);
   assert.equal(visit.current.reply, "Hey, I’m Aayush.");
+  assert.doesNotThrow(rememberWelcome);
 });
 
 test("only a hosted deployment uses the country header, and ignores raw addresses", () => {

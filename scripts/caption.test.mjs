@@ -61,6 +61,17 @@ test("opposite-direction words stay in a single isolated phrase", () => {
   assert.equal(line.textContent, "مرحبا, I’m Aayush.");
 });
 
+test("a localized opener stays first without fixing the direction of later speech", () => {
+  const line = new Element("status");
+  printCaption(line, "مرحبا, I’m Aayush.", "مرحبا", "ltr");
+  assert.equal(line.dir, "ltr");
+  assert.equal(line.children[0].tag, "bdi");
+  assert.equal(line.children[0].children[0].className, "voice-accent");
+  assert.equal(line.children[2].textContent, "I’m");
+  printCaption(line, "مرحبا بك", "مرحبا");
+  assert.equal(line.dir, "auto");
+});
+
 test("native scripts keep combining marks and word boundaries", () => {
   for (const [text, emphasis] of [["नमस्ते! I’m Aayush.", "नमस्ते"], ["こんにちは！元気ですか？", "こんにちは"]]) {
     const line = caption(text, emphasis);

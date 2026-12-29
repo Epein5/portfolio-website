@@ -27,9 +27,9 @@ Voice replies can select matching scenes. Earlier jobs, awards, education and pr
 
 ### Greeting
 
-The [greeting](src/lib/voice/greeting.ts) uses the browser language and, for an English fallback, a coarse country hint from Vercel. The welcome route returns a language code. The browser stores a `portfolio:visited` flag for “welcome back.” This requires no account or database. If storage is unavailable, the first-visit greeting still works.
+The [greeting](src/lib/voice/greeting.ts) uses the browser’s language preferences. For a default English browser, the welcome route can suggest a language from Vercel’s country header. If that hint is inconclusive, the next supported browser language wins. The route returns only a language code. After the first hello appears, the browser stores a `portfolio:visited` flag for “welcome back.” No account or database is required. If storage is blocked, the first-visit greeting still works.
 
-With voice configured, Gemini writes a brief introduction during the entrance and picks a word to emphasize. The [comic caption](src/components/voice-caption.css) appears during the wave. Tapping the A enables audio. The spoken greeting waits until the avatar faces forward and expires if audio has not started within 3.2 seconds of settling. Skipped intros, slow responses and unconfigured sites use a local caption.
+With voice configured, the browser sends the greeting language and return flag to the voice route. Gemini receives the opening word and an instruction to introduce Aayush or welcome someone back, even for a silent entrance. It writes a brief introduction and picks a word to emphasize. The [comic caption](src/components/voice-caption.css) appears during the wave. Tapping the A enables audio. The spoken greeting waits until the avatar faces forward and expires if audio has not started within 3.2 seconds of settling. Skipped intros, slow responses and unconfigured sites use a local caption.
 
 ### Speak
 

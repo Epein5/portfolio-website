@@ -4,7 +4,7 @@ import { listen, openMic } from "./microphone";
 import { playReply, voiceRequest, VoiceRequestError } from "./transport";
 import { printCaption } from "./caption";
 import { createVoiceActing } from "./acting";
-import { startWelcome } from "./greeting";
+import { rememberWelcome, startWelcome } from "./greeting";
 
 type WelcomeResponse = Promise<Awaited<ReturnType<typeof voiceRequest>>>;
 
@@ -186,6 +186,19 @@ export function mountVoice(
     }
   }
 
+  function showWelcome({ reply, emphasis }: Pick<Turn, "reply" | "emphasis">) {
+    // Only the opening word is localized. Keep the English sentence in
+    // order even if the first word uses a right-to-left script.
+    printCaption(caption, reply, emphasis, "ltr");
+    greeted = true;
+    // WebKit can reject the entrance request just before pagehide. Give the
+    // greeting a paint before recording it, including on the fallback path.
+    const line = caption.firstChild;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!document.hidden && line && line.parentNode === caption) rememberWelcome();
+    }));
+  }
+
   function greet(settled = false) {
     if (document.hidden) return;
     if (stage.dataset.voice !== "off") {
@@ -200,15 +213,12 @@ export function mountVoice(
         const { signal } = task = new AbortController();
         void welcome.ready.then(() => {
           if (signal.aborted) return;
-          greeted = true;
-          const { reply, emphasis } = welcome.current;
-          printCaption(caption, reply, emphasis);
+          showWelcome(welcome.current);
           timer = window.setTimeout(clearWords, 3400);
         });
         return;
       }
-      greeted = true;
-      printCaption(caption, intro.line.reply, intro.line.emphasis);
+      showWelcome(intro.line);
       if (!intro.sound) timer = window.setTimeout(stop, 3400);
     }
     if (settled && intro?.sound && task && !intro.speaking) {

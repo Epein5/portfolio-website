@@ -35,13 +35,19 @@ function knownLanguage(value: unknown): value is Language {
   return typeof value === "string" && Object.hasOwn(salutations, value);
 }
 
-function browserLanguage(languages: readonly string[]): Language {
+function browserLanguage(languages: readonly string[]) {
+  // English often ships as the device default. If it carries no local hint,
+  // keep the next supported preference as a fallback for an unknown country.
+  let checkCountry = false;
   for (const tag of languages) {
     const [language, region] = tag.toLowerCase().split("-");
-    if (language === "en") return countryLanguage(region?.toUpperCase());
-    if (knownLanguage(language)) return language;
+    if (language === "en") {
+      const local = countryLanguage(region?.toUpperCase());
+      if (local !== "en") return { language: local, checkCountry };
+      checkCountry = true;
+    } else if (knownLanguage(language)) return { language, checkCountry };
   }
-  return "en";
+  return { language: "en", checkCountry: true } as const;
 }
 
 // The server also uses this allowlist. Neither a caption nor arbitrary text
@@ -57,13 +63,18 @@ export function greetingFor(code: unknown, returning: boolean) {
 }
 export type Greeting = ReturnType<typeof greetingFor>;
 
+const visitKey = "portfolio:visited";
+
 function visitedBefore() {
-  try {
-    const key = "portfolio:visited";
-    if (window.localStorage.getItem(key) === "1") return true;
-    window.localStorage.setItem(key, "1");
-  } catch { /* Private browsers may block storage. */ }
-  return false;
+  try { return window.localStorage.getItem(visitKey) === "1"; }
+  catch { return false; }
+}
+
+// A page closed during the signature has never actually greeted its visitor.
+export function rememberWelcome() {
+  if (visit?.current.returning) return;
+  try { window.localStorage.setItem(visitKey, "1"); }
+  catch { /* Private browsers may block storage. */ }
 }
 
 async function warmCountryHint(welcome: { current: Greeting }) {
@@ -71,7 +82,11 @@ async function warmCountryHint(welcome: { current: Greeting }) {
     const response = await fetch("/api/welcome", {
       cache: "no-store", credentials: "omit", redirect: "error", signal: AbortSignal.timeout(2200),
     });
-    if (response.ok) welcome.current = greetingFor((await response.json()).language, welcome.current.returning);
+    if (!response.ok) return;
+    const { language } = await response.json();
+    if (knownLanguage(language) && language !== "en") {
+      welcome.current = greetingFor(language, welcome.current.returning);
+    }
   } catch { /* Keep the browser greeting, including on older browsers. */ }
 }
 
@@ -81,9 +96,11 @@ let visit: { current: Greeting; ready: Promise<void> } | undefined;
 export function startWelcome() {
   if (visit) return visit;
   const returning = visitedBefore();
-  const language = browserLanguage(navigator.languages?.length ? navigator.languages : [navigator.language || "en"]);
+  const { language, checkCountry } = browserLanguage(
+    navigator.languages?.length ? navigator.languages : [navigator.language || "en"]
+  );
   visit = { current: greetingFor(language, returning), ready: Promise.resolve() };
-  if (language === "en") {
+  if (checkCountry) {
     // Returning visitors can skip the entire entrance. Don't hold their
     // greeting more than a beat for the country hint.
     visit.ready = Promise.race([

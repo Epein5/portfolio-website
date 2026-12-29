@@ -20,8 +20,9 @@ function beats(line: string, focus: string) {
 }
 
 // Treat every provider field as text. The accent is a word in the line, never markup.
-export function printCaption(target: HTMLElement, text: string, emphasis?: string) {
+export function printCaption(target: HTMLElement, text: string, emphasis?: string, direction: "ltr" | "auto" = "auto") {
   const line = text.trim().replace(/\s+/gu, " ");
+  target.dir = direction;
   if (!line) {
     delete target.dataset.size;
     target.replaceChildren();
@@ -43,7 +44,7 @@ export function printCaption(target: HTMLElement, text: string, emphasis?: strin
   });
   const pace = Math.min(1, 500 / Math.max(time, 1));
   const fragment = document.createDocumentFragment();
-  const rightToLeft = rtl.test(line.match(/\p{L}/u)?.[0] ?? "");
+  const rightToLeft = direction === "auto" && rtl.test(line.match(/\p{L}/u)?.[0] ?? "");
   let run: HTMLElement | undefined;
   words.forEach(({ word, space }, i) => {
     // Inline-block words are neutral to the bidi algorithm. Isolate a whole
