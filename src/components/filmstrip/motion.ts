@@ -11,11 +11,12 @@ function threadPath(width: number, height: number, marker: number, progress: num
     x = marker / width,
     y = -0.0202 - (0.029 * height) / width;
   const slack = 1 - 0.53 * tension;
+  const loop = Math.min(1, height / 64);
   const xy = (a: number, b: number) => (a * width).toFixed(2) + " " + ((y + b) * width).toFixed(2);
   const left = limit((u - 0.19) * 1.58, 1) * slack,
     right = limit((0.88 - u) * 1.8, 1) * slack;
   const l = x * 0.43,
-    r = x + (1 - x) * 0.68,
+    r = x + (1 - x) * (0.44 + limit(u * 5, 1) * 0.24),
     a = 0.085 * left,
     b = 0.089 * right;
   return [
@@ -27,8 +28,8 @@ function threadPath(width: number, height: number, marker: number, progress: num
     xy(l, 0.002),
     "C",
     xy(l + a, -0.022 * left),
-    xy(l + 0.032 * left, -0.087 * left),
-    xy(l - 0.008 * left, -0.053 * left),
+    xy(l + 0.032 * left, -0.087 * left * loop),
+    xy(l - 0.008 * left, -0.053 * left * loop),
     "C",
     xy(l - 0.041 * left, -0.024 * left),
     xy(l - 0.005 * left, 0.036 * left),
@@ -39,8 +40,8 @@ function threadPath(width: number, height: number, marker: number, progress: num
     xy(r, -0.004 * right),
     "C",
     xy(r + b, -0.034 * right),
-    xy(r + 0.017 * right, -0.091 * right),
-    xy(r - 0.012 * right, -0.053 * right),
+    xy(r + 0.017 * right, -0.091 * right * loop),
+    xy(r - 0.012 * right, -0.053 * right * loop),
     "C",
     xy(r - 0.043 * right, -0.007 * right),
     xy(r + 0.04 * right, 0.03 * right),

@@ -64,12 +64,6 @@
     inset 0 0 0 1px #12121165,
     inset 0 0 0.6cqw #30251646;
 }
-.story-reel .ag-thumb .ag-image {
-  position: absolute;
-  width: 100%;
-  height: 130%;
-  top: -15%;
-}
 .story-reel .ag-thumb .ag-illo {
   width: 71%;
   left: 14.5%;
@@ -385,13 +379,6 @@
 }
 .story-reel .ag-film .ag-frame .ag-t-py {
   font-size: clamp(11px, 2.8cqw, 18px);
-}
-.story-reel .ag-film .ag-frame .ag-image {
-  width: max(100%, 11.5cqw);
-  left: 50%;
-  height: max(125%, 12cqw);
-  top: 50%;
-  transform: translate(-50%, -50%);
 }
 .story-reel .ag-rail .ag-frame .ag-illo {
   height: 95%;

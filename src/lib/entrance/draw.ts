@@ -40,12 +40,12 @@ export function layout(stage: HTMLElement) {
   const anchor = width * (stacked ? .5 : .74);
   const baseline = height * (stacked ? .916 : .84);
   // On short phones, reserve room for the story and filmstrip above the avatar.
-  const portraitHeight = Math.max(112, Math.min(height * .33, height - 425));
+  const portraitHeight = Math.max(112, Math.min(height * .33, height - 475));
   const fitScale = stacked
     ? Math.min(width / 390, portraitHeight / 430)
     : Math.min(width / 744, height * .69 / 430, Math.max(1, baseline - 74) / 430);
   // Leave a full touch target below the landing, including on short screens.
-  const controlGap = 46 * fitScale + 5;
+  const controlGap = stacked ? Math.min(28, 30 * fitScale + 5) : 46 * fitScale + 5;
   const floor = Math.min(stacked ? baseline : Math.min(baseline, height / 2 + 215 * fitScale),
     height - controlGap - 68);
   // The original portrait is already transparent. Place its actual unscaled

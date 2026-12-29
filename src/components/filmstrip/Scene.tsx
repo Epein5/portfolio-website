@@ -1,3 +1,4 @@
+import { FirstPage, WorkCard } from "./Keepsakes";
 import { useState } from "react";
 import { experience, profiles, type BoardSelection } from "@/data/resume";
 import type { SceneId } from "./scenes";
@@ -77,29 +78,7 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
     case "lore":
       return (
         <>
-          <div className="ag-piece">
-            <figure className="ag-print">
-              <span
-                className="ag-image"
-                role="img"
-                aria-label="A laptop at dusk with a webpage open, overlooking the Kathmandu hills"
-              ></span>
-              <figcaption>my first webpage</figcaption>
-              <i className="ag-tape"></i>
-              <svg className="ag-sticker" viewBox="0 0 100 100" aria-hidden="true">
-                <use href="#tj-smile" />
-              </svg>
-              <svg className="ag-marks" viewBox="0 0 42 44" aria-hidden="true">
-                <use href="#ag-burst" />
-              </svg>
-            </figure>
-            <button
-              type="button"
-              className="ag-photo-hit"
-              aria-label="Open Drawings"
-              onClick={() => visit("rewind")}
-            />
-          </div>
+          <FirstPage />
           <div className="ag-copy">
             <div className="ag-overline">7 years ago</div>
             <h2>
@@ -234,27 +213,7 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
     case "work":
       return (
         <>
-          <div className="ag-piece">
-            <div className="ag-cardback"></div>
-            <figure className="ag-print">
-              <span
-                className="ag-image ag-office"
-                role="img"
-                aria-label="A sunny office desk with a laptop and plants"
-              ></span>
-              <figcaption>at {currentJob.company}</figcaption>
-              <i className="ag-tape"></i>
-              <svg className="ag-badge" viewBox="0 0 96 96" aria-hidden="true">
-                <use href="#ag-once" />
-              </svg>
-            </figure>
-            <button
-              type="button"
-              className="ag-photo-hit"
-              aria-label="Open Singapore"
-              onClick={() => visit("singapore")}
-            />
-          </div>
+          <WorkCard visit={() => visit("singapore")} />
           <div className="ag-copy">
             <div className="ag-overline">{currentJob.dates}</div>
             <h2>
@@ -262,7 +221,7 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
               <br />
               <em>Engineer.</em>
             </h2>
-            <p>I work full-time at {currentJob.company} on Next.js and AI orchestration.</p>
+            <p>I work at {currentJob.company} on Next.js and AI orchestration.</p>
             <button className="ag-next" type="button" onClick={() => visit("singapore")}>
               A trip to Singapore
             </button>

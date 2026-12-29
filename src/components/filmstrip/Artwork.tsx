@@ -1,3 +1,4 @@
+import Valley from "./Valley";
 import signature from "@/data/signature.json";
 
 export default function Artwork() {
@@ -5,33 +6,7 @@ export default function Artwork() {
   return (
     <svg aria-hidden width="0" height="0" className="absolute">
       <defs>
-        <symbol id="tj-smile" viewBox="0 0 100 100">
-          <path
-            d="M52 3C82 4 98 27 97 52S77 97 48 97C21 97 2 76 3 48S27 1 52 3"
-            fill="#f6c546"
-            stroke="#fffdf4"
-            strokeWidth="5"
-          />
-          <path
-            d="M88 50C89 71 72 91 50 90S9 73 10 49S30 9 51 10S90 26 88 50Z"
-            fill="none"
-            stroke="#28291f"
-            strokeWidth="2.7"
-          />
-          <g fill="#28291f">
-            <ellipse cx="38" cy="40" rx="3.8" ry="10" />
-            <ellipse cx="61" cy="39" rx="3.8" ry="10" />
-          </g>
-          <path
-            d="M23 54Q48 96 76 54M20 57L27 51M72 51L79 56"
-            fill="none"
-            stroke="#28291f"
-            strokeWidth="3.4"
-            strokeLinecap="round"
-          />
-          <path d="M16 42Q21 14 52 12" stroke="#fffefa" fill="none" strokeWidth="3" opacity=".57" />
-        </symbol>
-
+        <Valley />
         <symbol id="ag-burst" viewBox="0 0 42 44">
           <path
             d="M5 19Q6 15 7 3M16 28Q23 17 33 12M22 39L39 36"

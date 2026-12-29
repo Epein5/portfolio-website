@@ -4,8 +4,10 @@ function Thumbnail({ id }: { id: SceneId }) {
   switch (id) {
     case "lore":
       return (
-        <span className="ag-thumb">
-          <span className="ag-image"></span>
+        <span className="ag-thumb ag-t-home">
+          <svg viewBox="0 0 400 254" aria-hidden="true" fill="none" preserveAspectRatio="xMidYMid slice">
+            <use href="#ag-live-sky" />
+          </svg>
         </span>
       );
     case "rewind":
@@ -26,8 +28,8 @@ function Thumbnail({ id }: { id: SceneId }) {
       );
     case "work":
       return (
-        <span className="ag-thumb">
-          <span className="ag-image ag-office"></span>
+        <span className="ag-thumb ag-t-pass">
+          <svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><use href="#ag-once" /></svg>
         </span>
       );
     case "singapore":
