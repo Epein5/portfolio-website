@@ -153,8 +153,12 @@ test("voice topics go to matching scenes and retain detailed boards for other an
   assert.equal(find("work", "Perceive Now"), null);
   assert.equal(find("hobbies", "Sketching"), "gallery");
   assert.equal(find("hobbies", "Guitar"), "instrument");
-  assert.equal(find("lore", "Flutter"), "learning");
-  assert.equal(find("lore", "Backend & DevOps"), "devops");
+  assert.equal(find("lore", "HTML & CSS"), "lore");
+  for (const name of ["Python", "Flutter", "AI & ML", "Backend"]) {
+    assert.ok(boardItems.lore.includes(name));
+    assert.equal(find("lore", name), "learning");
+  }
+  assert.equal(find("lore", "DevOps"), "devops");
   assert.equal(find("skills", "Computer vision"), "tool");
   assert.equal(find("contact", "LinkedIn"), "contact");
   assert.equal(find("education", boardItems.education[0]), null);

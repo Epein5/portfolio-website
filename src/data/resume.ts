@@ -110,13 +110,32 @@ export const profiles = [
   ["Discord", "https://discord.com/users/epein"],
 ];
 
+export const lessons = [
+  {
+    name: "Python", when: "After HTML & CSS", title: "I learned", accent: "Python.",
+    story: "I started before college. I still use it to build APIs.",
+  },
+  {
+    name: "Flutter", when: "At university", title: "Apps in", accent: "Flutter.",
+    story: "I built the screens for mobile apps with Flutter.",
+  },
+  {
+    name: "AI & ML", when: "Computer vision", title: "Models and", accent: "inference.",
+    story: "I trained a model to spot liver tumors in CT scans.",
+  },
+  {
+    name: "Backend", when: "At Tecnvirons", title: "Backend", accent: "APIs.",
+    story: "I built a booking agent for phone calls and WhatsApp.",
+  },
+];
+
 // The avatar can point at these public items. Links and details stay in the portfolio.
 export const boardItems = {
   hobbies: ["Guitar", "Sketching"],
   work: experience.map(job => job.company),
   projects: projects.map(project => project.title),
   skills: skills.map(([area]) => area),
-  lore: ["HTML & CSS", "Python", "Flutter", "AI & ML", "Backend & DevOps"],
+  lore: ["HTML & CSS", ...lessons.map(lesson => lesson.name), "DevOps"],
   education: education.map(study => study.institution),
   awards: awards.map(([event]) => event),
   contact: profiles.map(([profile]) => profile),

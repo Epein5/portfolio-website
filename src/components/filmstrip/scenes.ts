@@ -34,7 +34,7 @@ export function sceneFor(selection: BoardSelection | null): SceneId | null {
   const { topic, focus } = selection;
   switch (topic) {
     case "lore":
-      return focus === 0 ? "lore" : focus === 4 ? "devops" : "learning";
+      return focus === 0 ? "lore" : focus === 5 ? "devops" : "learning";
     case "work":
       return focus === 0 ? "work" : null;
     case "hobbies":

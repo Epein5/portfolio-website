@@ -21,6 +21,8 @@ Pull the red pin to guide Aayush’s gaze. Tap the standing character, or focus 
 
 Select the little browser to change the sky over Kathmandu. Its film frame and CSS swatch track the same color. The browser remembers the palette name under `portfolio:sky`. Run `npm run test:filmstrip` for the geometry, topic and navigation checks.
 
+On the notebook page, select any handwritten line or follow the arrow through Python, Flutter, AI and ML, and backend work. Spoken answers circle the same lines. The last arrow opens Deployment. The film arrows always move one frame at a time.
+
 Select the drawing stack to scatter seven original sketches. Select a sheet to enlarge it, then use the arrows to browse or Escape to return. On the guitar, pluck a string, drag across several or use keys 1–6. The strings use Web Audio locally.
 
 On the black HEX page, press Play on the record sleeve to start Aayush’s performance. The sleeve also cancels loading or stops playback. This plays just the guitar take, at the character’s current position. Plucking a string, switching chapters, changing themes or pressing Escape stops it. Starting the record turns Speak off and releases the microphone. Starting Speak stops the record. On reduced motion or Save-Data, pressing Play requests just the local audio.

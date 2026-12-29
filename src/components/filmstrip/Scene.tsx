@@ -1,6 +1,6 @@
 import { FirstPage, WorkCard } from "./Keepsakes";
 import { useState } from "react";
-import { experience, profiles, type BoardSelection } from "@/data/resume";
+import { experience, lessons, profiles, type BoardSelection } from "@/data/resume";
 import type { SceneId } from "./scenes";
 import GuitarStrings from "./GuitarStrings";
 import { SignatureInk } from "../SignatureIntro";
@@ -74,6 +74,59 @@ type Props = {
   spread: boolean;
   selection: BoardSelection | null;
 };
+
+function Notebook({ selection, visit }: Pick<Props, "selection" | "visit">) {
+  const [picked, setPicked] = useState<{ selection: BoardSelection | null; index: number }>();
+  const spoken = selection?.topic === "lore" ? selection.focus - 1 : -1;
+  const current = picked && picked.selection === selection ? picked.index : spoken;
+  const index = lessons[current] ? current : 0;
+  const lesson = lessons[index];
+  const next = lessons[index + 1];
+
+  return (
+    <>
+      <div className="ag-piece">
+        <div className="ag-copybook" role="group" aria-label="Things I learned">
+          {lessons.map((entry, index) => (
+            <button
+              type="button"
+              key={entry.name}
+              aria-pressed={entry === lesson}
+              aria-controls="ag-lesson"
+              onClick={() => setPicked({ selection, index })}
+            >
+              <span>{entry.name}</span>
+              <svg aria-hidden="true" viewBox="0 0 144 46" preserveAspectRatio="none">
+                <path pathLength="1" d="M112 7C66 -1 4 7 4 25s128 23 135-4C143 6 86 1 50 6" />
+              </svg>
+            </button>
+          ))}
+          <svg className="ag-margin" viewBox="0 0 200 198" aria-hidden="true">
+            <path d="M153 35q14-4 20 7t-8 18m-1-9-1 10 10-2M157 78q28 0 17 18t-13 6m1-7-5 8 10 3M151 119q28-4 30 10t-14 17m-2-7-1 8 12 1" />
+          </svg>
+        </div>
+      </div>
+      <div className="ag-copy">
+        <div id="ag-lesson" aria-live="polite" aria-atomic="true">
+          <div key={lesson.name}>
+            <div className="ag-overline">{lesson.when}</div>
+            <h2>{lesson.title} <em>{lesson.accent}</em></h2>
+            <p>{lesson.story}</p>
+          </div>
+        </div>
+        <button
+          className="ag-next"
+          type="button"
+          aria-label={next ? `Next, ${next.name}` : undefined}
+          onClick={() => next ? setPicked({ selection, index: index + 1 }) : visit("devops")}
+        >
+          {next?.name ?? "Deployment"}
+        </button>
+      </div>
+    </>
+  );
+}
+
 export default function Scene({ id, visit, open, spread, selection }: Props) {
   switch (id) {
     case "lore":
@@ -144,42 +197,7 @@ export default function Scene({ id, visit, open, spread, selection }: Props) {
         </>
       );
     case "learning":
-      return (
-        <>
-          <div className="ag-piece">
-            <div className="ag-copybook">
-              <i></i>
-              <span>Python</span>
-              <span>Flutter</span>
-              <span>AI &amp; ML</span>
-              <span>Backend</span>
-              <svg viewBox="0 0 200 198" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                <path
-                  d="M126 35q12-6 18 2t-4 16l-6 3m0-7v8l8-1M138 75q27 0 16 18t-17 6m2-7-5 8 9 3M132 112q28-3 29 12t-13 17m-2-7-1 8 12 1M39 162q43-6 89-2M55 165q34-5 55-2"
-                  stroke="#c43d2a"
-                  strokeWidth="2.4"
-                />
-              </svg>
-            </div>
-            <button
-              type="button"
-              className="ag-photo-hit"
-              aria-label="Open Deployment"
-              onClick={() => visit("devops")}
-            />
-          </div>
-          <div className="ag-copy">
-            <div className="ag-overline">After HTML &amp; CSS</div>
-            <h2>
-              I learned <em>Python.</em>
-            </h2>
-            <p>I built Flutter apps in college, then worked on ML inference and backend APIs.</p>
-            <button className="ag-next" type="button" onClick={() => visit("devops")}>
-              Deployment
-            </button>
-          </div>
-        </>
-      );
+      return <Notebook selection={selection} visit={visit} />;
     case "devops":
       return (
         <>
