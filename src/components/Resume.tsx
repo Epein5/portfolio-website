@@ -12,6 +12,7 @@ import { ResumeLabel } from "./ResumeText";
 import "./resume.css";
 
 const featured = 3;
+const currentRole = roles[0];
 const evidence = [
   ...roles.map(({ id, company, skills }) => ({ id, name: company, skills, section: "experience" })),
   ...studies.map(({ id, name, skills }, i) => ({ id, name, skills, section: i >= featured ? "all" : "selected" })),
@@ -92,20 +93,33 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
         <section className="resume-row">
           <h2><ResumeLabel>Currently</ResumeLabel></h2>
           <div className="resume-current resume-reveal">
-            <p><span aria-hidden />{roles[0].role} at <strong>{roles[0].company}</strong></p>
+            <p>
+              <span aria-hidden />{currentRole.role} at{" "}
+              <strong>
+                {currentRole.links
+                  ? <ExternalLink href={currentRole.links.website}>{currentRole.company}</ExternalLink>
+                  : currentRole.company}
+              </strong>
+            </p>
             <p>Building a voice-interactive portfolio and exploring how AI agents work together.</p>
           </div>
         </section>
 
         <Section title="Experience" preview="Oncefound, Perceive Now, Tecnvirons and freelance work"
           {...disclosure("experience")} match={matchingNames("experience")}>
-          {roles.map(({ id, role, company, dates, description }) => (
+          {roles.map(({ id, role, company, dates, description, links }) => (
             <section className="resume-position" key={id} id={id} data-match={highlight(id)} tabIndex={-1}>
               <header className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <h3>{role} · {company}</h3>
                 <span className="resume-date">{dates}</span>
               </header>
               <p>{description}</p>
+              {links && (
+                <div className="mt-1 flex gap-4 text-sm">
+                  <ExternalLink href={links.website} label={`${company} website`}>Website</ExternalLink>
+                  <ExternalLink href={links.linkedin} label={`${company} on LinkedIn`}>LinkedIn</ExternalLink>
+                </div>
+              )}
             </section>
           ))}
         </Section>

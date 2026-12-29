@@ -9,10 +9,18 @@ const toolsByCompany: Record<string, string[]> = {
   "Self-employed": ["Python", "FastAPI", "Azure", "Vercel", "RAG"],
 };
 
+const companyLinks: Record<string, { website: string; linkedin: string } | undefined> = {
+  Oncefound: {
+    website: "https://www.oncefound.co/",
+    linkedin: "https://www.linkedin.com/company/oncefound/",
+  },
+};
+
 export const roles = experience.map((role) => ({
   ...role,
   id: role.company.toLowerCase().replaceAll(" ", "-"),
   skills: toolsByCompany[role.company] ?? [],
+  links: companyLinks[role.company],
 }));
 
 type CaseStudy = {
