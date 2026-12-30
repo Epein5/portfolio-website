@@ -80,7 +80,9 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
       setExpanded(new Set([...expanded, section, id]));
     });
     const target = document.getElementById(id);
-    target?.focus({ preventScroll: true });
+    // Announce the title without reading the whole case study as one label.
+    const title = target?.querySelector<HTMLElement>(section === "experience" ? "h3" : ".project-trigger");
+    title?.focus({ preventScroll: true });
     target?.scrollIntoView({
       block: "start",
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
@@ -125,10 +127,10 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
         <Section title="Experience" preview="Oncefound, Perceive Now, Tecnvirons and freelance work"
           {...disclosure("experience")} match={matchingNames("experience")}>
           {roles.map(({ id, role, company, dates, description, links }) => (
-            <section className="resume-position" key={id} id={id} data-match={highlight(id)} tabIndex={-1}>
+            <section className="resume-position" key={id} id={id} data-match={highlight(id)}>
               <header className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <h3>{role} · {company}</h3>
-                <span className="resume-date">{dates}</span>
+                <h3 tabIndex={-1} aria-describedby={id + "-dates"}>{role} · {company}</h3>
+                <span className="resume-date" id={id + "-dates"}>{dates}</span>
               </header>
               <p>{description}</p>
               {links && (

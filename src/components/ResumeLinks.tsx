@@ -16,6 +16,7 @@ export function ExternalLink({ href, children, label }: { href: string; children
 }
 
 export function CopyButton({ link = false }: { link?: boolean }) {
+  const button = useRef<HTMLButtonElement>(null);
   const [status, setStatus] = useState<"copied" | "manual" | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const [value, setValue] = useState("");
@@ -37,7 +38,7 @@ export function CopyButton({ link = false }: { link?: boolean }) {
 
   return (
     <span className="resume-copy">
-      <button type="button" onClick={copy} aria-label={label} title={label}>
+      <button ref={button} type="button" onClick={copy} aria-label={label} title={label}>
         <svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" aria-hidden>
           {status === "copied" ? <path d="m3 10 4 4 10-10" /> : link ? (
             <path d="M7 13l6-6m-5-1 2.5-2.5a4.25 4.25 0 0 1 6 6L14 12M6 8l-2.5 2.5a4.25 4.25 0 0 0 6 6L12 14" />
@@ -54,7 +55,11 @@ export function CopyButton({ link = false }: { link?: boolean }) {
       {status === "manual" && (
         <input readOnly autoFocus aria-label={link ? "Résumé link" : "Email address"} value={value}
           onFocus={(e) => e.currentTarget.select()} onBlur={() => setStatus(null)}
-          onKeyDown={(e) => { if (e.key === "Escape") setStatus(null); }} />
+          onKeyDown={(e) => {
+            if (e.key !== "Escape") return;
+            e.stopPropagation();
+            button.current?.focus({ preventScroll: true });
+          }} />
       )}
     </span>
   );

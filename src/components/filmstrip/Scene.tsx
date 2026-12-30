@@ -114,7 +114,7 @@ export default function Scene({ id, visit, inspect, open, spread, selection }: P
             <button
               type="button"
               className="ag-throw"
-              aria-label="Spread out all seven drawings"
+              aria-label="Old sketches, spread out all seven drawings"
               aria-expanded={spread}
               onClick={open}
               aria-controls="ag-prints"
@@ -173,9 +173,9 @@ export default function Scene({ id, visit, inspect, open, spread, selection }: P
             />
           </div>
           <div className="ag-copy">
-            <div className="ag-overline">DevOps</div>
-            <h2>Deployment.</h2>
-            <p>I deployed containers on Azure Container Apps and websites on Vercel.</p>
+            <div className="ag-overline">Deployment</div>
+            <h2>Going <em>live.</em></h2>
+            <p>I ran my Python APIs on Azure with Docker. My sites went on Vercel.</p>
             <button className="ag-next" type="button" onClick={() => visit("work")}>
               Where I work
             </button>
@@ -298,22 +298,22 @@ export default function Scene({ id, visit, inspect, open, spread, selection }: P
       return (
         <>
           <div className="ag-piece">
-            <button type="button" className="ag-weigh" aria-label="Weigh in against the 80 kg goal">
-              <span className="ag-goal-note" aria-hidden="true">
-                <i className="ag-tape"></i>
-                <span>
-                  80 <em>kg</em>
-                </span>
-                <svg viewBox="0 0 160 56" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9 10Q79 -2 149 10Q95 6 49 15" stroke="#bb3828" strokeWidth="3" />
-                  <path
-                    d="M68 24h30c-4 9-9 12-15 12s-11-4-15-12m-2 0h34m-24-6q-5-4-1-8m10 7q-4-4 0-7m-7 27h10"
-                    transform="translate(0 11)"
-                    stroke="#393327"
-                    strokeWidth="2.1"
-                  />
-                </svg>
+            <span className="ag-goal-note" aria-hidden="true">
+              <i className="ag-tape"></i>
+              <span>
+                80 <em>kg</em>
               </span>
+              <svg viewBox="0 0 160 56" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 10Q79 -2 149 10Q95 6 49 15" stroke="#bb3828" strokeWidth="3" />
+                <path
+                  d="M68 24h30c-4 9-9 12-15 12s-11-4-15-12m-2 0h34m-24-6q-5-4-1-8m10 7q-4-4 0-7m-7 27h10"
+                  transform="translate(0 11)"
+                  stroke="#393327"
+                  strokeWidth="2.1"
+                />
+              </svg>
+            </span>
+            <button type="button" className="ag-weigh" aria-label="Weigh in against the 80 kg goal">
               <span className="ag-again" aria-hidden="true">
                 weigh in
                 <svg viewBox="0 0 48 28" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -377,7 +377,7 @@ export default function Scene({ id, visit, inspect, open, spread, selection }: P
               </svg>
               <div className="ag-illo ag-airplane"></div>
             </div>
-            <a className="ag-write" href={`mailto:${email}`} aria-label={`Email Aayush at ${email}`}>
+            <a className="ag-write" href={`mailto:${email}`} aria-label={`Email me at ${email}`}>
               <span>Email me</span>
             </a>
           </div>

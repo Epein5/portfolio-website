@@ -19,7 +19,7 @@
 .resume-sheet strong, .resume-sheet h3 { color: var(--paper); font-weight: 550; }
 .resume-sheet :is(a, button):hover { color: white; }
 .resume-sheet a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.resume-sheet [tabindex="-1"] {
+.resume-sheet :is(.work-item, .resume-position) {
   scroll-margin-block-start: 5.5rem;
   scroll-margin-block-start: clamp(.5rem, 50dvh - 8rem, 5.5rem);
 }
@@ -104,6 +104,9 @@
   font-size: .8rem;
 }
 .resume-copy input { width: min(13rem, 74vw); font-size: 1rem; }
+.resume-mail { position: relative; }
+.resume-mail .resume-copy { position: static; }
+.resume-mail .resume-copy input { left: 0; right: auto; }
 
 /* Keep the same left edge from the current role down to the last project. */
 .resume-rows > section {
@@ -256,7 +259,7 @@
 .work-list { min-width: 0; margin-top: -.6rem; }
 .work-list > div + div .work-item { border-top: 1px solid #bacfee16; }
 .work-summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .9rem 2.6rem .9rem 0; }
-.project-trigger { display: block; text-align: left; }
+.project-trigger { display: grid; width: 100%; text-align: left; }
 .project-trigger::after { content: ""; position: absolute; inset: 0; }
 .project-trigger .resume-icon { position: absolute; right: 0; top: calc(50% - 10px); }
 .project-caption { display: grid; }

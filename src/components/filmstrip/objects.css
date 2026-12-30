@@ -289,11 +289,11 @@
 .story-reel .ag-next.ag-loose-link {
   cursor: zoom-in;
 }
-.story-reel .ag-learning .ag-copy h2 {
+.story-reel :is(.ag-learning, .ag-devops) .ag-copy h2 {
   font: 660 7.2cqw/.96 var(--font-geist-sans), var(--bold);
   letter-spacing: -.06em;
 }
-.story-reel .ag-learning .ag-copy h2 em {
+.story-reel :is(.ag-learning, .ag-devops) .ag-copy h2 em {
   display: block;
   font: italic 400 1.38em/.95 var(--book);
   letter-spacing: -.03em;
@@ -467,11 +467,10 @@
   position: absolute;
   bottom: 0;
   left: -2%;
-  width: 41%;
+  width: 88%;
   height: 6px;
   border-left: 1.5px solid;
   border-bottom: 1.5px dashed;
-  rotate: -2deg;
 }
 .light-stage:not([data-stacked],[data-wide]) .ag-goal-mark::before {
   left: auto;
@@ -529,8 +528,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .story-reel .ag-goal-note { transition: transform .19s; }
-  .story-reel .ag-weigh:is(:hover,:focus-visible) .ag-goal-note { transform: rotate(-3deg) translateY(-2%); }
-  .story-reel .ag-board[data-weigh="step"] .ag-weigh .ag-goal-note { transform: rotate(-6deg) translateY(4%); }
+  .story-reel .ag-goal-note:has(+ .ag-weigh:is(:hover,:focus-visible)) { transform: rotate(-3deg) translateY(-2%); }
+  .story-reel .ag-board[data-weigh="step"] .ag-goal-note { transform: rotate(-6deg) translateY(4%); }
   .story-reel .ag-board[data-weigh="read"] + .ag-goal-mark .ag-goal-ink {
     animation: turn-note .2s ease-out backwards;
   }

@@ -37,9 +37,7 @@ export function FirstPage() {
   }
   return (
     <div className="ag-piece">
-      <button type="button" className="ag-browser"
-        onClick={changeSky}
-        aria-label="Change the sky" aria-describedby="ag-sky-status">
+      <div className="ag-browser">
         <span className="ag-browser-bar" aria-hidden="true">
           <i /><i /><i /><span>Aayush Gautam</span>
           <svg key={sky.name} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -57,15 +55,18 @@ export function FirstPage() {
             <use href="#ag-kathmandu" style={inks} />
           </svg>
         </span>
-        <span className="ag-source">
+        <span className="ag-source" aria-hidden="true">
           background: <b key={index}><i style={{ background: sky.color }} />{sky.color}</b>;
         </span>
-        <span className="ag-edit-note" data-learned={chosen !== undefined || saved >= 0}>change the sky
-          <svg viewBox="0 0 46 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
-            <path d="M3 25Q33 29 39 4m-9 5 10-6 2 11" />
-          </svg>
-        </span>
-      </button>
+        <button type="button" className="ag-sky-button" onClick={changeSky}
+          aria-label="Change the sky" aria-describedby="ag-sky-status">
+          <span className="ag-edit-note" data-learned={chosen !== undefined || saved >= 0}>change the sky
+            <svg viewBox="0 0 46 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
+              <path d="M3 25Q33 29 39 4m-9 5 10-6 2 11" />
+            </svg>
+          </span>
+        </button>
+      </div>
       <span id="ag-sky-status" role="status" className="sr-only">
         {sky.name} over the Kathmandu skyline. Background {sky.color}.
       </span>

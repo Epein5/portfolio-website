@@ -20,6 +20,11 @@
   text-align: left;
   -webkit-tap-highlight-color: transparent;
 }
+.story-reel .ag-sky-button {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
 .story-reel .ag-browser-bar {
   display: flex;
   height: 5.3cqw;

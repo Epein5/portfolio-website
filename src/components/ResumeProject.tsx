@@ -24,16 +24,19 @@ export default function ResumeProject({ study, open, onToggle, match }: Props) {
   const { name, id, video, repo, skills, flow, problem, tradeoff, next } = study;
   const demo = `https://www.youtube.com/watch?v=${video}`;
   return (
-    <section id={id} className="work-item" data-open={open} data-match={match} tabIndex={-1}>
+    <section id={id} className="work-item" data-open={open} data-match={match}>
       <div className="work-summary">
-        <h3>
-          <button type="button" className="project-trigger" aria-expanded={open} aria-controls={id + "-notes"}
-            onClick={onToggle} aria-label={name}>
-            <span className="project-caption"><strong>{name}</strong><span>{study.summary}</span></span>
-            <DisclosureIcon />
-            {!open && <span className="project-peek" aria-hidden><Preview study={study} /></span>}
-          </button>
-        </h3>
+        <div className="project-caption">
+          <h3>
+            <button type="button" className="project-trigger" aria-expanded={open} aria-controls={id + "-notes"}
+              onClick={onToggle} aria-describedby={id + "-summary"}>
+              <strong>{name}</strong>
+              <DisclosureIcon />
+              {!open && <span className="project-peek" aria-hidden><Preview study={study} /></span>}
+            </button>
+          </h3>
+          <span id={id + "-summary"}>{study.summary}</span>
+        </div>
         <div className="project-actions">
           <ExternalLink href={demo} label={`Watch demo of ${name}`}>Demo</ExternalLink>
           <ExternalLink href={`https://github.com/${repo}`} label={`GitHub for ${name}`}>GitHub</ExternalLink>
