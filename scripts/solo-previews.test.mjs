@@ -1,15 +1,19 @@
 import { strict as assert } from "node:assert";
-import { existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { mountSoloPreviews } from "../src/components/story/solo-previews.js";
 import { soloPreviews, takes } from "../src/data/performances.ts";
 
-test("configured previews point to existing local recordings for known prints", () => {
+test("the seven guitar prints have distinct recordings matched by Reel ID", () => {
+  const clips = new Set();
   for (const [post, src] of Object.entries(soloPreviews)) {
     assert.ok(takes.some(take => take.post === post));
-    assert.match(src, /^\/board\/takes\/[\w-]+\.(mp3|m4a|ogg|wav)$/);
-    assert.ok(existsSync(new URL("../public" + src, import.meta.url)));
+    assert.equal(src, `/board/takes/${post}.mp3`);
+    const bytes = readFileSync(new URL("../public" + src, import.meta.url));
+    assert.ok(bytes.length > 0);
+    clips.add(bytes.toString("base64"));
   }
+  assert.equal(clips.size, 7);
 });
 
 function gallery(t, blocked = false) {
