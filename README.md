@@ -7,11 +7,19 @@ npm install
 npm run dev
 ```
 
-Open [the portfolio](http://localhost:3000). On the first visit, tap the glowing A for a kick with sound. After three seconds the kick starts quietly on its own. Skip or Escape goes straight to the hero. The theme switch works throughout. Repeat visits in the same tab and reduced motion skip the entrance. Use [the intro link](http://localhost:3000/?intro=1) to test the opening again.
+Open [the portfolio](http://localhost:3000). Tap during the countdown for local sound effects or leave the page to play silently. Aayush walks in from the right, kicks the handwritten A and lands on the rooftop as the cover prints. The signature becomes the theme switch. Use **Replay intro** at the bottom left to run it again. **Skip intro**, Escape or [the cover link](http://localhost:3000/#skip) bypass the opening. Reduced motion and data saver open on the cover.
 
-With the browser’s data saver enabled, the signature still writes itself into the switch. The page then opens with the original front portrait and a local greeting. Browsing and dragging the film request no character animation packs. Reduced motion also skips the handwriting.
+## Illustrated story
 
-## Illustrated light hero
+Select a chapter, swipe, scroll, use the arrow keys or drag the bottom rail. **Play story** advances automatically. **B-Side** shows seven guitar prints, each linked to its original Instagram reel. The star repeats the spread. **Sketches** opens three drawings from the archive. The top-right switch paints the résumé and returns to the same chapter.
+
+When voice is configured, the speaker requests a short greeting from Gemini and Fish Audio without using the microphone. **Speak** requests microphone permission for a conversation. Gemini handles speech recognition and replies. An installed device voice reads the responses when available. The caption stays visible if speech is unavailable. Press Escape to end the conversation.
+
+The [story player](src/components/story/Story.tsx) uses the [entrance timing and source notes](assets/avatar/motion/STORY.md). Run `npm run test:story` to check the walk, takeoff and contact points.
+
+## Earlier filmstrip version
+
+The following notes describe the previous [light hero](src/components/LightHero.tsx), retained as a reference. The current homepage uses the illustrated story above.
 
 ### Filmstrip
 
@@ -107,6 +115,8 @@ The export was prepared as **avatar-run**, **GLB**, **4k**, with **Export Curren
 
 ```bash
 npm run lint
+npm run test:story
+npm run test:filmstrip
 npm run test:voice
 npm run avatar:check
 npx tsc --noEmit

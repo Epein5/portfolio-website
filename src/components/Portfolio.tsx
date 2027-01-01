@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { animatePaint } from "@/lib/paint-roller";
-import LightHero from "./LightHero";
+import Story from "./story/Story";
 import SignatureIntro, { type SignaturePlayer } from "./SignatureIntro";
 
 export default function Portfolio({ children, voice }: {
@@ -45,10 +45,9 @@ export default function Portfolio({ children, voice }: {
         ref={paper}
         aria-hidden={darkMode || painting}
         inert={darkMode || painting}
-        className={`light-paper absolute inset-0 ${darkMode || painting ? "bg-[#f7f4ed]" : ""} ${darkMode ? "" : "z-1"}`}
+        className={`absolute inset-0 isolate bg-[#f7f4ed] ${darkMode ? "z-0" : "z-1"} ${darkMode && !painting ? "invisible" : ""}`}
       >
-        <div className="grid-fade invert" />
-        <LightHero signature={signature} active={!darkMode} voice={voice} />
+        <Story signature={signature} active={!darkMode} painting={painting} voice={voice} />
       </div>
       <div
         ref={night}

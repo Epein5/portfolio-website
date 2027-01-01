@@ -1,0 +1,127 @@
+@font-face {
+  font-family: InkCoverBang;
+  src: url('/story/fonts/bangers.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* One plate behind the live actor. Keep the roof and shoes on the same mark. */
+.cover-panel {
+  --paper: #faf6e9;
+  --ink: #11110f;
+  position: absolute;
+  inset: max(9%, 42px) 2% max(10%, 40px);
+  overflow: hidden;
+  background: var(--paper);
+  container-type: size;
+  outline: clamp(3px, 0.38vw, 7px) solid var(--ink);
+  outline-offset: -1px;
+}
+.cover-panel > * {
+  position: absolute;
+  pointer-events: none;
+}
+.cover-sun {
+  width: min(43cqw, 79cqh);
+  aspect-ratio: 1;
+  left: 72%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #ffd111;
+}
+.cover-dots {
+  inset: 0;
+  background: radial-gradient(#11110f 0.8px, transparent 1.2px) 0 0 / 5px 5px;
+  mask-image: radial-gradient(ellipse farthest-side at 70% 68%, #000 5%, transparent 85%);
+}
+.cover-city {
+  inset: 9% 0 0;
+  background: url('/story/city.svg') center / 100% 100% no-repeat;
+}
+.cover-rays {
+  inset: 0;
+  background: url('/story/rays.svg') center / 100% 100% no-repeat;
+}
+.cover-rooftop {
+  position: absolute;
+  right: -1%;
+  width: 49%;
+  top: calc(var(--cover-floor) - max(9dvh, 42px) - 1.5cqh);
+  bottom: -2%;
+  background: var(--ink);
+  clip-path: polygon(6% 0, 100% 0, 100% 100%, 0% 100%);
+}
+.cover-rooftop::before,
+.cover-rooftop::after {
+  content: '';
+  position: absolute;
+  inset: 3px 0 68%;
+  background: var(--paper);
+  clip-path: polygon(7% 0, 100% 0, 100% 100%, 3% 100%);
+}
+.cover-rooftop::after {
+  inset: 35% 0 0;
+  background: repeating-linear-gradient(-60deg, #faf6e982 0 1px, transparent 1px 6px);
+}
+.cover-title {
+  top: 40%;
+  left: max(5%, calc(29% - 48cqh));
+  width: min(48cqw, 96cqh);
+  aspect-ratio: 523 / 157;
+  transform: translateY(-50%) rotate(-6deg);
+  background: url('/story/title.svg') center / contain no-repeat;
+}
+#cover-rest {
+  position: absolute;
+  width: calc(var(--cover-height) * 887 / 1763);
+  height: auto;
+  left: var(--cover-x);
+  top: var(--cover-floor);
+  transform: translate(-48.59%, -99.77%);
+}
+#cinema[data-talking] :is(#cover-actor, #cover-rest) {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .cover-title {
+    width: min(87cqw, 59cqh);
+    top: 22%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-6deg);
+  }
+  .cover-sun {
+    top: 65%;
+    width: min(85cqw, 55cqh);
+    left: 52%;
+  }
+  .cover-city {
+    inset: 29% -16% 0 -85%;
+  }
+  .cover-rooftop {
+    width: 81%;
+  }
+}
+@media (max-height: 399px) {
+  .cover-panel { inset-block: 37px; }
+  .cover-rooftop { top: calc(var(--cover-floor) - 37px - 1.5cqh); }
+}
+#cinema[data-opening] .cover-title {
+  translate: calc((var(--print) - 1) * 13vw) calc((1 - var(--print)) * 5vh) !important;
+}
+#cinema[data-opening] .cover-city {
+  translate: 0 calc((1 - var(--print)) * 12vh) !important;
+}
+#cinema[data-opening] .cover-rooftop {
+  translate: 0 var(--roof-lift, 0px);
+}
+/* The still portrait is also the no-animation and slow-network fallback. */
+#cinema:not([data-opening], [data-talking]) #ink:has(#cover-rest[hidden]):has(#cover-actor[hidden])::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--cover-height) * 960 / 870);
+  aspect-ratio: 1;
+  left: var(--cover-x);
+  top: var(--cover-floor);
+  transform: translate(-50%, -98.54%);
+  background: url('/story/poses/stand.webp') center / contain no-repeat;
+}

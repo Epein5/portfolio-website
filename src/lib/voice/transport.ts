@@ -12,9 +12,9 @@ export async function voiceRequest(
   greeting?: Greeting,
 ) {
   const body = new FormData();
+  if (silent) body.set("silent", "1");
   if (typeof input === "string") {
     body.set("kind", input);
-    if (silent) body.set("silent", "1");
     if (input === "greeting" && greeting) {
       body.set("language", greeting.language);
       if (greeting.returning) body.set("returning", "1");

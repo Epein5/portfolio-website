@@ -3,6 +3,7 @@ import type { BoardSelection, BoardTopic } from "@/data/resume";
 export const scenes = [
   { id: "lore", label: "Hello, world", heading: "The Lore", chapter: "Lore", weight: 1.33 },
   { id: "rewind", label: "Drawings", heading: "The Lore", chapter: "Lore", weight: 0.92 },
+  { id: "gallery", label: "Old sketches", heading: "Old sketches", chapter: "Lore", weight: 0.95 },
   {
     id: "learning",
     label: "Python, Flutter, AI and backend",
@@ -14,9 +15,8 @@ export const scenes = [
   { id: "work", label: "Oncefound", heading: "What I do", chapter: "Work", weight: 1.33 },
   { id: "singapore", label: "Singapore", heading: "What I do", chapter: "Work", weight: 0.93 },
   { id: "tool", label: "Toolkit", heading: "My toolkit", chapter: "Toolkit", weight: 1.67 },
-  { id: "hobby", label: "Hobbies", heading: "Off the clock", chapter: "Hobbies", weight: 1.35 },
-  { id: "instrument", label: "My black HEX", heading: "Guitar", chapter: "Hobbies", weight: 0.95 },
-  { id: "gallery", label: "Sketching", heading: "Sketchbook", chapter: "Hobbies", weight: 0.95 },
+  { id: "hobby", label: "Performances", heading: "Off the clock", chapter: "Hobbies", weight: 1.35 },
+  { id: "instrument", label: "My black HEX", heading: "Off the clock", chapter: "Hobbies", weight: 0.95 },
   { id: "bulk", label: "80 kgs, baby", heading: "Off the clock", chapter: "Hobbies", weight: 0.93 },
   { id: "contact", label: "Contact", heading: "Find me", chapter: "Contact", weight: 1.8 },
 ] as const;
@@ -34,11 +34,12 @@ export function sceneFor(selection: BoardSelection | null): SceneId | null {
   const { topic, focus } = selection;
   switch (topic) {
     case "lore":
+      if (focus === 6) return "gallery";
       return focus === 0 ? "lore" : focus === 5 ? "devops" : "learning";
     case "work":
       return focus === 0 ? "work" : null;
     case "hobbies":
-      return focus === 1 ? "gallery" : "instrument";
+      return focus === 1 ? "instrument" : "hobby";
     case "skills":
       return "tool";
     case "contact":
@@ -83,7 +84,7 @@ export function measureFilm(width: number) {
     return { sizes, x };
   });
   // While scrubbing, unfold the entire roll. The input positions must stay
-  // sorted even when a four-frame chapter folds back into a single cover.
+  // sorted even when a long chapter folds back into a single cover.
   const total = sum(scenes.map((s) => s.weight));
   const sizes = scenes.map((s) => (width * s.weight) / total);
   const stops = sizes.map((w, i) => sum(sizes.slice(0, i)) + w / 2);

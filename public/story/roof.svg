@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1080" fill="none">
+<defs>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#e4f6ff"/><stop offset="1" stop-color="#a9c0d7"/></linearGradient>
+ <linearGradient id="beam" x2=".11" y2="1"><stop stop-color="#466281"/><stop offset="1" stop-color="#8cabc4"/></linearGradient>
+ <linearGradient id="slab"><stop stop-color="#617e9f"/><stop offset=".57" stop-color="#879fba"/><stop offset="1" stop-color="#adc5d8"/></linearGradient>
+ <pattern id="mark" width="30" height="18" patternUnits="userSpaceOnUse" patternTransform="skewX(-34)"><rect width="30" height="18" fill="#ffb766"/><rect width="15" height="18" fill="#374962"/></pattern>
+ <pattern id="rib" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="8" height="5" fill="#718ba7"/><rect width="1.5" height="5" fill="#263e61"/></pattern>
+ <pattern id="halftone" width="4" height="4" patternUnits="userSpaceOnUse"><circle r=".84" cx="2" cy="2" fill="#324768"/></pattern>
+ <g id="post"><path d="M-6 0h12v86H-6z" fill="#587393"/><path d="M1 0h5v86H1z" fill="#c7e1ee"/><path d="M-9 80H9v8H-9z" fill="#415a79"/></g>
+ <g id="strut"><path d="M0 299h15l152 149v21z" fill="#9bacbd"/><path d="M11 458 168 294h19L11 479z" fill="#b5cbdc" stroke="#465d78" stroke-width="2"/><path d="M2 297h16v820H2z" fill="#486181"/><path d="M10 298h7v820h-7z" fill="#d5e2ef"/></g>
+</defs>
+<g opacity=".47" stroke="#40618f">
+<path d="M407 181 425 10l18 172m-33-34 28-26-24-28 20-26-16-21 11-13M425 10V0m-27 65h53m-56 26h61m-67 33h72" stroke-width="3"/>
+<path d="M426 23Q580 210 900 34M425 83Q633 233 900 47M425 66Q617 244 910 63M453 113L790 22" stroke-width="1.2"/>
+<circle cx="425" cy="10" r="4" fill="#ff8d22" stroke="none"/></g>
+<path d="M120 193v-88h790M117 147h811" stroke="#597994" stroke-width="7"/><path d="M117 101h788M118 143h790" stroke="#fffbef" stroke-width="3"/>
+<use href="#post" x="120" y="104"/><use href="#post" x="313" y="104"/><use href="#post" x="506" y="104"/><use href="#post" x="699" y="104"/>
+<path d="M110 190h800v50H14z" fill="url(#floor)" stroke="#567294" stroke-width="2"/>
+<path d="M42 226H900M129 200H900M252 190l-52 48M401 190l-15 48M566 190l7 48" stroke="#8fa2b5" stroke-width="1.3"/>
+<path d="M170 210H900M101 233h790" stroke="#fff7d9" stroke-width="2"/>
+<path d="M120 288h780v824H120z" fill="url(#beam)"/><path d="M130 303h780v148H130z" fill="url(#rib)"/>
+<use href="#strut" x="117"/><use href="#strut" x="302"/><use href="#strut" x="487"/><use href="#strut" x="672"/>
+<path d="M14 262h160v56l-61 66h-11l-3-61-40-36H14z" fill="#3c546f"/>
+<path d="M12 234h890v65H12z" fill="url(#slab)" stroke="#354b63" stroke-width="2"/>
+<path d="M16 234H902" stroke="#fffceb" stroke-width="5"/>
+<path d="M12 236h888v13H12z" fill="#4b6481"/><path d="M14 239h124v10H14z" fill="url(#mark)"/>
+<path d="M16 254h886v41H16z" fill="url(#halftone)" opacity=".52"/>
+<path d="M18 288h850M140 251v43m172-43v43m172-43v43m172-43v43" stroke="#3e5570" stroke-width="2"/>
+<path d="M22 262H900" stroke="#b8c9d9" stroke-linecap="round" stroke-width="5" stroke-dasharray=".3 39"/>
+<path d="M78 300q30 91 129 95t161-94M120 300q87 112 234 0" stroke="#273c57" stroke-width="3.5"/>
+</svg>

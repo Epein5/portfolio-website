@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Leave the bottom-left replay control accessible in local previews.
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

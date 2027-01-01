@@ -60,20 +60,44 @@ test("a spoken answer can feature only a known portfolio item in the same Gemini
     assert.ok(schema.required.includes("visual"));
     assert.ok(schema.properties.visual.enum.includes("none"));
     assert.ok(schema.properties.visual.enum.includes("work/Oncefound"));
-    assert.ok(schema.properties.visual.enum.includes("hobbies/Sketching"));
+    assert.ok(schema.properties.visual.enum.includes("lore/Old sketches"));
     assert.deepEqual(schema.properties.visual.enum.filter(key => key.startsWith("hobbies/")),
-      ["hobbies/Guitar", "hobbies/Sketching"]);
+      ["hobbies/Performances", "hobbies/Black HEX"]);
     assert.doesNotMatch(options.body, /working out|bulk up|gym/i);
     return answer({ ...turn, visual, board: { topic: "untrusted", focus: 100 } });
   });
   visual = "work/Oncefound";
   assert.deepEqual(await askPortfolio(audio, resume), { ...turn, board: { topic: "work", focus: 0 } });
-  visual = "hobbies/Sketching";
-  assert.deepEqual((await askPortfolio(audio, resume, [turn])).board, { topic: "hobbies", focus: 1 });
-  for (visual of ["none", "contact/https://example.org", null]) {
+  for (visual of ["none", "hobbies/Guitar", "hobbies/Sketching", "contact/https://example.org", null]) {
     assert.deepEqual(await askPortfolio(audio, resume), turn);
   }
-  assert.equal(request.mock.callCount(), 5);
+  assert.equal(request.mock.callCount(), 6);
+});
+
+test("Gemini gets separate directions for performances, the instrument and archived drawings", async t => {
+  let output;
+  t.mock.method(globalThis, "fetch", async (_, options) => {
+    const prompt = JSON.parse(options.body).systemInstruction.parts[0].text;
+    assert.match(prompt, /hobbies\/Performances/);
+    assert.match(prompt, /Don't list hobbies or name the instrument unprompted/);
+    assert.match(prompt, /Only when asked about the instrument.*hobbies\/Black HEX/);
+    assert.match(prompt, /I used to draw and quit.*lore\/Old sketches/);
+    assert.doesNotMatch(prompt, /my hobbies are|hobbies\/(Guitar|Sketching)/i);
+    return answer(output);
+  });
+  const history = [];
+  for (const [transcript, reply, visual, topic, focus] of [
+    ["What do you do for fun?", "I play a bit.", "hobbies/Performances", "hobbies", 0],
+    ["What instrument?", "A black HEX electric guitar.", "hobbies/Black HEX", "hobbies", 1],
+    ["Still drawing?", "I used to, then I quit.", "lore/Old sketches", "lore", 6],
+    ["Where did you deploy?", "Azure and Vercel.", "lore/DevOps", "lore", 5],
+  ]) {
+    output = { transcript, reply, visual };
+    const result = await askPortfolio(audio, resume, history);
+    assert.deepEqual(result.board, { topic, focus });
+    assert.equal(result.reply, reply);
+    history.push({ transcript, reply });
+  }
 });
 
 test("silence and quota limits produce no fallback dialogue or retries", async t => {
@@ -94,7 +118,7 @@ test("only a direct personal insult quoted from the current recording cues the g
     }
     return answer(output);
   });
-  const current = { transcript: "Wow, you suck at this.", reply: "Wait till you hear my guitar." };
+  const current = { transcript: "Wow, you suck at this.", reply: "You should’ve seen the first draft." };
   output = { ...current, intent: "personal_attack", insult: "You suck at this", visual: "work/Oncefound" };
   const result = await askPortfolio(audio, resume);
   assert.equal(result.reaction, "flip");

@@ -1,0 +1,638 @@
+/* Two separate controls keep the greeting available without microphone access. */
+#talk-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.26em;
+  flex-shrink: 0;
+}
+#talk-trigger[hidden] {
+  display: none;
+}
+#talk-trigger button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.37em;
+  min-height: 34px;
+  padding: 0.39em 0.75em;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  border-radius: 99px;
+  outline-offset: 2px;
+  font-weight: 715;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    transform 0.15s;
+}
+#talk-trigger .talk-mic {
+  border: 1.5px solid currentColor;
+}
+#talk-trigger .talk-hello {
+  width: 36px;
+  padding: 0;
+}
+#talk-trigger svg {
+  height: 1.26em;
+  width: 1.26em;
+}
+#talk-trigger .talk-hello svg {
+  height: 1.38em;
+  width: 1.38em;
+}
+#talk-trigger .talk-mic[aria-checked='true'],
+#talk-trigger .talk-hello[data-playing] {
+  background: #ffd111;
+  color: #141316;
+  border-color: #141316;
+  box-shadow: 1px 1px 0 #141316;
+}
+#talk-trigger .talk-hello[data-playing] svg,
+#talk-trigger .talk-mic[aria-checked='true'] svg {
+  display: none;
+}
+#talk-trigger .talk-hello[data-playing]::before,
+#talk-trigger .talk-mic[aria-checked='true']::before {
+  content: '';
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 2px;
+  background: currentColor;
+}
+@media (hover: hover) {
+  #talk-trigger button:hover {
+    color: var(--invert);
+    background: var(--nav);
+  }
+}
+@media (max-width: 700px) {
+  #talk-trigger button {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+  }
+  #talk-trigger .talk-hello {
+    width: 32px;
+  }
+  #talk-trigger .talk-label {
+    display: none;
+  }
+  #talk-trigger {
+    gap: 1px;
+  }
+  #transport:has(#talk-trigger) {
+    gap: clamp(5px, 2.7vw, 14px);
+  }
+  #transport:has(#talk-trigger) #previous {
+    min-width: 22px;
+  }
+}
+@media (max-width: 365px) {
+  #transport:has(#talk-trigger) {
+    font-size: 12px;
+  }
+}
+@media (max-height: 360px) {
+  #talk-trigger button {
+    min-height: 26px;
+    font-size: 11px;
+  }
+}
+#talk {
+  --voice-ink: #16151a;
+  --voice-paper: #fffaf0;
+  --voice-yellow: #ffd111;
+  --speaker-x: 73.6%;
+  --speaker-floor: 81.6%;
+  --speaker-height: min(46vh, 53vw);
+  --measure: min(37vw, 510px);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 14;
+  color: var(--voice-ink);
+  isolation: isolate;
+}
+#talk[hidden] {
+  display: none;
+}
+#talk[data-scene='contact'] {
+  --speaker-x: 27%;
+  --speaker-floor: 81%;
+}
+#talk[data-scene='b-side'] {
+  --speaker-x: 50%;
+  --speaker-floor: 78.4%;
+  --speaker-height: min(39vh, 46vw);
+  --measure: min(34vw, 508px);
+}
+#talk[data-scene='places'] {
+  --speaker-x: 85.9%;
+  --measure: min(33vw, 460px);
+  --speaker-floor: 82%;
+}
+#talk[data-scene='work'] {
+  --speaker-x: 75%;
+  --speaker-floor: 75%;
+  --speaker-height: min(40vh, 47vw);
+}
+#talk .talk-character {
+  position: absolute;
+  left: var(--speaker-x);
+  top: var(--speaker-floor);
+  width: calc(var(--speaker-height) * 0.43292);
+  height: var(--speaker-height);
+  translate: -50% -100%;
+  isolation: isolate;
+}
+#talk .talk-stand,
+#talk .talk-frames {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#talk .talk-stand {
+  object-fit: contain;
+  user-select: none;
+  max-width: none;
+}
+#talk .talk-point {
+  width: 139%;
+  left: -23.5%;
+}
+#talk:not([data-acting]) .talk-frames,
+#talk[data-acting] .talk-stand {
+  visibility: hidden;
+}
+#talk .talk-balloon {
+  position: absolute;
+  left: var(--speaker-x);
+  bottom: calc(100% - var(--speaker-floor) + var(--speaker-height) + 3.7vh);
+  translate: -50% 0;
+  width: fit-content;
+  min-width: min(202px, var(--measure));
+  max-width: var(--measure);
+  background: var(--voice-paper);
+  border: 2.5px solid var(--voice-ink);
+  border-radius: 25px 21px 23px 18px;
+  box-shadow: 0.19em 0.23em 0 var(--voice-ink);
+  pointer-events: auto;
+}
+#talk .talk-balloon::after,
+#talk .talk-balloon::before {
+  content: '';
+  position: absolute;
+  left: 52%;
+  bottom: -20px;
+  width: 28px;
+  height: 21px;
+  background: var(--voice-ink);
+  clip-path: polygon(0 0, 100% 0, 0 100%, 19% 45%);
+}
+#talk .talk-balloon::after {
+  background: var(--voice-paper);
+  bottom: -14px;
+  height: 17px;
+  width: 24px;
+  left: calc(52% + 1px);
+}
+#talk .talk-tag {
+  display: block;
+  position: absolute;
+  left: 13px;
+  top: -15px;
+  max-width: calc(100% - 45px);
+  rotate: -3deg;
+  padding: 0.37em 0.82em;
+  background: var(--voice-yellow);
+  border: 2px solid var(--voice-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  font:
+    800 11px/1 Signal,
+    monospace;
+}
+#talk .talk-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #151414;
+  position: absolute;
+  right: -8px;
+  top: -13px;
+  background: #16151a;
+  color: #fff9ee;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+#talk .talk-close svg {
+  height: 20px;
+  width: 20px;
+}
+#talk .talk-close:hover {
+  color: var(--voice-yellow);
+}
+#talk .voice-words {
+  scrollbar-width: thin;
+  scrollbar-color: #a79d85 transparent;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+  padding: 1.2em 1.36em 0.94em;
+  font-size: clamp(14px, 1.1vw, 18px);
+  max-height: clamp(66px, 17vh, 195px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  border-radius: 22px;
+}
+#talk .talk-note {
+  font:
+    610 clamp(14px, 1.17vw, 19px)/1.3 Story,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.023em;
+  margin: 0;
+}
+#talk .talk-note:empty {
+  display: none;
+}
+#talk .voice-caption:not(:empty) + .talk-note {
+  margin-top: 0.64em;
+  font-size: 0.82em;
+  color: #745c30;
+}
+#talk .voice-caption {
+  font:
+    400 clamp(20px, 2.03vw, 38px)/1.12 InkCoverBang,
+    Impact,
+    sans-serif;
+  letter-spacing: 0.022em;
+  word-spacing: 0.043em;
+}
+#talk .voice-caption[data-size='short'] {
+  font-size: clamp(25px, 2.88vw, 48px);
+}
+#talk .voice-caption[data-size='long'] {
+  font:
+    605 clamp(15px, 1.39vw, 23px)/1.26 Story,
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+#talk .voice-caption span {
+  display: inline-block;
+  max-width: 100%;
+  transform-origin: 45% 72%;
+}
+#talk .voice-caption [data-script] {
+  font:
+    700 0.84em/1.27 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+}
+#talk .voice-accent {
+  color: #c63114;
+  rotate: -2deg;
+}
+#talk .voice-caption span[data-spoken] {
+  background: linear-gradient(transparent 60%, #ffd111 60%, #ffd111 95%, transparent 95%);
+}
+#talk[data-phase='hearing'] .talk-tag {
+  background: #9deecd;
+}
+#talk[data-phase='blocked'] .talk-tag,
+#talk[data-phase='failure'] .talk-tag {
+  background: #ff934c;
+}
+#cinema[data-talking] :is(#cover-actor, .ah-actor) {
+  visibility: hidden !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #talk:not([hidden]) .talk-balloon {
+    animation: talk-enter 0.27s cubic-bezier(0.17, 0.91, 0.32, 1.3) both;
+  }
+  #talk .voice-caption span {
+    animation: talk-write 0.23s var(--beat) cubic-bezier(0.19, 0.78, 0.36, 1.18) backwards;
+  }
+  #talk .voice-caption .voice-accent {
+    animation-name: talk-pop;
+    animation-duration: 0.36s;
+  }
+  #talk[data-phase='hearing'] .talk-tag {
+    animation: talk-beat 0.42s ease-in-out infinite alternate;
+  }
+  @keyframes talk-beat {
+    to {
+      rotate: 1deg;
+      scale: 1.05;
+    }
+  }
+  @keyframes talk-enter {
+    from {
+      opacity: 0;
+      translate: var(--talk-offset, -50%) 12px;
+      scale: 0.95;
+    }
+  }
+  @keyframes talk-write {
+    from {
+      opacity: 0;
+      translate: 0 0.3em;
+    }
+  }
+  @keyframes talk-pop {
+    0% {
+      opacity: 0;
+      scale: 0.52;
+      rotate: 3deg;
+    }
+    65% {
+      opacity: 1;
+      scale: 1.13;
+      rotate: -4deg;
+    }
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #talk,
+  #talk[data-scene] {
+    --speaker-x: 77%;
+    --speaker-height: min(34vh, 65vw);
+    --measure: 49vw;
+    --speaker-floor: 81.5%;
+  }
+  #talk[data-scene='b-side'] {
+    --speaker-x: 50%;
+    --speaker-height: min(28vh, 65vw);
+    --speaker-floor: 72%;
+    --measure: 66vw;
+  }
+  #talk[data-scene='work'] {
+    --speaker-x: 81.9%;
+    --speaker-height: min(25vh, 54vw);
+    --measure: 32vw;
+    --speaker-floor: 71.5%;
+  }
+  #talk .talk-balloon {
+    left: 31%;
+    bottom: 20%;
+    translate: -50% 0;
+  }
+  #talk .talk-balloon::before,
+  #talk .talk-balloon::after {
+    left: auto;
+    right: -19px;
+    rotate: -90deg;
+    bottom: 45%;
+  }
+  #talk .talk-balloon::after {
+    right: -14px;
+  }
+  #talk:is([data-scene='b-side'], [data-scene='work']) .talk-balloon {
+    left: var(--speaker-x);
+    bottom: calc(100% - var(--speaker-floor) + var(--speaker-height) + 3.4vh);
+  }
+  #talk:is([data-scene='b-side'], [data-scene='work']) .talk-balloon::before,
+  #talk:is([data-scene='b-side'], [data-scene='work']) .talk-balloon::after {
+    display: none;
+  }
+  #talk .voice-words {
+    max-height: 25vh;
+    padding: 1.15em 0.9em 0.8em;
+  }
+  #talk .voice-caption[data-size='short'] {
+    font-size: clamp(20px, 6vw, 32px);
+  }
+  #talk .voice-caption[data-size='medium'] {
+    font-size: clamp(17px, 5vw, 28px);
+  }
+  #talk .talk-tag {
+    font-size: 10px;
+  }
+  #talk .talk-note {
+    font-size: clamp(13px, 3.4vw, 16px);
+  }
+  #talk[data-scene='work'] .talk-tag {
+    font-size: 9px;
+    padding: 0.32em 0.44em;
+    left: 3px;
+    top: -11px;
+    max-width: calc(100% - 23px);
+  }
+  #talk[data-scene='work'] .voice-words {
+    padding: 1.2em 0.5em 0.7em;
+  }
+  #talk[data-scene='work'] .talk-close {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #talk,
+  #talk[data-scene] {
+    --speaker-height: 38vh;
+  }
+  #talk .talk-balloon {
+    bottom: calc(100% - var(--speaker-floor) + var(--speaker-height) + 5.5vh);
+  }
+  #talk .talk-tag {
+    font-size: 9px;
+  }
+  #talk .voice-words {
+    padding: 1em 0.85em 0.6em;
+    max-height: 20vh;
+  }
+  #talk .talk-note {
+    font-size: 12px;
+  }
+  #talk .voice-caption[data-size='long'] {
+    font-size: 13px;
+  }
+  #talk .voice-caption,
+  #talk .voice-caption[data-size='short'] {
+    font-size: 18px;
+  }
+}
+@media (max-height: 350px) {
+  #talk .talk-balloon {
+    left: 60%;
+    bottom: 28%;
+  }
+  #talk .talk-tag {
+    display: none;
+  }
+  #talk .talk-close {
+    width: 23px;
+    height: 23px;
+    top: -8px;
+  }
+  #talk .talk-balloon::after,
+  #talk .talk-balloon::before {
+    display: none;
+  }
+  #talk .voice-words {
+    max-height: 34vh;
+    padding: 0.45em 0.8em;
+  }
+}
+
+@media (min-aspect-ratio: 1.001) {
+  #talk[data-scene='places'] .talk-balloon {
+    left: 79.6%;
+  }
+  #talk[data-scene='places'] .talk-balloon::before {
+    left: 69%;
+  }
+  #talk[data-scene='places'] .talk-balloon::after {
+    left: calc(69% + 1px);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #talk[data-scene='the-lore'] {
+    --speaker-x: 70.5%;
+    --speaker-floor: 80.8%;
+    --measure: 44vw;
+  }
+  #talk[data-scene='the-lore'] .talk-balloon {
+    left: 27.4%;
+  }
+  #talk[data-scene='places'] {
+    --speaker-x: 23.7%;
+    --speaker-floor: 82%;
+  }
+  #talk[data-scene='contact'] {
+    --speaker-x: 31.5%;
+    --speaker-floor: 81%;
+    --measure: 44vw;
+  }
+  #talk:is([data-scene='contact'], [data-scene='places']) .talk-balloon {
+    left: 73%;
+  }
+  #talk[data-scene='places'] .talk-balloon {
+    left: 69%;
+  }
+  #talk:is([data-scene='contact'], [data-scene='places']) .talk-balloon::before,
+  #talk:is([data-scene='contact'], [data-scene='places']) .talk-balloon::after {
+    left: -19px;
+    right: auto;
+    rotate: 90deg;
+  }
+  #talk:is([data-scene='contact'], [data-scene='places']) .talk-balloon::after {
+    left: -14px;
+  }
+  #talk[data-scene='work'] .voice-caption:is([data-size='medium'], [data-size='short']) {
+    font-size: clamp(14px, 4.1vw, 22px);
+  }
+  #talk[data-scene='work'] .talk-balloon {
+    left: 81%;
+  }
+  #talk[data-scene='work'] .voice-words {
+    padding: 1em 0.45em 0.65em;
+  }
+  #talk[data-scene='work'] .voice-caption[data-size='long'] {
+    font-size: 13px;
+  }
+}
+@media (max-width: 369px) {
+  #talk[data-scene='work'] .talk-tag {
+    font-size: 8px;
+    padding: 0.2em 0.3em;
+  }
+}
+
+/* Preserve every drawing and the enlarged viewer while a voice answer opens the archive. */
+#cinema[data-talking] #sketches:not([inert]) .sk-stage {
+  right: 33vw;
+}
+#cinema:has(#sketches:not([inert])) #talk {
+  --speaker-x: 82%;
+  --speaker-height: min(42vh, 51vw);
+  --speaker-floor: 79%;
+  --measure: 29vw;
+}
+@media (max-aspect-ratio: 1/1) {
+  #cinema[data-talking] #sketches:not([inert]) .sk-stage {
+    right: 0;
+    bottom: 36vh;
+  }
+  #cinema:has(#sketches:not([inert])) #talk {
+    --speaker-x: 77%;
+    --speaker-height: 21vh;
+    --speaker-floor: 88%;
+    --measure: 54vw;
+  }
+  #cinema:has(#sketches:not([inert])) #talk .talk-balloon {
+    left: 33%;
+    bottom: 13.5%;
+  }
+  #cinema:has(#sketches:not([inert])) #talk .talk-balloon::before,
+  #cinema:has(#sketches:not([inert])) #talk .talk-balloon::after {
+    display: block;
+    left: auto;
+    right: -19px;
+    bottom: 45%;
+    rotate: -90deg;
+  }
+  #cinema:has(#sketches:not([inert])) #talk .talk-balloon::after {
+    right: -14px;
+  }
+  #cinema:has(#sketches:not([inert])) #talk .voice-words {
+    max-height: 19vh;
+  }
+}
+
+/* The cover hands the standing actor to the voice view on the same floor.
+   The taller cover pose leaves room beside his face on wide screens. */
+#talk[data-scene='cover'] {
+  --speaker-x: var(--cover-x, 71%);
+  --speaker-floor: var(--cover-floor, 81.6%);
+  --speaker-height: var(--cover-height, min(57vh, 49vw));
+}
+@media (aspect-ratio > 1) {
+  #talk[data-scene='cover'] .talk-balloon {
+    --talk-offset: 0%;
+    left: auto;
+    right: calc(100% - var(--speaker-x) + var(--speaker-height) * .225);
+    bottom: calc(100% - var(--speaker-floor) + var(--speaker-height) * .53);
+    translate: none;
+  }
+  #talk[data-scene='cover'] .talk-balloon::before,
+  #talk[data-scene='cover'] .talk-balloon::after {
+    left: auto;
+    right: -19px;
+    rotate: -90deg;
+    bottom: 35%;
+  }
+  #talk[data-scene='cover'] .talk-balloon::after {
+    right: -14px;
+  }
+}
+@media (aspect-ratio <= 1) {
+  #talk[data-scene='cover'] {
+    --measure: 78vw;
+  }
+  #talk[data-scene='cover'] .talk-balloon {
+    left: var(--speaker-x);
+    bottom: calc(100% - var(--speaker-floor) + var(--speaker-height) + 3.5vh);
+  }
+  #talk[data-scene='cover'] .talk-balloon::before,
+  #talk[data-scene='cover'] .talk-balloon::after {
+    left: 44%;
+    right: auto;
+    rotate: none;
+    bottom: -20px;
+  }
+  #talk[data-scene='cover'] .talk-balloon::after {
+    bottom: -14px;
+  }
+  #talk[data-scene='cover'] .voice-words {
+    max-height: 20vh;
+  }
+}

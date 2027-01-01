@@ -12,7 +12,7 @@ async function parseTurn(request: Request): Promise<{ input: VoiceInput; history
   if (!size || size > maxBytes) throw new VoiceError("Recording too long.", 413);
   const form = await request.formData();
   const kind = form.get("kind");
-  if (kind === "permission") return { input: kind, history: [] };
+  if (kind === "permission") return { input: kind, history: [], silent: form.has("silent") };
   if (kind === "greeting") {
     // A tap on the signature can race the background /api/welcome request.
     const language = form.get("language");
@@ -31,7 +31,7 @@ async function parseTurn(request: Request): Promise<{ input: VoiceInput; history
     if (bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WAVE" &&
         bytes.readUInt16LE(20) === 1 && bytes.readUInt16LE(22) === 1 && bytes.readUInt32LE(24) === 16000 &&
         bytes.readUInt16LE(34) === 16 && bytes.readUInt32LE(40) === bytes.length - 44) {
-      return { input: { mimeType: file.type, data: bytes.toString("base64") }, history };
+      return { input: { mimeType: file.type, data: bytes.toString("base64") }, history, silent: form.has("silent") };
     }
   }
   throw new VoiceError("Invalid recording.", 400);

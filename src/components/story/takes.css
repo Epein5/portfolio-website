@@ -1,0 +1,319 @@
+#takes {
+  --ah-ink: #20172d;
+  --ah-paper: #fff9ea;
+  --ah-flash: #edff61;
+  background: #c1b1ff;
+  color: var(--ah-ink);
+  isolation: isolate;
+  overflow: hidden;
+}
+#takes .ah-stage {
+  position: absolute;
+  inset: max(9%, 44px) 0 max(10%, 44px);
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  user-select: none;
+  font:
+    700 16px/1 Story,
+    Arial,
+    sans-serif;
+  letter-spacing: normal;
+  container-type: size;
+}
+#takes .ah-stage * {
+  box-sizing: border-box;
+}
+#takes .ah-art,
+#takes .ah-reels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#takes .ah-type {
+  font:
+    940 200px/1 Wide,
+    Impact,
+    sans-serif;
+  letter-spacing: -0.004em;
+  fill: var(--ah-ink);
+}
+#takes .ah-type text {
+  font-variation-settings: 'wght' 940;
+}
+#takes .ah-actor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  height: auto;
+  aspect-ratio: 1;
+  max-width: none;
+  pointer-events: none;
+  transform-origin: left top;
+}
+#takes .ah-controls {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, 1.25cqh, 10px);
+}
+#takes #full,
+#takes .ah-cta {
+  position: relative;
+  white-space: nowrap;
+  color: var(--ah-flash);
+  background: var(--ah-ink);
+  font:
+    750 clamp(13px, min(3.1cqh, 3.95cqw), 24px)/1 Story,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+  gap: 0.56em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(44px, 15cqh);
+  height: clamp(34px, 9.1cqh, 76px);
+  padding: 0 1.36em 0 1.04em;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 6;
+  touch-action: manipulation;
+  transition:
+    background 0.19s,
+    color 0.19s,
+    scale 0.19s;
+  transform-origin: left center;
+}
+#takes .ah-controls .ah-cta {
+  padding: 0;
+  aspect-ratio: 1;
+  background: transparent;
+  border: 1.5px solid currentColor;
+  color: var(--ah-ink);
+  transform-origin: center;
+}
+#takes .ah-cta span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+#takes #full svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+#takes:not([inert]) #full {
+  pointer-events: auto;
+}
+#takes #full:hover {
+  color: var(--ah-paper);
+}
+#takes .ah-cta svg {
+  display: block;
+  width: 1.34em;
+  height: 1.34em;
+  fill: currentColor;
+  transition: transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#takes .ah-cta:active {
+  scale: 0.96;
+}
+#takes .ah-cta:focus-visible {
+  outline: 3px solid var(--ah-ink);
+  outline-offset: 3px;
+}
+#takes:not([inert]) .ah-cta,
+#takes:not([inert]) .ah-reels:not([inert]) a {
+  pointer-events: auto;
+}
+#takes .ah-reels {
+  pointer-events: none;
+}
+#takes .ah-card {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ah-ink);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+  transform-origin: center;
+}
+#takes .ah-print {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: var(--ah-rim) var(--ah-rim) 0;
+  background: var(--ah-paper);
+  border: 1.2px solid var(--ah-ink);
+  box-shadow:
+    0.1em 0.16em 0 var(--ah-ink),
+    0 0.42em 0.75em -0.32em #35214447;
+  transform-origin: 50% 55%;
+  transition:
+    transform 0.27s cubic-bezier(0.18, 0.8, 0.22, 1.2),
+    background 0.17s,
+    box-shadow 0.24s;
+}
+#takes .ah-shot {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ah-ink);
+}
+#takes .ah-shot img {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+  object-position: 50% 50%;
+  transform: scale(var(--ah-crop));
+  transition: scale 0.4s ease-out;
+}
+#takes .ah-shot b {
+  position: absolute;
+  top: 6%;
+  left: 4%;
+  background: var(--ah-flash);
+  color: var(--ah-ink);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.8em;
+  padding: 0.25em 0.32em 0.2em;
+  letter-spacing: -0.045em;
+}
+#takes .ah-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25em;
+  padding: 0.03em 0;
+  min-height: var(--ah-band);
+  letter-spacing: -0.035em;
+  line-height: 0.99;
+  font-weight: 750;
+}
+#takes .ah-caption svg {
+  flex: none;
+  width: 1.36em;
+  height: 1.36em;
+  transition: transform 0.22s;
+}
+#takes .ah-card:focus-visible .ah-print {
+  outline: 3px solid var(--ah-ink);
+  outline-offset: 3px;
+  background: var(--ah-flash);
+}
+@media (hover: hover) {
+  #takes .ah-cta:hover {
+    background: var(--ah-flash);
+    color: var(--ah-ink);
+    scale: 1.045;
+  }
+  #takes .ah-cta:hover svg {
+    transform: rotate(-90deg);
+  }
+  #takes .ah-card:hover .ah-print {
+    transform: rotate(var(--ah-unbend)) scale(1.065);
+    box-shadow:
+      0.13em 0.2em 0 var(--ah-ink),
+      0 0.7em 1em -0.22em #35214447;
+    background: var(--ah-flash);
+  }
+  #takes .ah-card:hover .ah-shot img {
+    scale: 1.055;
+  }
+  #takes .ah-card:hover .ah-caption svg {
+    transform: translate(0.07em, -0.05em);
+  }
+}
+@media (max-height: 380px) {
+  #takes #full,
+  #takes .ah-cta {
+    height: clamp(23px, 12cqh, 34px);
+    min-height: 0;
+    font-size: clamp(10px, 4.5cqh, 13px);
+    bottom: 2%;
+  }
+  #takes .ah-caption svg {
+    width: 1.15em;
+    height: 1.15em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #takes .ah-stage * {
+    transition: none;
+  }
+  #takes .ah-card:hover .ah-print,
+  #takes .ah-cta:hover svg {
+    transform: none;
+  }
+  #takes .ah-cta:hover,
+  #takes .ah-card:hover .ah-shot img {
+    scale: 1;
+  }
+}
+
+#takes .ah-card:nth-child(3n + 1) {
+  z-index: 3;
+}
+#takes .ah-card:nth-child(3n + 2) {
+  z-index: 2;
+}
+#takes .ah-card:is(:hover, :focus-visible) {
+  z-index: 5;
+}
+
+@media (max-width: 540px) and (max-height: 570px) {
+  #takes #full,
+  #takes .ah-cta {
+    font-size: 12px;
+    padding-inline: 1em;
+    gap: 0.4em;
+  }
+}
+@media (max-height: 275px) {
+  #takes .ah-cta {
+    font-size: 10px;
+    min-height: 0;
+    height: 22px;
+    padding-inline: 0.85em;
+    bottom: 2%;
+  }
+  #takes .ah-caption {
+    font-size: 0;
+  }
+  #takes .ah-caption svg {
+    position: absolute;
+    bottom: 7%;
+    right: 7%;
+    height: 13px;
+    width: 13px;
+  }
+  #takes .ah-shot b {
+    font-size: 7px;
+  }
+  #takes .ah-cta:focus-visible {
+    outline-width: 1px;
+    outline-offset: 1px;
+  }
+}

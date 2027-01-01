@@ -1,9 +1,11 @@
 import { strict as assert } from "node:assert";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { chapters, measureFilm, nextInChapter, scenes, sceneFor, stepInStack } from "../src/components/filmstrip/scenes.ts";
 import { floorThread, scaleBottom, scaleDip, scaleDuration, trail } from "../src/components/filmstrip/thread.ts";
 import { fileForSkill } from "../src/data/toolkit.ts";
 import { boardItems } from "../src/data/resume.ts";
+import { takes } from "../src/data/performances.ts";
 import { paperLayout, stageScale } from "../src/lib/entrance/marks.ts";
 import { kathmandu, postcardTime } from "../src/lib/entrance/cityTime.ts";
 
@@ -60,6 +62,18 @@ test("on a narrow screen the selected cover cycles within its chapter", () => {
       index = nextInChapter(index);
     }
     assert.equal(scenes[index].id, group[0].id);
+  }
+});
+
+test("each performance has a distinct local cover and the drawings stay in The Lore", () => {
+  assert.deepEqual(scenes.filter(s => s.chapter === "Hobbies").map(s => s.id), ["hobby", "instrument", "bulk"]);
+  assert.equal(scenes.find(s => s.id === "gallery").chapter, "Lore");
+  assert.equal(takes.length, 7);
+  assert.ok(takes.some(take => take.label === "Hotel California" && take.post === "DhkbvA6smbA"));
+  assert.equal(new Set(takes.map(take => take.post)).size, takes.length);
+  for (const { post } of takes) {
+    assert.match(post, /^[a-zA-Z0-9_-]+$/);
+    assert.ok(existsSync(new URL(`../public/board/takes/${post}.jpg`, import.meta.url)));
   }
 });
 
@@ -218,8 +232,9 @@ test("voice topics go to matching scenes and retain detailed boards for other an
   assert.equal(sceneFor(null), "lore");
   assert.equal(find("work", "Oncefound"), "work");
   assert.equal(find("work", "Perceive Now"), null);
-  assert.equal(find("hobbies", "Sketching"), "gallery");
-  assert.equal(find("hobbies", "Guitar"), "instrument");
+  assert.equal(find("lore", "Old sketches"), "gallery");
+  assert.equal(find("hobbies", "Performances"), "hobby");
+  assert.equal(find("hobbies", "Black HEX"), "instrument");
   assert.equal(find("lore", "HTML & CSS"), "lore");
   for (const name of ["Python", "Flutter", "AI & ML", "Backend"]) {
     assert.ok(boardItems.lore.includes(name));

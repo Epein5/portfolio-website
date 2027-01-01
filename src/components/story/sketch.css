@@ -1,0 +1,423 @@
+#sketches {
+  --sk-ink: #231d21;
+  --sk-red: #da462b;
+  --sk-shell: #f4eedf;
+  background-color: var(--sk-shell);
+  background-image:
+    radial-gradient(ellipse at 28% 42%, #fffaf0bb, transparent 63%),
+    linear-gradient(132deg, #faf4e8, transparent 56%, #e8dfcf);
+  color: var(--sk-ink);
+  isolation: isolate;
+  z-index: 6;
+}
+#sketches::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='195' height='195'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+#sketches:not([inert]) {
+  pointer-events: auto;
+}
+#sketches [hidden] {
+  display: none !important;
+}
+#sketches .sk-stage {
+  position: absolute;
+  inset: max(17%, 104px) 0 max(10%, 44px);
+  container: sk-stage/size;
+  isolation: isolate;
+  user-select: none;
+}
+#sketches .sk-stage:has(.sk-view:not([hidden])) {
+  top: max(9%, 44px);
+}
+#sketches .sk-spread {
+  position: absolute;
+  inset: 0;
+  width: min(100%, 290cqh);
+  margin: auto;
+}
+#sketches .sk-intro {
+  position: absolute;
+  top: 49%;
+  left: 6%;
+  transform: translateY(-50%);
+  width: 31%;
+}
+#sketches .sk-intro h2 {
+  font:
+    460 min(7.35cqw, 21cqh)/0.91 Trip,
+    Georgia,
+    serif;
+  font-variation-settings:
+    'opsz' 95,
+    'SOFT' 24;
+  letter-spacing: -0.048em;
+  margin: 0 0 0.68em -0.036em;
+}
+#sketches .sk-intro em {
+  position: relative;
+  display: block;
+  width: max-content;
+  font-weight: 380;
+}
+#sketches .sk-intro em svg {
+  position: absolute;
+  left: 2%;
+  width: 100%;
+  height: 0.33em;
+  top: 101%;
+  fill: none;
+  stroke: var(--sk-red);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-2deg);
+}
+#sketches .sk-intro p {
+  margin: 0;
+  font:
+    550 clamp(13px, min(1.6cqw, 4.5cqh), 32px)/1.3 Story,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+#sketches :is(button, a):focus-visible {
+  outline: 3px solid #ae3120;
+  outline-offset: 5px;
+}
+#sketches :is(button, a) svg {
+  width: 1.27em;
+  height: 1.27em;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#sketches .sk-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.44em;
+  white-space: nowrap;
+  font:
+    700 clamp(14px, min(1.37cqw, 3.8cqh), 26px)/1 Story,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.024em;
+  min-height: 44px;
+  margin-top: 0.77em;
+  transition: color 0.2s;
+}
+#sketches .sk-instagram svg {
+  stroke-width: 1.9;
+}
+#sketches .sk-instagram svg:last-child {
+  width: 1em;
+  height: 1em;
+  transition: transform 0.2s;
+}
+#sketches .sk-sheets {
+  position: absolute;
+  left: 36%;
+  top: 50%;
+  width: 62%;
+  height: min(100%, 42cqw);
+  transform: translateY(-50%);
+  container-type: size;
+}
+#sketches .sk-loose {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  width: min(calc(var(--unit, 1) * 44cqw), calc(var(--unit, 1) * 76cqh));
+  aspect-ratio: 1;
+  z-index: var(--z);
+  cursor: zoom-in;
+  outline-offset: 3px;
+}
+#sketches .sk-loose:nth-child(1) {
+  --x: 19%;
+  --y: 63%;
+  --r: -12deg;
+  --z: 2;
+  --unit: 0.76;
+}
+#sketches .sk-loose:nth-child(2) {
+  --x: 50%;
+  --y: 48%;
+  --r: -4deg;
+  --z: 3;
+}
+#sketches .sk-loose:nth-child(3) {
+  --x: 80%;
+  --y: 36%;
+  --r: 11deg;
+  --z: 1;
+  --unit: 0.76;
+}
+#sketches .sk-paper,
+#sketches .sk-large {
+  display: block;
+  position: relative;
+  background: linear-gradient(145deg, #fffef9 12%, #fffcf1 75%, #f8f4e8);
+  padding: 5.5%;
+  width: 100%;
+  aspect-ratio: 1;
+  box-shadow:
+    0 1px 2px #2e190c43,
+    1px 3px 5px #25141116,
+    5px 12px 21px -7px #2d1d133d;
+}
+#sketches .sk-paper {
+  transform: rotate(var(--r));
+  transition:
+    box-shadow 0.31s,
+    transform 0.31s cubic-bezier(0.18, 0.91, 0.22, 1);
+}
+#sketches .sk-paper img,
+#sketches .sk-large img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+#sketches .sk-loose:nth-child(2) .sk-paper::before,
+#sketches .sk-loose:nth-child(3) .sk-paper::before {
+  content: '';
+  position: absolute;
+  top: -2%;
+  left: 28%;
+  width: 44%;
+  height: 11%;
+  background: repeating-linear-gradient(93deg, #0000 0 2px, #efe09934 2px 3px), #e3d097cd;
+  transform: rotate(-9deg);
+  clip-path: polygon(
+    0% 0%,
+    100% 0,
+    97% 13%,
+    100% 22%,
+    98% 37%,
+    100% 55%,
+    98% 60%,
+    100% 72%,
+    98% 95%,
+    100% 100%,
+    0 100%,
+    2% 77%,
+    0 61%,
+    1% 44%,
+    0% 32%,
+    2% 21%
+  );
+}
+#sketches .sk-loose:nth-child(3) .sk-paper::before {
+  transform: rotate(33deg);
+  left: 65%;
+  top: 3%;
+  width: 40%;
+  background: #fcb395cf;
+}
+#sketches .sk-loose:focus-visible {
+  z-index: 12;
+}
+#sketches .sk-loose:focus-visible .sk-paper {
+  transform: rotate(0deg) scale(1.085);
+}
+#sketches .sk-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: clamp(6px, 2.7cqh, 24px);
+}
+#sketches .sk-spread[inert] {
+  visibility: hidden;
+}
+#sketches .sk-large {
+  cursor: zoom-out;
+  width: min(88cqw, calc(95cqh - clamp(40px, 8cqh, 70px)), 790px);
+  padding: min(4cqw, 3.3cqh, 30px);
+  touch-action: pinch-zoom;
+}
+#sketches .sk-toolbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  width: min(88cqw, 20em);
+  font:
+    670 clamp(13px, min(3cqh, 4.6cqw), 24px)/1.2 Story,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+#sketches .sk-label {
+  min-width: 0;
+  text-align: center;
+}
+#sketches .sk-prev,
+#sketches .sk-next,
+#sketches .sk-close {
+  --d: clamp(40px, min(12cqw, 8cqh), 64px);
+  width: var(--d);
+  height: var(--d);
+  display: grid;
+  place-items: center;
+  border: 1.5px solid;
+  border-radius: 50%;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+#sketches .sk-next svg {
+  transform: rotate(180deg);
+}
+#sketches .sk-close {
+  position: absolute;
+  right: 4.2%;
+  top: 3%;
+  background: var(--sk-ink);
+  border-color: var(--sk-ink);
+  color: var(--sk-shell);
+  font-size: clamp(15px, 2.9cqh, 22px);
+}
+@media (hover: hover) and (pointer: fine) {
+  #sketches .sk-instagram:hover {
+    color: #b73520;
+  }
+  #sketches .sk-instagram:hover svg:last-child {
+    transform: translate(0.12em, -0.12em);
+  }
+  #sketches .sk-close:hover {
+    background: #b73520;
+    transform: translateY(-2px);
+    border-color: #b73520;
+  }
+  #sketches .sk-loose:hover {
+    z-index: 15;
+  }
+  #sketches .sk-loose:hover .sk-paper {
+    transform: rotate(0deg) translateY(-2%) scale(1.095);
+    box-shadow:
+      0 2px 3px #2e190c44,
+      3px 16px 32px -7px #412b2061;
+  }
+  #sketches .sk-next:hover,
+  #sketches .sk-prev:hover {
+    background: var(--sk-ink);
+    color: var(--sk-shell);
+    border-color: var(--sk-ink);
+  }
+}
+@container sk-stage (aspect-ratio < 1.45) {
+  #sketches .sk-intro {
+    top: 3.5%;
+    left: 7%;
+    transform: none;
+    width: 86%;
+  }
+  #sketches .sk-intro h2 {
+    font-size: min(9.5cqw, 10.5cqh);
+    margin-bottom: 0.55em;
+  }
+  #sketches .sk-intro em {
+    display: inline-block;
+    margin-left: 0.08em;
+  }
+  #sketches .sk-intro p {
+    font-size: clamp(14px, min(3.9cqw, 3cqh), 25px);
+  }
+  #sketches .sk-instagram {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    margin-top: 0;
+    translate: 0 -50%;
+    font-size: clamp(13px, min(3.4cqw, 2.8cqh), 22px);
+  }
+  #sketches .sk-sheets {
+    top: 61%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(92%, 131cqh);
+    height: min(74%, 82cqw);
+  }
+}
+@container sk-stage (aspect-ratio < 1.01) {
+  #sketches .sk-sheets {
+    width: min(95%, 89cqh);
+    height: min(72%, 115cqw);
+  }
+  #sketches .sk-loose {
+    width: min(calc(var(--unit, 1) * 61cqw), calc(var(--unit, 1) * 55cqh));
+  }
+  #sketches .sk-loose:nth-child(1) {
+    --x: 27%;
+    --y: 74%;
+    --r: -10deg;
+  }
+  #sketches .sk-loose:nth-child(2) {
+    --x: 47%;
+    --y: 29%;
+    --r: -4deg;
+  }
+  #sketches .sk-loose:nth-child(3) {
+    --x: 73%;
+    --y: 69%;
+    --r: 9deg;
+  }
+}
+@container sk-stage (aspect-ratio < .72) {
+  #sketches .sk-intro {
+    top: 5%;
+    left: 5.5%;
+    width: 89%;
+  }
+  #sketches .sk-intro h2 {
+    font-size: 9.9cqw;
+  }
+  #sketches .sk-sheets {
+    height: min(74%, 132cqw);
+    top: 59%;
+  }
+}
+@media (max-height: 410px) and (orientation: landscape) {
+  #sketches .sk-stage {
+    top: 80px;
+  }
+}
+@container sk-stage (height < 306px) {
+  #sketches .sk-instagram {
+    font-size: 13px;
+    margin-top: 0;
+    min-height: 34px;
+  }
+  #sketches .sk-large {
+    width: min(88cqw, 73cqh);
+  }
+  #sketches .sk-close,
+  #sketches .sk-prev,
+  #sketches .sk-next {
+    --d: min(13cqh, 32px);
+  }
+  #sketches .sk-toolbar {
+    font-size: min(5.5cqh, 14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sketches .sk-paper,
+  #sketches .sk-instagram,
+  #sketches .sk-instagram svg:last-child,
+  #sketches button {
+    transition: none;
+  }
+}

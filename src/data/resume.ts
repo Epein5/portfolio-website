@@ -141,11 +141,11 @@ export const lessons = [
 
 // The avatar can point at these public items. Links and details stay in the portfolio.
 export const boardItems = {
-  hobbies: ["Guitar", "Sketching"],
+  hobbies: ["Performances", "Black HEX"],
   work: experience.map(job => job.company),
   projects: projects.map(project => project.title),
   skills: skills.map(([area]) => area),
-  lore: ["HTML & CSS", ...lessons.map(lesson => lesson.name), "DevOps"],
+  lore: ["HTML & CSS", ...lessons.map(lesson => lesson.name), "DevOps", "Old sketches"],
   education: education.map(study => study.institution),
   awards: awards.map(({ event }) => event),
   contact: profiles.map(([profile]) => profile),

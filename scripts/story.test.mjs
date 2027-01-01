@@ -1,0 +1,235 @@
+import { strict as assert } from "node:assert";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { readFile } from "node:fs/promises";
+import sharp from "sharp";
+import {
+  approach,
+  coverMark,
+  DESCENT,
+  drawDescent,
+  drawLandingKey,
+  drawStrike,
+  drawWalk,
+  KICK_LEAD,
+  LANDING,
+  LEAD,
+  soleCorrection,
+} from "../src/components/story/choreography.js";
+
+const viewports = [
+  [320, 568],
+  [390, 844],
+  [820, 820],
+  [844, 390],
+  [1164, 655],
+  [1440, 900],
+  [3440, 980],
+];
+const walkSheet = { naturalWidth: 1920 };
+
+// Project an anchor in the original illustration through the canvas transform.
+function pose(draw) {
+  let x, y, sx, sy, image;
+  draw({
+    save() {},
+    restore() {},
+    translate(left, top) {
+      x = left;
+      y = top;
+    },
+    scale(width, height) {
+      sx = width;
+      sy = height;
+    },
+    drawImage(...args) {
+      image = args;
+    },
+  });
+  const [, left, top, width, height, dx, dy, dw, dh] = image;
+  assert.ok(sx < 0 && sy > 0, "face left toward the signature");
+  return {
+    tile: (top / height) * 4 + left / width,
+    point(u, v) {
+      return { x: x + sx * (dx + (u * dw) / width), y: y + sy * (dy + (v * dh) / height) };
+    },
+  };
+}
+
+test("the walk enters from the right and ends on the cover roof across aspect ratios", () => {
+  for (const [w, h] of viewports) {
+    const mark = coverMark(w, h);
+    const path = approach(w, mark);
+    assert.ok(0 < path.target.x && path.target.x < mark.x && mark.x < path.plant && path.plant < w);
+    assert.ok(0 < path.target.y && path.target.y < mark.floor && mark.floor < h);
+    const sole = (ms) => pose((ctx) => drawWalk(ctx, walkSheet, path, ms)).point(240, 424);
+    assert.ok(sole(-path.walk).x > w);
+    const last = sole(-1);
+    assert.deepEqual(last, { x: path.plant, y: mark.floor });
+    const load = pose((ctx) => drawWalk(ctx, walkSheet, path, 0));
+    assert.equal(load.tile, 12);
+    assert.deepEqual(load.point(240, 424), last);
+  }
+});
+
+test("the twelve walk poses change feet every 420 ms without sliding between steps", () => {
+  const path = approach(1440, coverMark(1440, 900));
+  const tiles = [];
+  // The last step passes the planted foot and starts to raise the knee.
+  for (let tick = -24; tick < 0; tick++) {
+    const ms = (tick - 10) * 35;
+    const frame = pose((ctx) => drawWalk(ctx, walkSheet, path, ms));
+    const foot = frame.point(240, 424);
+    const stepsLeft = tick < -12 ? 2 : 1;
+    assert.equal(foot.y, path.floor);
+    assert.ok(Math.abs(foot.x - path.plant - (stepsLeft * 171 * path.height) / 400) < 1e-6);
+    tiles.push(frame.tile);
+  }
+  assert.deepEqual(tiles, [6, 6, 7, 7, 7, 8, 9, 9, 10, 10, 10, 11, 0, 0, 1, 1, 1, 2, 3, 3, 4, 4, 4, 5]);
+});
+
+test("the shoe rolls off a fixed toe and the crown rises smoothly into the airborne kick", async () => {
+  const path = approach(1360, { floor: 560, height: 430, x: 910 });
+  const file = fileURLToPath(new URL("../public/story/walk.webp", import.meta.url));
+  const { data, info } = await sharp(file)
+    .extractChannel("alpha")
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  assert.deepEqual([info.width, info.height], [1920, 2400]);
+  // Read actual ink, so a misaligned or empty sprite can't pass just because
+  // its canvas transform looks right.
+  const walk = (ms) => pose((ctx) => drawWalk(ctx, walkSheet, path, ms));
+  const sequence = [walk(-1)];
+  for (let i = 0; i < 19; i++) {
+    const next = walk(((i + 0.5) * 1000) / 60);
+    if (next.tile !== sequence.at(-1).tile) sequence.push(next);
+  }
+  assert.deepEqual(
+    sequence.map((frame) => frame.tile),
+    [10, 12, 13, 14, 15, 16, 17, 18, 19],
+  );
+  const tops = [];
+  for (const frame of sequence) {
+    const x0 = (frame.tile % 4) * 480;
+    const y0 = Math.floor(frame.tile / 4) * 480;
+    let top = 480,
+      bottom = -1,
+      toe = -1;
+    for (let y = 0; y < 480; y++) {
+      const start = (y + y0) * info.width + x0;
+      for (let x = 0; x < 480; x++) {
+        if (data[start + x] < 150) continue;
+        top = Math.min(top, y);
+        bottom = y;
+        if (y >= 420) toe = Math.max(toe, x);
+      }
+    }
+    assert.ok(top < bottom);
+    tops.push(frame.point(240, top).y);
+    if (frame.tile < 16) {
+      assert.ok(Math.abs(frame.point(toe, bottom).y - path.floor) < 3);
+      assert.ok(Math.abs(toe - 274) <= 3);
+    } else assert.ok(frame.point(240, bottom).y < path.floor - 15);
+  }
+  const firstKick = pose((ctx) => drawStrike(ctx, { art: { kick: {} }, frame() {} }, path, -KICK_LEAD));
+  tops.push(firstKick.point(136, 32).y);
+  assert.equal(tops.indexOf(Math.max(...tops)), 2, "the lowest point is the bent knee");
+  for (let i = 1; i < tops.length; i++) {
+    assert.ok(Math.abs(tops[i] - tops[i - 1]) < 30, "avoid a sudden vertical jump");
+    if (i > 2) assert.ok(tops[i] <= tops[i - 1], "rise continuously after the dip");
+  }
+});
+
+test("the extended shoe touches the A and retracts to a tuck before the turn", () => {
+  assert.equal(LEAD, 650);
+  assert.equal(LANDING, 28 * 1000 / 60);
+  for (const [w, h] of viewports) {
+    const path = approach(w, coverMark(w, h));
+    const frames = [];
+    const player = {
+      art: { kick: {} },
+      frame(name, tick) {
+        frames.push([name, tick]);
+      },
+    };
+    const strike = (ms) => pose((ctx) => drawStrike(ctx, player, path, ms));
+    assert.equal(strike(-1).tile, 4);
+    const contact = strike(0);
+    assert.equal(contact.tile, 5);
+    assert.deepEqual(contact.point(390, 26), path.target);
+    assert.equal(strike(DESCENT - 1).tile, 6);
+    assert.deepEqual(frames, [
+      ["kick", 19],
+      ["kick", 20],
+      ["kick", 28],
+    ]);
+  }
+});
+
+test("the turn accelerates downward and both the hand and shoe stay above the roof until contact", async () => {
+  const asset = fileURLToPath(new URL("../public/story/descent.webp", import.meta.url));
+  const { data, info } = await sharp(asset).extractChannel("alpha").raw().toBuffer({ resolveWithObject: true });
+  assert.deepEqual([info.width, info.height], [1920, 1920]);
+  const bottoms = [];
+  for (let i = 0; i < 16; i++) {
+    // After contact the hand can reach lower than the shoe on the right.
+    const x0 = (i % 4) * 480 + (i >= 9 ? 250 : 0);
+    const x1 = (i % 4 + 1) * 480;
+    const y0 = Math.floor(i / 4) * 480;
+    let y = 479;
+    while (y >= 0) {
+      const start = (y0 + y) * info.width;
+      if (data.subarray(start + x0, start + x1).some((a) => a > 150)) break;
+      y--;
+    }
+    assert.ok(y > 290 && y < 475, "whole drawing inside the cell");
+    bottoms.push(y);
+  }
+  for (const [w, h] of viewports) {
+    const mark = coverMark(w, h);
+    const path = approach(w, mark);
+    const scale = mark.height / 430;
+    let previous, drop = 0;
+    const ctx = {
+      drawImage(sheet, left, top, width, height, x, y, dw, dh) {
+        const tile = (top / height) * 4 + left / width;
+        this.frame = { tile, crown: y + 24 * dh / height, x: x + dw / 2, sole: y + bottoms[tile] * dh / height };
+      },
+    };
+    // Half-ticks catch the last subframe on high refresh rate screens.
+    for (let tick = 0; tick < 18; tick += 0.5) {
+      drawDescent(ctx, asset, path, DESCENT + tick * 1000 / 60);
+      const next = ctx.frame;
+      assert.equal(next.tile, Math.floor(tick / 2));
+      assert.ok(next.sole < mark.floor);
+      if (previous && Number.isInteger(tick)) {
+        const step = (next.crown - previous.crown) / scale;
+        assert.ok(step >= drop && step < 18);
+        assert.ok(Math.abs(next.x - previous.x) < 7 * scale);
+        drop = step;
+      }
+      previous = next;
+    }
+    assert.ok(mark.floor - previous.sole < 6 * scale);
+    assert.ok(Math.abs(previous.x - (mark.x - 14 * scale)) < scale);
+    for (const frame of [55, 58, 89, 90, 100, 105, 110, 120]) {
+      drawLandingKey(ctx, asset, mark, frame);
+      assert.ok(Math.abs(ctx.frame.sole - mark.floor) < 2 * scale, "slow-network landing stays planted");
+    }
+  }
+});
+
+test("the front trainer stays planted as the arrival drawings shift weight onto the hand", async () => {
+  const pack = await readFile(new URL("../public/avatar/02/motion60/arrival.bin", import.meta.url));
+  const start = 4 + pack.readUInt32LE(0);
+  const { entries, exposures } = JSON.parse(pack.subarray(4, start));
+  const height = 264 * 1763 / 887;
+  for (let slot = 55; slot <= 125; slot++) {
+    const [x, y, offset, length] = entries[exposures[slot]];
+    const image = pack.subarray(start + offset, start + offset + length);
+    const { data, info } = await sharp(image).extractChannel("alpha").raw().toBuffer({ resolveWithObject: true });
+    const sole = data.findLastIndex((a, i) => a > 150 && x + i % info.width >= 1195);
+    const bottom = y + Math.floor(sole / info.width) + soleCorrection(slot, height);
+    assert.ok(Math.abs(bottom - 840) <= 1, `shoe leaves roof at slot ${slot}`);
+  }
+});

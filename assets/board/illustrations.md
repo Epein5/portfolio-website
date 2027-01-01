@@ -2,9 +2,13 @@
 
 ## Off the clock
 
-The [black HEX electric guitar](../../public/board/hex.jpg) is the original `Drawn-Guitar-05/keys/hex.jpg` reference from Aayush’s avatar library. The card links to [@epein5](https://www.instagram.com/epein5/).
+The [seven performance stills](../../public/board/takes/) are unmodified 360 × 640 JPEG covers from [@epein5](https://www.instagram.com/epein5/). [The list of takes](../../src/data/performances.ts) uses each original Reel ID for both its filename and Instagram link. The handwritten labels follow the visible covers. “Close-up” describes the untitled still. The page only loads the JPEGs and links out for playback.
 
-The [sketchbook](../../public/board/sketches/) contains Aayush’s 17 public drawings from [@pein70](https://www.instagram.com/pein70/). Each JPEG is the unmodified 640 × 640 profile image for one post. [Hobbies.tsx](../../src/components/Hobbies.tsx) uses each post ID for the local filename and the Instagram link.
+The [black HEX electric guitar](../../public/board/hex.jpg) is the original `Drawn-Guitar-05/keys/hex.jpg` reference from Aayush’s avatar library.
+
+## The Lore
+
+The [archive](../../public/board/sketches/) contains Aayush’s 17 public drawings from [@pein70](https://www.instagram.com/pein70/). Each JPEG is the unmodified 640 × 640 profile image for one post. [Sketchbook.tsx](../../src/components/filmstrip/Sketchbook.tsx) displays seven of them in The Lore.
 
 ## Other topics
 
