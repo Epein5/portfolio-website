@@ -1,12 +1,14 @@
-// The caption transcribes Aayush's original 1.7s Fish Audio clip.
+// The two phrases follow the pause in Aayush's 2.5s Fish Audio clip.
 // Change the filename with the recording, since the URL is immutable.
+const opener = "Hey, what’s up?";
+const welcome = "Welcome to my portfolio.";
 export const greetingClip = {
-  url: "/story/greetings/hello-bd587791.mp3",
-  caption: "Hey, my name is Aayush.",
+  url: "/story/greetings/welcome-34719c3b69.mp3",
+  opener, welcome,
+  caption: `${opener} ${welcome}`,
 } as const;
 
-// Share one decode across preloading, React remounts and replays. Only a
-// click creates a playback context. Stopping a turn never cancels the cache.
+// Share one decode between the opening gesture and the rooftop wave.
 let pending: Promise<AudioBuffer> | undefined;
 
 export function loadGreeting(context?: BaseAudioContext): Promise<AudioBuffer> {

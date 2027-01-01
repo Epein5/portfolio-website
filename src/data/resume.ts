@@ -89,6 +89,7 @@ export const education = [
     title: "B.Tech in Artificial Intelligence",
     institution: "Kathmandu University",
     dates: "2021 – Dec 2025",
+    gpa: 3.7,
   },
   {
     title: "Fusemachines AI Fellowship",

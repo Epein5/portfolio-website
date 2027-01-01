@@ -7,17 +7,17 @@ npm install
 npm run dev
 ```
 
-Open [the portfolio](http://localhost:3000). Tap during the countdown for local sound effects or leave the page to play silently. Aayush walks in from the right, kicks the handwritten A and lands on the rooftop as the cover prints. The signature becomes the theme switch. Use **Replay intro** at the bottom left to run it again. **Skip intro**, Escape or [the cover link](http://localhost:3000/#skip) bypass the opening. Reduced motion and data saver open on the cover.
+Open [the portfolio](http://localhost:3000). Tap during the countdown for sound or let the opening play silently. Aayush walks in from the right, kicks the handwritten A and lands on the rooftop as the cover prints. The signature becomes the theme switch. **Skip intro**, Escape or [the cover link](http://localhost:3000/#skip) bypass the opening. Reduced motion and data saver open on the cover.
 
 ## Illustrated story
 
-Select a chapter, swipe, scroll, use the arrow keys or drag the bottom rail. **Play story** advances automatically. **B-Side** shows seven guitar prints, each linked to its original Instagram reel. The star repeats the spread. **Sketches** opens three drawings from the archive. The top-right switch paints the résumé and returns to the same chapter.
+Select a chapter or advance one chapter at a time with the bottom button, a swipe, a scroll or the arrow keys. **B-Side** shows seven guitar prints, each linked to its original Instagram reel. The star repeats the spread. **Sketches** opens three drawings from the archive. The top-right switch paints the résumé and returns to the same chapter.
 
-When voice is configured, the speaker plays [Aayush’s 1.7-second Fish Audio greeting](public/story/greetings/hello-bd587791.mp3). The page preloads and decodes it during the signature. Every visit uses the same recording and caption, without microphone access or a live generation request. The file is cached for one year, so give any replacement a new filename and update [the matching caption](src/lib/voice/cached-greeting.ts).
+The rooftop wave brings up a speech balloon once. Enabling sound during the signature preloads [Aayush’s 2.5-second Fish Audio greeting](public/story/greetings/welcome-34719c3b69.mp3) for that moment. Leaving the cover stops the greeting. The homepage never requests microphone access or live speech generation. The recording is cached for one year, so give any replacement a new filename and update [the matching caption](src/lib/voice/cached-greeting.ts).
 
-**Speak** requests microphone permission for a conversation. Gemini handles speech recognition and replies. An installed device voice reads the responses when available. The caption stays visible if speech is unavailable. Press Escape to end the conversation.
+Set `showPlaces` in [Story](src/components/story/Story.tsx) to restore the Singapore chapter. With it off, Work goes straight to B-Side. To enable a solo preview, place the matching recording in `public/board/takes/` and add its local URL to [soloPreviews](src/data/performances.ts) under the Reel ID. Unmapped cards stay silent.
 
-The [story player](src/components/story/Story.tsx) uses the [entrance timing and source notes](assets/avatar/motion/STORY.md). Run `npm run test:story` to check the walk, takeoff and contact points.
+The [story player](src/components/story/Story.tsx) uses the [entrance timing and source notes](assets/avatar/motion/STORY.md). Run `npm run test:story` to check the walk, contact points and solo previews.
 
 ## Earlier filmstrip version
 

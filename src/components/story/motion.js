@@ -5,6 +5,8 @@ import { loadClip } from '@/lib/entrance/clip';
 import { loadArt, drawArrival, drawPerformance, RUN, FRAME } from '@/lib/entrance/draw';
 import { createIdle } from '@/lib/entrance/idle';
 import { mountWatch } from '@/lib/entrance/watch';
+import { loadGreeting } from '@/lib/voice/cached-greeting';
+import { guitarEntrance } from './guitar-entrance';
 
 export function CharacterStage($, signal, reduced, invalidate) {
   const canvas = $('#arrival'),
@@ -61,8 +63,10 @@ export function CharacterStage($, signal, reduced, invalidate) {
     if (audible) audio.play(key, offset);
   }
   function toggleAudio() {
-    audible = !audible && !!audio.unlock();
-    if (audible) {
+    const context = !audible && audio.unlock();
+    audible = !!context;
+    if (context) {
+      void loadGreeting(context).catch(() => {});
       audio.prepareSleep();
     } else audio.stop();
   }
@@ -226,6 +230,7 @@ export function CharacterStage($, signal, reduced, invalidate) {
     epoch++;
     audio.stop();
     audio.releaseGuitar();
+    current?.entry?.stop();
     if (current) free(current.name);
     performanceCanvas.style.background = '';
     pc.clearRect(0, 0, innerWidth, innerHeight);
@@ -247,6 +252,8 @@ export function CharacterStage($, signal, reduced, invalidate) {
       if (ready) audio.play('guitar', 0, exit);
       return;
     }
+    // Decode the opening drawings and audio while the prints fly offstage.
+    show.entry = guitarEntrance($('#takes'), $('#showtime'), $('#extras'), pc);
     const [clip, music] = await Promise.all([load(name), audioJob]);
     if (token !== epoch) return;
     if (!clip) {
@@ -254,11 +261,19 @@ export function CharacterStage($, signal, reduced, invalidate) {
       return;
     }
     status.textContent = '';
-    show.t0 = performance.now();
-    if (music) audio.play('guitar');
+    show.ready = true;
+    show.music = music;
   }
   function drawShow(now) {
-    if (!show || show.t0 == null) return;
+    if (!show) return;
+    if (show.entry) {
+      if (!show.entry.draw(now) || !show.ready) return;
+      show.entry.stop();
+      show.entry = null;
+      show.t0 = now;
+      if (show.music) audio.play('guitar');
+    }
+    if (show.t0 == null) return;
     const { name, exit } = show,
       n = Math.floor((now - show.t0) * 0.06);
     const clip = packs[name];
@@ -291,6 +306,9 @@ export function CharacterStage($, signal, reduced, invalidate) {
     toggleAudio,
     get audible() {
       return audible;
+    },
+    get soundContext() {
+      return audible ? audio.unlock() : undefined;
     },
     playFx,
     startRun,

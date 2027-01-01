@@ -1,5 +1,7 @@
 import { drawArrival, FRAME, RUN } from '@/lib/entrance/draw';
 import { createIdle } from '@/lib/entrance/idle';
+import { loadGreeting } from '@/lib/voice/cached-greeting';
+import { playReply } from '@/lib/voice/transport';
 import { coverMark, drawLandingKey, soleCorrection } from './choreography';
 
 // The landing, wave and turns are the existing complete 60 Hz drawings.
@@ -11,6 +13,32 @@ export function createCover($, player, signal, reduced) {
   const rest = $('#cover-rest');
   const title = $('.cover-title');
   const city = $('.cover-city');
+  const welcome = $('.cover-welcome');
+  let welcomeTimer, speech;
+  function stopGreeting() {
+    clearTimeout(welcomeTimer);
+    welcomeTimer = undefined;
+    speech?.abort();
+    speech = undefined;
+    welcome.hidden = true;
+    delete welcome.dataset.voiced;
+  }
+  function greet() {
+    if (document.hidden || signal.aborted) return;
+    welcome.hidden = false;
+    welcomeTimer = setTimeout(stopGreeting, 3300);
+    const context = player.soundContext;
+    if (context?.state !== 'running') return;
+    speech = new AbortController();
+    const playback = speech.signal;
+    const start = performance.now();
+    // Keep the printed welcome on a slow connection, without a late voiceover.
+    void loadGreeting(context).then(buffer => {
+      if (performance.now() - start < 400) {
+        return playReply(context, buffer, playback, () => { welcome.dataset.voiced = ''; });
+      }
+    }).catch(() => {});
+  }
   let mark, scene, idle, standing = false, landedAt, lastProgress;
   function resize(w, h) {
     mark = coverMark(w, h);
@@ -26,6 +54,7 @@ export function createCover($, player, signal, reduced) {
     lastProgress = undefined;
   }
   function pause() {
+    if (welcomeTimer !== undefined) stopGreeting();
     if (standing) idle?.stop();
     standing = false;
     if (landedAt !== undefined) player.frame('arrival', 0);
@@ -42,6 +71,8 @@ export function createCover($, player, signal, reduced) {
     rest.hidden = true;
     canvas.hidden = false;
     landedAt = now;
+    // Contact is frame 55. He looks up to wave at frame 121.
+    welcomeTimer = setTimeout(greet, (121 - 55) * 1000 / 60);
   }
   function draw(progress, now, hidden) {
     if (lastProgress !== progress) {
@@ -77,9 +108,12 @@ export function createCover($, player, signal, reduced) {
     standing = true;
     rest.hidden = false;
   }
-  signal.addEventListener('abort', () => idle?.stop(true), { once: true });
+  signal.addEventListener('abort', () => {
+    stopGreeting();
+    idle?.stop(true);
+  }, { once: true });
   return {
-    resize, pause, draw, clear, land,
+    resize, pause, draw, clear, land, greet, stopGreeting,
     get landing() { return landedAt !== undefined; },
     get mark() { return mark; },
   };

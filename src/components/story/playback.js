@@ -5,7 +5,6 @@ import { CharacterStage } from './motion';
 import { PressIntro } from './intro';
 import { AfterHours } from './takes';
 import { SketchArchive } from './sketch';
-import { StoryTalk } from './talk';
 
 // Data saver also opts out of the multi-megabyte motion packs. Share the
 // preference across the intro, cover, navigation and guitar gallery.
@@ -25,7 +24,7 @@ function motionPreference(signal) {
   return reduced;
 }
 
-export function mountStory(host, signature, voice, signal) {
+export function mountStory(host, signature, signal) {
   const $ = (selector) => host.querySelector(selector);
   const on = (target, type, handler, options) =>
     target.addEventListener(type, handler, { ...options, signal });
@@ -44,7 +43,7 @@ export function mountStory(host, signature, voice, signal) {
     water = $('#water');
   const player = CharacterStage($, signal, reduced, () => { dirty = true; }),
     ink = createCover($, player, signal, reduced),
-    bay = MarinaBay(water),
+    bay = water && MarinaBay(water),
     takes = AfterHours(curtain, signal, reduced);
   const hill = $('#hill'),
     cliff = $('#cliff'),
@@ -54,30 +53,32 @@ export function mountStory(host, signature, voice, signal) {
     roof = $('#roof');
   const sky = $('#wind').getContext('2d'),
     fx = $('#effects').getContext('2d');
-  const play = $('#play'),
-    prev = $('#previous'),
-    forward = $('#forward'),
-    rail = $('#rail'),
-    slider = $('#rail input');
-  const sections = [...host.querySelectorAll('[data-to]')],
+  const forward = $('#forward');
+  // Navigation follows the published chapters. Keep the animation's original
+  // shot numbers so a missing chapter becomes a direct cut in both directions.
+  const sections = new Map([...host.querySelectorAll('[data-to]')].map(el => [Number(el.dataset.to), el])),
+    shots = [...sections.keys()],
     copy = [
       [$('#lore'), 1],
       [$('#work'), 2],
       [$('#places'), 3],
       [$('#contact'), 5],
-    ];
-  const clock = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Singapore',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hourCycle: 'h23',
-  });
-  function localTime() {
-    $('#places time').textContent = clock.format(new Date());
+    ].filter(([panel]) => panel);
+  function adjacent(shot, step) {
+    return shots[shots.indexOf(shot) + step] ?? shot;
   }
-  localTime();
-  const clockTimer = setInterval(localTime, 1000);
+  if (bay) {
+    const time = $('#places time');
+    const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', timeStyle: 'medium', hourCycle: 'h23' });
+    const localTime = () => { time.textContent = clock.format(new Date()); };
+    localTime();
+    const timer = setInterval(localTime, 1000);
+    signal.addEventListener('abort', () => clearInterval(timer), { once: true });
+    on($('#pulse'), 'click', () => {
+      go(3, true);
+      flash();
+    });
+  }
   const rnd = Math.random,
     strength = 1;
   const sparkles = Array.from({ length: 120 }, () => [rnd(), rnd(), rnd(), rnd()]);
@@ -94,11 +95,8 @@ export function mountStory(host, signature, voice, signal) {
     active = -1,
     previousP = -1,
     dirty = true,
-    playing = false,
-    animation = null,
-    paused = false;
+    animation = null;
   let last = 0,
-    elapsed = 0,
     seconds = 0;
   function show(element, visible) {
     const state = visible ? 'visible' : 'hidden';
@@ -124,7 +122,7 @@ export function mountStory(host, signature, voice, signal) {
     roof.style.left = -(rh * 3 - W) * 0.99 + 'px';
     roof.style.top = H * 0.81 - rh * 0.547 + 'px';
     ink.resize(W, H);
-    bay.resize(W, H);
+    bay?.resize(W, H);
     takes.resize(W, H);
     dirty = true;
   }
@@ -454,12 +452,12 @@ export function mountStory(host, signature, voice, signal) {
     show(cover, k < 0.76);
     show(hill, k < 2.47);
     show(bridge, clouds);
-    show(water, city);
+    if (water) show(water, city);
     show(terrace, home);
     show(curtain, fan);
     if (k >= 0.76) ink.pause();
     if (k < 0.76) {
-      ink.draw(step(0.02, 0.75, k), performance.now() / 1000, talking || dark || player.running);
+      ink.draw(step(0.02, 0.75, k), performance.now() / 1000, dark || player.running);
       const u = mix(0.12, 0.63, k);
       cover.style.clipPath =
         u === 0 ? 'none' : 'polygon(0 0,100% 0,100% ' + (100 - 146 * u) + '%,0 ' + (146 - 146 * u) + '%)';
@@ -471,9 +469,8 @@ export function mountStory(host, signature, voice, signal) {
       ledgeX() > 0.33 * ledgeW &&
       k < 1.005 &&
       !still &&
-      !talking &&
       !dark &&
-      ((strideTime >= 0 && strideTime < 0.88) || (!reverse && k < 0.435 && !scrubbing));
+      ((strideTime >= 0 && strideTime < 0.88) || (!reverse && k < 0.435));
     takeoff.hidden = !runUp;
     if (runUp) {
       const stride = Math.min((0.64 * scaleOnLedge() * 0.904) / 430, ledgeX() / 700);
@@ -501,7 +498,7 @@ export function mountStory(host, signature, voice, signal) {
       bridge.style.opacity = mix(1.24, 1.55, k) * (1 - mix(2.4, 2.78, k));
       bridge.style.transform = 'translate3d(' + -0.04 * (k - 2) * W + 'px,' + (2 - k) * 1.72 * H + 'px,0)';
     }
-    if (city) {
+    if (city && bay) {
       const time = ms - burstAt;
       const energy = still ? +(time < 1280) : mix(-100, 280, time) * (1 - mix(520, 1640, time));
       water.style.opacity = mix(2.04, 2.43, k);
@@ -543,7 +540,7 @@ export function mountStory(host, signature, voice, signal) {
     show(hero, false);
     const mode = Math.round(k),
       at = Math.abs(k - mode);
-    if (k < 0.18 || (k > 3.61 && k < 4.29) || talking || dark || showcase) {
+    if (k < 0.18 || (k > 3.61 && k < 4.29) || dark || showcase) {
       player.clearIdle();
       return;
     }
@@ -624,52 +621,12 @@ export function mountStory(host, signature, voice, signal) {
     reverse = false,
     dark = false,
     painting = false,
-    talking = false,
-    showcase = '',
-    scrubbing = false,
-    afterIntro = false;
+    showcase = '';
   const intro = PressIntro($, signature, ink, player, signal, reduced, () => {
     dirty = true;
-    if (afterIntro) {
-      playing = true;
-      elapsed = 0;
-    }
-    afterIntro = false;
-    labels();
     draw();
   });
   const archive = SketchArchive(archiveRoot, () => selectSide(''), signal);
-  const talk = StoryTalk($('#talk'), {
-    onStart() {
-      if (intro.running) intro.finish();
-      stop();
-      player.stopRun();
-      player.clearIdle();
-      player.stopSound();
-      if (showcase && showcase !== 'sketch') selectSide('');
-      talking = true;
-      p = Math.round(p);
-      dirty = true;
-      draw();
-    },
-    onStop() {
-      talking = false;
-      dirty = true;
-    },
-    onBoard({ topic, focus }) {
-      const n = { hobbies: 4, work: 2, projects: 2, skills: 1, lore: 1, education: 1, awards: 2, contact: 5 }[
-        topic
-      ];
-      if (n === undefined) return;
-      if (topic === 'lore' && focus >= 6) {
-        go(4, 0);
-        selectSide('sketch');
-        return;
-      }
-      if (topic === 'lore') memory(Math.min(focus || 0, 4));
-      go(n, 0);
-    },
-  }, signal, voice);
   let turnSheet;
   function revealSide(panel, opening) {
     turnSheet?.cancel();
@@ -697,8 +654,8 @@ export function mountStory(host, signature, voice, signal) {
     delete body.dataset.extra;
     dirty = true;
   }
-  function selectSide(next, automatic = false) {
-    if (!automatic) stop();
+  function selectSide(next) {
+    stop();
     const old = showcase;
     endExtra();
     if (p !== 4) {
@@ -712,17 +669,15 @@ export function mountStory(host, signature, voice, signal) {
       archive.open();
       revealSide(archiveRoot, true);
     } else if (next) {
-      if (talk?.busy) talk.stop();
       body.dataset.extra = next;
       takeRoot.inert = false;
-      revealSide(takeRoot, true);
       player.perform(() => selectSide(''));
       $('#back-to-set').focus({ preventScroll: true });
     }
     dirty = true;
     draw();
     if (!next && old) revealSide(old === 'sketch' ? archiveRoot : takeRoot, false);
-    if (!next && !automatic) $(old === 'guitar' ? '#full' : '#strings').focus({ preventScroll: true });
+    if (!next) $(old === 'guitar' ? '#full' : '#strings').focus({ preventScroll: true });
   }
   const tabs = [$('#strings'), $('#art')];
   tabs.forEach((tab, i) => {
@@ -740,16 +695,6 @@ export function mountStory(host, signature, voice, signal) {
   });
   $('#full').onclick = () => selectSide('guitar');
   $('#back-to-set').onclick = () => selectSide('');
-  on(archiveRoot, 'pointerdown', () => {
-    if (playing) stop();
-  });
-  on(archiveRoot,
-    'keydown',
-    () => {
-      if (playing) stop();
-    },
-    { capture: true },
-  );
 
   function setTheme(nextDark, nextPainting) {
     painting = nextPainting;
@@ -758,7 +703,7 @@ export function mountStory(host, signature, voice, signal) {
     if (intro.running) intro.finish();
     if (dark) {
       stop();
-      talk?.stop();
+      takes.stopPreviews();
       endExtra();
       player.stopRun();
       player.stopSound();
@@ -768,13 +713,6 @@ export function mountStory(host, signature, voice, signal) {
     }
     dirty = true;
     if (!dark) draw();
-  }
-  function labels() {
-    const label = playing ? 'Pause' : paused ? 'Resume' : p >= 4.998 ? 'Replay story' : 'Play story';
-    if ($('#play span').textContent !== label) {
-      $('#play span').textContent = label;
-      $('#play path').setAttribute('d', playing ? 'M4 2h4v16H4zM12 2h4v16h-4z' : 'M4 2v16l13-8z');
-    }
   }
   function draw() {
     const k = reduced.matches ? Math.round(p) : p;
@@ -786,30 +724,19 @@ export function mountStory(host, signature, voice, signal) {
         if (n === i) el.setAttribute('aria-current', 'location');
         else el.removeAttribute('aria-current');
       });
-      $('#announce').textContent = sections[n].textContent;
-      $('#forward span').textContent = [
-        'Scroll to enter',
-        'Work',
-        'Places',
-        'B-Side',
-        'Contact',
-        'Back to cover',
-      ][n];
+      $('#announce').textContent = sections.get(n).textContent;
+      const next = adjacent(n, 1);
+      const label = n === 0 ? 'Scroll' : n === 5 ? 'Back to top' : 'Next';
+      $('#forward span').textContent = label;
+      forward.setAttribute('aria-label', n === 5 ? label : label + ' to ' + sections.get(next).textContent);
       if (n !== 3) burstAt = -Infinity;
       if (n !== 5) flipAt = -Infinity;
-      if (n === 3 && !reduced.matches) actor.preload('guitar');
-      const first = n === 0;
-      prev.disabled = false;
-      prev.classList.toggle('repeat', first);
-      prev.setAttribute('aria-label', first ? 'Replay intro' : 'Previous chapter');
-      prev.title = first ? 'Replay intro' : 'Previous chapter';
-      prev.innerHTML = first
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 .35 5M3 4v6h6"/></svg><span>Replay intro</span>'
-        : '<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M27 15H3m11-11L3 15l11 11"/></svg>';
+      if (next === 4 && !reduced.matches) actor.preload('guitar');
     }
     if (previousP !== k || dirty || (player.running && player.runTime < 1.35)) {
       cover.inert = k > 0.08;
-      bonus.hidden = showcase === 'guitar' || Math.abs(k - 4) > 0.082;
+      bonus.hidden = (showcase === 'guitar' && !takeRoot.hasAttribute('data-impact')) || Math.abs(k - 4) > 0.082;
+      bonus.inert = showcase === 'guitar';
       const artSelected = showcase === 'sketch';
       tabs.forEach((tab, index) => {
         const selected = index === Number(artSelected);
@@ -830,25 +757,12 @@ export function mountStory(host, signature, voice, signal) {
         panel.style.transform = 'translateY(' + (-50 + Math.sign(index - k) * (1 - a) * 22) + '%)';
         panel.inert = a < 0.9;
       }
-      slider.value = Math.round(p * 1000);
-      slider.setAttribute('aria-valuetext', sections[n].textContent);
-      rail.style.setProperty('--read', p * 20 + '%');
-      labels();
     }
     stages(k, seconds);
     previousP = k;
     dirty = false;
   }
 
-  // Only the rail can hold an in-between drawing. Normal gestures always finish on a chapter.
-  const cues = [
-    [0, 1.36],
-    [3.32, 7.08],
-    [8.53, 11.9],
-    [13.44, 16.92],
-    [18.45, 24.98],
-    [26.45, 26.45],
-  ];
   const cut = $('#cut'),
     cutCtx = cut.getContext('2d');
   function wipe(v) {
@@ -874,173 +788,76 @@ export function mountStory(host, signature, voice, signal) {
     }
     c.restore();
   }
-  function stop(pause = false) {
+  function stop() {
     if (animation?.cut) wipe(null);
     animation = null;
-    playing = false;
-    paused = pause;
     dirty = true;
-    labels();
   }
-  function replay(all) {
-    stop();
-    endExtra();
-    talk?.stop();
-    player.stopRun();
-    player.clearIdle();
-    player.clear();
-    reverse = false;
-    p = 0;
-    elapsed = 0;
-    memory(0);
-    afterIntro = all;
-    draw();
-    intro.start();
-  }
-  function go(n, duration) {
+  function go(n, instant = false) {
     if (painting || dark) return;
-    if (intro.running) {
-      afterIntro = false;
-      intro.finish();
-    }
+    if (intro.running) intro.finish();
     stop();
     const to = clamp(n, 0, 5);
+    if (to !== 4) takes.stopPreviews();
+    if (to !== 0) ink.stopGreeting();
     // Selecting a memory doesn't interrupt the leap or the wave. An early
     // skip to another chapter carries the current cel into the panel wipe.
-    const takeCut = player.running && player.runTime < 1.64 && to !== 1 && duration !== 0 && !reduced.matches;
+    const takeCut = player.running && player.runTime < 1.64 && to !== 1 && !instant && !reduced.matches;
     if (to !== 1 && !takeCut) player.stopRun();
     if (showcase) {
       const oldPanel = showcase === 'sketch' ? archiveRoot : takeRoot;
       endExtra();
-      if (duration !== 0) revealSide(oldPanel, false);
+      if (!instant) revealSide(oldPanel, false);
     }
     player.clearIdle();
     reverse = to < p;
-    if (reduced.matches || duration === 0 || Math.abs(p - to) < 0.001) {
+    if (reduced.matches || instant || Math.abs(p - to) < 0.001) {
       p = to;
       draw();
       return;
     }
-    const far =
-      takeCut || Math.abs(to - p) > 1.05 || (duration !== 315 && Math.abs(p - Math.round(p)) > 0.045);
+    const far = takeCut || Math.abs(to - p) > 1.05 || Math.abs(p - Math.round(p)) > 0.045;
     animation = {
       from: p,
       to,
       start: performance.now(),
       cut: far,
-      duration: duration ?? (far ? 570 : p < 0.04 && to === 1 ? 1610 : 1360),
+      duration: far ? 570 : p < 0.04 && to === 1 ? 1610 : 1360,
     };
-  }
-  function toggle() {
-    if (playing) {
-      stop(true);
-      return;
-    }
-    if (paused) {
-      paused = false;
-      playing = true;
-      labels();
-      return;
-    }
-    if (p > 4.99) {
-      replay(true);
-      return;
-    }
-    stop();
-    endExtra();
-    talk?.stop();
-    p = Math.round(p);
-    elapsed = cues[p][0];
-    reverse = false;
-    playing = true;
-    labels();
-  }
-  function runStory(dt) {
-    const old = elapsed;
-    elapsed += dt;
-    if (elapsed >= cues[5][0]) {
-      p = 5;
-      stop();
-      return;
-    }
-    const n = cues.findLastIndex((a) => a[0] <= elapsed);
-    p = n + mix(cues[n][1], cues[n + 1][0], elapsed);
-    if (old < 13.69 && elapsed >= 13.69 && !reduced.matches) flash();
-    if (old < 21.6 && elapsed >= 21.6 && archive) selectSide('sketch', true);
-    if (old < 24.78 && elapsed >= 24.78) selectSide('', true);
   }
   function chapter(delta) {
     if (painting || dark) return;
     if (intro.running) {
-      afterIntro = false;
       intro.finish();
       return;
     }
     const base = animation?.to ?? Math.round(p);
-    const next = clamp(base + delta, 0, 5);
+    const next = adjacent(base, delta);
     if (next === base && animation) return;
     go(next);
   }
-  on(play, 'click', toggle);
-  on(forward, 'click', () => go(active === 5 ? 0 : active + 1));
-  on(prev, 'click', () => (active === 0 ? replay(false) : chapter(-1)));
+  on(forward, 'click', () => go(active === 5 ? 0 : adjacent(active, 1)));
   sections.forEach((el, i) => on(el, 'click', () => go(i)));
   stops.forEach((el, i) =>
     on(el, 'click', () => {
-      go(1, 0);
+      go(1, true);
       memory(i);
     }),
   );
-  on($('#pulse'), 'click', () => {
-    go(3, 0);
-    flash();
-  });
   on($('#dare'), 'click', () => {
-    go(5, 0);
+    go(5, true);
     flipAt = seconds * 1000;
     dirty = true;
   });
   on(curtain, 'click', (event) => {
-    if (event.target.closest('a,button')) go(4, 0);
+    if (event.target.closest('a,button')) go(4, true);
   }, { capture: true });
-  on(slider, 'pointerdown', () => {
-    scrubbing = true;
-    stop();
-    endExtra();
-    player.stopRun();
-  });
-  on(slider, 'input', () => {
-    const next = +slider.value / 1000;
-    stop();
-    reverse = next < p;
-    p = next;
-    draw();
-  });
-  function restRail() {
-    if (scrubbing) {
-      scrubbing = false;
-      go(Math.round(p), 315);
-    }
-  }
-  on(window, 'pointerup', restRail);
-  on(window, 'pointercancel', restRail);
-  on(slider, 'keydown', (e) => {
-    const sign = ['ArrowRight', 'ArrowUp'].includes(e.key)
-      ? 1
-      : ['ArrowLeft', 'ArrowDown'].includes(e.key)
-        ? -1
-        : 0;
-    if (sign) {
-      e.preventDefault();
-      chapter(sign);
-    }
-  });
   let wheelAt = -1e4,
     wheelDir = 0,
     sy = null,
     sx = null;
   function noNavigate(el) {
-    return painting || dark || archive?.viewing || !!el.closest('#talk, [role=dialog]');
+    return painting || dark || archive?.viewing || !!el.closest('[role=dialog]');
   }
   on(window,
     'wheel',
@@ -1061,7 +878,7 @@ export function mountStory(host, signature, voice, signal) {
     'touchstart',
     (e) => {
       sy = sx = null;
-      if (e.touches.length !== 1 || noNavigate(e.target) || e.target.closest('#rail')) return;
+      if (e.touches.length !== 1 || noNavigate(e.target)) return;
       sx = e.touches[0].clientX;
       sy = e.touches[0].clientY;
     },
@@ -1090,12 +907,7 @@ export function mountStory(host, signature, voice, signal) {
     if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented || painting) return;
     if (dark) return;
     if (e.key === 'Escape') {
-      if (talking) {
-        talk.stop();
-        return;
-      }
       if (intro.running) {
-        afterIntro = false;
         intro.finish();
         return;
       }
@@ -1103,10 +915,11 @@ export function mountStory(host, signature, voice, signal) {
         selectSide('');
         return;
       }
-      if (playing || animation) go(Math.round(p), 0);
+      if (animation) go(Math.round(p), true);
+      else if (p === 0) ink.stopGreeting();
       return;
     }
-    if (e.target === slider || noNavigate(e.target)) return;
+    if (noNavigate(e.target)) return;
     if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button,a,input')) return;
     if (intro.running && [' ', 'Enter'].includes(e.key)) {
       e.preventDefault();
@@ -1119,8 +932,9 @@ export function mountStory(host, signature, voice, signal) {
       if (!e.repeat) chapter(-1);
     } else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(5);
-    else if (e.key === ' ') toggle();
-    else return;
+    else if (e.key === ' ') {
+      if (!e.repeat) chapter(e.shiftKey ? -1 : 1);
+    } else return;
     e.preventDefault();
   });
   let raf;
@@ -1129,28 +943,24 @@ export function mountStory(host, signature, voice, signal) {
     const dt = clamp((time - last) / 1000, 0, 0.1);
     if (
       !animation &&
-      !playing &&
       !intro.running &&
       !player.running &&
       !ink.landing &&
       !showcase &&
-      !paused &&
       dt < 0.032 &&
       !dirty
     )
       return;
     last = time;
-    frameStep = paused ? 0 : dt;
+    frameStep = dt;
     if (document.hidden || dark) return;
     if (intro.running) {
       intro.tick(dt);
       return;
     }
-    if (paused && !dirty) return;
     seconds += frameStep;
     const prev = p;
-    if (playing) runStory(dt);
-    else if (animation) {
+    if (animation) {
       const { from, to, start, duration, cut } = animation;
       const u = step(start, start + duration, time);
       if (cut) {
@@ -1165,8 +975,6 @@ export function mountStory(host, signature, voice, signal) {
     }
     if (
       !reduced.matches &&
-      !scrubbing &&
-      !talking &&
       prev < 0.435 &&
       p >= 0.435 &&
       p < 0.75 &&
@@ -1180,8 +988,7 @@ export function mountStory(host, signature, voice, signal) {
       reduced.matches &&
       previousP === Math.round(p) &&
       !dirty &&
-      seconds * 1000 > Math.max(burstAt + 1550, flipAt + 2000) &&
-      !playing
+      seconds * 1000 > Math.max(burstAt + 1550, flipAt + 2000)
     )
       return;
     draw();
@@ -1204,13 +1011,18 @@ export function mountStory(host, signature, voice, signal) {
     player.stopSound();
     stop();
     reflow();
-    go(Math.round(p), 0);
+    go(Math.round(p), true);
   });
+  function silence() {
+    ink.stopGreeting();
+    player.stopSound();
+  }
   on(document, 'visibilitychange', () => {
     last = performance.now();
-    if (document.hidden) player.stopSound();
+    if (document.hidden) silence();
     else dirty = true;
   });
+  on(window, 'pagehide', silence);
   reflow();
   draw();
   intro.start();
@@ -1219,7 +1031,6 @@ export function mountStory(host, signature, voice, signal) {
   if (!reduced.matches) actor.preload('stand', 'point', 'sign', 'land', 'fall', 'flip');
   signal.addEventListener('abort', () => {
     cancelAnimationFrame(raf);
-    clearInterval(clockTimer);
     turnSheet?.cancel();
   }, { once: true });
   return { setTheme };

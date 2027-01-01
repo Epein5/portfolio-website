@@ -1,6 +1,6 @@
 # Aayush 02 on the illustrated cover
 
-The homepage uses the [story player](../../../src/components/story/Story.tsx). **Replay intro** repeats the whole entrance. **Skip intro** or Escape goes straight to the cover. The sound prompt enables local effects. The speaker and microphone are separate opt-in controls.
+The homepage uses the [story player](../../../src/components/story/Story.tsx). **Skip intro** or Escape goes straight to the cover. The sound prompt enables local effects and a single recorded greeting timed to the rooftop wave. Silent visits show the same greeting in a speech balloon.
 
 ## Drawings
 
@@ -27,6 +27,10 @@ The private `Portfolio-Directions-01/story` mock supplied the cover artwork and 
 | Ink | The kick launches the signature morph. The roof settles 85 ms before touchdown. The burst clears at 765 ms and the cover controls settle by 980 ms. |
 | Landing | At tick 28 after the hit (467 ms), arrival slots 55–257 carry the landing through the wave. At the bottom of the crouch the hand reaches 13 reference pixels below the front sole. Register on the shoe through the rise. The 1,440-slot idle sequence follows. |
 
+## Guitar entrance
+
+[Play guitar](../../../src/components/story/guitar-entrance.js) reuses the complete sign, fall and land sequences from [the registered story poses](../../../src/components/story/actor.js). The prints pull in until the pulse at 290 ms. The fall starts at 455 ms and the front shoe reaches the stage at 745 ms. Allow 620 ms for the crouch and rise. The restored standing pose holds until the first guitar frame and audio are ready. The original Guitar 08 take and its 60 Hz timing are unchanged. Reduced motion bypasses the pulse and fall.
+
 ## Reproduction and checks
 
 Run these commands from the project root to rebuild and verify the sheets. The regular build uses the checked-in WebP files.
@@ -39,4 +43,4 @@ node .agents/skills/aayush-avatar/scripts/avatar.cjs verify
 npm run test:story
 ```
 
-Check the toe against the A at phone and desktop sizes. Test skipping, replaying, moving to The Lore during the wave, and switching to the dark résumé mid-walk. Check the seven photo links and the keyboard tabs in B-Side.
+Check the toe against the A at phone and desktop sizes. Test skipping, moving to The Lore during the wave, and switching to the dark résumé mid-walk. Check that returning to the cover stays quiet. Check the seven photo links and the keyboard tabs in B-Side.

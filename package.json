@@ -11,7 +11,7 @@
     "avatar:check": "node scripts/check-avatar.mjs",
     "test:voice": "node --experimental-strip-types --test scripts/voice.test.mjs scripts/greeting.test.mjs scripts/caption.test.mjs",
     "test:filmstrip": "node --experimental-strip-types --test scripts/filmstrip.test.mjs",
-    "test:story": "node --test scripts/story.test.mjs"
+    "test:story": "node --experimental-strip-types --test scripts/story.test.mjs scripts/solo-previews.test.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

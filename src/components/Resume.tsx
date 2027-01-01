@@ -199,11 +199,12 @@ export default function Resume({ standalone = false }: { standalone?: boolean })
           </div>
         </Section>
 
-        <Section title="Education" preview="Kathmandu University · B.Tech in AI" {...disclosure("education")}>
-          {education.map(({ title, institution, dates }) => (
+        <Section title="Education" preview={`Kathmandu University · B.Tech in AI · GPA ${education[0].gpa}`} {...disclosure("education")}>
+          {education.map(({ title, institution, dates, gpa }) => (
             <section key={title}>
               <h3>{title}</h3>
               <p>{institution} · {dates}</p>
+              {gpa != null && <p>Overall GPA {gpa}</p>}
             </section>
           ))}
         </Section>

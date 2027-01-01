@@ -1,4 +1,4 @@
-// Each image is the still from the matching public reel. Playback stays on Instagram.
+// Each print links to its full performance on Instagram.
 export const performanceProfile = "https://www.instagram.com/epein5/";
 
 // Keep the print framing with the image when a newer take is added.
@@ -14,3 +14,7 @@ export const takes = [
 ] as const;
 
 export type TakeId = (typeof takes)[number]["post"];
+
+// Add a post ID only once its own recording is in public/board/takes.
+// Prints without a recording remain ordinary links and load no audio.
+export const soloPreviews: Partial<Record<TakeId, `/board/takes/${string}`>> = {};

@@ -1,5 +1,6 @@
 import { performanceProfile, takes } from "@/data/performances";
 import { Actor } from "./actor";
+import { mountSoloPreviews } from "./solo-previews";
 
 export function AfterHours(root, signal, prefs) {
   const clamp = (n) => Math.max(0, Math.min(1, n));
@@ -76,6 +77,7 @@ export function AfterHours(root, signal, prefs) {
     label = $('.ah-cta span'),
     album = $('.ah-reels');
   const cards = Array.from(root.querySelectorAll('.ah-card'));
+  const stopPreviews = mountSoloPreviews(cards, signal);
   const words = Array.from(root.querySelectorAll('.ah-type text'));
   const sound = $('.ah-sound'),
     pop = $('.ah-pop'),
@@ -184,6 +186,7 @@ export function AfterHours(root, signal, prefs) {
   }
   function setActive(value) {
     if (active !== value) {
+      if (!value) stopPreviews();
       manual = null;
       dirty = true;
     }
@@ -191,7 +194,7 @@ export function AfterHours(root, signal, prefs) {
     root.inert = !value;
     if (active && !loaded && !prefs.matches) {
       loaded = true;
-      player.preload('guitar');
+      player.preload('guitar', 'sign', 'fall', 'land', 'stand');
     }
   }
   function draw(progress, seconds) {
@@ -220,6 +223,7 @@ export function AfterHours(root, signal, prefs) {
     previous = lastAmount = amount;
     const open = amount > 0.77;
     if (album.inert === open) {
+      if (!open) stopPreviews();
       button.setAttribute('aria-expanded', String(open));
       if (!open && album.contains(document.activeElement)) button.focus({ preventScroll: true });
       album.inert = !open;
@@ -286,5 +290,5 @@ export function AfterHours(root, signal, prefs) {
   prefs.addEventListener('change', refresh, { signal });
   document.fonts.ready.then(refresh);
   setActive(false);
-  return { resize, draw, setActive };
+  return { resize, draw, setActive, stopPreviews };
 }

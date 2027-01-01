@@ -79,10 +79,68 @@
   top: var(--cover-floor);
   transform: translate(-48.59%, -99.77%);
 }
-#cinema[data-talking] :is(#cover-actor, #cover-rest) {
-  display: none;
+/* Pin the speech balloon to the same rooftop mark as the waving drawing. */
+.cover-welcome {
+  position: absolute;
+  left: calc(var(--cover-x) + var(--cover-height) * .145);
+  top: calc(var(--cover-floor) - var(--cover-height) * .96);
+  translate: 0 -40%;
+  rotate: 3deg;
+  transform-origin: left bottom;
+  width: min(18vw, 21em);
+  padding: 1.02em 1.18em 1.12em;
+  border: .18em solid;
+  border-radius: 51% 49% 48% 52% / 47% 53% 47% 53%;
+  background: #fffef8;
+  color: #11110f;
+  box-shadow: .12em .18em currentColor;
+  text-align: center;
+  text-wrap: balance;
+  font: 650 clamp(12px, min(1.15vw, 2.1dvh), 21px)/1.1 Story, sans-serif;
+  pointer-events: none;
+}
+.cover-welcome::before {
+  content: '';
+  position: absolute;
+  left: 9%;
+  bottom: 3%;
+  width: 1.7em;
+  height: 1.15em;
+  background: inherit;
+  border: .18em solid;
+  border-width: 0 0 .18em .18em;
+  transform: skewX(-47deg) rotate(-16deg);
+}
+.cover-welcome strong,
+.cover-welcome span {
+  position: relative;
+  display: block;
+}
+.cover-welcome strong {
+  font: 400 1.9em/1 InkCoverBang, sans-serif;
+  margin-bottom: .15em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover-welcome {
+    animation: hello-pop 280ms cubic-bezier(.22,1.5,.38,1), hello-out 200ms 3.1s ease-in forwards;
+  }
+  .cover-welcome[data-voiced] span {
+    animation: hello-pop 200ms .84s ease-out backwards;
+  }
+}
+@keyframes hello-pop {
+  from { opacity: 0; scale: .82; }
+}
+@keyframes hello-out {
+  to { opacity: 0; scale: .94; }
 }
 @media (max-aspect-ratio: 1/1) {
+  .cover-welcome {
+    left: calc(var(--cover-x) + var(--cover-height) * .126);
+    width: min(33vw, 20em);
+    top: calc(var(--cover-floor) - var(--cover-height) * .93);
+    font-size: clamp(12px, 2.45vw, 18px);
+  }
   .cover-title {
     width: min(87cqw, 59cqh);
     top: 22%;
@@ -101,6 +159,36 @@
     width: 81%;
   }
 }
+@media (1/2 < aspect-ratio <= 1/1) and (max-width: 480px) {
+  .cover-welcome {
+    padding: 1.25em .85em 1.5em;
+  }
+  .cover-welcome strong {
+    font-size: 1.55em;
+  }
+  .cover-welcome::before {
+    bottom: 2%;
+    left: 13%;
+  }
+}
+@media (max-aspect-ratio: 1/2) {
+  .cover-welcome {
+    left: 50%;
+    width: min(70vw, 21em);
+    top: calc(var(--cover-floor) - var(--cover-height) - 1.35em);
+    translate: -50% -100%;
+    rotate: -2deg;
+    transform-origin: center bottom;
+    font-size: clamp(12px, 3.5vw, 16px);
+  }
+  .cover-welcome::before {
+    left: 52%;
+    bottom: -.7em;
+    height: 1.5em;
+    width: 1.2em;
+    transform: skewX(14deg) rotate(-32deg);
+  }
+}
 @media (max-height: 399px) {
   .cover-panel { inset-block: 37px; }
   .cover-rooftop { top: calc(var(--cover-floor) - 37px - 1.5cqh); }
@@ -115,7 +203,7 @@
   translate: 0 var(--roof-lift, 0px);
 }
 /* The still portrait is also the no-animation and slow-network fallback. */
-#cinema:not([data-opening], [data-talking]) #ink:has(#cover-rest[hidden]):has(#cover-actor[hidden])::after {
+#cinema:not([data-opening]) #ink:has(#cover-rest[hidden]):has(#cover-actor[hidden])::after {
   content: "";
   position: absolute;
   width: calc(var(--cover-height) * 960 / 870);

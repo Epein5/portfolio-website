@@ -6,8 +6,9 @@ import { askPortfolio } from "../src/lib/portfolio-voice.ts";
 import { requestLanguage, greetingFor } from "../src/lib/voice/greeting.ts";
 import { playReply, voiceRequest } from "../src/lib/voice/transport.ts";
 
-test("the speaker preloads the original clip once and reuses it across clicks and cancellations", async t => {
+test("the signature preloads the rooftop welcome once and reuses it across cancellations", async t => {
   const { greetingClip, loadGreeting } = await import("../src/lib/voice/cached-greeting.ts?preload");
+  assert.equal(greetingClip.caption, "Hey, what’s up? Welcome to my portfolio.");
   const mp3 = await readFile(new URL("../public" + greetingClip.url, import.meta.url));
   assert.equal(mp3.subarray(0, 3).toString(), "ID3");
   const request = t.mock.method(globalThis, "fetch", async (url, options) => {
@@ -15,7 +16,7 @@ test("the speaker preloads the original clip once and reuses it across clicks an
     assert.equal(options.cache, "force-cache");
     return new Response(mp3);
   });
-  const buffer = { duration: 1.7 };
+  const buffer = { duration: 2.5 };
   const decode = t.mock.fn(async bytes => {
     assert.deepEqual(Buffer.from(bytes), mp3);
     return buffer;
@@ -45,7 +46,7 @@ test("the speaker preloads the original clip once and reuses it across clicks an
   assert.equal(decode.mock.callCount(), 1);
 });
 
-test("a broken preload does not poison the next speaker tap", async t => {
+test("a broken preload can be retried at the wave", async t => {
   const { loadGreeting } = await import("../src/lib/voice/cached-greeting.ts?retry");
   const request = t.mock.method(globalThis, "fetch", async () => new Response("test"));
   request.mock.mockImplementationOnce(async () => new Response(null, { status: 503 }));

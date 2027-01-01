@@ -154,26 +154,6 @@ main:has(#cinema[data-opening]) #mode[data-ready][data-theme="light"] {
 #cinema[data-shot='2'] #transport svg {
   filter: drop-shadow(0 1px 3px #f0f3ff);
 }
-#play {
-  margin-right: 80px;
-}
-#previous.repeat {
-  min-width: auto;
-  width: fit-content;
-  gap: 0.5em;
-}
-#previous.repeat span {
-  font-size: 0.94em;
-}
-#previous.repeat svg {
-  width: 1.43em;
-}
-#talk {
-  position: absolute;
-  inset: 0;
-  z-index: 14;
-  pointer-events: none;
-}
 #cut {
   z-index: 9;
 }
@@ -243,9 +223,6 @@ main:has(#cinema[data-opening]) #mode[data-ready][data-theme="light"] {
   rotate: -3deg;
   pointer-events: none;
 }
-#cinema[data-talking] :is(#person, #arrival, .light-watch, .watch-note, #performance, #traveller) {
-  display: none !important;
-}
 #showtime,
 #sketches {
   z-index: 6;
@@ -260,6 +237,18 @@ main:has(#cinema[data-opening]) #mode[data-ready][data-theme="light"] {
 #showtime {
   background: #bfb0fb;
   color: #20172d;
+}
+#showtime .stage-landing {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  pointer-events: none;
+}
+#showtime[data-impact] #loading-performance {
+  top: 94%;
+  padding: .25em;
+  background: none;
 }
 
 .stage-title {
@@ -404,23 +393,9 @@ main:has(#cinema[data-opening]) #mode[data-ready][data-theme="light"] {
 }
 
 @media (max-width: 1024px) {
-  #mast #play {
-    font-size: 14px;
-    padding: 0.56em;
-    border-radius: 50%;
-  }
-  #play span {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-  }
   #mode {
     width: 52px;
     height: 35.75px;
-  }
-  #play {
-    margin-right: 63px;
   }
   #mast nav {
     gap: 1.85vw;
@@ -440,56 +415,27 @@ main:has(#cinema[data-opening]) #mode[data-ready][data-theme="light"] {
   #mast nav button {
     font-size: clamp(10px, 2.45vw, 14px);
   }
-  #mast {
-    justify-content: space-between;
-    gap: 4px;
-  }
-  #play {
-    margin-right: 52px;
-  }
   #mode {
     width: 44px;
     height: 30.25px;
   }
   #transport {
-    gap: 11px;
     font-size: 13px;
-  }
-  #previous span {
-    position: absolute;
-    clip-path: inset(50%);
-    height: 1px;
-    width: 1px;
   }
 }
 @media (max-width: 540px) {
-  #mast {
-    justify-content: space-between;
-  }
   #mast nav {
     gap: 2.55vw;
   }
   #mast nav button {
     font-size: clamp(10px, 2.98vw, 14px);
   }
-  #mast #play {
-    margin-right: 12vw;
-    padding: 0.5em;
-    font-size: 12px;
-  }
   #mode {
     width: 10.5vw;
     height: 30px;
   }
-  #previous {
-    min-width: 21px;
-  }
-  #previous svg,
   #forward svg {
     width: 20px;
-  }
-  #transport {
-    gap: 8px;
   }
   #forward {
     gap: 4px;
@@ -509,12 +455,6 @@ main:has(#cinema[data-opening]) #mode[data-ready][data-theme="light"] {
   #mast nav button {
     font-size: 9.8px;
   }
-  #forward span {
-    max-width: 64px;
-    white-space: normal;
-    line-height: 1.18;
-    text-align: right;
-  }
 }
 @media (max-height: 410px) and (orientation: landscape) {
   #mode {
@@ -522,25 +462,15 @@ main:has(#cinema[data-opening]) #mode[data-ready][data-theme="light"] {
     width: 38px;
     height: 26px;
   }
-  #mast #play {
-    margin-right: 46px;
-    font-size: 10px;
-  }
   #mast nav button {
     font-size: clamp(9px, 2vw, 12px);
   }
   #mast nav {
     gap: 1.77vw;
   }
-  #transport {
-    gap: 7px;
-  }
   #mast nav {
     position: static;
     transform: none;
-  }
-  #previous span {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

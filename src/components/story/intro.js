@@ -230,7 +230,11 @@ export function PressIntro($, signature, ink, player, signal, reduced, done) {
     confirmed = sounded = hit = landed = false;
     launch = 3500;
     if (player.audible) player.toggleAudio();
-    if (reduced.matches) return finish();
+    if (reduced.matches) {
+      finish();
+      if (location.hash !== '#skip') ink.greet();
+      return;
+    }
     if (!sheet.src) sheet.src = '/story/walk.webp';
     sound.querySelector('strong').textContent = matchMedia('(pointer:coarse)').matches
       ? 'Tap for sound' : 'Click for sound';
@@ -264,7 +268,10 @@ export function PressIntro($, signature, ink, player, signal, reduced, done) {
       if (elapsed + dt * 1000 >= launch - path.walk &&
           (!sheet.naturalWidth || !player.art.kick || !player.art.descent.naturalWidth)) {
         loading += dt;
-        if (loading > 1.5) finish();
+        if (loading > 1.5) {
+          finish();
+          ink.greet();
+        }
         return;
       }
       elapsed += dt * 1000;

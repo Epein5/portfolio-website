@@ -61,7 +61,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  /* Keep offstage drawings and focus changes from scrolling the stage. */
+  overflow: clip;
 }
 #cinema {
   position: absolute;
@@ -97,8 +98,6 @@
   z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
   left: var(--margin);
   right: var(--margin);
   font-size: clamp(14px, 1.12vw, 21px);
@@ -108,14 +107,11 @@
   transition: color 0.23s;
 }
 #mast {
-  justify-content: flex-end;
   top: 0;
   height: 9%;
   min-height: 42px;
 }
 #mast nav,
-#play,
-#previous,
 #forward {
   display: flex;
   align-items: center;
@@ -134,7 +130,6 @@
   letter-spacing: inherit;
 }
 #mast nav button,
-#previous,
 #forward {
   height: 44px;
   position: relative;
@@ -155,42 +150,19 @@
 #mast nav button:hover::after {
   transform: scaleX(1);
 }
-#mast svg {
-  width: 1.14em;
-  height: 1.14em;
-}
-#play {
-  background: var(--nav);
-  color: var(--invert);
-  padding: 0.6em 1.13em 0.6em 0.95em;
-  border-radius: 99px;
-  gap: 0.35em;
-  transition:
-    transform 0.23s,
-    background 0.28s;
-}
-#play:hover {
-  transform: scale(1.04);
-}
 #transport {
   bottom: 0;
   height: 10%;
   min-height: 40px;
-  gap: 2vw;
+  justify-content: center;
 }
-#previous svg,
-#forward svg {
-  width: 1.75em;
-  height: 1.75em;
-}
-#previous {
-  min-width: 34px;
-}
-#previous:disabled {
-  opacity: 0.32;
-  cursor: default;
+#forward {
+  padding-inline: 1em;
+  gap: 0.48em;
 }
 #forward svg {
+  width: 1.32em;
+  height: 1.32em;
   transition: transform 0.25s;
 }
 #forward:hover svg {
@@ -198,61 +170,6 @@
 }
 #cinema[data-shot='5'] #forward svg {
   transform: rotate(180deg);
-}
-#rail {
-  position: relative;
-  flex: auto;
-  display: flex;
-  align-items: center;
-  min-width: 40px;
-  height: 44px;
-  color: inherit;
-}
-#rail::before,
-#rail > div {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(50% - 1px);
-  height: 2px;
-  background: currentColor;
-}
-#rail::before {
-  opacity: 0.25;
-}
-#rail > div {
-  width: var(--read, 0%);
-  pointer-events: none;
-}
-#rail > div::after {
-  content: '';
-  position: absolute;
-  right: -5px;
-  top: -4px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: currentColor;
-  transition: transform 0.2s;
-}
-#rail:hover > div::after {
-  transform: scale(1.4);
-}
-#rail input {
-  position: absolute;
-  margin: 0;
-  top: 0;
-  height: 100%;
-  width: 100%;
-  left: 0;
-  opacity: 0;
-  cursor: ew-resize;
-  touch-action: none;
-}
-#rail:focus-within {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
 }
 .visually-hidden {
   position: absolute;
@@ -578,10 +495,6 @@
     transform: none;
     gap: 2.65vw;
   }
-  #mast,
-  #transport {
-    gap: 10px;
-  }
   #lore {
     top: 31%;
     width: 90%;
@@ -656,24 +569,6 @@
     font-size: clamp(11px, 3vw, 15px);
     gap: 2.55vw;
   }
-  #mast #play {
-    font-size: 13px;
-    padding: 0.6em;
-    border-radius: 50%;
-  }
-  #play span {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-  }
-  #mast,
-  #transport {
-    gap: 5px;
-  }
-  #transport {
-    gap: 14px;
-  }
   #lore p {
     font-size: clamp(15px, 4vw, 19px);
   }
@@ -729,15 +624,6 @@
   }
   #mast {
     font-size: 12px;
-  }
-  #mast #play {
-    padding: 0.4em 0.72em;
-  }
-  #mast #play span {
-    position: static;
-    clip-path: none;
-    width: auto;
-    height: auto;
   }
   #lore h2 {
     font-size: 14vh;
@@ -821,18 +707,6 @@
     background: linear-gradient(#271025d9, transparent 62%, #130d20bb);
   }
 }
-@media (max-width: 790px) {
-  #mast #play {
-    padding: 0.55em;
-    border-radius: 50%;
-  }
-  #mast #play span {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-  }
-}
 @media (max-width: 700px) and (orientation: landscape) {
   #mast nav {
     font-size: clamp(10px, 2.4vw, 13px);
@@ -874,14 +748,10 @@
     min-height: 29px;
   }
   #mast nav button,
-  #previous,
   #forward,
   #mast nav button::after {
     height: 2px;
     bottom: 4px;
-  }
-  #mast #play {
-    padding: 0.45em;
   }
 
 
@@ -969,9 +839,6 @@
   }
   #mast nav {
     font-size: 9px;
-  }
-  #mast #play {
-    font-size: 11px;
   }
   #mast nav button::after {
     bottom: 6px;

@@ -5,10 +5,7 @@ import { animatePaint } from "@/lib/paint-roller";
 import Story from "./story/Story";
 import SignatureIntro, { type SignaturePlayer } from "./SignatureIntro";
 
-export default function Portfolio({ children, voice }: {
-  children: ReactNode;
-  voice: "enabled" | "local" | "off";
-}) {
+export default function Portfolio({ children }: { children: ReactNode }) {
   const paper = useRef<HTMLDivElement>(null);
   const signature = useRef<SignaturePlayer>(null);
   const night = useRef<HTMLDivElement>(null);
@@ -47,7 +44,7 @@ export default function Portfolio({ children, voice }: {
         inert={darkMode || painting}
         className={`absolute inset-0 isolate bg-[#f7f4ed] ${darkMode ? "z-0" : "z-1"} ${darkMode && !painting ? "invisible" : ""}`}
       >
-        <Story signature={signature} active={!darkMode} painting={painting} voice={voice} />
+        <Story signature={signature} active={!darkMode} painting={painting} />
       </div>
       <div
         ref={night}

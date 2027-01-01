@@ -3,6 +3,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
 import { roles } from "@/data/case-studies";
+import { greetingClip } from "@/lib/voice/cached-greeting";
 import type { SignaturePlayer } from "../SignatureIntro";
 import { mountStory } from "./playback";
 import "./story.css";
@@ -10,27 +11,28 @@ import "./cover.css";
 import "./overture.css";
 import "./takes.css";
 import "./sketch.css";
-import "./talk.css";
+
+// Restore the Marina Bay chapter and its navigation together.
+const showPlaces = false;
 
 type Props = {
   active: boolean;
   painting: boolean;
-  voice: "enabled" | "local" | "off";
   signature: RefObject<SignaturePlayer | null>;
 };
 
-export default function Story({ active, painting, voice, signature }: Props) {
+export default function Story({ active, painting, signature }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const story = useRef<ReturnType<typeof mountStory> | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    story.current = mountStory(host.current!, signature.current!, voice, controller.signal);
+    story.current = mountStory(host.current!, signature.current!, controller.signal);
     return () => {
       controller.abort();
       story.current = null;
     };
-  }, [signature, voice]);
+  }, [signature]);
 
   useEffect(() => {
     story.current?.setTheme(!active, painting);
@@ -64,7 +66,7 @@ export default function Story({ active, painting, voice, signature }: Props) {
               <Image unoptimized width={2172} height={724} src="/story/ledge.webp" id="cliff" alt="" />
               <div className="surface shade" />
             </div>
-            <canvas id="water" className="surface"></canvas>
+            {showPlaces && <canvas id="water" className="surface" />}
             <div id="skybridge">
               <Image
                 unoptimized
@@ -127,24 +129,26 @@ export default function Story({ active, painting, voice, signature }: Props) {
             </div>
             <h2>{roles[0].company}</h2>
           </section>
-          <section className="copy" id="places" aria-label="Places" inert>
-            <div className="kicker">
-              <i />
-              Marina Bay
-            </div>
-            <h2>Singapore</h2>
-            <div className="where">
-              <i />
-              SGT &nbsp;
-              <time aria-label="Time in Singapore" />
-            </div>
-            <button className="lightning" id="pulse">
-              <svg aria-hidden="true" viewBox="0 0 22 26">
-                <path fill="currentColor" d="M13 1 2 15h8l-2 10 12-15h-8z" />
-              </svg>
-              <span>Light up the bay</span>
-            </button>
-          </section>
+          {showPlaces && (
+            <section className="copy" id="places" aria-label="Places" inert>
+              <div className="kicker">
+                <i />
+                Marina Bay
+              </div>
+              <h2>Singapore</h2>
+              <div className="where">
+                <i />
+                SGT &nbsp;
+                <time aria-label="Time in Singapore" />
+              </div>
+              <button className="lightning" id="pulse">
+                <svg aria-hidden="true" viewBox="0 0 22 26">
+                  <path fill="currentColor" d="M13 1 2 15h8l-2 10 12-15h-8z" />
+                </svg>
+                <span>Light up the bay</span>
+              </button>
+            </section>
+          )}
           <section id="contact" className="copy" aria-label="Contact" inert>
             <div className="kicker">
               <i />
@@ -237,9 +241,12 @@ export default function Story({ active, painting, voice, signature }: Props) {
             </div>
             <canvas id="cover-rest" width="887" height="1774" aria-hidden="true" hidden />
             <canvas className="surface" id="cover-actor" aria-hidden="true" />
+            <div className="cover-welcome" role="status" hidden>
+              <strong>{greetingClip.opener}</strong>
+              <span>{greetingClip.welcome}</span>
+            </div>
           </section>
         </div>
-        <div id="talk" />
         <canvas className="surface" id="cut" aria-hidden="true"></canvas>
         <header id="mast">
           <nav aria-label="Chapters">
@@ -247,37 +254,15 @@ export default function Story({ active, painting, voice, signature }: Props) {
               Cover
             </button>
             <button data-to="1">The lore</button>
-            <button data-to="2">Work</button> <button data-to="3">Places</button>
+            <button data-to="2">Work</button>
+            {showPlaces && <button data-to="3">Places</button>}
             <button data-to="4">B-Side</button>
             <button data-to="5">Contact</button>
           </nav>
-          <button id="play">
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path fill="currentColor" d="M4 2v16l13-8z" />
-            </svg>
-            <span>Play story</span>
-          </button>
         </header>
         <footer id="transport">
-          <button id="previous" aria-label="Previous chapter">
-            <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M27 15H3m11-11L3 15l11 11" />
-            </svg>
-          </button>
-          <div id="talk-trigger" />
-          <div id="rail">
-            <div />
-            <input
-              type="range"
-              min="0"
-              max="5000"
-              step="1"
-              defaultValue="0"
-              aria-label="Scrub through the portfolio"
-            />
-          </div>
           <button id="forward">
-            <span>Scroll to enter</span>
+            <span>Scroll</span>
             <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M15 2v25M4 16l11 11 11-11" />
             </svg>
