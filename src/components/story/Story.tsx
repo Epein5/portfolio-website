@@ -3,6 +3,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
 import { roles } from "@/data/case-studies";
+import { performanceProfile, sketchProfile } from "@/data/performances";
 import { greetingClip } from "@/lib/voice/cached-greeting";
 import type { SignaturePlayer } from "../SignatureIntro";
 import { mountStory } from "./playback";
@@ -14,6 +15,10 @@ import "./sketch.css";
 
 // Restore the Marina Bay chapter and its navigation together.
 const showPlaces = false;
+const galleryProfiles = [
+  { tab: "Guitar", href: performanceProfile },
+  { tab: "Sketches", href: sketchProfile },
+];
 
 type Props = {
   active: boolean;
@@ -103,25 +108,14 @@ export default function Story({ active, painting, signature }: Props) {
           <section id="lore" className="copy" aria-label="The lore" inert>
             <div className="kicker">
               <i />
-              <span id="when">Seven years ago</span>
+              Seven years ago
             </div>
-            <div id="memory" aria-live="polite">
-              <h2>
-                Hello,
-                <br />
-                <em>world.</em>
-              </h2>
-              <p>I’d change one line of HTML or CSS, hit refresh and see what moved.</p>
-            </div>
-            <div className="track" aria-label="Memories">
-              <button aria-label="First web page" aria-pressed="true">
-                Web
-              </button>
-              <button aria-label="Learning Python">Python</button>
-              <button aria-label="Building Flutter apps">Flutter</button>
-              <button aria-label="Studying AI">AI</button>
-              <button aria-label="Deploying apps">Cloud</button>
-            </div>
+            <h2>
+              Hello,
+              <br />
+              <em>world.</em>
+            </h2>
+            <p>That was my first line of code. These days I build the whole thing.</p>
           </section>
           <section className="copy" id="work" aria-label="Work" inert>
             <div className="kicker">
@@ -261,6 +255,22 @@ export default function Story({ active, painting, signature }: Props) {
           </nav>
         </header>
         <footer id="transport">
+          {galleryProfiles.map(({ tab, href }) => {
+            const handle = "@" + new URL(href).pathname.split("/")[1];
+            return (
+              <a key={tab} className="gallery-profile" data-gallery={tab}
+                href={href} target="_blank" rel="noopener noreferrer"
+                aria-label={`${tab} on Instagram, ${handle}`}>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                  <circle cx="12" cy="12" r="4.5" />
+                  <circle cx="17.6" cy="6.4" r="1.25" fill="currentColor" stroke="none" />
+                </svg>
+                {handle}
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
+              </a>
+            );
+          })}
           <button id="forward">
             <span>Scroll</span>
             <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="2">

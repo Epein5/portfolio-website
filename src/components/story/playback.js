@@ -126,45 +126,6 @@ export function mountStory(host, signature, signal) {
     takes.resize(W, H);
     dirty = true;
   }
-  const memories = [
-    [$('#when').textContent, $('#memory h2').innerHTML, $('#memory p').textContent],
-    [
-      'Before university',
-      'Learning<br><em>Python.</em>',
-      'I learned Python before college. Later, I used it to build APIs and train models.',
-    ],
-    [
-      'At university',
-      'Flutter<br><em>apps.</em>',
-      'During my bachelor’s, I built front ends and mobile apps with Flutter.',
-    ],
-    [
-      'Machine learning',
-      'Computer<br><em>vision.</em>',
-      'I trained a model to spot liver tumors in CT scans.',
-    ],
-    [
-      'Backend and DevOps',
-      'Going<br><em>live.</em>',
-      'I containerized apps with Docker, hosted them on Azure and shipped sites on Vercel.',
-    ],
-  ];
-  const stops = [...host.querySelectorAll('.track button')];
-  function memory(i) {
-    const [when, title, body] = memories[i];
-    stops.forEach((el, j) => el.setAttribute('aria-pressed', String(i === j)));
-    $('#when').textContent = when;
-    $('#memory h2').innerHTML = title;
-    $('#memory p').textContent = body;
-    if (!reduced.matches)
-      $('#memory').animate(
-        [
-          { opacity: 0.12, transform: 'translateY(13px)' },
-          { opacity: 1, transform: 'translateY(0)' },
-        ],
-        { duration: 320, easing: 'ease-out' },
-      );
-  }
   function flash() {
     burstAt = seconds * 1000 + 800;
     dirty = true;
@@ -703,7 +664,7 @@ export function mountStory(host, signature, signal) {
     if (intro.running) intro.finish();
     if (dark) {
       stop();
-      takes.stopPreviews();
+      takes.reels.stop();
       endExtra();
       player.stopRun();
       player.stopSound();
@@ -798,10 +759,9 @@ export function mountStory(host, signature, signal) {
     if (intro.running) intro.finish();
     stop();
     const to = clamp(n, 0, 5);
-    if (to !== 4) takes.stopPreviews();
+    if (to !== 4) takes.reels.stop();
     if (to !== 0) ink.stopGreeting();
-    // Selecting a memory doesn't interrupt the leap or the wave. An early
-    // skip to another chapter carries the current cel into the panel wipe.
+    // An early skip to another chapter carries the current cel into the panel wipe.
     const takeCut = player.running && player.runTime < 1.64 && to !== 1 && !instant && !reduced.matches;
     if (to !== 1 && !takeCut) player.stopRun();
     if (showcase) {
@@ -838,26 +798,20 @@ export function mountStory(host, signature, signal) {
   }
   on(forward, 'click', () => go(active === 5 ? 0 : adjacent(active, 1)));
   sections.forEach((el, i) => on(el, 'click', () => go(i)));
-  stops.forEach((el, i) =>
-    on(el, 'click', () => {
-      go(1, true);
-      memory(i);
-    }),
-  );
   on($('#dare'), 'click', () => {
     go(5, true);
     flipAt = seconds * 1000;
     dirty = true;
   });
   on(curtain, 'click', (event) => {
-    if (event.target.closest('a,button')) go(4, true);
+    if (!takes.reels.open && event.target.closest('a,button')) go(4, true);
   }, { capture: true });
   let wheelAt = -1e4,
     wheelDir = 0,
     sy = null,
     sx = null;
   function noNavigate(el) {
-    return painting || dark || archive?.viewing || !!el.closest('[role=dialog]');
+    return painting || dark || archive?.viewing || takes.reels.open || !!el.closest('[role=dialog]');
   }
   on(window,
     'wheel',
@@ -905,7 +859,7 @@ export function mountStory(host, signature, signal) {
   );
   on(document, 'keydown', (e) => {
     if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented || painting) return;
-    if (dark) return;
+    if (dark || takes.reels.open) return;
     if (e.key === 'Escape') {
       if (intro.running) {
         intro.finish();
@@ -953,7 +907,7 @@ export function mountStory(host, signature, signal) {
       return;
     last = time;
     frameStep = dt;
-    if (document.hidden || dark) return;
+    if (document.hidden || dark || takes.reels.open) return;
     if (intro.running) {
       intro.tick(dt);
       return;
@@ -1015,6 +969,7 @@ export function mountStory(host, signature, signal) {
   });
   function silence() {
     ink.stopGreeting();
+    takes.reels.pause();
     player.stopSound();
   }
   on(document, 'visibilitychange', () => {

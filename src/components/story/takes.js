@@ -1,6 +1,7 @@
-import { performanceProfile, takes } from "@/data/performances";
+import { rosette } from "./gallery";
+import { takes } from "@/data/performances";
 import { Actor } from "./actor";
-import { mountSoloPreviews } from "./solo-previews";
+import { mountReels } from "./reels";
 
 export function AfterHours(root, signal, prefs) {
   const clamp = (n) => Math.max(0, Math.min(1, n));
@@ -15,16 +16,6 @@ export function AfterHours(root, signal, prefs) {
   const star =
     '<svg aria-hidden="true" viewBox="0 0 40 40"><path d="m21 0 3 14 13-9-8 13 11 3-12 3 8 12-13-8-4 12-3-13-13 8 9-12-12-4 13-2L6 4l12 10Z"/></svg>';
 
-  // Print-style rays sit behind the intact, hand-drawn cels.
-  function rosette(steps) {
-    const points = [];
-    for (let i = 0; i < steps * 2; i++) {
-      const angle = (i * Math.PI) / steps;
-      const r = i % 2 ? 51 + 6 * Math.sin(i * 2.3) : 90 + 11 * Math.cos(6 * angle) + 6 * Math.sin(i * 1.54);
-      points.push((Math.cos(angle) * r).toFixed(2) + ',' + (Math.sin(angle) * r).toFixed(2));
-    }
-    return points.join(' ');
-  }
   const rays = Array.from({ length: 40 }, (_, i) => {
     const r = 113 + 31 * Math.sin(i * 12.1);
     return '<path transform="rotate(' + i * 9 + ')" d="M76 0 ' + r + ' -1.1 ' + (r + 21) + ' 0Z"/>';
@@ -55,16 +46,16 @@ export function AfterHours(root, signal, prefs) {
         </button>
         <button type="button" aria-controls="ah-album" aria-expanded="false" class="ah-cta">${star}<span>Show takes</span></button>
       </div>
-      <div class="ah-reels" id="ah-album" role="group" aria-label="Guitar takes on Instagram" inert>
+      <div class="ah-reels" id="ah-album" role="group" aria-label="Guitar recordings" inert>
         ${takes
           .map(
             ({ post, label, crop }, i) => `
-          <a class="ah-card" href="${performanceProfile}reel/${post}/" target="_blank" rel="noopener noreferrer" aria-label="Watch ${label} on Instagram (opens in a new tab)" style="--ah-crop:${crop}">
+          <button type="button" class="ah-card" aria-haspopup="dialog" aria-label="Watch ${label}" style="--ah-crop:${crop}">
             <span class="ah-print">
               <span class="ah-shot"><img alt="" draggable="false" src="/board/takes/${post}.jpg"><b aria-hidden="true">0${i + 1}</b></span>
               <span class="ah-caption">${label}${play}</span>
             </span>
-          </a>`,
+          </button>`,
           )
           .join('')}
       </div>
@@ -77,7 +68,7 @@ export function AfterHours(root, signal, prefs) {
     label = $('.ah-cta span'),
     album = $('.ah-reels');
   const cards = Array.from(root.querySelectorAll('.ah-card'));
-  const stopPreviews = mountSoloPreviews(cards, signal);
+  const reels = mountReels(root, cards, prefs, signal);
   const words = Array.from(root.querySelectorAll('.ah-type text'));
   const sound = $('.ah-sound'),
     pop = $('.ah-pop'),
@@ -186,7 +177,7 @@ export function AfterHours(root, signal, prefs) {
   }
   function setActive(value) {
     if (active !== value) {
-      if (!value) stopPreviews();
+      if (!value) reels.stop();
       manual = null;
       dirty = true;
     }
@@ -223,7 +214,7 @@ export function AfterHours(root, signal, prefs) {
     previous = lastAmount = amount;
     const open = amount > 0.77;
     if (album.inert === open) {
-      if (!open) stopPreviews();
+      if (!open) reels.stop();
       button.setAttribute('aria-expanded', String(open));
       if (!open && album.contains(document.activeElement)) button.focus({ preventScroll: true });
       album.inert = !open;
@@ -290,5 +281,5 @@ export function AfterHours(root, signal, prefs) {
   prefs.addEventListener('change', refresh, { signal });
   document.fonts.ready.then(refresh);
   setActive(false);
-  return { resize, draw, setActive, stopPreviews };
+  return { resize, draw, setActive, reels };
 }

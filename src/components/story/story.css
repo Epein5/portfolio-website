@@ -335,9 +335,31 @@
   font-size: min(10.3vw, 16vh);
 }
 #lore p {
-  max-width: 30ch;
+  max-width: 33ch;
+  text-wrap: balance;
 }
-.track,
+@media (prefers-reduced-motion: no-preference) {
+  #lore:not([inert]) em::after {
+    content: '';
+    position: absolute;
+    width: .045em;
+    height: .74em;
+    margin: .12em 0 0 .1em;
+    background: #ffce62;
+    animation: lore-cursor .4s steps(1) 2 forwards;
+  }
+  #lore:not([inert]) p {
+    animation: lore-reveal .42s cubic-bezier(.18, .78, .26, 1) .4s backwards;
+  }
+}
+@keyframes lore-cursor {
+  0% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+@keyframes lore-reveal {
+  from { opacity: 0; translate: 0 .48em; }
+  to { opacity: 1; translate: 0 0; }
+}
 .links {
   display: flex;
   align-items: center;
@@ -347,32 +369,6 @@
   font-size: clamp(14px, 1.15vw, 22px);
   line-height: 1;
   letter-spacing: -0.03em;
-}
-.track button {
-  position: relative;
-  height: 42px;
-  opacity: 0.79;
-  letter-spacing: inherit;
-}
-.track button[aria-pressed='true'] {
-  opacity: 1;
-  font-weight: 800;
-}
-.track button::after {
-  position: absolute;
-  bottom: 0.24em;
-  left: 0;
-  right: 0;
-  content: '';
-  height: 3px;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: #ffcf52;
-  transition: transform 0.24s;
-}
-.track button:hover::after,
-.track button[aria-pressed='true']::after {
-  transform: scaleX(1);
 }
 #work {
   color: #102f52;
@@ -516,10 +512,6 @@
       linear-gradient(180deg, #07163d7a, transparent 65%, #06172d8c),
       linear-gradient(100deg, #081f48a0, transparent 75%);
   }
-  .track {
-    gap: 1.3em;
-    margin-top: 0.75em;
-  }
   #work {
     left: 6%;
     width: 56%;
@@ -572,9 +564,6 @@
   #lore p {
     font-size: clamp(15px, 4vw, 19px);
   }
-  .track {
-    gap: 1.1em;
-  }
   #work {
     width: 62%;
   }
@@ -605,10 +594,6 @@
   #cinema {
     --margin: 3vw;
   }
-  .track {
-    font-size: 13px;
-    gap: 0.95em;
-  }
 
   #work p {
     font-size: 13px;
@@ -630,10 +615,6 @@
   }
   #lore p {
     font-size: 14px;
-  }
-  #lore .track {
-    margin-top: 0.15em;
-    font-size: 13px;
   }
   #work h2 {
     font-size: 11vh;
@@ -678,12 +659,6 @@
   }
 }
 
-#lore .track button {
-  opacity: 1;
-  text-shadow:
-    0 1px 7px #081531,
-    0 1px 14px #081531;
-}
 #cinema[data-shot='2'] #mast,
 #cinema[data-shot='2'] #transport {
   text-shadow: 0 1px 6px #f1f5ff;
@@ -732,9 +707,6 @@
     font-size: clamp(10px, 2.25vw, 14px);
     gap: 0.82em;
   }
-  .track {
-    gap: 0.94em;
-  }
 }
 @media (max-height: 374px) and (orientation: landscape) {
   .kicker,
@@ -766,18 +738,11 @@
     margin-top: 0.72em;
     padding: 0.55em 0.8em;
   }
-  #lore .track {
-    font-size: clamp(10px, 3.55vh, 12px);
-    gap: 0.8em;
-  }
   #contact #dare {
     font-size: 10px;
   }
   #contact h2 {
     font-size: 13vh;
-  }
-  .track button {
-    height: 29px;
   }
 }
 @media (max-height: 275px) and (orientation: landscape) {
@@ -821,22 +786,8 @@
     margin-top: 1.3vh;
     font-size: 8px;
   }
-  #lore .track {
-    font-size: 9px;
-    gap: 0.6em;
-  }
-  #lore .track button {
-    height: 24px;
-  }
 }
 @media (max-height: 215px) and (orientation: landscape) {
-  #lore .track {
-    gap: 0.5em;
-    font-size: 8px;
-  }
-  #lore .track button {
-    height: 20px;
-  }
   #mast nav {
     font-size: 9px;
   }
