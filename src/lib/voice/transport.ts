@@ -61,13 +61,14 @@ export async function voiceRequest(
 }
 
 export async function playReply(
-  context: AudioContext, mp3: string, signal: AbortSignal,
+  context: AudioContext, clip: string | AudioBuffer, signal: AbortSignal,
   onPlayback?: (audio: AudioContext, clip: AudioBuffer, start: number) => void,
   leadSeconds = 0,
 ) {
   signal.throwIfAborted();
-  const bytes = Uint8Array.from(atob(mp3), char => char.charCodeAt(0));
-  const buffer = await context.decodeAudioData(bytes.buffer);
+  const buffer = typeof clip === "string"
+    ? await context.decodeAudioData(Uint8Array.from(atob(clip), char => char.charCodeAt(0)).buffer)
+    : clip;
   signal.throwIfAborted();
   // A long synthesis wait or audio device change can suspend a previously
   // unlocked context. Make one attempt to resume it before starting playback.

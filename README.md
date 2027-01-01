@@ -13,7 +13,9 @@ Open [the portfolio](http://localhost:3000). Tap during the countdown for local 
 
 Select a chapter, swipe, scroll, use the arrow keys or drag the bottom rail. **Play story** advances automatically. **B-Side** shows seven guitar prints, each linked to its original Instagram reel. The star repeats the spread. **Sketches** opens three drawings from the archive. The top-right switch paints the résumé and returns to the same chapter.
 
-When voice is configured, the speaker requests a short greeting from Gemini and Fish Audio without using the microphone. **Speak** requests microphone permission for a conversation. Gemini handles speech recognition and replies. An installed device voice reads the responses when available. The caption stays visible if speech is unavailable. Press Escape to end the conversation.
+When voice is configured, the speaker plays [Aayush’s 1.7-second Fish Audio greeting](public/story/greetings/hello-bd587791.mp3). The page preloads and decodes it during the signature. Every visit uses the same recording and caption, without microphone access or a live generation request. The file is cached for one year, so give any replacement a new filename and update [the matching caption](src/lib/voice/cached-greeting.ts).
+
+**Speak** requests microphone permission for a conversation. Gemini handles speech recognition and replies. An installed device voice reads the responses when available. The caption stays visible if speech is unavailable. Press Escape to end the conversation.
 
 The [story player](src/components/story/Story.tsx) uses the [entrance timing and source notes](assets/avatar/motion/STORY.md). Run `npm run test:story` to check the walk, takeoff and contact points.
 

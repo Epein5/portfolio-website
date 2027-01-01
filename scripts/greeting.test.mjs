@@ -1,9 +1,59 @@
 import { strict as assert } from "node:assert";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import * as resume from "../src/data/resume.ts";
 import { askPortfolio } from "../src/lib/portfolio-voice.ts";
 import { requestLanguage, greetingFor } from "../src/lib/voice/greeting.ts";
-import { voiceRequest } from "../src/lib/voice/transport.ts";
+import { playReply, voiceRequest } from "../src/lib/voice/transport.ts";
+
+test("the speaker preloads the original clip once and reuses it across clicks and cancellations", async t => {
+  const { greetingClip, loadGreeting } = await import("../src/lib/voice/cached-greeting.ts?preload");
+  const mp3 = await readFile(new URL("../public" + greetingClip.url, import.meta.url));
+  assert.equal(mp3.subarray(0, 3).toString(), "ID3");
+  const request = t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, greetingClip.url);
+    assert.equal(options.cache, "force-cache");
+    return new Response(mp3);
+  });
+  const buffer = { duration: 1.7 };
+  const decode = t.mock.fn(async bytes => {
+    assert.deepEqual(Buffer.from(bytes), mp3);
+    return buffer;
+  });
+  globalThis.OfflineAudioContext = class { decodeAudioData = decode; };
+  t.after(() => { delete globalThis.OfflineAudioContext; });
+  const starts = [];
+  const context = {
+    state: "running", currentTime: 1,
+    createBufferSource() {
+      return {
+        connect() {}, disconnect() {},
+        start() { starts.push(this.buffer); queueMicrotask(() => this.onended()); },
+      };
+    },
+  };
+  const preload = loadGreeting();
+  assert.equal(loadGreeting(context), preload);
+  const aborted = AbortSignal.abort();
+  await assert.rejects(playReply(context, await preload, aborted), { name: "AbortError" });
+  for (let i = 0; i < 2; i++) {
+    await playReply(context, await loadGreeting(context), new AbortController().signal);
+    assert.equal(starts[i], buffer);
+  }
+  assert.equal(starts.length, 2);
+  assert.equal(request.mock.callCount(), 1);
+  assert.equal(decode.mock.callCount(), 1);
+});
+
+test("a broken preload does not poison the next speaker tap", async t => {
+  const { loadGreeting } = await import("../src/lib/voice/cached-greeting.ts?retry");
+  const request = t.mock.method(globalThis, "fetch", async () => new Response("test"));
+  request.mock.mockImplementationOnce(async () => new Response(null, { status: 503 }));
+  await assert.rejects(loadGreeting(), /unavailable/);
+  const buffer = {};
+  assert.equal(await loadGreeting({ async decodeAudioData() { return buffer; } }), buffer);
+  assert.equal(request.mock.callCount(), 2);
+});
 
 function browser(t, languages, storage = new Map()) {
   t.mock.getter(globalThis, "navigator", () => ({ languages }));

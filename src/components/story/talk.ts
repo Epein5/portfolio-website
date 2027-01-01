@@ -2,7 +2,7 @@ import type { BoardSelection } from "@/data/resume";
 import type { Turn } from "@/lib/portfolio-voice";
 import { mouthTrack, playbackTime, reactionFrame } from "@/lib/voice/acting";
 import { printCaption } from "@/lib/voice/caption";
-import { startWelcome, rememberWelcome } from "@/lib/voice/greeting";
+import { greetingClip, loadGreeting } from "@/lib/voice/cached-greeting";
 import { listen, openMic } from "@/lib/voice/microphone";
 import { playReply, voiceRequest, VoiceRequestError } from "@/lib/voice/transport";
 
@@ -93,6 +93,9 @@ export function StoryTalk(
   const close = root.querySelector<HTMLButtonElement>(".talk-close")!;
   const ctx = root.querySelector<HTMLCanvasElement>(".talk-frames")!.getContext("2d")!;
   const speech = new Image(), reaction = new Image();
+  // Warm the audio and mouth poses during the signature, without playing them.
+  void loadGreeting().catch(() => {});
+  if (!reduced.matches) speech.src = "/avatar/02/speech.webp";
 
   let turn: AbortController | undefined;
   let context: AudioContext | undefined;
@@ -247,40 +250,26 @@ export function StoryTalk(
     return { context, signal: turn.signal };
   }
 
-  // Only the speaker button requests the cloned voice. It never starts the mic.
+  // The speaker button plays the saved clone. Live turns use localReply.
   async function greet() {
     const session = begin("hello");
     if (!session) return;
     const { context, signal } = session;
-    state("loading", "Getting the greeting…");
-    timer = window.setTimeout(() => {
-      if (!signal.aborted) unavailable("Voice took too long. Try again later.");
-    }, 30000);
+    state("loading", "", greetingClip.caption);
     try {
-      const welcome = startWelcome();
-      await welcome.ready;
-      signal.throwIfAborted();
-      const result = await voiceRequest("greeting", signal, line => {
-        if (signal.aborted) return;
-        printCaption(caption, line.reply, line.emphasis, "welcome");
-        state("loading", "Waiting for Fish Audio…", line.reply);
-        rememberWelcome();
-      }, [], false, welcome.current);
-      signal.throwIfAborted();
-      clearTimeout(timer);
-      if (!result?.mp3) return unavailable(result?.issue || "Greeting audio unavailable.");
-      await playReply(context, result.mp3, signal, (audio, clip, start) => {
-        state("speaking", "", result.turn.reply);
+      const buffer = await loadGreeting(context);
+      await playReply(context, buffer, signal, (audio, clip, start) => {
+        printCaption(caption, greetingClip.caption, "Aayush", "welcome");
+        state("speaking", "", greetingClip.caption);
         const track = mouthTrack(clip.getChannelData(0), clip.sampleRate);
         act(() => ({ shape: track[Math.floor((playbackTime(audio) - start) * fps)] ?? 0 }));
       });
       signal.throwIfAborted();
       resetPose();
-      state("reading", "", result.turn.reply);
+      state("reading", "", greetingClip.caption);
       timeoutClose(1250);
-    } catch (error) {
-      if (!signal.aborted) unavailable(error instanceof VoiceRequestError
-        ? error.message : "Greeting unavailable. Try again.");
+    } catch {
+      if (!signal.aborted) unavailable("Greeting unavailable. Try again.");
     }
   }
 
