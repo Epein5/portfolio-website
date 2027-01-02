@@ -69,7 +69,108 @@
   width: min(48cqw, 96cqh);
   aspect-ratio: 523 / 157;
   transform: translateY(-50%) rotate(-6deg);
+  container-type: inline-size;
+}
+.cover-title h1 {
+  height: 100%;
+  margin: 0;
   background: url('/story/title.svg') center / contain no-repeat;
+}
+.cover-lines {
+  position: absolute;
+  top: 105%;
+  left: 5%;
+  display: grid;
+  justify-items: start;
+  white-space: nowrap;
+  color: var(--ink);
+  font: 400 6.05cqw/1 InkCoverBang, sans-serif;
+  letter-spacing: .015em;
+}
+.cover-lines p {
+  position: relative;
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: .13em .4em .18em;
+  isolation: isolate;
+}
+.cover-lines p::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  clip-path: polygon(1.4% 4%, 99% 0, 98% 14%, 100% 10%, 98% 92%, 0 100%, 1% 82%, 0 86%);
+}
+.cover-lines p:nth-child(2) {
+  font-size: .9em;
+}
+.cover-edit {
+  position: relative;
+  display: inline-block;
+  margin-right: .14em;
+  --pen: #dc2b20;
+}
+.cover-edit > span {
+  display: inline-block;
+  transform: translateY(.4em) rotate(4deg);
+  opacity: .6;
+}
+.cover-edit svg {
+  position: absolute;
+  width: 120%;
+  height: 100%;
+  left: -10%;
+  top: 39%;
+  stroke: var(--pen);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  fill: none;
+}
+.cover-edit strong {
+  position: absolute;
+  bottom: .48em;
+  left: -.05em;
+  font: 400 1.18em/1 InkNote, cursive;
+  rotate: -9deg;
+  color: var(--pen);
+  -webkit-text-stroke: .13em var(--paper);
+  paint-order: stroke fill;
+}
+.cover-title:not([data-lines]) .cover-lines,
+.cover-title[data-lines="still"] .cover-lines p:not(:first-child) {
+  display: none;
+}
+/* Each caption occupies one third of the loop. The red pen follows the first. */
+[data-lines="cycling"] .cover-lines {
+  --beat: 5s;
+  --loop: calc(3 * var(--beat));
+}
+[data-lines="cycling"] .cover-lines p { animation: cover-line var(--loop) linear infinite both; }
+[data-lines="cycling"] .cover-lines p:nth-child(2) { animation-delay: var(--beat); }
+[data-lines="cycling"] .cover-lines p:nth-child(3) { animation-delay: calc(2 * var(--beat)); }
+[data-lines="cycling"] .cover-edit > span { animation: cover-jack var(--loop) linear infinite; }
+[data-lines="cycling"] .cover-edit svg { animation: cover-strike var(--loop) linear infinite; }
+[data-lines="cycling"] .cover-edit strong { animation: cover-rewrite var(--loop) linear infinite; }
+@keyframes cover-line {
+  0%, 33.333%, 100% { visibility: hidden; opacity: 0; }
+  0% { transform: translate(-1em, .15em); clip-path: inset(-100% 100% -100% -10%); }
+  2.5%, 30.5% { visibility: visible; opacity: 1; transform: none; clip-path: inset(-100% -10%); }
+  33.333% { transform: translate(.6em, -.18em); clip-path: inset(-100% -10% -100% 100%); }
+}
+@keyframes cover-jack {
+  0%, 9.5% { transform: none; opacity: 1; }
+  11%, 100% { transform: translateY(.4em) rotate(4deg); opacity: .6; }
+}
+@keyframes cover-strike {
+  0%, 9% { stroke-dashoffset: 1; }
+  10.7%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes cover-rewrite {
+  0%, 10.6% { clip-path: inset(-30% 100% -30% -30%); }
+  13.1%, 100% { clip-path: inset(-30%); }
 }
 #cover-rest {
   position: absolute;
@@ -172,6 +273,12 @@
   }
 }
 @media (max-aspect-ratio: 1/2) {
+  /* The greeting sits directly below the title on tall phones. */
+  .cover-title {
+    top: 15%;
+    width: min(87cqw, 45cqh);
+    --court-lift: 1cqh;
+  }
   .cover-welcome {
     left: 50%;
     width: min(70vw, 21em);
@@ -290,7 +397,7 @@
   }
   .cover-panel[data-playing] .cover-title {
     transform-origin: center;
-    transform: translate(-50%, calc(-50% - var(--court) * 8cqh)) rotate(-6deg) scale(calc(1 - var(--court) * .31));
+    transform: translate(-50%, calc(-50% - var(--court) * var(--court-lift, 8cqh))) rotate(-6deg) scale(calc(1 - var(--court) * .31));
   }
 }
 @media (max-height: 399px) {

@@ -248,7 +248,23 @@ export default function Story({ active, painting, signature }: Props) {
                 <div className="court-fence" />
                 <div className="court-floor" />
               </div>
-              <h1 aria-label="Aayush Gautam" className="cover-title" />
+              <div className="cover-title">
+                <h1 aria-label="Aayush Gautam" />
+                <div className="cover-lines">
+                  <p>
+                    <span className="cover-edit">
+                      <span aria-hidden="true">Jack</span>
+                      <svg viewBox="0 0 104 42" aria-hidden="true">
+                        <path pathLength="1" d="M4 30 99 7 9 15 98 25" />
+                      </svg>
+                      <strong>Ass</strong>
+                    </span>{" "}
+                    of all trades, master of none
+                  </p>
+                  <p>Full stack. Still working on my jump shot.</p>
+                  <p>I used to draw. Now I’m a drawing.</p>
+                </div>
+              </div>
             </div>
             <canvas id="cover-rest" width="887" height="1774" aria-hidden="true" hidden />
             <canvas className="surface" id="cover-actor" aria-hidden="true" />

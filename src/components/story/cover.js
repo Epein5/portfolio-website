@@ -60,6 +60,7 @@ export function createCover($, player, signal, reduced) {
     court.stop();
   }
   function pause() {
+    delete title.dataset.lines;
     court.stop(true);
     if (welcomeTimer !== undefined) stopGreeting();
     if (standing) idle?.stop();
@@ -88,7 +89,11 @@ export function createCover($, player, signal, reduced) {
       lastProgress = progress;
     }
     if (hidden) return pause();
-    const canPlay = settled && !reduced.matches && !document.hidden && !stage.hasAttribute('data-opening');
+    const ready = settled && !document.hidden && !stage.hasAttribute('data-opening');
+    const canPlay = ready && !reduced.matches;
+    // Start the correction after the entrance or returning roller has cleared.
+    const lines = reduced.matches ? 'still' : 'cycling';
+    if (ready && title.dataset.lines !== lines) title.dataset.lines = lines;
     if (canPlay && (landedAt === undefined || now - landedAt >= 1.1)) court.prepare();
     if (landedAt !== undefined && !reduced.matches) {
       const frame = 55 + Math.max(0, Math.floor((now - landedAt) * 60));
