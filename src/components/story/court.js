@@ -5,7 +5,7 @@ import { courtCamera } from './choreography';
 // One silent take per settled cover visit. The original ball, pass, character
 // and effects are all in the same 60 Hz exposure table.
 export function createCourt(panel, ctx, player) {
-  let request, clip, start, hold, done = false;
+  let request, clip, start, hold, lastPull, done = false;
 
   function prepare() {
     if (request || done) return;
@@ -23,7 +23,7 @@ export function createCourt(panel, ctx, player) {
       panel.style.removeProperty('--court');
     }
     request?.abort();
-    request = clip = start = hold = undefined;
+    request = clip = start = hold = lastPull = undefined;
     done = !reset;
   }
   function draw(now, mark, scene, idle) {
@@ -36,17 +36,20 @@ export function createCourt(panel, ctx, player) {
       start = now;
       panel.dataset.playing = '';
     }
-    const tick = (now - start) * FPS - 48;
+    const tick = (now - start) * FPS;
     if (tick >= clip.length) {
       stop();
       return false;
     }
     try {
-      clip.advance(Math.max(0, Math.floor(tick)));
+      clip.advance(Math.floor(tick));
       const cel = clip.current();
       if (!cel) return false;
       const camera = courtCamera(scene.width, scene.height, mark, tick, clip.length);
-      panel.style.setProperty('--court', camera.pull);
+      if (camera.pull !== lastPull) {
+        panel.style.setProperty('--court', camera.pull);
+        lastPull = camera.pull;
+      }
       ctx.clearRect(0, 0, scene.width, scene.height);
       const view = player.setStage(camera.x, camera.floor, camera.height);
       drawPerformance(ctx, view, true, cel);

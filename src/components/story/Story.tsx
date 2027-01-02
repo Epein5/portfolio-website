@@ -235,13 +235,11 @@ export default function Story({ active, painting, signature }: Props) {
             <div className="cover-panel">
               <div className="cover-sun" />
               <div className="cover-dots" />
+              <div className="court-skyline" />
               <div className="cover-city" />
               <div className="cover-rays" />
-              <div className="cover-rooftop" />
-              <div className="cover-court" aria-hidden="true">
-                <div className="court-sun" />
-                <div className="court-skyline" />
-                <div className="court-fence" />
+              <div className="court-fence" />
+              <div className="cover-rooftop">
                 <div className="court-floor" />
               </div>
               <div className="cover-title">

@@ -286,20 +286,32 @@ test("the front trainer stays planted as the arrival drawings shift weight onto 
   }
 });
 
-test("the court camera holds steady through the shot and returns to the rooftop mark", () => {
+test("the hand sign starts on the roof, the camera pulls back with the smoke and holds for the run", () => {
   for (const [w, h] of viewports) {
     const mark = coverMark(w, h);
     const shot = tick => courtCamera(w, h, mark, tick, 588);
-    assert.deepEqual(shot(-48), { ...mark, pull: 0 });
-    assert.deepEqual(shot(588), shot(-48));
-    const wide = shot(6);
+    assert.deepEqual(shot(0), { ...mark, pull: 0 });
+    assert.deepEqual(shot(6), shot(0));
+    assert.deepEqual(shot(588), shot(0));
+    assert.ok(shot(25).pull > 0 && shot(25).pull < .3, "stay close until the first puff");
+    assert.ok(shot(40).pull > .6 && shot(40).pull < 1, "move through the smoke");
+    const wide = shot(61);
     assert.equal(wide.pull, 1);
     assert.ok(wide.height > 0 && wide.height < mark.height);
     // The released ball reaches 1.425 standing heights above the court.
     assert.ok(wide.floor - 1.425 * wide.height > Math.max(.09 * h, 42));
     assert.ok(wide.floor < h * .9);
-    for (let tick = 7; tick <= 540; tick++) assert.deepEqual(shot(tick), wide);
-    for (let tick = -47; tick <= 6; tick++) assert.ok(shot(tick).height <= shot(tick - 1).height);
+    for (let tick = 62; tick <= 540; tick++) assert.deepEqual(shot(tick), wide);
+    for (let tick = 1; tick <= 61; tick++) {
+      const camera = shot(tick);
+      assert.ok(camera.height <= shot(tick - 1).height);
+      assert.ok(camera.pull - shot(tick - 1).pull < .035, "no abrupt zoom");
+      const top = h < 400 ? 37 : Math.max(.09 * h, 42);
+      const bottom = h < 400 ? 37 : Math.max(.1 * h, 40);
+      const panel = h - top - bottom;
+      const edge = (1 - camera.pull) * (mark.floor - .015 * panel) + camera.pull * (top + .68 * panel);
+      assert.ok(camera.floor > edge && camera.floor < h - bottom, "shoes stay on the expanding roof");
+    }
     for (let tick = 541; tick <= 588; tick++) assert.ok(shot(tick).height >= shot(tick - 1).height);
   }
 });

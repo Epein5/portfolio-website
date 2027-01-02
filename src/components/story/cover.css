@@ -8,62 +8,104 @@
 .cover-panel {
   --paper: #faf6e9;
   --ink: #11110f;
+  --court: 0;
+  --close: calc(1 - var(--court));
+  --roof-top: calc(var(--cover-floor) - max(9dvh, 42px) - 1.5cqh);
+  --edge: calc(var(--close) * var(--roof-top) + var(--court) * 68cqh);
+  --side: 52cqw;
+  --inset: max(0, 1 - var(--court) * 1.65);
+  --ledge: calc(var(--inset) * var(--inset));
   position: absolute;
   inset: max(9%, 42px) 2% max(10%, 40px);
   overflow: hidden;
+  isolation: isolate;
   background: var(--paper);
   container-type: size;
   outline: clamp(3px, 0.38vw, 7px) solid var(--ink);
   outline-offset: -1px;
 }
-.cover-panel > * {
+.cover-panel > *, .cover-panel::before, .cover-panel::after {
   position: absolute;
   pointer-events: none;
 }
+/* One sky and one sun throughout the move. The light starts changing
+   during the hand sign, before the skyline crests the back of the roof. */
+.cover-panel::before {
+  content: '';
+  inset: 0;
+  background: linear-gradient(175deg, #655ba9 0%, #e17a91 25%, #ffad64 48%, #ffe98b 66%);
+  opacity: var(--court);
+}
 .cover-sun {
-  width: min(43cqw, 79cqh);
+  --day-size: min(43cqw, 79cqh);
+  --dusk-size: min(35cqw, 59cqh);
+  --day-center: 44cqh;
+  --dusk-base: 63cqh;
+  width: calc(var(--close) * var(--day-size) + var(--court) * var(--dusk-size));
   aspect-ratio: 1;
   left: 72%;
-  top: 44%;
+  top: calc(var(--close) * var(--day-center) + var(--court) * (var(--dusk-base) - var(--dusk-size) / 2));
   transform: translate(-50%, -50%);
   border-radius: 50%;
+  overflow: hidden;
+}
+.cover-sun::before, .cover-sun::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.cover-sun::before {
   background: #ffd111;
+  opacity: min(1, var(--close) * 2);
+}
+.cover-sun::after {
+  background: #ffe981;
+  opacity: min(1, var(--court) * 2);
+  mask-image: linear-gradient(#000 62%, transparent 62% 63%, #000 63% 71%, transparent 71% 73%, #000 73% 79%, transparent 79% 82%, #000 82% 88%, transparent 88% 92%, #000 92%);
 }
 .cover-dots {
   inset: 0;
+  opacity: var(--close);
   background: radial-gradient(#11110f 0.8px, transparent 1.2px) 0 0 / 5px 5px;
   mask-image: radial-gradient(ellipse farthest-side at 70% 68%, #000 5%, transparent 85%);
 }
 .cover-city {
   inset: 9% 0 0;
   background: url('/story/city.svg') center / 100% 100% no-repeat;
+  transform: translateY(calc(var(--court) * 41cqh));
 }
 .cover-rays {
   inset: 0;
   background: url('/story/rays.svg') center / 100% 100% no-repeat;
+  scale: calc(1 + var(--court) * .5);
+  opacity: max(0, 1 - var(--court) * 1.7);
 }
+/* As the camera backs up the same ledge widens under his feet. The
+   baseline of the fence follows its far edge in both directions. */
 .cover-rooftop {
-  position: absolute;
-  right: -1%;
-  width: 49%;
-  top: calc(var(--cover-floor) - max(9dvh, 42px) - 1.5cqh);
-  bottom: -2%;
+  --depth: calc((102cqh - var(--edge)) * (.32 + .68 * var(--court)));
+  inset: 0 -1% auto calc(var(--ledge) * var(--side));
+  height: 34cqh;
+  translate: 0 var(--edge);
   background: var(--ink);
-  clip-path: polygon(6% 0, 100% 0, 100% 100%, 0% 100%);
+  clip-path: polygon(calc(6% * var(--ledge)) 0, 100% 0, 100% 100%, 0 calc(102cqh - var(--edge)));
 }
 .cover-rooftop::before,
 .cover-rooftop::after {
   content: '';
   position: absolute;
-  inset: 3px 0 68%;
-  background: var(--paper);
-  clip-path: polygon(7% 0, 100% 0, 100% 100%, 3% 100%);
+  inset: 3px 0 auto;
+  height: calc(var(--depth) - 3px);
+  background: color-mix(in srgb, var(--paper), #f98c57 calc(100% * var(--court)));
+  clip-path: polygon(calc(7% * var(--ledge)) 0, 100% 0, 100% 100%, calc(3% * var(--ledge)) 100%);
 }
 .cover-rooftop::after {
-  inset: 35% 0 0;
+  inset: calc(var(--depth) + 3px) 0 0;
+  height: auto;
   background: repeating-linear-gradient(-60deg, #faf6e982 0 1px, transparent 1px 6px);
 }
 .cover-title {
+  z-index: 1;
   top: 40%;
   left: max(5%, calc(29% - 48cqh));
   width: min(48cqw, 96cqh);
@@ -249,15 +291,17 @@
     transform: translate(-50%, -50%) rotate(-6deg);
   }
   .cover-sun {
-    top: 65%;
-    width: min(85cqw, 55cqh);
-    left: 52%;
+    --day-size: min(85cqw, 55cqh);
+    --dusk-size: min(78cqw, 50cqh);
+    --day-center: 65cqh;
+    --dusk-base: 61cqh;
+    left: calc(52% + var(--court) * 5%);
   }
   .cover-city {
     inset: 29% -16% 0 -85%;
   }
-  .cover-rooftop {
-    width: 81%;
+  .cover-panel {
+    --side: 20cqw;
   }
 }
 @media (1/2 < aspect-ratio <= 1/1) and (max-width: 480px) {
@@ -297,8 +341,10 @@
   }
 }
 @media (max-height: 399px) {
-  .cover-panel { inset-block: 37px; }
-  .cover-rooftop { top: calc(var(--cover-floor) - 37px - 1.5cqh); }
+  .cover-panel {
+    inset-block: 37px;
+    --roof-top: calc(var(--cover-floor) - 37px - 1.5cqh);
+  }
 }
 #cinema[data-opening] .cover-title {
   translate: calc((var(--print) - 1) * 13vw) calc((1 - var(--print)) * 5vh) !important;
@@ -307,7 +353,7 @@
   translate: 0 calc((1 - var(--print)) * 12vh) !important;
 }
 #cinema[data-opening] .cover-rooftop {
-  translate: 0 var(--roof-lift, 0px);
+  transform: translateY(var(--roof-lift, 0px));
 }
 /* The still portrait is also the no-animation and slow-network fallback. */
 #cinema:not([data-opening]) #ink:has(#cover-rest[hidden]):has(#cover-actor[hidden])::after {
@@ -321,49 +367,33 @@
   background: url('/story/poses/stand.webp') center / contain no-repeat;
 }
 
-/* The cover pulls back in three planes. Keep its lettering above the skyline. */
-.cover-panel {
-  --court: 0;
-}
-.cover-court {
-  visibility: hidden;
-  inset: 0;
-  isolation: isolate;
-  opacity: min(1, var(--court) * 1.65);
-  background: linear-gradient(175deg, #655ba9 0%, #e17a91 25%, #ffad64 48%, #ffe98b 66%);
-}
-.cover-panel[data-playing] .cover-court {
-  visibility: visible;
-}
-.cover-court > * {
-  position: absolute;
-}
-.cover-court::after {
+.cover-panel::after {
   content: '';
-  position: absolute;
   inset: 0;
   background: radial-gradient(#241741 16%, transparent 20%) 0 0 / 4px 4px;
-  opacity: .22;
+  opacity: calc(.22 * var(--court));
   mask-image: linear-gradient(159deg, black, transparent 46%, transparent 68%, black);
 }
-.court-sun {
-  width: min(35cqw, 59cqh);
-  aspect-ratio: 1;
-  left: 72%;
-  bottom: 37%;
-  border-radius: 50%;
-  background: #ffe981;
-  transform: translate(-50%, calc((var(--court) - 1) * 22%));
-  mask-image: linear-gradient(#000 62%, transparent 62% 63%, #000 63% 71%, transparent 71% 73%, #000 73% 79%, transparent 79% 82%, #000 82% 88%, transparent 88% 92%, #000 92%);
-}
+/* Keep the painted ridge behind the ink until the roof hides the city.
+   The fence comes up from behind the deck as the camera settles. */
 .court-skyline {
   inset: 0 0 31%;
   background: url('/story/court-skyline.svg') center bottom / 100% 100% no-repeat;
   transform-origin: 70% 100%;
-  scale: calc(1.25 - var(--court) * .25);
+  scale: calc(1 + var(--close) * .12);
+  translate: 0 calc(var(--close) * 36cqh);
+  opacity: min(1, var(--court) * 3);
+}
+/* Continue the silhouettes into the narrow gap left of the growing ledge. */
+.court-skyline::after {
+  content: '';
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 32cqh;
+  background: #30274a;
 }
 .court-fence {
-  inset: auto 0 31%;
+  inset: 0 0 auto;
   height: 15%;
   color: #302247;
   border-block: max(2px, .45cqh) solid;
@@ -371,17 +401,23 @@
     linear-gradient(90deg, transparent 49%, currentColor 49% 51%, transparent 51%) center / max(10cqw, 9cqh) 100%,
     repeating-linear-gradient(45deg, #2a204472 0 1px, transparent 1px max(7px, 1.2cqh)),
     repeating-linear-gradient(-45deg, #2a204472 0 1px, transparent 1px max(7px, 1.2cqh));
-  translate: 0 calc((1 - var(--court)) * 100%);
+  translate: 0 calc(var(--edge) - 14cqh * max(0, var(--court) * 1.7 - .7));
+  clip-path: inset(0 0 0 calc(var(--ledge) * (var(--side) + 4cqw)));
+  opacity: clamp(0, var(--court) * 4 - 1.6, 1);
 }
 .court-floor {
-  inset: 68% 0 0;
+  position: absolute;
+  inset: 0 1cqw 2cqh auto;
+  width: 100cqw;
   background: #eb7855 url('/story/court.svg') center / clamp(100%, 161cqh, 210%) 100% no-repeat;
-  transform-origin: 66% 38%;
-  scale: calc(1.75 - var(--court) * .75);
+  transform-origin: 66% 0;
+  scale: calc(1 + var(--close) * .45) 1;
+  clip-path: inset(0 0 max(0px, 32cqh - var(--depth)) 0);
+  opacity: clamp(0, var(--court) * 2 - .45, 1);
+  z-index: 1;
 }
 .cover-panel[data-playing] .cover-title {
-  transform-origin: left center;
-  transform: translate(0, calc(-50% - var(--court) * 22cqh)) rotate(-6deg) scale(calc(1 - var(--court) * .45));
+  transform: translate(calc(var(--court) * -22.5%), calc(-50% - var(--court) * 22cqh)) rotate(-6deg) scale(calc(1 - var(--court) * .45));
 }
 .cover-panel[data-playing] ~ #cover-actor {
   clip-path: inset(max(9%, 42px) 2% max(10%, 40px));
@@ -390,13 +426,7 @@
   .court-skyline {
     background-size: cover;
   }
-  .court-sun {
-    left: 57%;
-    bottom: 39%;
-    width: min(78cqw, 50cqh);
-  }
   .cover-panel[data-playing] .cover-title {
-    transform-origin: center;
     transform: translate(-50%, calc(-50% - var(--court) * var(--court-lift, 8cqh))) rotate(-6deg) scale(calc(1 - var(--court) * .31));
   }
 }

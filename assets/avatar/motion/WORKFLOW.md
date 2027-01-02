@@ -14,6 +14,12 @@ The review runs for 6,976 ticks at 60 Hz. The page retains the interactive handw
 | guitar | 2108–6387 | 4,280 | Summon, capo, instrumental, hold, exit. First note at local tick 653. |
 | basketball | 6388–6975 | 588 | Hand sign, pass, crossovers, spin, teleport, shot and recovery. |
 
+### Story cover camera
+
+The cover plays the original 588 basketball exposures at 60 Hz after the greeting. The first drawing starts on the rooftop without an extra freeze. The camera pulls back between local ticks 6 and 61, passing through the smoke at 25–60. The roof edge, daylight, sun, skyline and lettering use the same camera progress. Hold the wide view through tick 540 and return during the final 48 standing exposures. No drawings or packed timings changed.
+
+Run `npm run test:story` to check the framing. On phone and desktop, check the hand sign at roof height, the first puff at the shoes, the run in from the left and the return to the cover. Check that leaving the cover dismisses the court.
+
 The 3,223 interpolated positions use 1,980 distinct RIFE estimates. Other ticks intentionally hold a drawing or display an original, including all 109 guitar cues and all four three-drawing flickers. The [performance guide](../basanta/performance/WORKFLOW.md) gives the source frame numbers. Convert a source cue to its local web tick with `Math.round(frame * 60 / sourceFps)`. The 24 Hz units in the entrance geometry still position the airborne body, ink and effects.
 
 ## How to reproduce the take

@@ -164,10 +164,11 @@ export function drawLandingKey(ctx, sheet, mark, frame) {
   drawPose(ctx, sheet, 9 + i, mark.x, y, mark.height, 456);
 }
 
-// The last 48 basketball exposures hold the same portrait as the cover.
-// Use those frames to come home, after the jump and follow-through.
+// Let him make the sign on the roof. The smoke starts on 25 and conceals
+// him by 40. Be wide before the runner enters from the left on 61.
+// The last 48 exposures hold the front portrait for the return trip.
 export function courtCamera(w, h, mark, tick, length) {
-  const fraction = Math.max(0, Math.min(1, (tick + 48) / 54, (length - tick) / 48));
+  const fraction = Math.max(0, Math.min(1, (tick - 6) / 55, (length - tick) / 48));
   const pull = fraction ** 3 * (fraction * (fraction * 6 - 15) + 10);
   const move = (from, to) => from + pull * (to - from);
   const floor = Math.min(h * .752, mark.floor);
