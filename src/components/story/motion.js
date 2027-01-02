@@ -22,7 +22,6 @@ export function CharacterStage($, signal, reduced, invalidate) {
     pending = {};
   const person = $('#person'),
     prompt = $('#laptop-mark'),
-    heart = $('.pixel-heart'),
     watchButton = $('.light-watch'),
     note = $('.watch-note');
   const streak = new Image(),
@@ -170,7 +169,7 @@ export function CharacterStage($, signal, reduced, invalidate) {
     atRest,
   );
   function clearIdle() {
-    hidePrompt();
+    if (!prompt.hidden) prompt.hidden = true;
     if (!settled && watchButton.hidden) return;
     if (settled) idle?.stop();
     settled = false;
@@ -178,22 +177,6 @@ export function CharacterStage($, signal, reduced, invalidate) {
     delete stage.dataset.nap;
     person.hidden = watchButton.hidden = true;
   }
-  function hidePrompt() {
-    if (prompt.hidden) return;
-    prompt.hidden = true;
-    heart.getAnimations().forEach(animation => animation.cancel());
-  }
-  function sendHeart() {
-    if (prompt.hidden || reduced.matches || heart.getAnimations().length) return;
-    heart.animate([
-      { opacity: 0, transform: 'translate(0, -1em) scale(.3)' },
-      { opacity: 1, transform: 'translate(-.55em, -2.7em) scale(1.25)', offset: .25 },
-      { opacity: 1, transform: 'translate(-.25em, -3.7em) scale(1)', offset: .67 },
-      { opacity: 0, transform: 'translate(-.8em, -5.1em) scale(.75)' },
-    ], { duration: 1150, easing: 'ease-out' });
-  }
-  prompt.addEventListener('pointerenter', sendHeart, { signal });
-  prompt.addEventListener('click', sendHeart, { signal });
   function activity() {
     quietSince = performance.now();
     if (stage.hasAttribute('data-nap')) {
@@ -244,7 +227,7 @@ export function CharacterStage($, signal, reduced, invalidate) {
     if (packs.arrival) frame('arrival', 0);
   }
   function resize() {
-    hidePrompt();
+    prompt.hidden = true;
     fit(canvas, ctx);
     fit(performanceCanvas, pc);
   }

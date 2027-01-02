@@ -168,32 +168,20 @@ main:has(#cinema[data-opening]) #mode[data-ready][data-theme="light"] {
 #laptop-mark {
   position: absolute;
   z-index: 3;
-  width: max(42px, 3em);
-  height: max(42px, 3em);
+  pointer-events: none;
   translate: -50% -50%;
   color: #fff8da;
 }
 #laptop-mark svg {
-  position: absolute;
-  left: 50%;
-  top: 50%;
+  display: block;
   width: 1em;
-  translate: -50% -50%;
-  pointer-events: none;
-}
-#laptop-mark .prompt {
   fill: none;
   stroke: currentColor;
   stroke-width: 3;
   transform: skew(14deg) rotate(-3deg);
 }
-#laptop-mark .prompt path:last-child {
+#laptop-mark path:last-child {
   animation: prompt-blink 1.2s steps(2, jump-none) infinite;
-}
-#laptop-mark .pixel-heart {
-  opacity: 0;
-  fill: #ff5142;
-  filter: drop-shadow(0 2px 0 #72283e);
 }
 @keyframes prompt-blink {
   from { opacity: 1; }

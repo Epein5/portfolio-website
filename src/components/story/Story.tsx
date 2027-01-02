@@ -182,16 +182,12 @@ export default function Story({ active, painting, signature }: Props) {
             />
           </div>
           <canvas id="arrival" className="surface" aria-hidden="true"></canvas>
-          <button id="laptop-mark" aria-label="Send up a pixel heart" hidden>
-            <svg className="prompt" aria-hidden="true" viewBox="0 0 24 16">
+          <span id="laptop-mark" aria-hidden="true" hidden>
+            <svg viewBox="0 0 24 16">
               <path d="m2 2 7 6-7 6" />
               <path d="M12 14h10" />
             </svg>
-            <svg className="pixel-heart" aria-hidden="true" viewBox="0 0 13 12">
-              <path d="M2 1h3v1h1v1h1V2h1V1h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V3h1V2h1Z" />
-              <path fill="#fff9e9" d="M2 3h2v1H3v1H2Z" />
-            </svg>
-          </button>
+          </span>
           <div id="person" aria-hidden="true">
             <canvas id="rest" width="887" height="1774"></canvas>
             <span className="sleeping">
