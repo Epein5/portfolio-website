@@ -108,6 +108,12 @@
     sans-serif;
   font-variant-numeric: tabular-nums;
 }
+#skip {
+  right: 3%;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.72;
+}
 @media (max-height: 495px) {
   #fx-audio {
     --drop: 16vh;
@@ -122,14 +128,9 @@
   #skip {
     top: 3px;
     bottom: auto;
-    right: 18%;
+    /* Reserve the switch's right inset, its widest size and a small gap. */
+    right: calc(3.6vw + 72px);
   }
-}
-#skip {
-  right: 3%;
-  font-size: 13px;
-  font-weight: 600;
-  opacity: 0.72;
 }
 #mode {
   position: absolute;
