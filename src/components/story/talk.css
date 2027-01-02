@@ -122,7 +122,7 @@
   --speaker-x: 27%;
   --speaker-floor: 81%;
 }
-#talk[data-scene='b-side'] {
+#talk[data-scene='side-quest'] {
   --speaker-x: 50%;
   --speaker-floor: 78.4%;
   --speaker-height: min(39vh, 46vw);
@@ -368,7 +368,7 @@
     --measure: 49vw;
     --speaker-floor: 81.5%;
   }
-  #talk[data-scene='b-side'] {
+  #talk[data-scene='side-quest'] {
     --speaker-x: 50%;
     --speaker-height: min(28vh, 65vw);
     --speaker-floor: 72%;
@@ -395,12 +395,12 @@
   #talk .talk-balloon::after {
     right: -14px;
   }
-  #talk:is([data-scene='b-side'], [data-scene='work']) .talk-balloon {
+  #talk:is([data-scene='side-quest'], [data-scene='work']) .talk-balloon {
     left: var(--speaker-x);
     bottom: calc(100% - var(--speaker-floor) + var(--speaker-height) + 3.4vh);
   }
-  #talk:is([data-scene='b-side'], [data-scene='work']) .talk-balloon::before,
-  #talk:is([data-scene='b-side'], [data-scene='work']) .talk-balloon::after {
+  #talk:is([data-scene='side-quest'], [data-scene='work']) .talk-balloon::before,
+  #talk:is([data-scene='side-quest'], [data-scene='work']) .talk-balloon::after {
     display: none;
   }
   #talk .voice-words {

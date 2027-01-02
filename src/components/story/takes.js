@@ -23,7 +23,7 @@ export function AfterHours(root, signal, prefs) {
   root.innerHTML = `
     <div class="ah-stage">
       <svg class="ah-art" aria-hidden="true">
-        <g class="ah-type"><text>B</text><text>SIDE</text></g>
+        <g class="ah-type"><text>SIDE</text><text>QUEST</text></g>
         <g class="ah-sound">
           <g class="ah-pop" fill="var(--ah-flash)">
             <polygon points="${rosette(23)}"/>
@@ -87,7 +87,7 @@ export function AfterHours(root, signal, prefs) {
     active = false,
     lastP = 0,
     lastT = 0,
-    manual = null;
+    burst = null;
   let paths = [],
     targets = [],
     posterSize = 0,
@@ -113,7 +113,9 @@ export function AfterHours(root, signal, prefs) {
       (floor - Math.max(h * 0.14, low ? 32 : 56)) / 0.906,
       w * (mobile ? 0.695 : 0.645),
     );
-    posterSize = Math.min(h * 0.881, (floor - h * 0.035) / 0.906, w * (portrait ? 1.075 : 0.777));
+    // At the peak of the burst, keep his hair below the Guitar / Sketches tabs.
+    const tabSpace = Math.max(h * 0.1, low ? 32 : height <= 540 ? 40 : 56);
+    posterSize = Math.min((floor - tabSpace) / 0.906, w * (portrait ? 1.075 : 0.777));
     const title = portrait
       ? [
           [0.033, 0.04, 0.934, 0.367],
@@ -178,7 +180,7 @@ export function AfterHours(root, signal, prefs) {
   function setActive(value) {
     if (active !== value) {
       if (!value) reels.stop();
-      manual = null;
+      burst = null;
       dirty = true;
     }
     active = value;
@@ -195,18 +197,18 @@ export function AfterHours(root, signal, prefs) {
     const t = still ? 0 : seconds;
     const byScroll = Math.min(clamp((p - 0.2) / 0.24), clamp((1 - p) / 0.15));
     let amount = still ? +(byScroll > 0.5) : byScroll;
-    if (manual) {
+    if (burst) {
       if (
-        (manual.from < 0.44 && p >= 0.44) ||
-        Math.abs(p - manual.from) > 0.17 ||
-        (p > 0.91 && p > manual.from + 0.01)
+        (burst.from < 0.44 && p >= 0.44) ||
+        Math.abs(p - burst.from) > 0.17 ||
+        (p > 0.91 && p > burst.from + 0.01)
       )
-        manual = null;
-      else if (still) amount = manual.goal;
+        burst = null;
+      else if (still) amount = burst.goal;
       else {
-        const age = seconds - manual.start;
-        const fold = manual.open * 0.285;
-        amount = age < fold ? manual.open * (1 - smooth(age / fold)) : clamp((age - fold - 0.075) / 0.82);
+        const age = seconds - burst.start;
+        const fold = burst.open * 0.285;
+        amount = age < fold ? burst.open * (1 - smooth(age / fold)) : clamp((age - fold - 0.075) / 0.82);
       }
     }
     if (still && !dirty && amount === previous) return;
@@ -267,12 +269,14 @@ export function AfterHours(root, signal, prefs) {
       el.style.transform = `translate3d(${px - width / 2}px,${py - tall / 2}px,0) rotate(${angle}deg) scale(${fly + arc * 0.056})`;
     }
   }
-  button.addEventListener('click', () => {
+  function replay() {
     if (!active) return;
-    manual = { from: lastP, start: lastT, open: lastAmount, goal: +(lastAmount < 0.5) };
+    const goal = prefs.matches && lastAmount >= 0.5 ? 0 : 1;
+    burst = { from: lastP, start: lastT, open: lastAmount, goal };
     dirty = true;
-    draw(lastP, lastT);
-  }, { signal });
+    if (prefs.matches) draw(lastP, lastT);
+  }
+  button.addEventListener('click', replay, { signal });
   function refresh() {
     if (!w || signal.aborted) return;
     resize(w, viewportHeight);
@@ -281,5 +285,5 @@ export function AfterHours(root, signal, prefs) {
   prefs.addEventListener('change', refresh, { signal });
   document.fonts.ready.then(refresh);
   setActive(false);
-  return { resize, draw, setActive, reels };
+  return { resize, draw, setActive, replay, reels };
 }

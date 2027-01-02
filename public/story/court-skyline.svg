@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 630" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <pattern id="windows" width="18" height="13" patternUnits="userSpaceOnUse">
+      <path fill="#ffad70" d="M1 1h4v6H1zM9 1h4v6H9z"/>
+    </pattern>
+    <pattern id="bands" width="24" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 0h22v5H0z" fill="#f69779"/>
+    </pattern>
+    <g id="tower">
+      <path fill="#4c3860" d="M0 0h81v-196H0zM8-196v-10h43v10m-17-10v-28h2v28"/>
+      <path fill="#804568" d="M1-194h21V0H1z"/>
+      <path fill="url(#windows)" d="M26-186h48v150H26z" opacity=".8"/>
+      <path stroke="#34294e" stroke-width="3" d="M-2-195h86M0-140h81M0-137h81"/>
+    </g>
+    <g id="roof">
+      <path fill="#49365b" d="M0 0v-112h18v-12h15v-9h21v20h23v-33h19v34h11V0z"/>
+      <path fill="#97506a" d="M84 0v-110h23V0z"/>
+      <path fill="url(#bands)" d="M7-105h70v83H7z" opacity=".64"/>
+      <path fill="#453356" d="M3-89h75v15H3zm25-20h6v64h-6z"/>
+    </g>
+    <g id="block">
+      <use href="#tower" transform="translate(52) scale(.82 .9)"/>
+      <use href="#roof" transform="translate(2) scale(.73 .98)"/>
+      <use href="#tower" transform="translate(126) scale(.69 .55)"/>
+      <use href="#roof" transform="translate(165) scale(.83 1.16)"/>
+      <path fill="#30274a" d="M-2 0v-79h38v14h17v-7h18v18h29v-32h39v18h41v18h54v-42h28V0z"/>
+      <path fill="url(#windows)" d="M2-58h68v24H2zm100-21h34v28h-34z"/>
+    </g>
+    <g id="birds" fill="#422b4c">
+      <path d="M0 0q9-3 16 4 7-10 17-9-11 1-16 14Q9 0 0 0M45 14q6-1 10 3 5-8 14-8-9 3-13 12-4-5-11-7M-18 25q6-1 11 4 4-6 10-6-5 2-10 10-4-6-11-8"/>
+    </g>
+  </defs>
+  <g fill="#ffd8a3">
+    <path d="M0 73l124 29-45-1 203 40-140-13 109 20L0 122zm1600-56-164 42 43-1-256 61 135-20-37 11 279-41z"/>
+    <path d="m0 237 169 26 53-1 364 60-283-30-114-5 75 16L0 276zm1600-103-193 58-42 1-385 101 254-50-55 17 234-44-52 16 239-45z" opacity=".9"/>
+    <path d="M0 370l367 5 247 15-294-6-320 9zm1600-104-400 51-55 2-261 36 322-31-20 7 414-39z"/>
+    <path d="m503 42 363 81-167-33zM1313 143l-225 71 189-57zM0 158l250 44-114-12L0 180z"/>
+  </g>
+  <use href="#birds" transform="translate(875 195) scale(.91)"/>
+  <use href="#birds" transform="translate(1286 268) scale(.56)"/>
+  <path fill="#bb6078" d="M0 273l125 27 25 20 57-1 61 31 48-5 109 55 81-10 72 21 107-29 37 8 46-11 90 27 105-32 44 7 72-32 31 7 85-43 23 5 76-22 72 4 61-36 31 5 90-51 93-10 96-34v455H0z"/>
+  <path fill="#86537a" d="M0 235l136 68 23-6 46 29 81 23 78 52 40-1 40 26 54-1 58 27 37-2 64 15 79-21 94 26 87-24 27 4 77-30 33 4 83-38 62 3 46-30 110-22 50-29 32 8 101-45 32 4 91-37v396H0z"/>
+  <path fill="#673e68" d="M0 362h48v22h21v-9h44v12h15v22h34v27h12v-11h42v-41h34v29h40v19h31v37h64v-19h26v-5h32v24h26v-32h21v-22h21v30h46v28h31v-17h57v21h18v-13h50v-30h29v23h32v44h176v-13h63v-18h19v-32h51v12h33v-33h49v16h20v-37h33v-15h21v38h32v-11h49v-31h32v-12h26v35h29v14h30v-39h42v-37h33v-25h42v28h78v-65h103v391H0z"/>
+  <g transform="translate(0 630)">
+    <use href="#block" transform="translate(-30) scale(1.1 1.32)"/>
+    <use href="#block" transform="translate(480) scale(-.89 .93)"/>
+    <use href="#block" transform="translate(449) scale(.74 .77)"/>
+    <use href="#block" transform="translate(624) scale(.94 .56)"/>
+    <use href="#block" transform="translate(1071) scale(-.88 .79)"/>
+    <use href="#block" transform="translate(1046) scale(1.05 .92)"/>
+    <use href="#block" transform="translate(1304) scale(1.2 1.39)"/>
+  </g>
+</svg>

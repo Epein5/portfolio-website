@@ -22,6 +22,24 @@ export function coverMark(w, h) {
   return { x, floor, height };
 }
 
+// The traveller's frame origin is its shoe mark (480, 946). The seated
+// drawing rests on row 560 and has its watch at (580, 438) on the same grid.
+export function workMark(w, h) {
+  const portrait = w <= h;
+  const size = Math.min(h * (portrait ? .38 : .49), w * (portrait ? .62 : .46));
+  const seat = h * (portrait ? .675 : .61);
+  return [w * (portrait ? .75 : .735), seat + size * (946 - 560) / 960, size];
+}
+
+export function laptopAnchors([x, y, size]) {
+  const unit = size / 960;
+  return {
+    seat: y - (946 - 560) * unit,
+    watchX: x + (580 - 480) * unit,
+    watchY: y - (946 - 438) * unit,
+  };
+}
+
 export function approach(width, mark) {
   const { x, floor, height } = mark;
   // Leave room for a full roll from heel to toe and a forward knee drive.
@@ -144,4 +162,19 @@ export function drawLandingKey(ctx, sheet, mark, frame) {
   const i = grounded.findLastIndex((slot) => slot <= frame);
   const y = mark.floor + soleCorrection(grounded[i], mark.height);
   drawPose(ctx, sheet, 9 + i, mark.x, y, mark.height, 456);
+}
+
+// The last 48 basketball exposures hold the same portrait as the cover.
+// Use those frames to come home, after the jump and follow-through.
+export function courtCamera(w, h, mark, tick, length) {
+  const fraction = Math.max(0, Math.min(1, (tick + 48) / 54, (length - tick) / 48));
+  const pull = fraction ** 3 * (fraction * (fraction * 6 - 15) + 10);
+  const move = (from, to) => from + pull * (to - from);
+  const floor = Math.min(h * .752, mark.floor);
+  return {
+    pull,
+    x: move(mark.x, w * (w <= h ? .51 : .65)),
+    floor: move(mark.floor, floor),
+    height: move(mark.height, Math.max(1, Math.min(h * .36, w * .49, mark.height * .7, (floor - 42) / 1.45))),
+  };
 }

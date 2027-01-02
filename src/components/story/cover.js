@@ -1,4 +1,5 @@
 import { drawArrival, FRAME, RUN } from '@/lib/entrance/draw';
+import { createCourt } from './court';
 import { createIdle } from '@/lib/entrance/idle';
 import { loadGreeting } from '@/lib/voice/cached-greeting';
 import { playReply } from '@/lib/voice/transport';
@@ -11,6 +12,7 @@ export function createCover($, player, signal, reduced) {
   const canvas = $('#cover-actor');
   const ctx = canvas.getContext('2d');
   const rest = $('#cover-rest');
+  const court = createCourt($('.cover-panel'), ctx, player);
   const title = $('.cover-title');
   const city = $('.cover-city');
   const welcome = $('.cover-welcome');
@@ -53,7 +55,12 @@ export function createCover($, player, signal, reduced) {
     ctx.imageSmoothingQuality = 'high';
     lastProgress = undefined;
   }
+  function skipCourt() {
+    if (court.playing) canvas.hidden = true;
+    court.stop();
+  }
   function pause() {
+    court.stop(true);
     if (welcomeTimer !== undefined) stopGreeting();
     if (standing) idle?.stop();
     standing = false;
@@ -74,13 +81,15 @@ export function createCover($, player, signal, reduced) {
     // Contact is frame 55. He looks up to wave at frame 121.
     welcomeTimer = setTimeout(greet, (121 - 55) * 1000 / 60);
   }
-  function draw(progress, now, hidden) {
+  function draw(progress, now, hidden, settled = false) {
     if (lastProgress !== progress) {
       title.style.translate = -progress * 14 + '% ' + progress ** 2 * 65 + 'cqh';
       city.style.translate = '0 ' + progress ** 2 * 18 + '%';
       lastProgress = progress;
     }
     if (hidden) return pause();
+    const canPlay = settled && !reduced.matches && !document.hidden && !stage.hasAttribute('data-opening');
+    if (canPlay && (landedAt === undefined || now - landedAt >= 1.1)) court.prepare();
     if (landedAt !== undefined && !reduced.matches) {
       const frame = 55 + Math.max(0, Math.floor((now - landedAt) * 60));
       if (frame < 258) {
@@ -99,6 +108,15 @@ export function createCover($, player, signal, reduced) {
       player.frame('arrival', 0);
       landedAt = undefined;
     }
+    // Finish the greeting before pulling back. A chapter wipe can carry
+    // a playing take up to the cut without briefly flashing the still pose.
+    if ((court.playing || (canPlay && welcome.hidden && welcomeTimer === undefined)) &&
+        court.draw(now, mark, scene, standing ? idle : null)) {
+      standing = false;
+      canvas.hidden = false;
+      rest.hidden = true;
+      return;
+    }
     if (standing) return;
     ctx.clearRect(0, 0, scene.width, scene.height);
     canvas.hidden = true;
@@ -110,10 +128,13 @@ export function createCover($, player, signal, reduced) {
   }
   signal.addEventListener('abort', () => {
     stopGreeting();
+    court.stop();
     idle?.stop(true);
   }, { once: true });
   return {
     resize, pause, draw, clear, land, greet, stopGreeting,
+    skipCourt,
+    get playing() { return court.playing; },
     get landing() { return landedAt !== undefined; },
     get mark() { return mark; },
   };

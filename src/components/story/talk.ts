@@ -125,7 +125,7 @@ export function StoryTalk(
   window.addEventListener("resize", fitWords, { signal });
 
   function layout() {
-    const scenes = ["cover", "the-lore", "work", "places", "b-side", "contact"];
+    const scenes = ["cover", "the-lore", "work", "places", "side-quest", "contact"];
     root.dataset.scene = scenes[Number(cinema.dataset.shot)] ?? "cover";
     fitWords();
   }

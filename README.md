@@ -11,11 +11,13 @@ Open [the portfolio](http://localhost:3000). Tap during the countdown for sound 
 
 ## Illustrated story
 
-Select a chapter or advance one chapter at a time with the bottom button, a swipe, a scroll or the arrow keys. **The Lore** goes from “Seven years ago” and “Hello, world.” straight to Work on the next scroll. **B-Side** shows seven guitar prints. Hover to play a recording inside its print. Click or tap to bring it to the center with a timeline, play/pause button and Instagram link. Each print remembers its place until the page reloads. Escape returns to the gallery. The star repeats the spread. **Sketches** shows eight drawings. Open one and use the arrows or swipe to browse all 17. Each gallery links to its Instagram profile in the lower left, and each enlarged print links to the original post. The top-right switch paints the résumé and returns to the same chapter.
+Select a chapter or advance one chapter at a time with the bottom button, a swipe, a scroll or the arrow keys. **The Lore** goes from “Seven years ago” and “Hello, world.” straight to Work on the next scroll. **Side Quest** shows seven guitar prints. Hover to play a recording inside its print. Click or tap to bring it to the center with a timeline, play/pause button and Instagram link. Each print remembers its place until the page reloads. Escape returns to the gallery. The star repeats the spread. **Sketches** shows eight drawings. Open one and use the arrows or swipe to browse all 17. Each gallery links to its Instagram profile in the lower left, and each enlarged print links to the original post. The top-right switch paints the résumé and returns to the same chapter.
+
+Leave the cover open after the greeting to see the sunset basketball court. Escape skips the play and returns to the rooftop.
 
 The rooftop wave brings up a speech balloon once. Enabling sound during the signature preloads [Aayush’s 2.5-second Fish Audio greeting](public/story/greetings/welcome-34719c3b69.mp3) for that moment. Leaving the cover stops the greeting. The homepage never requests microphone access or live speech generation. The recording is cached for one year, so give any replacement a new filename and update [the matching caption](src/lib/voice/cached-greeting.ts).
 
-Set `showPlaces` in [Story](src/components/story/Story.tsx) to restore the Singapore chapter. With it off, Work goes straight to B-Side. Keep matching MP4 and JPG files under each [Reel ID](src/data/performances.ts) in `public/board/takes/`. The player requests only the selected recording, then moves the same video element into the dialog.
+Set `showPlaces` in [Story](src/components/story/Story.tsx) to restore the Singapore chapter. With it off, Work goes straight to Side Quest. Keep matching MP4 and JPG files under each [Reel ID](src/data/performances.ts) in `public/board/takes/`. The player requests only the selected recording, then moves the same video element into the dialog.
 
 The [story player](src/components/story/Story.tsx) uses the [entrance timing and source notes](assets/avatar/motion/STORY.md). Run `npm run test:story` to check the walk, contact points and guitar recordings.
 

@@ -15,6 +15,7 @@ import "./sketch.css";
 
 // Restore the Marina Bay chapter and its navigation together.
 const showPlaces = false;
+const galleryName = "Side Quest";
 const galleryProfiles = [
   { tab: "Guitar", href: performanceProfile },
   { tab: "Sketches", href: sketchProfile },
@@ -115,7 +116,7 @@ export default function Story({ active, painting, signature }: Props) {
               <br />
               <em>world.</em>
             </h2>
-            <p>That was my first line of code. These days I build the whole thing.</p>
+            <p>This was the first line of code. That’s when it all started.</p>
           </section>
           <section className="copy" id="work" aria-label="Work" inert>
             <div className="kicker">
@@ -181,6 +182,16 @@ export default function Story({ active, painting, signature }: Props) {
             />
           </div>
           <canvas id="arrival" className="surface" aria-hidden="true"></canvas>
+          <button id="laptop-mark" aria-label="Send up a pixel heart" hidden>
+            <svg className="prompt" aria-hidden="true" viewBox="0 0 24 16">
+              <path d="m2 2 7 6-7 6" />
+              <path d="M12 14h10" />
+            </svg>
+            <svg className="pixel-heart" aria-hidden="true" viewBox="0 0 13 12">
+              <path d="M2 1h3v1h1v1h1V2h1V1h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V3h1V2h1Z" />
+              <path fill="#fff9e9" d="M2 3h2v1H3v1H2Z" />
+            </svg>
+          </button>
           <div id="person" aria-hidden="true">
             <canvas id="rest" width="887" height="1774"></canvas>
             <span className="sleeping">
@@ -199,7 +210,7 @@ export default function Story({ active, painting, signature }: Props) {
             <time></time> in Kathmandu
           </span>
           <canvas id="effects" className="surface" aria-hidden="true"></canvas>
-          <div id="extras" role="tablist" aria-label="B-Side" hidden>
+          <div id="extras" role="tablist" aria-label={galleryName} hidden>
             <button id="strings" role="tab" aria-selected="true" aria-controls="takes">
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M9 17V6l12-3v12M9 10l12-3" />
@@ -218,7 +229,7 @@ export default function Story({ active, painting, signature }: Props) {
           <section className="surface" id="takes" role="tabpanel" aria-labelledby="strings" inert></section>
           <section id="sketches" className="surface" inert role="tabpanel" aria-labelledby="art"></section>
           <section id="showtime" className="surface" inert aria-label="Guitar performance">
-            <div className="stage-title" />
+            <div className="stage-title" aria-hidden="true">{galleryName}</div>
             <div className="stage-floor" />
             <canvas className="surface" id="performance"></canvas>
             <button id="back-to-set">← Back to guitar</button>
@@ -231,6 +242,12 @@ export default function Story({ active, painting, signature }: Props) {
               <div className="cover-city" />
               <div className="cover-rays" />
               <div className="cover-rooftop" />
+              <div className="cover-court" aria-hidden="true">
+                <div className="court-sun" />
+                <div className="court-skyline" />
+                <div className="court-fence" />
+                <div className="court-floor" />
+              </div>
               <h1 aria-label="Aayush Gautam" className="cover-title" />
             </div>
             <canvas id="cover-rest" width="887" height="1774" aria-hidden="true" hidden />
@@ -250,7 +267,7 @@ export default function Story({ active, painting, signature }: Props) {
             <button data-to="1">The lore</button>
             <button data-to="2">Work</button>
             {showPlaces && <button data-to="3">Places</button>}
-            <button data-to="4">B-Side</button>
+            <button data-to="4">{galleryName}</button>
             <button data-to="5">Contact</button>
           </nav>
         </header>

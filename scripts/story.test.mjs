@@ -3,9 +3,11 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
+import { drawWork, workFrame } from "../src/components/story/work.js";
 import {
   approach,
   coverMark,
+  courtCamera,
   DESCENT,
   drawDescent,
   drawLandingKey,
@@ -13,8 +15,10 @@ import {
   drawWalk,
   KICK_LEAD,
   LANDING,
+  laptopAnchors,
   LEAD,
   soleCorrection,
+  workMark,
 } from "../src/components/story/choreography.js";
 
 const viewports = [
@@ -27,6 +31,54 @@ const viewports = [
   [3440, 980],
 ];
 const walkSheet = { naturalWidth: 1920 };
+
+test("Work plays the approach once, then types and blinks without moving the laptop", async () => {
+  const file = fileURLToPath(new URL("../public/story/work.webp", import.meta.url));
+  const { data, info } = await sharp(file).extractChannel("alpha").raw().toBuffer({ resolveWithObject: true });
+  assert.deepEqual([info.width, info.height], [448 * 5, 512 * 6]);
+  const frames = Array.from({ length: 720 }, (_, i) => workFrame((i + .5) * 1000 / 60));
+  const first = [...new Set(frames.map(f => f.tile))];
+  assert.deepEqual(first, Array.from({ length: 29 }, (_, i) => i));
+  const loop = frames.slice(120);
+  assert.deepEqual(new Set(loop.map(f => f.tile)), new Set([25, 26, 27, 28]));
+  assert.ok(loop.every(f => f.x === 192 && f.y === 295 && f.offset === 0));
+  for (const tile of first) {
+    const frame = frames.find(f => f.tile === tile);
+    const [x, y, size] = workMark(1440, 900);
+    const seat = laptopAnchors([x, y, size]).seat + size * frame.offset;
+    drawWork({
+      drawImage(sheet, sx, sy, sw, sh, left, top, width, height) {
+        assert.equal(sheet, data);
+        assert.ok(Math.abs(left + width * frame.x / sw - x) < .01);
+        assert.ok(Math.abs(top + height * frame.y / sh - seat) < .01);
+        assert.ok(top > 0 && top + height < 900);
+        const opaque = (dx, dy) => data[(sy + dy) * info.width + sx + dx] > 190;
+        if (tile >= 24) {
+          assert.ok(opaque(111, 215), "the terminal is on the lid");
+          assert.ok(opaque(257, 238), "the watch is on the wrist");
+        }
+      },
+    }, data, frame, x, seat, size);
+  }
+});
+
+test("Work registers the laptop drawing on the roof and keeps the watch on the wrist", async () => {
+  const file = fileURLToPath(new URL("../public/story/poses/laptop.webp", import.meta.url));
+  const { data, info } = await sharp(file).extractChannel("alpha").raw().toBuffer({ resolveWithObject: true });
+  assert.deepEqual([info.width, info.height], [960, 960]);
+  assert.ok(data[438 * 960 + 580] > 200, "watch is on the drawing");
+  assert.ok(data[555 * 960 + 710] > 200 && data[565 * 960 + 710] < 20, "shirt rests on row 560");
+  for (const [w, h] of viewports) {
+    const mark = workMark(w, h);
+    const [x, y, size] = mark;
+    const { seat, watchX, watchY } = laptopAnchors(mark);
+    const left = x - size / 2, top = y - size * 946 / 960;
+    assert.ok(top > h * .16 && top + size < h * .9, "clear of both navigation bars");
+    assert.ok(left + size * .2 > w * .55 && left + size * .8 < w, "clear of the type and right edge");
+    assert.ok(Math.abs(top + 560 * size / 960 - seat) < .01);
+    assert.ok(Math.hypot(left + 580 * size / 960 - watchX, top + 438 * size / 960 - watchY) < .01);
+  }
+});
 
 // Project an anchor in the original illustration through the canvas transform.
 function pose(draw) {
@@ -231,5 +283,23 @@ test("the front trainer stays planted as the arrival drawings shift weight onto 
     const sole = data.findLastIndex((a, i) => a > 150 && x + i % info.width >= 1195);
     const bottom = y + Math.floor(sole / info.width) + soleCorrection(slot, height);
     assert.ok(Math.abs(bottom - 840) <= 1, `shoe leaves roof at slot ${slot}`);
+  }
+});
+
+test("the court camera holds steady through the shot and returns to the rooftop mark", () => {
+  for (const [w, h] of viewports) {
+    const mark = coverMark(w, h);
+    const shot = tick => courtCamera(w, h, mark, tick, 588);
+    assert.deepEqual(shot(-48), { ...mark, pull: 0 });
+    assert.deepEqual(shot(588), shot(-48));
+    const wide = shot(6);
+    assert.equal(wide.pull, 1);
+    assert.ok(wide.height > 0 && wide.height < mark.height);
+    // The released ball reaches 1.425 standing heights above the court.
+    assert.ok(wide.floor - 1.425 * wide.height > Math.max(.09 * h, 42));
+    assert.ok(wide.floor < h * .9);
+    for (let tick = 7; tick <= 540; tick++) assert.deepEqual(shot(tick), wide);
+    for (let tick = -47; tick <= 6; tick++) assert.ok(shot(tick).height <= shot(tick - 1).height);
+    for (let tick = 541; tick <= 588; tick++) assert.ok(shot(tick).height >= shot(tick - 1).height);
   }
 });

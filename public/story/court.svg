@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 290" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="floor" x2=".22" y2="1">
+      <stop stop-color="#f98c57"/><stop offset="1" stop-color="#cf5355"/>
+    </linearGradient>
+    <pattern id="hatch" width="5" height="8" patternUnits="userSpaceOnUse" patternTransform="skewX(-65)">
+      <path stroke="#48274c" d="M0 0v8"/>
+    </pattern>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r=".85" fill="#542d4e"/>
+    </pattern>
+    <g id="key" stroke="#ffefb1" stroke-width="5" fill="none">
+      <path d="M0 50h190l-251 160H0" fill="#83415a"/>
+      <path d="M190 50C432 50 232 210-60 210"/>
+      <path d="M0 19h215C854 38 503 232 188 302" stroke-width="6"/>
+    </g>
+  </defs>
+  <path fill="url(#floor)" d="M0 0h1600v290H0z"/>
+  <path d="M0 0h1600v12H0z" fill="#522a4f"/>
+  <path d="M0 15h1600" stroke="#ffefb1" stroke-width="4"/>
+  <path d="M800 15v275" stroke="#ffefb1" stroke-width="7"/>
+  <ellipse cx="800" cy="120" rx="158" ry="66" fill="#85405d" stroke="#ffefb1" stroke-width="6"/>
+  <path d="M800 54v132" stroke="#ffefb1" stroke-width="4"/>
+  <use href="#key"/>
+  <use href="#key" transform="translate(1600) scale(-1 1)"/>
+  <g stroke="#412b51" fill="none" opacity=".3">
+    <path d="M0 39h1600M0 83h1600M0 147h1600M0 246h1600M405 7 85 290M600 0 440 290M1000 0l160 290M1195 7l320 283"/>
+    <path d="m50 178 280-6-76 4zm1028 57 249 5-25 1zM442 66l155 4H442z"/>
+  </g>
+  <path d="M0 0h362L0 143zm1600 0h-240l240 97zM0 250l999 40H0zm1600-106v146h-379z" fill="url(#hatch)" opacity=".67"/>
+  <path d="M0 0h1600v290H0z" fill="url(#dots)" opacity=".35"/>
+</svg>

@@ -12,7 +12,7 @@ The walk and kick face left on screen by reflecting each whole right-facing draw
 
 The [descent sheet exporter](descent.mjs) takes eight complete drawings from [descent.png](descent.png), generated with the [tucked knee and reaching pose as references](story-prompts.md#rooftop-descent). They replace the old seated hold. The next cell is the original airborne drawing at arrival slot 50. All nine register at the crown at (240, 24). The remaining seven cells are the original keys at 55, 58, 90, 100, 105, 110 and 120 for connections where the wave pack arrives late. These register at (240, 456) on the roof, with a correction for the front shoe in the crouch. The private Rooftop-Landing-01 folder contains the references and review strip.
 
-The private `Portfolio-Directions-01/story` mock supplied the cover artwork and chapter layouts. The registered poses come from its sibling `poses` folder and the landscapes from `field`. The Singapore illustration remains a placeholder. The [B-Side photographs](../../board/illustrations.md) open their corresponding reels on Instagram.
+The private `Portfolio-Directions-01/story` mock supplied the cover artwork and chapter layouts. The registered poses come from its sibling `poses` folder and the landscapes from `field`. The Singapore illustration remains a placeholder. The [Side Quest photographs](../../board/illustrations.md) play the full recordings and link to their original posts on Instagram.
 
 ## Timing
 
@@ -26,6 +26,20 @@ The private `Portfolio-Directions-01/story` mock supplied the cover artwork and 
 | Descent | At tick 10 after the hit, start the turn. Hold each drawing for two ticks. The crown drops faster as the forward foot extends. |
 | Ink | The kick launches the signature morph. The roof settles 85 ms before touchdown. The burst clears at 765 ms and the cover controls settle by 980 ms. |
 | Landing | At tick 28 after the hit (467 ms), arrival slots 55–257 carry the landing through the wave. At the bottom of the crouch the hand reaches 13 reference pixels below the front sole. Register on the shoe through the rise. The 1,440-slot idle sequence follows. |
+
+## Cover basketball
+
+After the rooftop greeting clears, the cover holds for 1.15 seconds or until the basketball drawings are ready. The [court player](../../../src/components/story/court.js) uses the [reviewed 60 Hz sequence](WORKFLOW.md) in `public/avatar/02/motion60/basketball.bin` with the corresponding original keys in `public/avatar/02/basketball.bin`. The camera pulls back over the first drawing and settles by tick 6. The [original catch, crossover, spin and jump](../basanta/performance/WORKFLOW.md) retain all 588 exposures. Ticks 540–587 hold the front drawing during the return to the cover. Idle turns then resume.
+
+The scene plays once per visit to Cover. Skip it with Escape or change chapters at any time. Reduced motion and data saver bypass both basketball packs. Verify the court at phone and desktop sizes, including the return to idle, changing chapters while dribbling, and switching themes.
+
+## Work and Side Quest
+
+The [Work sheet](../../../public/story/work.webp) contains 29 complete drawings from the private `Work-Laptop-02` take. The [player](../../../src/components/story/work.js) holds the first step under the chapter wipe. Over 104 ticks at 60 Hz he stops, plants a palm on the ledge, sits and opens the laptop. A 260-tick loop alternates typing, pauses and blinks. The first 25 cells have individual contact marks. The final four share a fixed registration at (192, 295). Hover or tap the terminal on the lid to send up a pixel heart.
+
+The [original seated drawing](../../../public/story/poses/laptop.webp) from `Work-Laptop-01` remains available for reduced motion, data saver and a late sheet download. Its shirt hem meets the roof at row 560 and its watch is at (580, 438). [The chapter marks](../../../src/components/story/choreography.js) keep the contact points aligned on resize.
+
+Each visit to Side Quest plays the star button's burst once the chapter transition or return from the dark résumé finishes. The seven cards fold for 285 ms, hold for 75 ms, and fan out over 820 ms. Switching tabs and resizing preserve the current visit. Reduced motion and data saver keep the cards open on entry.
 
 ## Guitar entrance
 
@@ -43,4 +57,4 @@ node .agents/skills/aayush-avatar/scripts/avatar.cjs verify
 npm run test:story
 ```
 
-Check the toe against the A at phone and desktop sizes. Test skipping, moving to The Lore during the wave, and switching to the dark résumé mid-walk. Check that returning to the cover stays quiet. Check the seven photo links and the keyboard tabs in B-Side.
+Check the toe against the A at phone and desktop sizes. Test skipping, moving to The Lore during the wave, and switching to the dark résumé mid-walk. Check that returning to the cover stays quiet. Check the seven photo links and the keyboard tabs in Side Quest.

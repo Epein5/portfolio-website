@@ -5,6 +5,7 @@ const url = frame => `/story/poses/${frame}.webp`;
 // Each pair is [filename without suffix, number of exposures].
 const takes = {
   stand: [['stand', 1]],
+  laptop: [['laptop', 1]],
   point: [['point', 1]],
   fall: [['fall-19', 2], ['fall-21', 3], ['fall', 2], ['fall-26', 2]],
   land: [

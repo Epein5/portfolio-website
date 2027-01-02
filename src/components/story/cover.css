@@ -213,3 +213,86 @@
   transform: translate(-50%, -98.54%);
   background: url('/story/poses/stand.webp') center / contain no-repeat;
 }
+
+/* The cover pulls back in three planes. Keep its lettering above the skyline. */
+.cover-panel {
+  --court: 0;
+}
+.cover-court {
+  visibility: hidden;
+  inset: 0;
+  isolation: isolate;
+  opacity: min(1, var(--court) * 1.65);
+  background: linear-gradient(175deg, #655ba9 0%, #e17a91 25%, #ffad64 48%, #ffe98b 66%);
+}
+.cover-panel[data-playing] .cover-court {
+  visibility: visible;
+}
+.cover-court > * {
+  position: absolute;
+}
+.cover-court::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#241741 16%, transparent 20%) 0 0 / 4px 4px;
+  opacity: .22;
+  mask-image: linear-gradient(159deg, black, transparent 46%, transparent 68%, black);
+}
+.court-sun {
+  width: min(35cqw, 59cqh);
+  aspect-ratio: 1;
+  left: 72%;
+  bottom: 37%;
+  border-radius: 50%;
+  background: #ffe981;
+  transform: translate(-50%, calc((var(--court) - 1) * 22%));
+  mask-image: linear-gradient(#000 62%, transparent 62% 63%, #000 63% 71%, transparent 71% 73%, #000 73% 79%, transparent 79% 82%, #000 82% 88%, transparent 88% 92%, #000 92%);
+}
+.court-skyline {
+  inset: 0 0 31%;
+  background: url('/story/court-skyline.svg') center bottom / 100% 100% no-repeat;
+  transform-origin: 70% 100%;
+  scale: calc(1.25 - var(--court) * .25);
+}
+.court-fence {
+  inset: auto 0 31%;
+  height: 15%;
+  color: #302247;
+  border-block: max(2px, .45cqh) solid;
+  background:
+    linear-gradient(90deg, transparent 49%, currentColor 49% 51%, transparent 51%) center / max(10cqw, 9cqh) 100%,
+    repeating-linear-gradient(45deg, #2a204472 0 1px, transparent 1px max(7px, 1.2cqh)),
+    repeating-linear-gradient(-45deg, #2a204472 0 1px, transparent 1px max(7px, 1.2cqh));
+  translate: 0 calc((1 - var(--court)) * 100%);
+}
+.court-floor {
+  inset: 68% 0 0;
+  background: #eb7855 url('/story/court.svg') center / clamp(100%, 161cqh, 210%) 100% no-repeat;
+  transform-origin: 66% 38%;
+  scale: calc(1.75 - var(--court) * .75);
+}
+.cover-panel[data-playing] .cover-title {
+  transform-origin: left center;
+  transform: translate(0, calc(-50% - var(--court) * 22cqh)) rotate(-6deg) scale(calc(1 - var(--court) * .45));
+}
+.cover-panel[data-playing] ~ #cover-actor {
+  clip-path: inset(max(9%, 42px) 2% max(10%, 40px));
+}
+@media (max-aspect-ratio: 1/1) {
+  .court-skyline {
+    background-size: cover;
+  }
+  .court-sun {
+    left: 57%;
+    bottom: 39%;
+    width: min(78cqw, 50cqh);
+  }
+  .cover-panel[data-playing] .cover-title {
+    transform-origin: center;
+    transform: translate(-50%, calc(-50% - var(--court) * 8cqh)) rotate(-6deg) scale(calc(1 - var(--court) * .31));
+  }
+}
+@media (max-height: 399px) {
+  .cover-panel[data-playing] ~ #cover-actor { clip-path: inset(37px 2%); }
+}

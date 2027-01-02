@@ -1,4 +1,6 @@
 import { Actor } from './actor';
+import { laptopAnchors, workMark } from './choreography';
+import { workFrame } from './work';
 import { createCover } from './cover';
 import { MarinaBay } from './bay';
 import { CharacterStage } from './motion';
@@ -97,7 +99,8 @@ export function mountStory(host, signature, signal) {
     dirty = true,
     animation = null;
   let last = 0,
-    seconds = 0;
+    seconds = 0,
+    workStart = null;
   function show(element, visible) {
     const state = visible ? 'visible' : 'hidden';
     if (element.style.visibility !== state) element.style.visibility = state;
@@ -393,10 +396,8 @@ export function mountStory(host, signature, signal) {
       city = k > 1.96 && k < 3.76,
       fan = k > 3.26 && k < 4.79,
       home = k >= 4.08;
-    const roofX = (tall ? 0.819 : 0.75) * W,
-      roofY = (tall ? 0.715 : 0.75) * H;
     const ledge = [ledgeX(), ledgeFloor(), scaleOnLedge()];
-    const work = [roofX, roofY, Math.min(H * (tall ? 0.34 : 0.53), W * (tall ? 0.52 : 0.49))];
+    const work = workMark(W, H);
     const cityMark = [
       (tall ? 0.237 : 0.859) * W,
       0.82 * H,
@@ -404,11 +405,6 @@ export function mountStory(host, signature, signal) {
     ];
     const homeMark = [(tall ? 0.315 : 0.27) * W, 0.81 * H, Math.min(H * (tall ? 0.385 : 0.544), W * 0.746)];
     const marks = [null, ledge, work, cityMark, null, homeMark];
-    // The camera tracks a single shoe mark as the landscape changes.
-    // Keep a solid floor under it until the next foreground takes its place.
-    const scene = k < 2 ? 1 : 2;
-    const shift = scene === 1 ? mix(1.19, 1.78, k) : mix(2.15, 2.6, k);
-    const travel = marks[scene].map((v, i) => lerp(v, marks[scene + 1][i], shift));
     const homeOffset = (1 - mix(4.42, 4.84, k)) * H * 0.52;
     show(cover, k < 0.76);
     show(hill, k < 2.47);
@@ -418,7 +414,8 @@ export function mountStory(host, signature, signal) {
     show(curtain, fan);
     if (k >= 0.76) ink.pause();
     if (k < 0.76) {
-      ink.draw(step(0.02, 0.75, k), performance.now() / 1000, dark || player.running);
+      ink.draw(step(0.02, 0.75, k), performance.now() / 1000, dark || player.running,
+        k === 0 && !animation && !painting);
       const u = mix(0.12, 0.63, k);
       cover.style.clipPath =
         u === 0 ? 'none' : 'polygon(0 0,100% 0,100% ' + (100 - 146 * u) + '%,0 ' + (146 - 146 * u) + '%)';
@@ -449,11 +446,7 @@ export function mountStory(host, signature, signal) {
       $('#himalaya').style.transform = 'translateY(' + -jump * 11 + '%) scale(' + (1.02 + 0.24 * jump) + ')';
       const retire = mix(1.49, 1.78, k);
       cliff.style.transform =
-        'translate(' +
-        (travel[0] - ledge[0] + retire * W) +
-        'px,' +
-        (travel[1] - ledge[1] + retire * H * 0.22) +
-        'px)';
+        'translate(' + retire * W + 'px,' + retire * H * 0.22 + 'px)';
     }
     if (clouds) {
       bridge.style.opacity = mix(1.24, 1.55, k) * (1 - mix(2.4, 2.78, k));
@@ -474,7 +467,9 @@ export function mountStory(host, signature, signal) {
           : v > 0
             ? 'polygon(0 ' + (150 * v - 50) + '%,100% ' + 150 * v + '%,100% 100%,0 100%)'
             : 'none';
-      takes.draw(clamp(k - 3.5), t);
+      // On entry the wipe reveals the open cards. Let replay handle the
+      // fold once, instead of also fanning out during the trip from Contact.
+      takes.draw(animation?.to === 4 ? 0.5 : clamp(k - 3.5), t);
     }
     if (home) {
       const entry = 1 - mix(4.42, 4.84, k);
@@ -486,17 +481,8 @@ export function mountStory(host, signature, signal) {
     else sky.clearRect(0, 0, W, H);
     fx.clearRect(0, 0, W, H);
     const deck = $('#work-roof');
-    const deckW = Math.max((tall ? 0.79 : 0.88) * W, H * (tall ? 0.56 : 0.98));
-    show(deck, k > 1.25 && k < 2.86);
-    if (k > 1.25 && k < 2.86) {
-      deck.style.width = deckW + 'px';
-      const enter = 1 - mix(1.25, 1.48, k);
-      const exit = mix(2.6, 2.84, k);
-      deck.style.left = travel[0] - deckW * (tall ? 0.19 : 0.247) + 'px';
-      deck.style.top =
-        travel[1] - (deckW * 212) / 900 + (enter + exit) * Math.max(H * 0.68, deckW * 0.3) + 'px';
-      deck.style.opacity = 1 - mix(2.58, 2.78, k);
-    }
+    show(deck, k === 2);
+    if (k !== 2) workStart = null;
     player.clear();
     show(hero, false);
     const mode = Math.round(k),
@@ -535,14 +521,28 @@ export function mountStory(host, signature, signal) {
       }
       return;
     }
-    if (!still && k > 1 && k < 3 && at > 0.006) {
-      // The hand sign motivates the scenery change. Reverse the original
-      // sequence on the way out to release the pose on the same spot.
-      onStage(travel);
-      const f = k - Math.floor(k);
-      const gesture = Math.min(f, 1 - f);
-      if (gesture < 0.036) actor.set('stand');
-      else actor.seek('sign', step(0.036, 0.33, gesture));
+    if (k === 2) {
+      const [x, , size] = work;
+      const laptop = laptopAnchors(work);
+      const deckW = Math.max((tall ? 0.79 : 0.88) * W, H * (tall ? 0.56 : 0.98));
+      // Reveal the first step under the wipe, then start the action. On
+      // a late download stay seated, never jump back up halfway through.
+      const ready = !still && player.art.work.complete && player.art.work.naturalWidth;
+      if (workStart === null && (!ready || (!animation && !painting))) {
+        workStart = ready ? ms : false;
+      }
+      const frame = ready && workStart !== false ? workFrame(ms - (workStart ?? ms)) : null;
+      const seat = laptop.seat + (frame?.offset ?? 0) * size;
+      deck.style.width = deckW + 'px';
+      deck.style.left = x - deckW * (tall ? 0.19 : 0.247) + 'px';
+      deck.style.top = seat - (deckW * 232) / 900 + 'px';
+      if (frame) {
+        player.work(frame, x, seat, size);
+      } else {
+        onStage(work);
+        actor.set('laptop');
+        player.watchAt(laptop.watchX, laptop.watchY);
+      }
       return;
     }
     if (!still && k > 3.006 && k <= 3.61) {
@@ -582,6 +582,7 @@ export function mountStory(host, signature, signal) {
     reverse = false,
     dark = false,
     painting = false,
+    burstOnEntry = false,
     showcase = '';
   const intro = PressIntro($, signature, ink, player, signal, reduced, () => {
     dirty = true;
@@ -658,19 +659,22 @@ export function mountStory(host, signature, signal) {
   $('#back-to-set').onclick = () => selectSide('');
 
   function setTheme(nextDark, nextPainting) {
+    if (painting && !nextPainting) dirty = true;
     painting = nextPainting;
     if (dark === nextDark) return;
     dark = nextDark;
     if (intro.running) intro.finish();
     if (dark) {
       stop();
-      takes.reels.stop();
+      workStart = null;
+      takes.setActive(false);
       endExtra();
       player.stopRun();
       player.stopSound();
       player.clearIdle();
       ink.pause();
       p = Math.round(p);
+      burstOnEntry = p === 4;
     }
     dirty = true;
     if (!dark) draw();
@@ -679,7 +683,11 @@ export function mountStory(host, signature, signal) {
     const k = reduced.matches ? Math.round(p) : p;
     const n = Math.round(k);
     if (active !== n) {
+      // A cut keeps drawing the outgoing chapter until the wipe covers it.
+      // Retire its standing layer at the cut, even when k skips the travel.
+      player.clearIdle();
       active = n;
+      burstOnEntry = n === 4;
       body.dataset.shot = n;
       sections.forEach((el, i) => {
         if (n === i) el.setAttribute('aria-current', 'location');
@@ -720,6 +728,12 @@ export function mountStory(host, signature, signal) {
       }
     }
     stages(k, seconds);
+    // Let the chapter wipe or the returning roller reveal the full spread
+    // before folding it in. Tab switches and redraws stay in the same visit.
+    if (burstOnEntry && !dark && !painting && !animation && k === 4) {
+      burstOnEntry = false;
+      if (!showcase && !reduced.matches) takes.replay();
+    }
     previousP = k;
     dirty = false;
   }
@@ -776,7 +790,9 @@ export function mountStory(host, signature, signal) {
       draw();
       return;
     }
-    const far = takeCut || Math.abs(to - p) > 1.05 || Math.abs(p - Math.round(p)) > 0.045;
+    // Work starts on a different floor, with a closed laptop in hand.
+    const far = takeCut || ink.playing || to === 2 || p === 2 ||
+      Math.abs(to - p) > 1.05 || Math.abs(p - Math.round(p)) > 0.045;
     animation = {
       from: p,
       to,
@@ -870,7 +886,11 @@ export function mountStory(host, signature, signal) {
         return;
       }
       if (animation) go(Math.round(p), true);
-      else if (p === 0) ink.stopGreeting();
+      else if (p === 0) {
+        ink.stopGreeting();
+        ink.skipCourt();
+        dirty = true;
+      }
       return;
     }
     if (noNavigate(e.target)) return;
@@ -900,6 +920,7 @@ export function mountStory(host, signature, signal) {
       !intro.running &&
       !player.running &&
       !ink.landing &&
+      !ink.playing &&
       !showcase &&
       dt < 0.032 &&
       !dirty
@@ -969,6 +990,7 @@ export function mountStory(host, signature, signal) {
   });
   function silence() {
     ink.stopGreeting();
+    ink.skipCourt();
     takes.reels.pause();
     player.stopSound();
   }
@@ -983,6 +1005,7 @@ export function mountStory(host, signature, signal) {
   intro.start();
   if (location.hash === '#skip') intro.finish();
   raf = requestAnimationFrame(tick);
+  actor.preload('laptop');
   if (!reduced.matches) actor.preload('stand', 'point', 'sign', 'land', 'fall', 'flip');
   signal.addEventListener('abort', () => {
     cancelAnimationFrame(raf);

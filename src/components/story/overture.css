@@ -165,6 +165,40 @@ main:has(#cinema[data-opening]) #mode[data-ready][data-theme="light"] {
 #arrival {
   z-index: 2;
 }
+#laptop-mark {
+  position: absolute;
+  z-index: 3;
+  width: max(42px, 3em);
+  height: max(42px, 3em);
+  translate: -50% -50%;
+  color: #fff8da;
+}
+#laptop-mark svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1em;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+#laptop-mark .prompt {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  transform: skew(14deg) rotate(-3deg);
+}
+#laptop-mark .prompt path:last-child {
+  animation: prompt-blink 1.2s steps(2, jump-none) infinite;
+}
+#laptop-mark .pixel-heart {
+  opacity: 0;
+  fill: #ff5142;
+  filter: drop-shadow(0 2px 0 #72283e);
+}
+@keyframes prompt-blink {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
 #person {
   position: absolute;
   pointer-events: none;
@@ -256,7 +290,8 @@ main:has(#cinema[data-opening]) #mode[data-ready][data-theme="light"] {
   top: 42%;
   left: 50%;
   transform: translate(-50%, -50%) skew(-8deg);
-  font: 900 min(39vw, 67vh)/1 Wide;
+  font: 900 min(24vw, 60vh)/1 Wide;
+  text-transform: uppercase;
   letter-spacing: -0.04em;
   opacity: 0.24;
   white-space: nowrap;
