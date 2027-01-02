@@ -74,10 +74,10 @@ export function guitarEntrance(gallery, stage, tabs, ctx) {
       const fall = clamp((t - 455) / (contact - 455));
       const bottom = floor - (floor + 10) * (1 - fall * fall);
       image.style.width = size + 'px';
-      image.style.translate = (w - size) / 2 + 'px ' + (bottom - size * 946 / 960) + 'px';
       if (t < contact) actor.seek('fall', fall);
       else if (t < contact + rise) actor.seek('land', (t - contact) / rise);
       else actor.set('stand');
+      image.style.translate = (w - size) / 2 + 'px ' + (bottom - size * actor.shoeRow / 960) + 'px';
     }
     const phase = t < release ? 'gather' : t < contact ? 'burst' : 'land';
     if (stage.dataset.impact !== phase) stage.dataset.impact = phase;

@@ -63,6 +63,8 @@
   z-index: 4;
   width: calc(var(--reach) + 200px);
   height: calc(var(--drop) + 76px);
+  /* Wait for the first signature frame to position the sound prompt. */
+  opacity: 0;
   color: #126d71;
   text-align: left;
   isolation: isolate;
@@ -155,7 +157,9 @@ main:has(#cinema[data-opening]) #mode[data-ready][data-theme="light"] {
   filter: drop-shadow(0 1px 3px #f0f3ff);
 }
 #cut {
-  z-index: 9;
+  /* Cover the chapter labels and footer as their colors and links change. */
+  z-index: 11;
+  pointer-events: none;
 }
 #work-roof {
   position: absolute;

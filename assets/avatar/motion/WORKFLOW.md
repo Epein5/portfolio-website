@@ -14,6 +14,10 @@ The review runs for 6,976 ticks at 60 Hz. The page retains the interactive handw
 | guitar | 2108–6387 | 4,280 | Summon, capo, instrumental, hold, exit. First note at local tick 653. |
 | basketball | 6388–6975 | 588 | Hand sign, pass, crossovers, spin, teleport, shot and recovery. |
 
+### Story landings
+
+The Lore uses the same shoe offsets as the cover on arrival slots 55–125. The impact stays on the ledge. For the guitar entrance and the fallback landing, use the complete `public/story/poses/land*.webp` drawings with the existing holds in `actor.js`. Align the first row below the front shoe to the floor, even when the fingers extend farther down. The story tests measure the sole in both sets of drawings.
+
 ### Story cover camera
 
 The cover plays the original 588 basketball exposures at 60 Hz after the greeting. The first drawing starts on the rooftop without an extra freeze. The camera pulls back between local ticks 6 and 61, passing through the smoke at 25–60. The roof edge, daylight, sun, skyline and lettering use the same camera progress. Hold the wide view through tick 540 and return during the final 48 standing exposures. No drawings or packed timings changed.

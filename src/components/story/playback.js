@@ -133,12 +133,12 @@ export function mountStory(host, signature, signal) {
     burstAt = seconds * 1000 + 800;
     dirty = true;
   }
-  function pose(x, y, s) {
+  function pose(x, y, s, shoeRow = 946) {
     ax = x;
     feet = y;
     scale = s;
     hero.style.width = hero.style.height = s + 'px';
-    hero.style.transform = 'translate3d(' + (x - s * 0.5) + 'px,' + (y - (s * 946) / 960) + 'px,0)';
+    hero.style.transform = 'translate3d(' + (x - s * 0.5) + 'px,' + (y - (s * shoeRow) / 960) + 'px,0)';
   }
 
   const TAU = Math.PI * 2;
@@ -491,13 +491,13 @@ export function mountStory(host, signature, signal) {
       player.clearIdle();
       return;
     }
-    const onStage = (m) => {
-      pose(...m);
+    const onStage = ([x, y, size], shoeRow) => {
+      pose(x, y, size, shoeRow);
       show(hero, true);
     };
     const landing = (m, u) => {
-      onStage(m);
       actor.seek('land', u);
+      onStage(m, actor.shoeRow);
       if (!still) scatter(fx, ax, feet, scale, u * 1.2, true);
     };
     const vanish = (m, u) => {
@@ -633,7 +633,9 @@ export function mountStory(host, signature, signal) {
     } else if (next) {
       body.dataset.extra = next;
       takeRoot.inert = false;
-      player.perform(() => selectSide(''));
+      player.perform(() => {
+        if (!animation) selectSide('');
+      });
       $('#back-to-set').focus({ preventScroll: true });
     }
     dirty = true;
@@ -684,7 +686,8 @@ export function mountStory(host, signature, signal) {
     const n = Math.round(k);
     if (active !== n) {
       // A cut keeps drawing the outgoing chapter until the wipe covers it.
-      // Retire its standing layer at the cut, even when k skips the travel.
+      // Retire the outgoing panel and character together under the wipe.
+      if (showcase && n !== 4) endExtra();
       player.clearIdle();
       active = n;
       burstOnEntry = n === 4;
@@ -776,14 +779,14 @@ export function mountStory(host, signature, signal) {
     if (to !== 4) takes.reels.stop();
     if (to !== 0) ink.stopGreeting();
     // An early skip to another chapter carries the current cel into the panel wipe.
-    const takeCut = player.running && player.runTime < 1.64 && to !== 1 && !instant && !reduced.matches;
+    const takeCut = player.running && to !== 1 && !instant && !reduced.matches;
     if (to !== 1 && !takeCut) player.stopRun();
-    if (showcase) {
+    const sideCut = to !== 4 && (!!showcase || takes.bursting);
+    if (showcase && to === 4) {
       const oldPanel = showcase === 'sketch' ? archiveRoot : takeRoot;
       endExtra();
       if (!instant) revealSide(oldPanel, false);
     }
-    player.clearIdle();
     reverse = to < p;
     if (reduced.matches || instant || Math.abs(p - to) < 0.001) {
       p = to;
@@ -791,7 +794,7 @@ export function mountStory(host, signature, signal) {
       return;
     }
     // Work starts on a different floor, with a closed laptop in hand.
-    const far = takeCut || ink.playing || to === 2 || p === 2 ||
+    const far = takeCut || sideCut || ink.playing || to === 2 || p === 2 ||
       Math.abs(to - p) > 1.05 || Math.abs(p - Math.round(p)) > 0.045;
     animation = {
       from: p,

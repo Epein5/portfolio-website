@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
+import { Actor } from "../src/components/story/actor.js";
 import { drawWork, workFrame } from "../src/components/story/work.js";
 import {
   approach,
@@ -284,6 +285,23 @@ test("the front trainer stays planted as the arrival drawings shift weight onto 
     const bottom = y + Math.floor(sole / info.width) + soleCorrection(slot, height);
     assert.ok(Math.abs(bottom - 840) <= 1, `shoe leaves roof at slot ${slot}`);
   }
+});
+
+test("the guitar and fallback landings use the front shoe as the floor on every pose", async () => {
+  const actor = new Actor({ getAttribute() { return this.src; } });
+  const seen = new Set();
+  for (let i = 0; i <= 120; i++) {
+    actor.seek("land", i / 120);
+    if (seen.has(actor.frame)) continue;
+    seen.add(actor.frame);
+    const file = fileURLToPath(new URL("../public" + actor.image.src, import.meta.url));
+    const { data, info } = await sharp(file).extractChannel("alpha").raw().toBuffer({ resolveWithObject: true });
+    const shoe = data.findLastIndex((a, pixel) => a >= 150 && pixel % info.width >= info.width / 2);
+    const sole = Math.floor(shoe / info.width) + 1;
+    assert.ok(Math.abs(sole - actor.shoeRow) <= 1, `${actor.frame} leaves the ground by ${actor.shoeRow - sole}px`);
+  }
+  assert.equal(seen.size, 21);
+  assert.equal(actor.set("stand").shoeRow, 946);
 });
 
 test("the hand sign starts on the roof, the camera pulls back with the smoke and holds for the run", () => {

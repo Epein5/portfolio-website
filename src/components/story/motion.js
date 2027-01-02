@@ -7,6 +7,7 @@ import { createIdle } from '@/lib/entrance/idle';
 import { mountWatch } from '@/lib/entrance/watch';
 import { loadGreeting } from '@/lib/voice/cached-greeting';
 import { guitarEntrance } from './guitar-entrance';
+import { soleCorrection } from './choreography';
 import { drawWork } from './work';
 
 export function CharacterStage($, signal, reduced, invalidate) {
@@ -139,8 +140,12 @@ export function CharacterStage($, signal, reduced, invalidate) {
     }
     const n = Math.floor(clock * 60),
       cel = frame('arrival', n);
-    const v = setStage(x, y, height);
-    if (cel) drawArrival(ctx, art, RUN + (n * 1000) / (60 * FRAME), v, cel);
+    if (cel) {
+      const v = setStage(x, y, height);
+      // Register the drawing to the shoe while leaving the impact on the ledge.
+      v.actorY += soleCorrection(n, height);
+      drawArrival(ctx, art, RUN + (n * 1000) / (60 * FRAME), v, cel);
+    }
     if (n >= 138 && clock - dt < 138 / 60 && audible) {
       wave.currentTime = 0;
       wave.play().catch(() => {});

@@ -370,6 +370,11 @@
   line-height: 1;
   letter-spacing: -0.03em;
 }
+#contact .links a {
+  /* Use the space around each label without moving the text. */
+  padding-block: 8px;
+  margin-block: -8px;
+}
 #work {
   color: #102f52;
   top: 49%;
@@ -720,12 +725,13 @@
     min-height: 29px;
   }
   #mast nav button,
-  #forward,
+  #forward {
+    height: clamp(28px, 11vh, 40px);
+  }
   #mast nav button::after {
     height: 2px;
     bottom: 4px;
   }
-
 
   #lore p {
     font-size: min(3.6vh, 12px);

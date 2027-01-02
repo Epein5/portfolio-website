@@ -2,6 +2,15 @@
 // Every standing pose shares the (480, 946) shoe registration.
 const url = frame => `/story/poses/${frame}.webp`;
 
+// First row below the front shoe. In the crouch the fingertips reach
+// lower than the sole, so the bottom of the image is a poor floor mark.
+const shoeRows = {
+  'land-A2-1': 929, 'land-A2-2': 929, 'land-A2-3': 927, land: 927,
+  'land-B-1': 929, 'land-B-2': 937, 'land-B-3': 942, 'land-B-4': 942,
+  'land-C-1': 942, 'land-C-2': 942, 'land-C-3': 943,
+  'land-D-1': 943, 'land-D-2': 944, 'land-D-4': 947,
+};
+
 // Each pair is [filename without suffix, number of exposures].
 const takes = {
   stand: [['stand', 1]],
@@ -65,6 +74,9 @@ export class Actor {
   }
   seek(name, progress) {
     return this.set(name, progress);
+  }
+  get shoeRow() {
+    return shoeRows[this.frame] ?? 946;
   }
   preload(...names) {
     const frames = new Set(names.flat().flatMap(name => exposures.get(name) || []));

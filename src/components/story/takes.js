@@ -209,6 +209,7 @@ export function AfterHours(root, signal, prefs) {
         const age = seconds - burst.start;
         const fold = burst.open * 0.285;
         amount = age < fold ? burst.open * (1 - smooth(age / fold)) : clamp((age - fold - 0.075) / 0.82);
+        if (age >= fold && amount === 1) burst = null;
       }
     }
     if (still && !dirty && amount === previous) return;
@@ -285,5 +286,5 @@ export function AfterHours(root, signal, prefs) {
   prefs.addEventListener('change', refresh, { signal });
   document.fonts.ready.then(refresh);
   setActive(false);
-  return { resize, draw, setActive, replay, reels };
+  return { resize, draw, setActive, replay, reels, get bursting() { return burst !== null; } };
 }
