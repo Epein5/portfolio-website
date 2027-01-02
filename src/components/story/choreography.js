@@ -164,6 +164,13 @@ export function drawLandingKey(ctx, sheet, mark, frame) {
   drawPose(ctx, sheet, 9 + i, mark.x, y, mark.height, 456);
 }
 
+// Rounded browser timestamps can fall just before a 60 Hz boundary. Sample
+// the nearest drawing, keeping the last one until the full take has elapsed.
+export function courtFrame(tick, length) {
+  if (tick >= length) return null;
+  return Math.max(0, Math.min(length - 1, Math.round(tick)));
+}
+
 // Let him make the sign on the roof. The smoke starts on 25 and conceals
 // him by 40. Be wide before the runner enters from the left on 61.
 // The last 48 exposures hold the front portrait for the return trip.

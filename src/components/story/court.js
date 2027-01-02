@@ -1,6 +1,6 @@
 import { FPS, loadClip } from '@/lib/entrance/clip';
 import { drawPerformance } from '@/lib/entrance/draw';
-import { courtCamera } from './choreography';
+import { courtCamera, courtFrame } from './choreography';
 
 // One silent take per settled cover visit. The original ball, pass, character
 // and effects are all in the same 60 Hz exposure table.
@@ -37,12 +37,13 @@ export function createCourt(panel, ctx, player) {
       panel.dataset.playing = '';
     }
     const tick = (now - start) * FPS;
-    if (tick >= clip.length) {
+    const frame = courtFrame(tick, clip.length);
+    if (frame === null) {
       stop();
       return false;
     }
     try {
-      clip.advance(Math.floor(tick));
+      clip.advance(frame);
       const cel = clip.current();
       if (!cel) return false;
       const camera = courtCamera(scene.width, scene.height, mark, tick, clip.length);
@@ -60,5 +61,9 @@ export function createCourt(panel, ctx, player) {
       return false;
     }
   }
-  return { prepare, draw, stop, get playing() { return start !== undefined; } };
+  return {
+    prepare, draw, stop,
+    get playing() { return start !== undefined; },
+    get finished() { return done; },
+  };
 }

@@ -109,6 +109,23 @@ export function createIdle(canvas: HTMLCanvasElement, front: HTMLImageElement) {
   return {
     stop,
     follow,
+    // Borrow a held drawing while the normal turn clock is asleep. An old
+    // decode must never paint over a resumed turn or the next chapter.
+    async hold(slot: number) {
+      const run = generation;
+      const turn = await preload();
+      if (!turn || run !== generation) return;
+      try {
+        if (turn.advance(slot)) {
+          const cel = turn.current();
+          facingFront = !cel;
+          showPose(ctx, front, cel);
+        }
+      } catch {
+        facingFront = true;
+        showPose(ctx, front);
+      }
+    },
     face() {
       stop();
       facingFront = true;

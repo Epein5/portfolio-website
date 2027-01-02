@@ -413,7 +413,10 @@ export function mountStory(host, signature, signal) {
     show(curtain, fan);
     if (k >= 0.76) ink.pause();
     if (k < 0.76) {
-      ink.draw(step(0.02, 0.75, k), performance.now() / 1000, dark || player.running,
+      // The intro times its own landing. For basketball use the refresh timestamp
+      // so work earlier in this draw cannot move the shot into another frame.
+      const frameTime = ink.landing || !last ? performance.now() : last;
+      ink.draw(step(0.02, 0.75, k), frameTime / 1000, dark || player.running,
         k === 0 && !animation && !painting);
       const u = mix(0.12, 0.63, k);
       cover.style.clipPath =
@@ -658,7 +661,10 @@ export function mountStory(host, signature, signal) {
   $('#back-to-set').onclick = () => selectSide('');
 
   function setTheme(nextDark, nextPainting) {
-    if (painting && !nextPainting) dirty = true;
+    if (painting && !nextPainting) {
+      dirty = true;
+      if (dark) ink.pause();
+    }
     painting = nextPainting;
     if (dark === nextDark) return;
     dark = nextDark;
@@ -671,7 +677,9 @@ export function mountStory(host, signature, signal) {
       player.stopRun();
       player.stopSound();
       player.clearIdle();
-      ink.pause();
+      // The roller reveals the résumé over the last visible cover frame.
+      // The dark flag freezes playback. Only retire that frame once covered.
+      if (!painting || !ink.playing) ink.pause();
       p = Math.round(p);
       burstOnEntry = p === 4;
     }
@@ -882,7 +890,7 @@ export function mountStory(host, signature, signal) {
       if (animation) go(Math.round(p), true);
       else if (p === 0) {
         ink.stopGreeting();
-        ink.skipCourt();
+        ink.skipIdle();
         dirty = true;
       }
       return;
@@ -984,7 +992,7 @@ export function mountStory(host, signature, signal) {
   });
   function silence() {
     ink.stopGreeting();
-    ink.skipCourt();
+    ink.skipIdle();
     takes.reels.pause();
     player.stopSound();
   }

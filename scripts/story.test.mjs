@@ -4,11 +4,14 @@ import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
 import { Actor } from "../src/components/story/actor.js";
+import { eclipseFrame } from "../src/components/story/eclipse.js";
+import { flowerCenter } from "../src/components/story/lilies.js";
 import { drawWork, workFrame } from "../src/components/story/work.js";
 import {
   approach,
   coverMark,
   courtCamera,
+  courtFrame,
   DESCENT,
   drawDescent,
   drawLandingKey,
@@ -304,6 +307,22 @@ test("the guitar and fallback landings use the front shoe as the floor on every 
   assert.equal(actor.set("stand").shoeRow, 946);
 });
 
+test("basketball samples each drawing in order at 60 Hz despite sub-millisecond clock jitter", () => {
+  const start = 8123.4;
+  for (let i = 0; i < 588; i++) {
+    const time = Math.round((start + i * 1000 / 60) * 10) / 10;
+    const tick = (time / 1000 - start / 1000) * 60;
+    assert.equal(courtFrame(tick, 588), i);
+  }
+});
+
+test("basketball holds the last drawing through the final half-tick and stops at 9.8 seconds", () => {
+  assert.equal(courtFrame(587.5, 588), 587);
+  assert.equal(courtFrame(587.99, 588), 587);
+  assert.equal(courtFrame(9.8 * 60, 588), null);
+  assert.equal(courtFrame(590, 588), null);
+});
+
 test("the hand sign starts on the roof, the camera pulls back with the smoke and holds for the run", () => {
   for (const [w, h] of viewports) {
     const mark = coverMark(w, h);
@@ -331,5 +350,50 @@ test("the hand sign starts on the roof, the camera pulls back with the smoke and
       assert.ok(camera.floor > edge && camera.floor < h - bottom, "shoes stay on the expanding roof");
     }
     for (let tick = 541; tick <= 588; tick++) assert.ok(shot(tick).height >= shot(tick - 1).height);
+  }
+});
+
+test("the eclipse silhouettes Aayush before totality and returns daylight from the opposite side", () => {
+  const day = eclipseFrame(0);
+  assert.deepEqual([day.coverage, day.veil, day.silhouette, day.actor], [0, 0, 1, 1]);
+  const shadow = eclipseFrame(3);
+  assert.ok(shadow.coverage > 0 && shadow.coverage < 1);
+  assert.equal(shadow.silhouette, 0);
+  assert.equal(shadow.actor, 1);
+  const ring = eclipseFrame(4.11);
+  assert.deepEqual([ring.coverage, ring.actor, ring.veil], [1, 0, 0]);
+  for (let t = 5.55; t <= 12.45; t += .25) {
+    const bloom = eclipseFrame(t);
+    assert.equal(bloom.actor, 0);
+    assert.equal(bloom.veil, 1);
+  }
+  for (let t = 0; t < 9; t += .125) {
+    const opening = eclipseFrame(t);
+    assert.deepEqual(eclipseFrame(18 - t), { ...opening, side: -opening.side });
+  }
+});
+
+test("the eclipse glance uses only the four original planted turn drawings", async () => {
+  const pack = await readFile(new URL("../public/avatar/02/motion60/turn.bin", import.meta.url));
+  const { entries, exposures } = JSON.parse(pack.subarray(4, 4 + pack.readUInt32LE(0)));
+  assert.equal(exposures[eclipseFrame(0).pose], -1, "start on the front portrait");
+  const slots = Array.from({ length: 5 }, (_, i) => eclipseFrame(1.48 + (i + .5) / 24).pose);
+  assert.deepEqual(slots, [1020, 1020, 1025, 1028, 1030]);
+  const ids = new Set(slots.map(slot => exposures[slot]));
+  assert.equal(ids.size, 4);
+  for (const id of ids) assert.equal(entries[id][4], "key");
+  assert.equal(eclipseFrame(3).pose, slots.at(-1), "hold before the first step");
+});
+
+test("the first lily stays near center and moves up on phones", () => {
+  for (const [w, h] of viewports) {
+    const { x, y } = flowerCenter(w, h);
+    assert.ok(x > .45 * w && x <= .5 * w);
+    assert.ok(y > .4 * h && y < .55 * h);
+    if (w / h < .68) {
+      assert.equal(x, w / 2);
+      assert.ok(y < h / 2);
+    }
+    if (w / h > 1.4) assert.ok(y > h / 2);
   }
 });

@@ -433,3 +433,32 @@
 @media (max-height: 399px) {
   .cover-panel[data-playing] ~ #cover-actor { clip-path: inset(37px 2%); }
 }
+
+/* Once the court is put away, the same canvas becomes the sky behind
+   the ink. Keep the sun in layout as the eclipse's registration mark. */
+#cinema[data-eclipse] #cover-actor { z-index: -1; }
+#cinema[data-eclipse] .cover-panel { background: transparent; }
+#cinema[data-eclipse] .cover-sun { visibility: hidden; }
+#cinema[data-eclipse] .cover-rooftop::before {
+  background: color-mix(in srgb, var(--paper), #ac4937 calc(100% * var(--shadow)));
+}
+#cinema[data-eclipse] .cover-lines * { animation-play-state: paused; }
+#cinema[data-eclipse='night'] { --nav: #faf6e9; }
+#cinema[data-eclipse] :is(#mast, #transport) {
+  transition: color .25s, opacity .3s;
+}
+/* Keep controls visible on touch screens. A pointer movement or keyboard
+   focus brings them back immediately on desktop, even in the darkest shot. */
+@media (hover: hover) and (pointer: fine) {
+  #cinema[data-quiet] :is(#mast, #transport):not(:hover, :has(:focus-visible)) {
+    opacity: 0;
+    transition: opacity .85s;
+  }
+  main:has(#cinema[data-eclipse]) #mode[data-theme='light'][aria-disabled='false'] {
+    transition: opacity .3s;
+  }
+  main:has(#cinema[data-quiet]) #mode[data-theme='light'][aria-disabled='false']:not(:hover, :focus-visible) {
+    opacity: 0;
+    transition-duration: .85s;
+  }
+}

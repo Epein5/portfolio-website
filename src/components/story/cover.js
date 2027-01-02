@@ -42,6 +42,24 @@ export function createCover($, player, signal, reduced) {
     }).catch(() => {});
   }
   let mark, scene, idle, standing = false, landedAt, lastProgress;
+  let eclipse, eclipseAt, drawEclipse;
+  function prepareEclipse(now) {
+    // Only load the flowers for someone who stays on the rooftop after the game.
+    eclipseAt = now + 3;
+    if (drawEclipse) return;
+    import('./eclipse').then(({ createEclipse }) => {
+      drawEclipse = createEclipse;
+    }).catch(() => {
+      // The ordinary turns continue if the optional chunk is unavailable.
+    });
+  }
+  function stopEclipse() {
+    if (!eclipse) return;
+    eclipse.stop();
+    eclipse = undefined;
+    canvas.hidden = true;
+    standing = false;
+  }
   function resize(w, h) {
     mark = coverMark(w, h);
     for (const [key, value] of Object.entries(mark)) {
@@ -54,12 +72,17 @@ export function createCover($, player, signal, reduced) {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.imageSmoothingQuality = 'high';
     lastProgress = undefined;
+    eclipse?.resize();
   }
-  function skipCourt() {
+  function skipIdle() {
     if (court.playing) canvas.hidden = true;
     court.stop();
+    eclipseAt = Infinity;
+    stopEclipse();
   }
   function pause() {
+    stopEclipse();
+    eclipseAt = undefined;
     delete title.dataset.lines;
     court.stop(true);
     if (welcomeTimer !== undefined) stopGreeting();
@@ -115,12 +138,25 @@ export function createCover($, player, signal, reduced) {
     }
     // Finish the greeting before pulling back. A chapter wipe can carry
     // a playing take up to the cut without briefly flashing the still pose.
-    if ((court.playing || (canPlay && welcome.hidden && welcomeTimer === undefined)) &&
+    const canIdle = canPlay && welcome.hidden && welcomeTimer === undefined;
+    if ((court.playing || canIdle) &&
         court.draw(now, mark, scene, standing ? idle : null)) {
       standing = false;
       canvas.hidden = false;
       rest.hidden = true;
       return;
+    }
+    if (canIdle && court.finished && standing && !eclipse) {
+      if (eclipseAt === undefined) prepareEclipse(now);
+      if (now >= eclipseAt && drawEclipse && idle.sleep()) {
+        eclipseAt = Infinity;
+        eclipse = drawEclipse($, ctx, idle, now);
+        canvas.hidden = false;
+      }
+    }
+    if (eclipse) {
+      if (eclipse.draw(now)) return;
+      stopEclipse();
     }
     if (standing) return;
     ctx.clearRect(0, 0, scene.width, scene.height);
@@ -134,12 +170,13 @@ export function createCover($, player, signal, reduced) {
   signal.addEventListener('abort', () => {
     stopGreeting();
     court.stop();
+    stopEclipse();
     idle?.stop(true);
   }, { once: true });
   return {
     resize, pause, draw, clear, land, greet, stopGreeting,
-    skipCourt,
-    get playing() { return court.playing; },
+    skipIdle,
+    get playing() { return court.playing || !!eclipse; },
     get landing() { return landedAt !== undefined; },
     get mark() { return mark; },
   };

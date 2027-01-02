@@ -24,6 +24,18 @@ The cover plays the original 588 basketball exposures at 60 Hz after the greetin
 
 Run `npm run test:story` to check the framing. On phone and desktop, check the hand sign at roof height, the first puff at the shoes, the run in from the left and the return to the cover. Check that leaving the cover dismisses the court.
 
+### Rooftop eclipse
+
+The [cover](../../../src/components/story/cover.js) waits three seconds after basketball, then starts the silent [eclipse](../../../src/components/story/eclipse.js) on the next front-facing hold. It runs once per cover visit. The scene uses the existing actor canvas for the sky and [spider lilies](../../../src/components/story/lilies.js), leaving the whole character drawing on the standing canvas.
+
+The approved Eclipse 01 study uses the planted glance from Drawn-Turn-02. The turn pack already contains these complete drawings. Slot 1016 holds the front portrait. At 1.48 seconds expose slots 1020, 1020, 1025, 1028 and 1030 at 24 Hz, then hold 1030. These are drawings 48 through 51. Stop before the step on 52. The return retraces the same drawings. No new sheets, prompts, interpolation or asset packing are needed.
+
+The actor fades out by 4.05 seconds. The moon covers the sun at 4.11. A petal drifts to the first bloom, seven lilies open, then a petal returns to the far edge of the ring. Full daylight returns before the turn cycle resumes at 18 seconds. On portrait screens the ring rises as the roof fades to give the first petal room to fall.
+
+Open [the cover](http://localhost:3000/#skip) and let basketball finish. Check the shoes and watch during the glance, the ring against the empty sky, the flower spacing on tall phones and the return to the original roof. Try Escape, a chapter change, and the résumé switch during the bloom. The roller should cover the flowers without a daylight flash. Reduced motion and data saver skip both idle scenes.
+
+### Original exposure packs
+
 The 3,223 interpolated positions use 1,980 distinct RIFE estimates. Other ticks intentionally hold a drawing or display an original, including all 109 guitar cues and all four three-drawing flickers. The [performance guide](../basanta/performance/WORKFLOW.md) gives the source frame numbers. Convert a source cue to its local web tick with `Math.round(frame * 60 / sourceFps)`. The 24 Hz units in the entrance geometry still position the airborne body, ink and effects.
 
 ## How to reproduce the take
