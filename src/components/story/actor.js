@@ -25,10 +25,6 @@ const takes = {
     ['land-E-2', 1], ['land-E-3', 1], ['land-E-4', 1], ['land-E-5', 4]
   ],
   sign: [['sign-1', 3], ['sign-2', 3], ['sign-3', 3], ['sign', 18]],
-  flip: [
-    ['flip-4', 1], ['flip-5', 1], ['flip-6', 1], ['flip-7', 1], ['flip-8', 1], ['flip-9', 1],
-    ['flip', 32], ['flip-9', 1], ['flip-8', 1], ['flip-7', 1], ['flip-10', 1], ['flip-5', 1], ['flip-11', 1]
-  ],
   guitar: [
     ['guitar-FA1', 7], ['guitar-FB3', 5], ['guitar-FC1', 4], ['guitar', 4], ['guitar-FC3', 6],
     ['guitar-GH2', 7], ['guitar-FD2', 4], ['guitar-GA1', 4], ['guitar-GA2', 3],

@@ -166,9 +166,6 @@ export default function Story({ active, painting, signature }: Props) {
                 Instagram ↗
               </a>
             </div>
-            <button id="dare" aria-label="Do not press. Rude gesture.">
-              Do not press
-            </button>
           </section>
           <div id="traveller" aria-hidden="true">
             <Image

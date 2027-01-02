@@ -91,8 +91,7 @@ export function mountStory(host, signature, signal) {
     feet,
     scale,
     ledgeW,
-    burstAt = -Infinity,
-    flipAt = -Infinity;
+    burstAt = -Infinity;
   let p = 0,
     active = -1,
     previousP = -1,
@@ -559,8 +558,7 @@ export function mountStory(host, signature, signal) {
     const m = marks[mode];
     if (!m) return;
     const charged = mode === 3 && ms - burstAt < 1140;
-    const rude = mode === 5 && ms - flipAt < 1840;
-    if (!rude && !charged && player.stand(m[0], m[1], m[2] * 0.904, mode)) return;
+    if (!charged && player.stand(m[0], m[1], m[2] * 0.904, mode)) return;
     player.clearIdle();
     onStage(m);
     if (charged) {
@@ -571,8 +569,7 @@ export function mountStory(host, signature, signal) {
           powerField(ms, clamp((ms - burstAt + 800) / 800), clamp((ms - burstAt) / 250));
         else burst(ms);
       }
-    } else if (rude) actor.seek('flip', still ? 0.44 : (ms - flipAt) / 1840);
-    else actor.set('stand');
+    } else actor.set('stand');
   }
   const body = $('#cinema');
   const archiveRoot = $('#sketches'),
@@ -702,7 +699,6 @@ export function mountStory(host, signature, signal) {
       $('#forward span').textContent = label;
       forward.setAttribute('aria-label', n === 5 ? label : label + ' to ' + sections.get(next).textContent);
       if (n !== 3) burstAt = -Infinity;
-      if (n !== 5) flipAt = -Infinity;
       if (next === 4 && !reduced.matches) actor.preload('guitar');
     }
     if (previousP !== k || dirty || (player.running && player.runTime < 1.35)) {
@@ -817,11 +813,6 @@ export function mountStory(host, signature, signal) {
   }
   on(forward, 'click', () => go(active === 5 ? 0 : adjacent(active, 1)));
   sections.forEach((el, i) => on(el, 'click', () => go(i)));
-  on($('#dare'), 'click', () => {
-    go(5, true);
-    flipAt = seconds * 1000;
-    dirty = true;
-  });
   on(curtain, 'click', (event) => {
     if (!takes.reels.open && event.target.closest('a,button')) go(4, true);
   }, { capture: true });
@@ -966,7 +957,7 @@ export function mountStory(host, signature, signal) {
       reduced.matches &&
       previousP === Math.round(p) &&
       !dirty &&
-      seconds * 1000 > Math.max(burstAt + 1550, flipAt + 2000)
+      seconds * 1000 > burstAt + 1550
     )
       return;
     draw();
@@ -1009,7 +1000,7 @@ export function mountStory(host, signature, signal) {
   if (location.hash === '#skip') intro.finish();
   raf = requestAnimationFrame(tick);
   actor.preload('laptop');
-  if (!reduced.matches) actor.preload('stand', 'point', 'sign', 'land', 'fall', 'flip');
+  if (!reduced.matches) actor.preload('stand', 'point', 'sign', 'land', 'fall');
   signal.addEventListener('abort', () => {
     cancelAnimationFrame(raf);
     turnSheet?.cancel();
